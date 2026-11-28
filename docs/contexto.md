@@ -327,9 +327,14 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     segue o cursor por dentro das letras, vazando num brilho vinho; sem
     movimento pedido, fica acesa e parada. Ele trocou o Variable Proximity
     (letras engrossando) por isto, "mais cinema". O "Vamos" também anima
-    (pedido dele): cinco versões para escolher pelo endereço (`?titulo=`
-    refletor, a padrão, troca, holofote, neon ou reflexo; utilitários
-    `vamos-*` no globals.css); escolhida uma, as outras saem; embaixo, um texto curto e aberto ("Uma ideia, um projeto ou só
+    (pedido dele): cinco versões para escolher pelo endereço (`?titulo=`;
+    utilitários `vamos-*` no globals.css). A primeira leva (refletor, troca,
+    holofote, neon, reflexo) ele recusou em 28/11 por serem todas luz
+    passando por cima; a segunda tem uma mecânica de cinema diferente em
+    cada: contraluz (a padrão, silhueta com a luz atrás), sombra (projetada,
+    foge da luz), foco (câmera puxando o foco; nítida perto do mouse), noir
+    (luz de persiana) e projetor (película com tremor e riscos). Escolhida
+    uma, as outras saem; embaixo, um texto curto e aberto ("Uma ideia, um projeto ou só
     uma dúvida. Respondo rápido."), a disponibilidade como no hero, com a
     bolinha verde, e o botão "Baixar currículo". No cabeçalho, o hover (ou o
     foco) no "Falar comigo" faz um botão "CV" deslizar para fora ao lado e

@@ -5,24 +5,25 @@ import { type RefObject, useEffect, useRef, useSyncExternalStore } from "react"
 import { cn } from "@/lib/utils"
 
 /**
- * Opções para o "Vamos", para o Rodrigo escolher (27/11: as duas palavras
- * animadas, parecidas mas não iguais). Troca pelo endereço: `?titulo=`
- * refletor (a padrão), troca, holofote, neon ou reflexo. Escolhida uma, as
- * outras saem (daqui e do globals.css).
+ * Opções para o "Vamos", para o Rodrigo escolher (28/11: a primeira leva,
+ * toda de luz passando por cima, ficou parecida demais). Cada uma tem uma
+ * mecânica de cinema diferente; troca pelo endereço: `?titulo=` contraluz
+ * (a padrão), sombra, foco, noir ou projetor. Escolhida uma, as outras saem
+ * (daqui e do globals.css).
  */
 const VAMOS = {
-  holofote: { base: "text-foreground/15", luz: "vamos-holofote" },
-  neon: { base: "vamos-neon", luz: "" },
-  reflexo: { base: "", luz: "vamos-reflexo" },
-  refletor: { base: "text-foreground/75", luz: "vamos-refletor" },
-  troca: { base: "texto-contorno-claro", luz: "vamos-troca" },
+  contraluz: { base: "vamos-silhueta", fundo: "vamos-coroa", luz: "" },
+  foco: { base: "vamos-foco", fundo: "", luz: "" },
+  noir: { base: "text-foreground/15", fundo: "", luz: "vamos-noir" },
+  projetor: { base: "vamos-projetor", fundo: "", luz: "" },
+  sombra: { base: "text-foreground", fundo: "vamos-sombra", luz: "" },
 } as const
 type Versao = keyof typeof VAMOS
 
 const semAviso = () => () => {}
 function versaoDoEndereco(): Versao {
   const pedida = new URLSearchParams(location.search).get("titulo")
-  return pedida && pedida in VAMOS ? (pedida as Versao) : "refletor"
+  return pedida && pedida in VAMOS ? (pedida as Versao) : "contraluz"
 }
 
 /**
@@ -45,8 +46,20 @@ function useLuz(titulo: RefObject<HTMLHeadingElement | null>) {
       ...alvo.querySelectorAll<HTMLElement>("[data-camada]"),
     ]
     const area = alvo.closest("section") ?? alvo
+    const focar = (evento: PointerEvent) => {
+      const caixa = alvo.firstElementChild?.getBoundingClientRect()
+      if (!caixa) return
+      const dx = Math.abs(evento.clientX - caixa.left - caixa.width / 2)
+      const dy = Math.abs(evento.clientY - caixa.top - caixa.height / 2)
+      const fora = Math.hypot(
+        Math.max(0, dx - caixa.width / 2),
+        Math.max(0, dy - caixa.height / 2),
+      )
+      alvo.style.setProperty("--foco", String(Math.min(1, fora / caixa.height)))
+    }
     const mover = (evento: PointerEvent) => {
       alvo.setAttribute("data-mirando", "")
+      focar(evento)
       for (const camada of camadas()) {
         const caixa = camada.getBoundingClientRect()
         const x = ((evento.clientX - caixa.left) / caixa.width) * 100
@@ -57,6 +70,7 @@ function useLuz(titulo: RefObject<HTMLHeadingElement | null>) {
     }
     const sair = () => {
       alvo.removeAttribute("data-mirando")
+      alvo.style.removeProperty("--foco")
       for (const camada of camadas()) {
         camada.style.removeProperty("--conversa-x")
         camada.style.removeProperty("--conversa-y")
@@ -72,28 +86,39 @@ function useLuz(titulo: RefObject<HTMLHeadingElement | null>) {
   }, [titulo])
 }
 
-/** Uma palavra: a base e, por cima, a camada de luz (se houver). */
+/** Uma camada da palavra que recebe a posição da luz (fundo ou luz). */
+function Camada({ classe, texto }: { classe: string; texto: string }) {
+  return (
+    <span
+      data-camada
+      aria-hidden
+      className={cn("pointer-events-none absolute inset-0", classe)}
+    >
+      {texto}
+    </span>
+  )
+}
+
+/**
+ * Uma palavra: atrás, a camada de fundo (sombra, coroa); a base; e, por
+ * cima, a camada de luz. Fundo e luz são opcionais.
+ */
 function Palavra({
   base,
+  fundo = "",
   luz,
   texto,
 }: {
   base: string
+  fundo?: string
   luz: string
   texto: string
 }) {
   return (
     <span className="relative block">
-      <span className={base}>{texto}</span>
-      {luz ? (
-        <span
-          data-camada
-          aria-hidden
-          className={cn("pointer-events-none absolute inset-0", luz)}
-        >
-          {texto}
-        </span>
-      ) : null}
+      {fundo ? <Camada classe={fundo} texto={texto} /> : null}
+      <span className={cn("relative", base)}>{texto}</span>
+      {luz ? <Camada classe={luz} texto={texto} /> : null}
     </span>
   )
 }
@@ -116,7 +141,7 @@ export function TituloLuz({
   const versao = useSyncExternalStore(
     semAviso,
     versaoDoEndereco,
-    () => "refletor" as const,
+    () => "contraluz" as const,
   )
   const [primeira = "", ...resto] = titulo.split(" ")
   const segunda = resto.join(" ")
