@@ -65,6 +65,8 @@ test("a busca da stack acende o que acha nas faixas", async ({ page }) => {
   await expect(secao.locator("p[aria-live]")).toHaveText("1 na stack")
   const acesas = secao.locator('[data-achada="true"]')
   await expect(acesas.first()).toHaveText("TypeScript")
+  // O LogoLoop só anima com a faixa na tela: traz as duas para a vista.
+  await secao.locator('[data-mov="faixa"]').last().scrollIntoViewIfNeeded()
   // As faixas giram até a achada e param: a posição deixa de mudar.
   const trilhas = secao.locator('[data-mov="faixa"] [role="region"] > div')
   const posicao = () =>
