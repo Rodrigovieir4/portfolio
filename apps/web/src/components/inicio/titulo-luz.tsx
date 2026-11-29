@@ -5,25 +5,25 @@ import { type RefObject, useEffect, useRef, useSyncExternalStore } from "react"
 import { cn } from "@/lib/utils"
 
 /**
- * Opções para o "Vamos", para o Rodrigo escolher (28/11: a primeira leva,
- * toda de luz passando por cima, ficou parecida demais). Cada uma tem uma
- * mecânica de cinema diferente; troca pelo endereço: `?titulo=` contraluz
- * (a padrão), sombra, foco, noir ou projetor. Escolhida uma, as outras saem
- * (daqui e do globals.css).
+ * Opções para o "Vamos", para o Rodrigo escolher. Terceira leva (28/11): as
+ * duas primeiras, sempre animadas, pareciam todas iguais. Agora a palavra
+ * fica parada e limpa, e cada versão só reage ao hover, de um jeito próprio.
+ * Troca pelo endereço: `?titulo=` laser (a padrão), rastro, onda, creditos
+ * ou ribalta. Escolhida uma, as outras saem (daqui e do globals.css).
  */
 const VAMOS = {
-  contraluz: { base: "vamos-silhueta", fundo: "vamos-coroa", luz: "" },
-  foco: { base: "vamos-foco", fundo: "", luz: "" },
-  noir: { base: "text-foreground/15", fundo: "", luz: "vamos-noir" },
-  projetor: { base: "vamos-projetor", fundo: "", luz: "" },
-  sombra: { base: "text-foreground", fundo: "vamos-sombra", luz: "" },
+  creditos: { classe: "vamos-creditos", letras: false },
+  laser: { classe: "vamos-laser", letras: false },
+  onda: { classe: "vamos-onda", letras: true },
+  rastro: { classe: "vamos-rastro", letras: true },
+  ribalta: { classe: "vamos-ribalta", letras: false },
 } as const
 type Versao = keyof typeof VAMOS
 
 const semAviso = () => () => {}
 function versaoDoEndereco(): Versao {
   const pedida = new URLSearchParams(location.search).get("titulo")
-  return pedida && pedida in VAMOS ? (pedida as Versao) : "contraluz"
+  return pedida && pedida in VAMOS ? (pedida as Versao) : "laser"
 }
 
 /**
@@ -46,20 +46,8 @@ function useLuz(titulo: RefObject<HTMLHeadingElement | null>) {
       ...alvo.querySelectorAll<HTMLElement>("[data-camada]"),
     ]
     const area = alvo.closest("section") ?? alvo
-    const focar = (evento: PointerEvent) => {
-      const caixa = alvo.firstElementChild?.getBoundingClientRect()
-      if (!caixa) return
-      const dx = Math.abs(evento.clientX - caixa.left - caixa.width / 2)
-      const dy = Math.abs(evento.clientY - caixa.top - caixa.height / 2)
-      const fora = Math.hypot(
-        Math.max(0, dx - caixa.width / 2),
-        Math.max(0, dy - caixa.height / 2),
-      )
-      alvo.style.setProperty("--foco", String(Math.min(1, fora / caixa.height)))
-    }
     const mover = (evento: PointerEvent) => {
       alvo.setAttribute("data-mirando", "")
-      focar(evento)
       for (const camada of camadas()) {
         const caixa = camada.getBoundingClientRect()
         const x = ((evento.clientX - caixa.left) / caixa.width) * 100
@@ -70,7 +58,6 @@ function useLuz(titulo: RefObject<HTMLHeadingElement | null>) {
     }
     const sair = () => {
       alvo.removeAttribute("data-mirando")
-      alvo.style.removeProperty("--foco")
       for (const camada of camadas()) {
         camada.style.removeProperty("--conversa-x")
         camada.style.removeProperty("--conversa-y")
@@ -86,39 +73,35 @@ function useLuz(titulo: RefObject<HTMLHeadingElement | null>) {
   }, [titulo])
 }
 
-/** Uma camada da palavra que recebe a posição da luz (fundo ou luz). */
-function Camada({ classe, texto }: { classe: string; texto: string }) {
+/**
+ * O "Vamos": parado e limpo; o efeito da versão só aparece com o mouse em
+ * cima. Recebe a posição do cursor como as luzes (data-camada), para o laser.
+ */
+function Vamos({ texto, versao }: { texto: string; versao: Versao }) {
+  const { classe, letras } = VAMOS[versao]
   return (
-    <span
-      data-camada
-      aria-hidden
-      className={cn("pointer-events-none absolute inset-0", classe)}
-    >
-      {texto}
+    <span className="block">
+      <span data-camada className={cn("relative inline-block", classe)}>
+        {letras
+          ? [...texto].map((letra, i) => <span key={i}>{letra}</span>)
+          : texto}
+      </span>
     </span>
   )
 }
 
-/**
- * Uma palavra: atrás, a camada de fundo (sombra, coroa); a base; e, por
- * cima, a camada de luz. Fundo e luz são opcionais.
- */
-function Palavra({
-  base,
-  fundo = "",
-  luz,
-  texto,
-}: {
-  base: string
-  fundo?: string
-  luz: string
-  texto: string
-}) {
+/** O "conversar.": vazado, com a luz por dentro numa cópia por cima. */
+function Conversar({ texto }: { texto: string }) {
   return (
     <span className="relative block">
-      {fundo ? <Camada classe={fundo} texto={texto} /> : null}
-      <span className={cn("relative", base)}>{texto}</span>
-      {luz ? <Camada classe={luz} texto={texto} /> : null}
+      <span className="texto-contorno-claro">{texto}</span>
+      <span
+        data-camada
+        aria-hidden
+        className="pointer-events-none absolute inset-0 luz-conversa"
+      >
+        {texto}
+      </span>
     </span>
   )
 }
@@ -126,9 +109,8 @@ function Palavra({
 /**
  * "Vamos conversar." com luz de cinema (pedido do Rodrigo, 27/11):
  * "conversar." vazado, com uma luz acesa por dentro que vaza num brilho
- * vinho, e o "Vamos" reagindo à mesma luz do jeito da versão escolhida. As
- * luzes acendem piscando ao aparecer, varrem as palavras devagar e, com o
- * mouse sobre a seção, seguem o cursor.
+ * vinho e, com o mouse sobre a seção, segue o cursor. O "Vamos" fica limpo e
+ * só reage ao hover, do jeito da versão escolhida.
  */
 export function TituloLuz({
   className,
@@ -141,7 +123,7 @@ export function TituloLuz({
   const versao = useSyncExternalStore(
     semAviso,
     versaoDoEndereco,
-    () => "contraluz" as const,
+    () => "laser" as const,
   )
   const [primeira = "", ...resto] = titulo.split(" ")
   const segunda = resto.join(" ")
@@ -150,14 +132,8 @@ export function TituloLuz({
 
   return (
     <h2 ref={ref} data-mov="subir" aria-label={titulo} className={className}>
-      <Palavra texto={primeira} {...VAMOS[versao]} />
-      {segunda ? (
-        <Palavra
-          texto={segunda}
-          base="texto-contorno-claro"
-          luz="luz-conversa"
-        />
-      ) : null}
+      <Vamos texto={primeira} versao={versao} />
+      {segunda ? <Conversar texto={segunda} /> : null}
     </h2>
   )
 }

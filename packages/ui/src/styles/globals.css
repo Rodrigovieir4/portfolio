@@ -748,243 +748,156 @@
 }
 
 /*
- * Opções para o "Vamos" do contato (titulo-luz.tsx, ?titulo=), cada uma com
- * uma mecânica de cinema diferente, todas presas à mesma luz do
- * "conversar.": letras em silhueta contra a luz (contraluz), sombra projetada
- * que foge da luz (sombra), foco de câmera que puxa para onde o mouse está
- * (foco), luz de persiana de filme noir (noir) e película de projetor
- * antigo, com tremor e riscos (projetor).
+ * Opções para o "Vamos" do contato (titulo-luz.tsx, ?titulo=), terceira
+ * leva: parado e limpo, cada uma só reage ao hover, de um jeito próprio.
  */
 
-/* Contraluz: a palavra vira silhueta e a luz estoura atrás dela. */
-@utility vamos-silhueta {
-  color: var(--color-background);
-  -webkit-text-stroke: 1px
-    color-mix(in oklch, var(--color-foreground) 30%, transparent);
-}
-
-@utility vamos-coroa {
-  background-image: radial-gradient(
-    circle 30vmax at var(--conversa-x) var(--conversa-y),
-    white,
-    var(--color-vinho-claro) 40%,
-    color-mix(in oklch, var(--color-vinho) 60%, transparent) 90%
-  );
-  background-clip: text;
-  color: transparent;
-  filter: blur(14px) brightness(1.6);
-  scale: 1.06;
-  opacity: 0;
-  transition:
-    --conversa-x 0.35s ease-out,
-    --conversa-y 0.35s ease-out;
-
-  [data-aceso] & {
-    opacity: 1;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    [data-aceso] & {
-      animation:
-        acender-conversa 1.6s ease-out both,
-        varrer-conversa 7s ease-in-out 1.6s infinite alternate-reverse;
-    }
-
-    [data-aceso][data-mirando] & {
-      animation: none;
-      opacity: 1;
-    }
-  }
-}
-
-/* Sombra: uma cópia vinho e desfocada atrás, empurrada para longe da luz. */
-@utility vamos-sombra {
-  color: color-mix(in oklch, var(--color-vinho) 85%, transparent);
-  filter: blur(6px);
-  translate: calc((50% - var(--conversa-x)) * 0.3)
-    calc((50% - var(--conversa-y)) * 0.3);
-  scale: 1.04;
-  opacity: 0;
-  transition:
-    --conversa-x 0.35s ease-out,
-    --conversa-y 0.35s ease-out;
-
-  [data-aceso] & {
-    opacity: 1;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    [data-aceso] & {
-      animation:
-        acender-conversa 1.6s ease-out both,
-        varrer-conversa 7s ease-in-out 1.6s infinite alternate;
-    }
-
-    [data-aceso][data-mirando] & {
-      animation: none;
-      opacity: 1;
-    }
-  }
-}
-
-/*
- * Foco: entra desfocada e "puxa o foco", como uma câmera; depois o foco vai
- * e volta entre o "Vamos" e o "conversar.". Com o mouse, fica nítida perto
- * do cursor e desfoca longe (--foco, de 0 a 1, vem do titulo-luz.tsx).
- */
-@keyframes entrar-foco {
-  from {
-    filter: blur(18px);
-    opacity: 0.2;
-  }
-  to {
-    filter: blur(0);
-    opacity: 1;
-  }
-}
-
-@keyframes foco-vamos {
-  0%,
-  35%,
-  100% {
-    filter: blur(0);
-  }
-  50%,
-  85% {
-    filter: blur(8px);
-  }
-}
-
-@utility vamos-foco {
-  color: var(--color-foreground);
-  filter: blur(calc(var(--foco, 0) * 10px));
-  transition: filter 0.25s ease-out;
-
-  @media (prefers-reduced-motion: no-preference) {
-    filter: blur(18px);
-    opacity: 0.2;
-
-    [data-aceso] & {
-      animation:
-        entrar-foco 1.4s ease-out both,
-        foco-vamos 9s ease-in-out 1.4s infinite;
-    }
-
-    [data-aceso][data-mirando] & {
-      animation: none;
-      filter: blur(calc(var(--foco, 0) * 10px));
-      opacity: 1;
-    }
-  }
-}
-
-/* Noir: faixas de luz de persiana caindo na palavra, onde a luz bate. */
-@utility vamos-noir {
-  background-image: repeating-linear-gradient(
-    168deg,
-    transparent 0 0.09em,
-    var(--color-foreground) 0.09em 0.2em
-  );
-  background-clip: text;
-  color: transparent;
-  mask-image: radial-gradient(
-    circle 20vmax at var(--conversa-x) var(--conversa-y),
-    black 30%,
-    transparent 75%
-  );
-  filter: drop-shadow(
-    0 0 12px color-mix(in oklch, var(--color-foreground) 35%, transparent)
-  );
-  opacity: 0;
-  transition:
-    --conversa-x 0.35s ease-out,
-    --conversa-y 0.35s ease-out;
-
-  [data-aceso] & {
-    opacity: 1;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    [data-aceso] & {
-      animation:
-        acender-conversa 1.6s ease-out both,
-        varrer-conversa 7s ease-in-out 1.6s infinite alternate-reverse;
-    }
-
-    [data-aceso][data-mirando] & {
-      animation: none;
-      opacity: 1;
-    }
-  }
-}
-
-/* Projetor: película antiga, com tremor no quadro e riscos passando. */
-@keyframes projetor-tremor {
-  0%,
-  100% {
-    opacity: 0.94;
-    translate: 0 0;
-  }
-  25% {
-    opacity: 1;
-    translate: 1px -1px;
-  }
-  50% {
-    opacity: 0.84;
-    translate: -1px 1px;
-  }
-  75% {
-    opacity: 0.98;
-    translate: 1px 0;
-  }
-}
-
-@keyframes projetor-riscos {
-  to {
-    background-position:
-      100% 0,
-      0 0;
-  }
-}
-
-@utility vamos-projetor {
-  background-image:
-    repeating-linear-gradient(
+/* Laser: um fio de luz se desenha embaixo e concentra no ponto do mouse. */
+@utility vamos-laser {
+  &::after {
+    --conversa-x: inherit;
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -0.04em;
+    height: 2px;
+    background-image: linear-gradient(
       90deg,
-      transparent 0 6%,
-      color-mix(in oklch, black 60%, transparent) 6% 6.4%,
-      transparent 6.4% 17%,
-      color-mix(in oklch, white 50%, transparent) 17% 17.3%,
-      transparent 17.3% 29%
-    ),
-    linear-gradient(
-      to bottom,
-      color-mix(
-        in oklch,
-        var(--color-foreground),
-        var(--color-vinho-claro) 20%
-      ),
-      var(--color-foreground)
+      color-mix(in oklch, var(--color-vinho-claro) 25%, transparent),
+      var(--color-vinho-claro) calc(var(--conversa-x) - 18%),
+      white var(--conversa-x),
+      var(--color-vinho-claro) calc(var(--conversa-x) + 18%),
+      color-mix(in oklch, var(--color-vinho-claro) 25%, transparent)
     );
+    box-shadow: 0 0 14px
+      color-mix(in oklch, var(--color-vinho-claro) 70%, transparent);
+    scale: 0 1;
+    transform-origin: left;
+    transition: scale 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &:hover::after {
+    scale: 1 1;
+  }
+}
+
+/* Rastro: a letra sob o mouse acende na hora e apaga devagar. */
+@utility vamos-rastro {
+  & > span {
+    transition:
+      color 1.4s ease-out,
+      text-shadow 1.4s ease-out;
+  }
+
+  & > span:hover {
+    color: white;
+    text-shadow: 0 0 24px
+      color-mix(in oklch, var(--color-vinho-claro) 80%, transparent);
+    transition-duration: 0.08s;
+  }
+}
+
+/* Onda: as letras sobem e acendem uma atrás da outra, uma vez por hover. */
+@keyframes onda-letra {
+  40% {
+    color: white;
+    text-shadow: 0 0 22px
+      color-mix(in oklch, var(--color-vinho-claro) 80%, transparent);
+    translate: 0 -0.08em;
+  }
+}
+
+@utility vamos-onda {
+  & > span {
+    display: inline-block;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:hover > span {
+      animation: onda-letra 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    &:hover > span:nth-child(2) {
+      animation-delay: 55ms;
+    }
+
+    &:hover > span:nth-child(3) {
+      animation-delay: 110ms;
+    }
+
+    &:hover > span:nth-child(4) {
+      animation-delay: 165ms;
+    }
+
+    &:hover > span:nth-child(5) {
+      animation-delay: 220ms;
+    }
+
+    &:hover > span:nth-child(6) {
+      animation-delay: 275ms;
+    }
+
+    &:hover > span:nth-child(7) {
+      animation-delay: 330ms;
+    }
+
+    &:hover > span:nth-child(8) {
+      animation-delay: 385ms;
+    }
+
+    &:hover > span:nth-child(9) {
+      animation-delay: 440ms;
+    }
+  }
+}
+
+/* Créditos: as letras se afastam devagar e clareiam, como título de filme. */
+@utility vamos-creditos {
+  transition:
+    letter-spacing 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.9s ease,
+    text-shadow 0.9s ease;
+
+  &:hover {
+    color: white;
+    text-shadow: 0 0 30px
+      color-mix(in oklch, var(--color-vinho-claro) 45%, transparent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:hover {
+      letter-spacing: 0.04em;
+    }
+  }
+}
+
+/* Ribalta: uma luz quente sobe de baixo e enche as letras. */
+@utility vamos-ribalta {
+  background-image:
+    linear-gradient(
+      to top,
+      color-mix(in oklch, var(--color-vinho-claro) 75%, white),
+      white 75%
+    ),
+    linear-gradient(var(--color-foreground), var(--color-foreground));
+  background-position: bottom;
+  background-repeat: no-repeat;
   background-size:
-    300% 100%,
+    100% 0%,
     100% 100%;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(
-      0 0 22px color-mix(in oklch, var(--color-vinho-claro) 40%, transparent)
-    )
-    sepia(0.2);
+  transition:
+    background-size 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.8s ease;
 
-  @media (prefers-reduced-motion: no-preference) {
-    opacity: 0;
-
-    [data-aceso] & {
-      animation:
-        acender-conversa 1.6s ease-out both,
-        projetor-tremor 0.24s steps(1) 1.6s infinite,
-        projetor-riscos 2.4s steps(8) infinite;
-    }
+  &:hover {
+    background-size:
+      100% 100%,
+      100% 100%;
+    filter: drop-shadow(
+      0 6px 18px color-mix(in oklch, var(--color-vinho-claro) 55%, transparent)
+    );
   }
 }
 

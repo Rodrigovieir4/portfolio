@@ -329,11 +329,15 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     (letras engrossando) por isto, "mais cinema". O "Vamos" também anima
     (pedido dele): cinco versões para escolher pelo endereço (`?titulo=`;
     utilitários `vamos-*` no globals.css). A primeira leva (refletor, troca,
-    holofote, neon, reflexo) ele recusou em 28/11 por serem todas luz
-    passando por cima; a segunda tem uma mecânica de cinema diferente em
-    cada: contraluz (a padrão, silhueta com a luz atrás), sombra (projetada,
-    foge da luz), foco (câmera puxando o foco; nítida perto do mouse), noir
-    (luz de persiana) e projetor (película com tremor e riscos). Escolhida
+    holofote, neon, reflexo) e a segunda (contraluz, sombra, foco, noir,
+    projetor), sempre animadas, ele recusou em 28/11: pareciam todas iguais.
+    Pediu efeitos de hover, na estética de luz do site, limpos e
+    minimalistas. A terceira leva deixa o "Vamos" parado e cada versão só
+    reage ao hover: laser (a padrão; um fio de luz se desenha embaixo e
+    concentra no mouse), rastro (a letra sob o mouse acende e apaga
+    devagar), onda (as letras sobem e acendem em sequência), créditos (as
+    letras se afastam e clareiam) e ribalta (uma luz quente sobe e enche as
+    letras). Vídeos e prints em `portfolio-estetica/vamos-conversar-3`. Escolhida
     uma, as outras saem; embaixo, um texto curto e aberto ("Uma ideia, um projeto ou só
     uma dúvida. Respondo rápido."), a disponibilidade como no hero, com a
     bolinha verde, e o botão "Baixar currículo". No cabeçalho, o hover (ou o
