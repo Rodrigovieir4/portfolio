@@ -165,7 +165,6 @@ async function Destaques({ locale, projeto }: Props) {
 
 async function CasosDoProjeto({ locale, projeto }: Props) {
   const t = await getTranslations("projeto")
-  const emBreve = (await getTranslations("caso"))("emBreve")
   const lista = cases.filter((caso) => caso.project === projeto.slug)
   if (lista.length === 0) return null
 
@@ -177,7 +176,7 @@ async function CasosDoProjeto({ locale, projeto }: Props) {
       <ul className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {lista.map((caso) => (
           <li key={caso.slug} data-mov="subir">
-            <CartaoCaso caso={caso} emBreve={emBreve} locale={locale} />
+            <CartaoCaso caso={caso} locale={locale} />
           </li>
         ))}
       </ul>

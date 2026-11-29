@@ -12,6 +12,8 @@ const raw = [
     slug: "o-codigo-que-le-o-recibo",
     project: "esplendido",
     publishedAt: "2026-11-19",
+    // Provisório: as capturas do projeto em movimento, até o vídeo do caso.
+    video: "/casos/o-codigo-que-le-o-recibo.mp4",
     stack: ["NestJS", "TypeScript", "PostgreSQL"],
     title: {
       pt: "O código que lê o recibo",

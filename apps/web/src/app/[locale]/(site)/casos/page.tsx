@@ -1,47 +1,11 @@
 import type { Metadata } from "next"
 
-import {
-  type Case,
-  type Locale,
-  cases,
-  projectBySlug,
-  projects,
-  t as traduzir,
-} from "@portfolio/content"
+import { type Locale, cases } from "@portfolio/content"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 
-import { type CasoCartao, GradeCasos } from "@/components/casos/cartoes-mocks"
+import { CartaoCaso } from "@/components/casos/cartao-caso"
 import { alternativas } from "@/i18n/caminho"
 import { routing } from "@/i18n/routing"
-import { formatarData } from "@/lib/data"
-
-// shortcut: casos sem fotos do projeto (os da DB Store) usam fotos de outros
-// projetos só para os mocks; trocar quando houver vídeo ou foto de cada caso.
-const PROVISORIAS = projects.flatMap((projeto) => projeto.gallery)
-
-/** O que o cartão precisa de um caso, já no idioma da página. */
-function paraCartao(
-  caso: Case,
-  { indice, locale }: { indice: number; locale: Locale },
-): CasoCartao {
-  const galeria = projectBySlug(caso.project)?.gallery ?? []
-  const metrica = caso.metrics[0]
-  const desvio = (indice * 2) % Math.max(PROVISORIAS.length, 1)
-  return {
-    data: formatarData(caso.publishedAt, locale),
-    fotos:
-      galeria.length > 0
-        ? galeria
-        : [...PROVISORIAS.slice(desvio), ...PROVISORIAS.slice(0, desvio)],
-    metrica: metrica
-      ? { rotulo: traduzir(metrica.label, locale), valor: metrica.value }
-      : undefined,
-    resumo: traduzir(caso.summary, locale),
-    slug: caso.slug,
-    stack: caso.stack,
-    titulo: traduzir(caso.title, locale),
-  }
-}
 
 type Params = { locale: string }
 
@@ -80,12 +44,13 @@ export default async function CasosPage({
       <p className="mt-6 max-w-2xl text-lg text-pretty text-muted-foreground">
         {t("descricao")}
       </p>
-      <GradeCasos
-        ler={t("ler")}
-        casos={cases.map((caso, indice) =>
-          paraCartao(caso, { indice, locale: locale as Locale }),
-        )}
-      />
+      <ul className="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {cases.map((caso) => (
+          <li key={caso.slug}>
+            <CartaoCaso caso={caso} locale={locale as Locale} />
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }
