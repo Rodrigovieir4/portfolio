@@ -328,7 +328,9 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     sob o mouse acende em branco (`rastro-claro`); no "conversar.", que tem
     uma luz vinho fixa e discreta por dentro e contorno vinho (o branco
     ele não gostou), ela se enche dessa luz
-    (`rastro-vinho`). As duas apagam devagar. Nada se mexe sozinho nem
+    (`rastro-vinho`). As duas apagam devagar. O contorno fica numa camada atrás e o miolo na
+    frente, com a cor do fundo da página: a fonte é variável e o contorno
+    sozinho desenhava as emendas das peças por dentro do n, do r e do a. Nada se mexe sozinho nem
     pisca. Embaixo, um texto curto e aberto ("Uma ideia, um projeto ou só
     uma dúvida. Respondo rápido."), a disponibilidade como no hero, com a
     bolinha verde, e o botão "Baixar currículo". No cabeçalho, o hover (ou o

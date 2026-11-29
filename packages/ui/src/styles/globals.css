@@ -644,19 +644,32 @@
 }
 
 /*
- * "conversar.": vazado, com uma luz vinho fixa por dentro (sem varrer, sem
- * seguir o mouse, sem piscar); a letra sob o mouse se enche dessa luz.
+ * "conversar.", camada de trás: só o contorno vinho (o branco ele não
+ * gostou, 28/11). A fonte é variável e as letras são feitas de peças que se
+ * sobrepõem; o contorno sozinho desenha essas emendas por dentro do n, do r e
+ * do a. Por isso a camada da frente (rastro-vinho) cobre o miolo, e daqui só
+ * sobra a metade de fora do traço.
+ */
+@utility rastro-contorno {
+  -webkit-text-stroke: 3px
+    color-mix(in oklch, var(--color-vinho-claro) 70%, transparent);
+  color: transparent;
+}
+
+/*
+ * "conversar.", camada da frente: o miolo, com o fundo da página (void) e uma luz
+ * vinho fixa por dentro (sem varrer, sem seguir o mouse, sem piscar); a
+ * letra sob o mouse se enche dessa luz.
  */
 @utility rastro-vinho {
-  /* Contorno vinho, não branco (pedido dele, 28/11). */
-  -webkit-text-stroke: 1.5px
-    color-mix(in oklch, var(--color-vinho-claro) 70%, transparent);
-  background-image: radial-gradient(
-    circle 22vmax at 50% 50%,
-    color-mix(in oklch, var(--color-vinho-claro) 70%, transparent),
-    color-mix(in oklch, var(--color-vinho) 35%, transparent) 45%,
-    transparent 75%
-  );
+  background-image:
+    radial-gradient(
+      circle 22vmax at 50% 50%,
+      color-mix(in oklch, var(--color-vinho-claro) 70%, transparent),
+      color-mix(in oklch, var(--color-vinho) 35%, transparent) 45%,
+      transparent 75%
+    ),
+    linear-gradient(var(--color-void), var(--color-void));
   background-clip: text;
   color: transparent;
   filter: drop-shadow(

@@ -33,7 +33,17 @@ export function TituloLuz({
   return (
     <h2 data-mov="subir" aria-label={titulo} className={className}>
       <Letras texto={primeira} classe="rastro-claro" />
-      {segunda ? <Letras texto={segunda} classe="rastro-vinho" /> : null}
+      {segunda ? (
+        // Contorno atrás e miolo na frente: escondem as emendas da fonte.
+        <span className="relative block">
+          <span aria-hidden className="absolute inset-0">
+            <Letras texto={segunda} classe="rastro-contorno" />
+          </span>
+          <span className="relative block">
+            <Letras texto={segunda} classe="rastro-vinho" />
+          </span>
+        </span>
+      ) : null}
     </h2>
   )
 }
