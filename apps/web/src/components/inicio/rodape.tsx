@@ -1,12 +1,12 @@
 import { type Locale, profile, t as traduzir } from "@portfolio/content"
 import { StatusDot } from "@portfolio/ui"
+import { Download } from "lucide-react"
 import { getLocale, getTranslations } from "next-intl/server"
 
 import { Link } from "@/i18n/navigation"
 
 import { PAGINAS } from "./cabecalho"
 import { alvo, CANAIS } from "./canais"
-import { CantoRodape } from "./rodape-mocks"
 
 /** Rótulo pequeno de cada coluna, em mono, como os comandos do site. */
 function Rotulo({ children }: { children: string }) {
@@ -40,25 +40,27 @@ function Contatos({ rotulo }: { rotulo: string }) {
   )
 }
 
-/** A última linha: o ano e o canto com opções (rodape-mocks.tsx). */
+/**
+ * A última linha: o ano e o botão de baixar o currículo (escolha do Rodrigo,
+ * 29/11). Mesma grade de cima: o ano embaixo da marca e o currículo na coluna
+ * dos contatos, com o ícone na mesma linha dos ícones deles.
+ */
 async function LinhaFinal() {
-  const t = await getTranslations("rodape")
   const contato = await getTranslations("inicio.contato")
+  const cv = traduzir(profile.resumeUrl, (await getLocale()) as Locale)
   return (
-    <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-5 font-mono text-xs text-muted-foreground lg:px-8">
-      <span>
+    <div className="mx-auto grid max-w-7xl gap-x-8 gap-y-4 px-4 py-5 font-mono text-xs text-muted-foreground md:grid-cols-12 md:items-center lg:px-8">
+      <span className="md:col-span-9">
         © {new Date().getFullYear()} {profile.name}
       </span>
-      <CantoRodape
-        cv={traduzir(profile.resumeUrl, (await getLocale()) as Locale)}
-        email={profile.email}
-        rotulos={{
-          copiado: t("copiado"),
-          copiar: t("copiar"),
-          curriculo: contato("curriculo"),
-          jogar: t("jogar"),
-        }}
-      />
+      <a
+        href={cv}
+        download
+        className="flex w-fit items-center gap-3 transition-colors hover:text-vinho-claro md:col-span-3"
+      >
+        <Download className="size-4" />
+        {contato("curriculo")}
+      </a>
     </div>
   )
 }
@@ -67,7 +69,7 @@ async function LinhaFinal() {
  * O rodapé com a cara do site (pedido do Rodrigo, 27/11): a marca de
  * terminal, o cargo e o selo de disponível; a navegação com a barra vinho do
  * cabeçalho; os canais com ícone e a cor de cada um no hover; e uma linha com
- * o ano e um canto com opções (rodape-mocks.tsx). Discreto e compacto, com o
+ * o ano e o botão de baixar o currículo. Discreto e compacto, com o
  * mesmo fundo do cabeçalho (pedido dele, 28/11: a névoa vinho chamava
  * atenção demais).
  */

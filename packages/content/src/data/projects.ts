@@ -132,7 +132,8 @@ const raw = [
     start: "2026-05",
     end: null,
     client: "DBC Software",
-    engagement: "dbc",
+    // Freela que levou o Rodrigo à DBC (ele confirmou em 29/11).
+    engagement: "freelance",
     status: "live",
     codeVisibility: "private",
     featured: true,

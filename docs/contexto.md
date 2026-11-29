@@ -358,6 +358,13 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     um vídeo provisório (as capturas do projeto em movimento, feito com
     ffmpeg). Os casos da DB Store ainda não têm foto: usam a de outro projeto
     até ter a própria, antes de publicar. Todos os seis casos aparecem.
+  - decisões de 29/11: o canto do rodapé é o botão de baixar o currículo,
+    alinhado na coluna dos contatos (o "Jogar o portfólio" estava fora da
+    grade); a bolinha de disponível é verde em todo o site, inclusive no
+    topo; o script `bun run limpar` ele achou que não precisa. Trajetória: a
+    DB Store foi freela e foi o que o levou à DBC, que seguiu com ele nos
+    outros produtos; a DBC é prestação de serviço sem vínculo formal, com
+    pagamento mensal (no conteúdo, a DB Store tem `engagement: "freelance"`).
   - troca de idioma do cabeçalho (28-29/11, pedido dele: um componente só
     no lugar dos três links soltos): entre oito opções ele escolheu o
     expansível (`IdiomasExpande` em `idiomas.tsx`): só o idioma atual à

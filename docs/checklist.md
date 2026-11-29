@@ -69,7 +69,7 @@ Atualizado em 24/11/2026.
 - [x] Rodrigo aprovou as 8 métricas e a passagem de 3,5 s (27/11)
 - [x] Rodrigo aprovou as seções e elas entraram na `main` (27/11)
 - [x] Trajetória vertical, alternando os lados, em ordem do git (27/11)
-- [ ] Rodrigo revisar os textos dos certificados (o que aprendi em cada um)
+- [x] Rodrigo revisou os textos dos certificados (29/11)
 - [ ] Rodrigo aprovar a busca da stack nas próprias faixas (giram, param e acendem)
 - [x] Contato em lista e rodapé novo (27/11)
 - [x] "Vamos conversar." com o rastro no hover, letra a letra (escolha dele, 28/11)
@@ -77,12 +77,13 @@ Atualizado em 24/11/2026.
 - [x] Cartão dos casos: foto parada e vídeo no hover (o "revelar", 29/11)
 - [ ] Vídeo e foto de cada caso (os da DB Store usam a foto de outro projeto;
       o do Esplêndido tem um vídeo provisório feito das capturas)
-- [ ] Rodrigo escolher o canto do rodapé (?rodape=jogo, copiar, comando ou cv)
-      e apagar as outras
-- [ ] Fotos do CS2 Cortex, DB Store, DB Connect e Memoreba para os cartões de
-      projeto (o Rodrigo manda as capturas ou autoriza capturar)
-- [ ] Rodrigo confirmar se a DB Store foi freela ou já pela DBC, e atualizar o
-      currículo com a DBC desde jul/2026
+- [x] Canto do rodapé: botão de baixar o currículo, na coluna dos contatos (29/11)
+- [x] Bolinha de disponível verde em todo o site (29/11)
+- [ ] Vídeo cinema de cada projeto, gravado do próprio sistema rodando (29/11:
+      um de referência primeiro; aprovado, os outros seguem o mesmo roteiro).
+      Saem do site: o de xadrez, a API de e-commerce e o gerenciador de tarefas
+- [x] DB Store foi freela e levou à DBC; DBC sem vínculo formal (29/11)
+- [ ] Atualizar o PDF do currículo com isso (DBC desde jul/2026, como freela)
 
 ## Publicação
 

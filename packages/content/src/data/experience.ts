@@ -41,26 +41,26 @@ const raw = [
     end: null,
     location: "Remoto",
     summary: {
-      pt: "Prestação de serviço, sem vínculo empregatício. Desenvolvimento ponta a ponta de produtos para o Brasil, Portugal e Irlanda: levantamento de requisito, arquitetura, implementação, segurança e deploy em produção.",
-      en: "Contract work, not an employment relationship. End-to-end development of products for Brazil, Portugal and Ireland: requirements, architecture, implementation, security and production deploys.",
-      es: "Prestación de servicio, sin vínculo laboral. Desarrollo de punta a punta de productos para Brasil, Portugal e Irlanda: levantamiento de requisitos, arquitectura, implementación, seguridad y despliegue en producción.",
+      pt: "Prestação de serviço, sem vínculo formal, com pagamento mensal; a parceria começou com a DB Store, um freela. Desenvolvimento ponta a ponta de produtos para o Brasil, Portugal e Irlanda: levantamento de requisito, arquitetura, implementação, segurança e deploy em produção.",
+      en: "Contract work with a monthly payment, not a formal employment; it started with DB Store, a freelance job. End-to-end development of products for Brazil, Portugal and Ireland: requirements, architecture, implementation, security and production deploys.",
+      es: "Prestación de servicio, sin vínculo formal, con pago mensual; la relación empezó con DB Store, un freelance. Desarrollo de punta a punta de productos para Brasil, Portugal e Irlanda: levantamiento de requisitos, arquitectura, implementación, seguridad y despliegue en producción.",
     },
     highlights: {
       pt: [
         "Esplêndido, marketplace de serviços de limpeza atendendo Portugal e Irlanda, com infraestrutura própria na AWS",
-        "DB Store, plataforma transacional no ar com usuários reais e pagamento por Pix de ponta a ponta",
+        "DB Store, o freela que me trouxe para a DBC: plataforma transacional no ar com usuários reais e pagamento por Pix de ponta a ponta",
         "Daisy, assistente de IA para a construção civil, e ELOS, o sistema de uma imobiliária, os dois em Portugal",
         "Operação de produção de verdade: recuperação de deploy travado, rotação de segredo e correção de falha de permissão",
       ],
       en: [
         "Esplêndido, a cleaning services marketplace serving Portugal and Ireland, on its own AWS infrastructure",
-        "DB Store, a live transactional platform with real users and end-to-end Pix payments",
+        "DB Store, the freelance job that brought me to DBC: a live transactional platform with real users and end-to-end Pix payments",
         "Daisy, an AI assistant for construction, and ELOS, a real estate agency's system, both in Portugal",
         "Real production duty: recovering a stuck deploy, rotating secrets and fixing a permission flaw",
       ],
       es: [
         "Esplêndido, marketplace de servicios de limpieza atendiendo a Portugal e Irlanda, con infraestructura propia en AWS",
-        "DB Store, plataforma transaccional en vivo con usuarios reales y pago por Pix de punta a punta",
+        "DB Store, el freelance que me trajo a DBC: plataforma transaccional en vivo con usuarios reales y pago por Pix de punta a punta",
         "Daisy, asistente de IA para la construcción, y ELOS, el sistema de una inmobiliaria, ambos en Portugal",
         "Operación de producción real: recuperación de deploy trabado, rotación de secretos y corrección de fallo de permiso",
       ],

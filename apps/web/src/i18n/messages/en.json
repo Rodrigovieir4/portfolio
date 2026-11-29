@@ -467,9 +467,6 @@
   },
   "rodape": {
     "navegar": "Browse",
-    "contato": "Contact",
-    "jogar": "Play the portfolio",
-    "copiar": "Copy email",
-    "copiado": "Copied"
+    "contato": "Contact"
   }
 }

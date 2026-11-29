@@ -1,4 +1,5 @@
 import { profile } from "@portfolio/content"
+import { StatusDot } from "@portfolio/ui"
 import { Button } from "@portfolio/ui/components/button"
 import { getTranslations } from "next-intl/server"
 import Image from "next/image"
@@ -40,7 +41,8 @@ async function Topo() {
         data-mov="abertura"
         className="flex items-center gap-2 font-mono text-xs text-muted-foreground max-md:hidden"
       >
-        <span aria-hidden className="size-2 rounded-full bg-vinho-claro" />
+        {/* Verde, como no contato e no rodapé (escolha do Rodrigo, 29/11). */}
+        <StatusDot />
         {t("disponivel")}
       </p>
     </div>
