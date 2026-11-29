@@ -582,6 +582,19 @@ azul-noite + ciano, papel + laranja) ficaram para trás.
   (cotado em 26/11). Saldo em 26/11: 2.918,5 créditos.
 - Para editar o Word online: login Microsoft no perfil do Orca ou o app do
   OneDrive sincronizando a pasta (a decidir).
+- **Decisões de 29/11 sobre os vídeos:** os roteiros de vídeo do PDF saem; o
+  vídeo vira o conteúdo principal (explicativo, narrado, 60 a 90 s, legenda
+  embutida) e o texto do post encolhe. Ele só aprova o roteiro; voz, legenda,
+  cenas e montagem ficam com o agente, que entrega o MP4. Estilo escolhido
+  post a post: A (animação em código), B (cinema de IA) ou C (gancho de cinema
+  e explicação animada). Narração na voz dele, clonada no Higgsfield a partir
+  de uma gravação única (pendente); personagem com a cara dele. Referência de
+  formato: Reels do lz7code, só como inspiração.
+- **Revisão da série (proposta de 29/11, aguardando aprovação):** 29 posts de
+  07/12/2026 a 03/03/2027. Saem os posts 12 e 15; o 13 funde com a unificação
+  da Daisy e o 9 com outra história do Arka; entram 7 posts do CS2 Cortex (que
+  ele considera o melhor projeto, feito junto com o Lucas) e 5 de outros
+  projetos. Detalhes e evidências em `docs/linkedin-posts.md`.
 
 ## Depois do site
 

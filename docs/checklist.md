@@ -92,7 +92,9 @@ Atualizado em 24/11/2026.
 ## Depois do site
 
 - [x] Calendário dos posts do LinkedIn: três por semana, de 30/11 a 27/01
-- [ ] Ficha do personagem no Higgsfield e vídeo do post 1 (sai em 30/11)
+- [ ] Aprovar a série revisada (29 posts, de 07/12 a 03/03)
+- [ ] Gravação de 1 a 2 min para clonar a voz no Higgsfield
+- [ ] Molde dos vídeos e vídeo do post 1
 - [ ] Post 20 reescrito como abertura (sai em 02/12)
 - [ ] Revisar os outros posts e gerar os vídeos, uma semana antes de cada data
 - [ ] Jogo no tema CS, com modelos próprios
