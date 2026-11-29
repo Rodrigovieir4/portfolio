@@ -338,6 +338,13 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     e o contato ao lado. Canais em `canais.tsx`, divididos com o rodapé. O
     WhatsApp (com o telefone) entrou porque ele pediu, revendo a regra de não
     pôr o telefone no site.
+  - troca de idioma do cabeçalho (28/11, pedido dele): em vez dos três
+    links soltos, um componente só. Opções em `idiomas-mocks.tsx`, pelo
+    `?idioma=`: links (a atual), menu (suspenso, com os nomes), painel (quadro
+    com os três lado a lado), selecao (Select de formulário), nativo (o
+    seletor do sistema), flutuante (lista que aparece no hover), expande (os
+    outros deslizam para o lado no hover) e alternar (um botão que vai para o
+    próximo). O menu do celular continua com os links.
   - rodapé (27/11 e 28/11, pedidos dele: "com a cara do site", depois enxuto
     e por fim discreto): compacto, com o mesmo fundo do cabeçalho
     (`bg-background/60` com desfoque), sem borda e sem a névoa vinho, que

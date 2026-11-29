@@ -4,7 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server"
 import { Link } from "@/i18n/navigation"
 
 import { FalarComigo } from "./falar-comigo"
-import { Idiomas } from "./idiomas"
+import { IdiomasCabecalho } from "./idiomas-mocks"
 import { Marca } from "./marca"
 import { MenuCelular } from "./menu-celular"
 
@@ -51,7 +51,7 @@ export async function Cabecalho() {
         </ul>
         <div className="flex items-center gap-4 justify-self-end md:gap-6">
           <div className="max-md:hidden">
-            <Idiomas />
+            <IdiomasCabecalho />
           </div>
           {/* O único caminho para o contato no cabeçalho, sempre à mão: leva
               ao fim do início, de qualquer página. */}
