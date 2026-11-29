@@ -613,10 +613,11 @@ azul-noite + ciano, papel + laranja) ficaram para trás.
   24/02/2027; narração sempre em primeira pessoa. Voz clonada no Higgsfield
   ("Rodrigo (narrador)"). Molde dos vídeos e o vídeo do post 1 em
   `D:/workspace/Claude outputs/linkedin-videos/` (fluxo e calendário em
-  `docs/linkedin-posts.md`). O post 1 foi refeito em versão cinema a pedido
-  dele: fala com lábios sincronizados e gestos (Wan 2.7), cena de cinema
-  (Kling), transições, música e efeitos; montagem por `edl.json` e
-  `molde/montar.py`.
+  `docs/linkedin-posts.md`). **Formato escolhido (29/11): viral e dinâmico.**
+  Ele na tela falando com lábios sincronizados e gestos (Wan 2.7), cortes de
+  zoom, cartões que pulam, legenda grande, gancho no início, chamada no fim,
+  batida e efeitos sonoros, acelerado 1,08×. O estilo cinema foi testado e
+  descartado. Vídeo do post 1: `post-01/video-viral.mp4`.
 - **Revisão da série (proposta de 29/11):** 29 posts, de início pensados de
   07/12/2026 a 03/03/2027. Saem os posts 12 e 15; o 13 funde com a unificação
   da Daisy e o 9 com outra história do Arka; entram 7 posts do CS2 Cortex (que
