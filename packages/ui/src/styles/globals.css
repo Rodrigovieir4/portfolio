@@ -98,20 +98,6 @@
     monospace;
   --font-numeros: var(--font-anton), "Anton", "Impact", sans-serif;
 
-  /* Névoa atrás do rodapé (rodape.tsx), à deriva. */
-  --animate-deriva: deriva 22s ease-in-out infinite alternate;
-  --animate-deriva-reversa: deriva 28s ease-in-out infinite alternate-reverse;
-  --animate-deriva-lenta: deriva 36s ease-in-out infinite alternate;
-
-  @keyframes deriva {
-    from {
-      transform: translate(0, 0) scale(1);
-    }
-    to {
-      transform: translate(25%, 15%) scale(1.25);
-    }
-  }
-
   --animate-faixa: faixa 150s linear infinite;
   --animate-faixa-reversa: faixa 150s linear infinite reverse;
 
@@ -609,27 +595,6 @@
 /* Holofote claro, para fundo vinho (o bloco de contato). */
 @utility holofote-claro {
   --holofote-cor: var(--color-foreground);
-}
-
-/* Vidro fosco (rodapé): fundo claro translúcido e desfoque forte, sem borda. */
-@utility vidro {
-  background-color: color-mix(
-    in oklch,
-    var(--color-foreground) 4%,
-    transparent
-  );
-  backdrop-filter: blur(28px) saturate(1.6);
-}
-
-/* Desfoque grande das manchas da névoa do rodapé. */
-@utility nevoa {
-  filter: blur(110px);
-}
-
-/* Letra acesa no vinho, com um brilho em volta (links do rodapé no hover). */
-@utility brilho-vinho {
-  text-shadow: 0 0 14px
-    color-mix(in oklch, var(--color-vinho-claro) 65%, transparent);
 }
 
 /* Brilho vinho em volta de um ponto de luz (ponta da linha do tempo). */
