@@ -609,7 +609,12 @@ azul-noite + ciano, papel + laranja) ficaram para trás.
   e explicação animada). Narração na voz dele, clonada no Higgsfield a partir
   de uma gravação única (pendente); personagem com a cara dele. Referência de
   formato: Reels do lz7code, só como inspiração.
-- **Revisão da série (proposta de 29/11, aguardando aprovação):** 29 posts de
+- **Aprovado em 29/11:** a série revisada começa em 30/11/2026 e termina em
+  24/02/2027; narração sempre em primeira pessoa. Voz clonada no Higgsfield
+  ("Rodrigo (narrador)"). Molde dos vídeos e o vídeo do post 1 em
+  `D:/workspace/Claude outputs/linkedin-videos/` (fluxo e calendário em
+  `docs/linkedin-posts.md`).
+- **Revisão da série (proposta de 29/11):** 29 posts, de início pensados de
   07/12/2026 a 03/03/2027. Saem os posts 12 e 15; o 13 funde com a unificação
   da Daisy e o 9 com outra história do Arka; entram 7 posts do CS2 Cortex (que
   ele considera o melhor projeto, feito junto com o Lucas) e 5 de outros
