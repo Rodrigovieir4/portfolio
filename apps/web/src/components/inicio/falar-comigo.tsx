@@ -13,7 +13,7 @@ const CABECALHO = 64
 
 /**
  * Botão "Falar comigo" do cabeçalho: leva ao contato, no fim do início.
- * De outra página, navega sem recarregar. Já no início, rola até lá direto,
+ * De outra página, navega sem recarregar. Já no início, salta até lá direto,
  * mesmo que o endereço já termine em #contato (aí o Link não faria nada).
  * No hover (ou no foco do teclado), um botão "CV" desliza para fora ao lado
  * dele e baixa o currículo (pedido do Rodrigo, 27/11).
@@ -33,8 +33,11 @@ export function FalarComigo({
     evento.preventDefault()
     history.replaceState(history.state, "", "#contato")
     const instancia = lenis()
-    if (instancia) instancia.scrollTo(contato, { offset: -CABECALHO })
-    else contato.scrollIntoView({ behavior: "smooth" })
+    // Salta direto: rolar suave atravessa as seções presas pelo GSAP, que
+    // engasgam no caminho (pedido do Rodrigo, 28/11).
+    if (instancia) {
+      instancia.scrollTo(contato, { immediate: true, offset: -CABECALHO })
+    } else contato.scrollIntoView({ behavior: "instant" })
   }
 
   return (

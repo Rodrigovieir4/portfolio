@@ -353,8 +353,14 @@ function lote(
   gsap.set(itens, de)
   ScrollTrigger.batch(itens, {
     once: true,
-    onEnter: (grupo) =>
-      gsap.to(grupo, { ...para, duration: 1.1, ease: SAIDA, stagger: 0.09 }),
+    onEnter: (grupo) => {
+      // Num salto (marca, "Falar comigo"), tudo que ficou para trás entra
+      // junto: aparece na hora, e só o que está na tela anima, sem fila.
+      const passou = (item: Element) => item.getBoundingClientRect().bottom < 0
+      gsap.set(grupo.filter(passou), para)
+      const naTela = grupo.filter((item) => !passou(item))
+      gsap.to(naTela, { ...para, duration: 1.1, ease: SAIDA, stagger: 0.09 })
+    },
     start: "top 90%",
   })
 }

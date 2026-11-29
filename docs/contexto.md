@@ -338,6 +338,10 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     e o contato ao lado. Canais em `canais.tsx`, divididos com o rodapé. O
     WhatsApp (com o telefone) entrou porque ele pediu, revendo a regra de não
     pôr o telefone no site.
+  - marca e "Falar comigo" do cabeçalho (28/11, pedido dele): saltam direto
+    para o topo e para o contato, sem rolar suave, porque a rolagem
+    atravessava as seções presas pelo GSAP e engasgava. As entradas que
+    ficam para trás num salto aparecem na hora; só o que está na tela anima.
   - troca de idioma do cabeçalho (28/11, pedido dele): em vez dos três
     links soltos, um componente só. Opções em `idiomas-mocks.tsx`, pelo
     `?idioma=`: links (a atual), menu (suspenso, com os nomes), painel (quadro
