@@ -326,7 +326,8 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     achou parecidas e piscando demais), ele escolheu em 28/11 o rastro:
     parado e limpo, com luz só no hover, letra a letra. No "Vamos", a letra
     sob o mouse acende em branco (`rastro-claro`); no "conversar.", que tem
-    uma luz vinho fixa e discreta por dentro, ela se enche dessa luz
+    uma luz vinho fixa e discreta por dentro e contorno vinho (o branco
+    ele não gostou), ela se enche dessa luz
     (`rastro-vinho`). As duas apagam devagar. Nada se mexe sozinho nem
     pisca. Embaixo, um texto curto e aberto ("Uma ideia, um projeto ou só
     uma dúvida. Respondo rápido."), a disponibilidade como no hero, com a
