@@ -29,8 +29,6 @@ import {
   siVitest,
 } from "simple-icons"
 
-import { cn } from "@/lib/utils"
-
 import { type MarcaBusca, BuscaStack } from "./busca-stack"
 import { Comando } from "./comando"
 // O Simple Icons tirou a AWS (marca) e não tem o Playwright: vêm do Devicon.
@@ -128,49 +126,6 @@ const LINHAS: Marca[][] = [
   ],
 ]
 
-function Faixa({ itens, reversa }: { itens: Marca[]; reversa: boolean }) {
-  // A lista vai duas vezes e a animação anda metade: a segunda cópia cai no
-  // lugar exato da primeira. Por isso o espaço é padding de cada item, não
-  // gap (o gap deixaria meio espaço de diferença e a faixa daria um pulo).
-  // Lista curta repete dentro da cópia: cada cópia precisa ser mais larga
-  // que a tela (até ~2.600 px), senão sobra espaço vazio no fim da volta.
-  const copia = itens.length < 14 ? [...itens, ...itens] : itens
-  const dobrada = [...copia, ...copia]
-
-  return (
-    <div className="overflow-hidden mask-x-from-85%">
-      <ul
-        data-mov="faixa"
-        // Parar no hover deixa ler e apontar a tecnologia.
-        className={cn(
-          "flex w-max py-4 hover:[animation-play-state:paused]",
-          reversa
-            ? "motion-safe:animate-faixa-reversa"
-            : "motion-safe:animate-faixa",
-        )}
-      >
-        {dobrada.map((item, indice) => (
-          <li
-            key={`${item.nome}-${indice}`}
-            aria-hidden={indice >= itens.length}
-            data-marca={item.chave}
-            className="flex items-center gap-3 pr-14 text-2xl font-medium whitespace-nowrap text-muted-foreground transition-colors duration-300 hover:cor-marca md:pr-16 md:text-3xl"
-          >
-            <svg
-              aria-hidden
-              viewBox={`0 0 ${item.caixa} ${item.caixa}`}
-              className="size-6 shrink-0 fill-current md:size-8"
-            >
-              <path d={item.path} />
-            </svg>
-            {item.nome}
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
-}
-
 export async function Stack() {
   const t = await getTranslations("inicio.stack")
   const c = await getTranslations("inicio.comandos")
@@ -187,19 +142,14 @@ export async function Stack() {
         </p>
       </div>
       <BuscaStack
-        marcas={LINHAS.flat()}
+        linhas={LINHAS}
         rotulos={{
           campo: t("busca"),
+          faixa: t("titulo"),
           nada: t("nada"),
           resultados: t("resultados"),
         }}
-      >
-        <div className="flex flex-col gap-4">
-          {LINHAS.map((itens, indice) => (
-            <Faixa key={itens[0]?.chave} itens={itens} reversa={indice === 1} />
-          ))}
-        </div>
-      </BuscaStack>
+      />
     </section>
   )
 }

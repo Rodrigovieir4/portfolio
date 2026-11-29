@@ -65,12 +65,25 @@ test("a busca da stack acende o que acha nas faixas", async ({ page }) => {
   await expect(secao.locator("p[aria-live]")).toHaveText("1 na stack")
   const acesas = secao.locator('[data-achada="true"]')
   await expect(acesas.first()).toHaveText("TypeScript")
-  const paradas = secao.locator('[data-mov="faixa"][data-parada]')
-  await expect(paradas).toHaveCount(2)
+  // As faixas giram até a achada e param: a posição deixa de mudar.
+  const trilhas = secao.locator('[data-mov="faixa"] [role="region"] > div')
+  const posicao = () =>
+    trilhas.evaluateAll((todas) =>
+      todas.map((trilha) => (trilha as HTMLElement).style.transform),
+    )
+  await expect(async () => {
+    const antes = await posicao()
+    await page.waitForTimeout(300)
+    expect(await posicao()).toEqual(antes)
+  }).toPass()
   // Esc limpa a busca: as cores somem e as faixas voltam a girar.
   await campo.press("Escape")
   await expect(acesas).toHaveCount(0)
-  await expect(secao.locator("[data-parada]")).toHaveCount(0)
+  await expect(async () => {
+    const antes = await posicao()
+    await page.waitForTimeout(300)
+    expect(await posicao()).not.toEqual(antes)
+  }).toPass()
 })
 
 test("o certificado abre a janela com o que foi aprendido", async ({

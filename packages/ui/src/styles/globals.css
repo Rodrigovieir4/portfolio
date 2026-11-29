@@ -98,18 +98,6 @@
     monospace;
   --font-numeros: var(--font-anton), "Anton", "Impact", sans-serif;
 
-  --animate-faixa: faixa 150s linear infinite;
-  --animate-faixa-reversa: faixa 150s linear infinite reverse;
-
-  @keyframes faixa {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
-  }
-
   /* Escala fluida: cresce com a viewport sem media query. */
   --text-fluid-sm: clamp(0.875rem, 0.83rem + 0.22vw, 1rem);
   --text-fluid-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
@@ -740,10 +728,6 @@
 @utility cor-marca {
   color: var(--marca);
 }
-/*
- * Busca da stack (busca-stack.tsx): a achada acende na cor da marca, e a
- * faixa parada deixa o GSAP pôr a animação no ponto (currentTime) sem andar.
- */
 /* Contatos do fim (contato.tsx): a cor de cada canal no hover. */
 [data-marca="whatsapp"] {
   --marca: #25d366;
@@ -758,17 +742,9 @@
   --marca: var(--color-foreground);
 }
 
+/* Busca da stack (busca-stack.tsx): a achada acende na cor da marca. */
 [data-achada="true"] {
   color: var(--marca);
-}
-[data-parada] {
-  animation-play-state: paused !important;
-}
-@media (width < 48rem) {
-  [data-junta] > li {
-    padding-right: 1.25rem;
-    font-size: var(--text-xl);
-  }
 }
 [data-marca="typescript"] {
   --marca: #3178c6;

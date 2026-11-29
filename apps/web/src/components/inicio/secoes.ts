@@ -124,21 +124,16 @@ function numeros() {
 }
 
 /**
- * As faixas da stack aceleram com a velocidade da rolagem e se inclinam para o
- * lado do movimento; quando a rolagem para, voltam ao passo normal.
+ * As faixas da stack se inclinam para o lado do movimento da rolagem e, quando
+ * ela para, voltam ao prumo. A aceleração com a rolagem vem do próprio
+ * LogoLoop (scrollBoost, faixa-stack.tsx).
  */
 function faixas() {
   const linhas = gsap.utils.toArray<HTMLElement>('[data-mov="faixa"]')
   const secao = linhas[0]?.closest("section")
   if (!secao) return () => {}
-  const animacoes = linhas.flatMap((linha) => linha.getAnimations())
-  // A inclinação vai na moldura: o transform da faixa é da animação em CSS.
-  const molduras = linhas.flatMap((linha) => linha.parentElement ?? [])
-  const ritmo = { inclinacao: 0, velocidade: 1 }
-  const aplicar = () => {
-    for (const animacao of animacoes) animacao.playbackRate = ritmo.velocidade
-    gsap.set(molduras, { skewX: ritmo.inclinacao })
-  }
+  const ritmo = { inclinacao: 0 }
+  const aplicar = () => gsap.set(linhas, { skewX: ritmo.inclinacao })
 
   ScrollTrigger.create({
     end: "bottom top",
@@ -153,12 +148,10 @@ function faixas() {
             ease: "power3.out",
             inclinacao: 0,
             onUpdate: aplicar,
-            velocidade: 1,
           })
         },
         onUpdate: aplicar,
         overwrite: true,
-        velocidade: 1 + Math.min(Math.abs(v) / 350, 6),
       })
     },
     start: "top bottom",
@@ -167,7 +160,6 @@ function faixas() {
 
   return () => {
     gsap.killTweensOf(ritmo)
-    for (const animacao of animacoes) animacao.playbackRate = 1
-    gsap.set(molduras, { clearProps: "transform" })
+    gsap.set(linhas, { clearProps: "transform" })
   }
 }

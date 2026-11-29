@@ -233,8 +233,12 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     lojas e 12 certificações. Recontar antes de cada atualização do site. O
     calendário do GitHub não serve: mostra só 42 contribuições, porque o
     e-mail dos commits de trabalho não está ligado à conta;
-  - faixas da stack aceleram e inclinam com a velocidade da rolagem; o hover
-    pausa a faixa e acende a tecnologia. Desde 27/11 (pedido dele): 30
+  - faixas da stack: desde 29/11 (pedido dele) cada faixa é o LogoLoop do
+    React Bits (`reactbits/logo-loop.tsx`, com uma prop `controle` a mais
+    para a busca comandar o giro; `faixa-stack.tsx`). Ganharam arrastar com
+    o mouse ou o dedo, frear suave no hover e acelerar com a rolagem; a
+    inclinação com a rolagem segue no GSAP (`secoes.ts`). O hover pausa a
+    faixa e acende a tecnologia. Desde 27/11 (pedido dele): 30
     tecnologias, só as que ele domina: as que os dois currículos dele listam,
     mais Bun, Cloudflare, GitHub Actions, Stripe, Firebase, GSAP, Playwright
     e Vitest, que ele confirmou. Fora: Redis, Zod, Jest, Prisma, Drizzle e
