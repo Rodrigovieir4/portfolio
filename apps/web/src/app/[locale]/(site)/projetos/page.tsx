@@ -42,6 +42,8 @@ async function Grupo({
   lista: Project[]
   titulo: string
 }) {
+  // Grupo vazio (hoje, os próprios: os três saíram em 29/11) não aparece.
+  if (lista.length === 0) return null
   const t = await getTranslations("projeto")
 
   return (

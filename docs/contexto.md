@@ -358,6 +358,18 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     um vídeo provisório (as capturas do projeto em movimento, feito com
     ffmpeg). Os casos da DB Store ainda não têm foto: usam a de outro projeto
     até ter a própria, antes de publicar. Todos os seis casos aparecem.
+  - projetos (29/11, pedido dele): saíram do site o XADRAMA, a API de
+    E-commerce e o Gerenciador de Tarefas (os próprios e acadêmicos); a página
+    de projetos esconde o grupo que fica vazio. Vídeos dos projetos: um "de
+    cinema" por projeto, gravado do próprio sistema rodando com dados de
+    demonstração (nada de dado real, de valor em euro que pareça faturamento
+    nem de e-mail e telefone de pessoa). O de referência é o do Esplêndido
+    (56 s): abertura com o comando digitado, o site, os dois apps em molduras
+    de celular, o backoffice de perto, os números e o fecho, com grão de filme
+    e corte pelo preto. Feito quadro a quadro numa página HTML com as fontes e
+    cores do site e montado com ffmpeg; o roteiro e os arquivos ficam em
+    `D:workspaceClaude outputsportfolio-esteticaideos-projetos`. Aprovado
+    o de referência, os outros seguem o mesmo roteiro.
   - decisões de 29/11: o canto do rodapé é o botão de baixar o currículo,
     alinhado na coluna dos contatos (o "Jogar o portfólio" estava fora da
     grade); a bolinha de disponível é verde em todo o site, inclusive no
