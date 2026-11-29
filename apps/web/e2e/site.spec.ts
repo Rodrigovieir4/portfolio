@@ -200,10 +200,12 @@ test("trocar de idioma mantém a página e traduz o caminho", async ({
   page,
 }) => {
   await page.goto("/pt/projetos/db-store")
-  await page
+  const idiomas = page
     .getByRole("banner")
-    .getByRole("link", { exact: true, name: "en" })
-    .click()
+    .getByRole("group", { name: "Mudar idioma" })
+  // Os outros idiomas só deslizam para fora com o mouse em cima.
+  await idiomas.hover()
+  await idiomas.getByRole("link", { exact: true, name: "en" }).click()
   await expect(page).toHaveURL(/\/en\/projects\/db-store$/)
   await expect(page.locator("link[rel=canonical]")).toHaveAttribute(
     "href",
@@ -254,7 +256,9 @@ test("navegar não recarrega nem repete a abertura; trocar de idioma sim", async
   await falar.click()
   await expect(page.locator("#contato")).toBeInViewport()
 
-  await cabecalho.getByRole("link", { exact: true, name: "en" }).click()
+  const idiomas = cabecalho.getByRole("group", { name: "Mudar idioma" })
+  await idiomas.hover()
+  await idiomas.getByRole("link", { exact: true, name: "en" }).click()
   await expect(page).toHaveURL(/\/en$/)
   expect(await mesmaPagina()).toBe(false)
 })

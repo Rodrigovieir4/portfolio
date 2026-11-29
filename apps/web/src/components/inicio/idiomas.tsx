@@ -1,29 +1,39 @@
 "use client"
 
-import { LOCALES } from "@portfolio/content"
-import { useLocale } from "next-intl"
+import { type Locale, LOCALES } from "@portfolio/content"
+import { Globe } from "lucide-react"
+import { useLocale, useTranslations } from "next-intl"
 import { useParams } from "next/navigation"
 
 import { getPathname, usePathname } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
 /**
- * Troca de idioma que mantém a página atual, com o caminho traduzido. É o
- * único link que recarrega a página de propósito: o idioma novo chega inteiro,
- * com a abertura do início de novo.
+ * Os três idiomas, cada um com o endereço desta mesma página nele (o caminho
+ * traduzido). Os links recarregam a página de propósito: o idioma novo chega
+ * inteiro, com a abertura do início de novo.
  */
-export function Idiomas() {
-  const atual = useLocale()
+function useIdiomas() {
+  const atual = useLocale() as Locale
   const pathname = usePathname()
   const params = useParams()
   const href = { params, pathname } as Parameters<typeof getPathname>[0]["href"]
+  const itens = LOCALES.map((locale) => ({
+    locale,
+    url: getPathname({ href, locale }),
+  }))
+  return { atual, itens }
+}
 
+/** Os três idiomas lado a lado (menu do celular, onde não há hover). */
+export function Idiomas() {
+  const { atual, itens } = useIdiomas()
   return (
     <ul className="flex gap-3 font-mono text-xs uppercase">
-      {LOCALES.map((locale) => (
+      {itens.map(({ locale, url }) => (
         <li key={locale}>
           <a
-            href={getPathname({ href, locale })}
+            href={url}
             hrefLang={locale}
             aria-current={locale === atual ? "true" : undefined}
             className={cn(
@@ -36,5 +46,39 @@ export function Idiomas() {
         </li>
       ))}
     </ul>
+  )
+}
+
+/**
+ * Troca de idioma do cabeçalho, escolhida pelo Rodrigo (29/11): só o idioma
+ * atual à vista; com o mouse (ou o foco do teclado), os outros deslizam para
+ * o lado, como o "CV" do "Falar comigo".
+ */
+export function IdiomasExpande() {
+  const { atual, itens } = useIdiomas()
+  const rotulo = useTranslations("nav")("changeLanguage")
+  return (
+    <div
+      role="group"
+      aria-label={rotulo}
+      className="group/idioma flex items-center font-mono text-xs uppercase"
+    >
+      <span className="flex items-center gap-1.5 text-foreground">
+        <Globe className="size-3.5 text-muted-foreground" />
+        {atual}
+      </span>
+      {itens
+        .filter(({ locale }) => locale !== atual)
+        .map(({ locale, url }) => (
+          <a
+            key={locale}
+            href={url}
+            hrefLang={locale}
+            className="max-w-0 overflow-hidden text-muted-foreground opacity-0 transition-all duration-300 group-focus-within/idioma:ml-3 group-focus-within/idioma:max-w-8 group-focus-within/idioma:opacity-100 group-hover/idioma:ml-3 group-hover/idioma:max-w-8 group-hover/idioma:opacity-100 hover:text-vinho-claro"
+          >
+            {locale}
+          </a>
+        ))}
+    </div>
   )
 }

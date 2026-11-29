@@ -342,13 +342,12 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     para o topo e para o contato, sem rolar suave, porque a rolagem
     atravessava as seções presas pelo GSAP e engasgava. As entradas que
     ficam para trás num salto aparecem na hora; só o que está na tela anima.
-  - troca de idioma do cabeçalho (28/11, pedido dele): em vez dos três
-    links soltos, um componente só. Opções em `idiomas-mocks.tsx`, pelo
-    `?idioma=`: links (a atual), menu (suspenso, com os nomes), painel (quadro
-    com os três lado a lado), selecao (Select de formulário), nativo (o
-    seletor do sistema), flutuante (lista que aparece no hover), expande (os
-    outros deslizam para o lado no hover) e alternar (um botão que vai para o
-    próximo). O menu do celular continua com os links.
+  - troca de idioma do cabeçalho (28-29/11, pedido dele: um componente só
+    no lugar dos três links soltos): entre oito opções ele escolheu o
+    expansível (`IdiomasExpande` em `idiomas.tsx`): só o idioma atual à
+    vista, com um globo; com o mouse ou o foco do teclado, os outros deslizam
+    para o lado, como o "CV" do "Falar comigo". O menu do celular continua
+    com os três links (`Idiomas`), porque lá não há hover.
   - rodapé (27/11 e 28/11, pedidos dele: "com a cara do site", depois enxuto
     e por fim discreto): compacto, com o mesmo fundo do cabeçalho
     (`bg-background/60` com desfoque), sem borda e sem a névoa vinho, que

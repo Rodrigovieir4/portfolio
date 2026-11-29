@@ -73,9 +73,7 @@ Atualizado em 24/11/2026.
 - [ ] Rodrigo aprovar a busca da stack nas próprias faixas (giram, param e acendem)
 - [x] Contato em lista e rodapé novo (27/11)
 - [x] "Vamos conversar." com o rastro no hover, letra a letra (escolha dele, 28/11)
-- [ ] Rodrigo escolher o componente da troca de idioma do cabeçalho
-      (?idioma=links, menu, painel, selecao, nativo, flutuante, expande ou
-      alternar) e apagar os outros
+- [x] Troca de idioma do cabeçalho expansível (escolha dele, 29/11)
 - [ ] Rodrigo escolher o canto do rodapé (?rodape=jogo, copiar, comando ou cv)
       e apagar as outras
 - [ ] Fotos do CS2 Cortex, DB Store, DB Connect e Memoreba para os cartões de
