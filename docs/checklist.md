@@ -72,8 +72,7 @@ Atualizado em 24/11/2026.
 - [ ] Rodrigo revisar os textos dos certificados (o que aprendi em cada um)
 - [ ] Rodrigo aprovar a busca da stack nas próprias faixas (giram, param e acendem)
 - [x] Contato em lista e rodapé novo (27/11)
-- [ ] Rodrigo escolher a animação do "Vamos" (?titulo=laser, rastro, onda, creditos
-      ou ribalta; as duas primeiras levas foram recusadas) e apagar as outras
+- [x] "Vamos conversar." com o rastro no hover, letra a letra (escolha dele, 28/11)
 - [ ] Rodrigo escolher o canto do rodapé (?rodape=jogo, copiar, comando ou cv)
       e apagar as outras
 - [ ] Fotos do CS2 Cortex, DB Store, DB Connect e Memoreba para os cartões de

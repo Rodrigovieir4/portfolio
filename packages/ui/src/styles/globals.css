@@ -463,19 +463,6 @@
   initial-value: 46%;
 }
 
-/* A luz dentro do "conversar." do contato (titulo-luz.tsx), animável. */
-@property --conversa-x {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 50%;
-}
-
-@property --conversa-y {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 50%;
-}
-
 @utility texto-nome {
   font-size: 17.5vw;
 
@@ -670,119 +657,13 @@
 }
 
 /*
- * Luz dentro do "conversar." vazado do contato (titulo-luz.tsx): uma cópia
- * da palavra preenchida só por uma luz radial, que vaza num brilho vinho. Ao
- * aparecer, acende piscando, como um projetor; depois varre a palavra
- * devagar. Com o mouse (data-mirando), segue o cursor. Sem movimento pedido,
- * fica acesa e parada no meio.
- */
-@keyframes acender-conversa {
-  0% {
-    opacity: 0;
-  }
-  8% {
-    opacity: 0.85;
-  }
-  12% {
-    opacity: 0.1;
-  }
-  22% {
-    opacity: 1;
-  }
-  30% {
-    opacity: 0.35;
-  }
-  45%,
-  100% {
-    opacity: 1;
-  }
-}
-
-@keyframes varrer-conversa {
-  from {
-    --conversa-x: 8%;
-    --conversa-y: 35%;
-  }
-  to {
-    --conversa-x: 92%;
-    --conversa-y: 65%;
-  }
-}
-
-@utility luz-conversa {
-  background-image: radial-gradient(
-    circle 22vmax at var(--conversa-x) var(--conversa-y),
-    var(--color-foreground),
-    var(--color-vinho-claro) 30%,
-    transparent 70%
-  );
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(
-      0 0 18px color-mix(in oklch, var(--color-vinho-claro) 70%, transparent)
-    )
-    drop-shadow(
-      0 0 48px color-mix(in oklch, var(--color-vinho) 60%, transparent)
-    );
-  opacity: 0;
-  transition:
-    --conversa-x 0.35s ease-out,
-    --conversa-y 0.35s ease-out;
-
-  [data-aceso] & {
-    opacity: 1;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    [data-aceso] & {
-      animation:
-        acender-conversa 1.6s ease-out both,
-        varrer-conversa 7s ease-in-out 1.6s infinite alternate;
-    }
-
-    [data-aceso][data-mirando] & {
-      animation: none;
-      opacity: 1;
-    }
-  }
-}
-
-/*
- * Opções para o "Vamos" do contato (titulo-luz.tsx, ?titulo=), terceira
- * leva: parado e limpo, cada uma só reage ao hover, de um jeito próprio.
+ * "Vamos conversar." do contato (titulo-luz.tsx), escolhido pelo Rodrigo em
+ * 28/11: parado, com luz só no hover, letra a letra. A letra sob o mouse
+ * acende na hora e apaga devagar, deixando um rastro.
  */
 
-/* Laser: um fio de luz se desenha embaixo e concentra no ponto do mouse. */
-@utility vamos-laser {
-  &::after {
-    --conversa-x: inherit;
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    bottom: -0.04em;
-    height: 2px;
-    background-image: linear-gradient(
-      90deg,
-      color-mix(in oklch, var(--color-vinho-claro) 25%, transparent),
-      var(--color-vinho-claro) calc(var(--conversa-x) - 18%),
-      white var(--conversa-x),
-      var(--color-vinho-claro) calc(var(--conversa-x) + 18%),
-      color-mix(in oklch, var(--color-vinho-claro) 25%, transparent)
-    );
-    box-shadow: 0 0 14px
-      color-mix(in oklch, var(--color-vinho-claro) 70%, transparent);
-    scale: 0 1;
-    transform-origin: left;
-    transition: scale 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  &:hover::after {
-    scale: 1 1;
-  }
-}
-
-/* Rastro: a letra sob o mouse acende na hora e apaga devagar. */
-@utility vamos-rastro {
+/* "Vamos": cheio; a letra acende em branco, com brilho vinho. */
+@utility rastro-claro {
   & > span {
     transition:
       color 1.4s ease-out,
@@ -797,107 +678,36 @@
   }
 }
 
-/* Onda: as letras sobem e acendem uma atrás da outra, uma vez por hover. */
-@keyframes onda-letra {
-  40% {
-    color: white;
-    text-shadow: 0 0 22px
-      color-mix(in oklch, var(--color-vinho-claro) 80%, transparent);
-    translate: 0 -0.08em;
-  }
-}
-
-@utility vamos-onda {
-  & > span {
-    display: inline-block;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    &:hover > span {
-      animation: onda-letra 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    &:hover > span:nth-child(2) {
-      animation-delay: 55ms;
-    }
-
-    &:hover > span:nth-child(3) {
-      animation-delay: 110ms;
-    }
-
-    &:hover > span:nth-child(4) {
-      animation-delay: 165ms;
-    }
-
-    &:hover > span:nth-child(5) {
-      animation-delay: 220ms;
-    }
-
-    &:hover > span:nth-child(6) {
-      animation-delay: 275ms;
-    }
-
-    &:hover > span:nth-child(7) {
-      animation-delay: 330ms;
-    }
-
-    &:hover > span:nth-child(8) {
-      animation-delay: 385ms;
-    }
-
-    &:hover > span:nth-child(9) {
-      animation-delay: 440ms;
-    }
-  }
-}
-
-/* Créditos: as letras se afastam devagar e clareiam, como título de filme. */
-@utility vamos-creditos {
-  transition:
-    letter-spacing 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    color 0.9s ease,
-    text-shadow 0.9s ease;
-
-  &:hover {
-    color: white;
-    text-shadow: 0 0 30px
-      color-mix(in oklch, var(--color-vinho-claro) 45%, transparent);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    &:hover {
-      letter-spacing: 0.04em;
-    }
-  }
-}
-
-/* Ribalta: uma luz quente sobe de baixo e enche as letras. */
-@utility vamos-ribalta {
-  background-image:
-    linear-gradient(
-      to top,
-      color-mix(in oklch, var(--color-vinho-claro) 75%, white),
-      white 75%
-    ),
-    linear-gradient(var(--color-foreground), var(--color-foreground));
-  background-position: bottom;
-  background-repeat: no-repeat;
-  background-size:
-    100% 0%,
-    100% 100%;
+/*
+ * "conversar.": vazado, com uma luz vinho fixa por dentro (sem varrer, sem
+ * seguir o mouse, sem piscar); a letra sob o mouse se enche dessa luz.
+ */
+@utility rastro-vinho {
+  -webkit-text-stroke: 2px var(--color-foreground);
+  background-image: radial-gradient(
+    circle 22vmax at 50% 50%,
+    color-mix(in oklch, var(--color-vinho-claro) 70%, transparent),
+    color-mix(in oklch, var(--color-vinho) 35%, transparent) 45%,
+    transparent 75%
+  );
   background-clip: text;
   color: transparent;
-  transition:
-    background-size 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.8s ease;
+  filter: drop-shadow(
+    0 0 18px color-mix(in oklch, var(--color-vinho) 40%, transparent)
+  );
 
-  &:hover {
-    background-size:
-      100% 100%,
-      100% 100%;
-    filter: drop-shadow(
-      0 6px 18px color-mix(in oklch, var(--color-vinho-claro) 55%, transparent)
-    );
+  & > span {
+    transition:
+      color 1.4s ease-out,
+      text-shadow 1.4s ease-out;
+  }
+
+  & > span:hover {
+    color: color-mix(in oklch, var(--color-vinho-claro), white 30%);
+    text-shadow:
+      0 0 20px color-mix(in oklch, var(--color-vinho-claro) 80%, transparent),
+      0 0 48px color-mix(in oklch, var(--color-vinho) 70%, transparent);
+    transition-duration: 0.08s;
   }
 }
 
@@ -905,12 +715,6 @@
 @utility texto-chamada {
   font-size: clamp(4.5rem, 8.5vw, 9rem);
   line-height: 0.9;
-}
-
-/* Só o contorno, na cor clara: o "conversar." do contato, sobre o vinho. */
-@utility texto-contorno-claro {
-  -webkit-text-stroke: 2px var(--color-foreground);
-  color: transparent;
 }
 
 /* Só o contorno, em vinho (o "Mim" do sobre). */

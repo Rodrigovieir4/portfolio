@@ -321,24 +321,14 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     seção é solta, sem bloco e minimalista, do tamanho de uma tela (pedidos
     dele; ele escolheu a forma "lista" entre cinco mocks). À esquerda,
     "Vamos conversar." enorme (`texto-chamada`): "Vamos" cheio e
-    "conversar." vazado, com uma luz de cinema por dentro (`titulo-luz.tsx`,
-    utilitário `luz-conversa`): acende piscando como um projetor quando a
-    seção aparece, varre a palavra devagar e, com o mouse sobre a seção,
-    segue o cursor por dentro das letras, vazando num brilho vinho; sem
-    movimento pedido, fica acesa e parada. Ele trocou o Variable Proximity
-    (letras engrossando) por isto, "mais cinema". O "Vamos" também anima
-    (pedido dele): cinco versões para escolher pelo endereço (`?titulo=`;
-    utilitários `vamos-*` no globals.css). A primeira leva (refletor, troca,
-    holofote, neon, reflexo) e a segunda (contraluz, sombra, foco, noir,
-    projetor), sempre animadas, ele recusou em 28/11: pareciam todas iguais.
-    Pediu efeitos de hover, na estética de luz do site, limpos e
-    minimalistas. A terceira leva deixa o "Vamos" parado e cada versão só
-    reage ao hover: laser (a padrão; um fio de luz se desenha embaixo e
-    concentra no mouse), rastro (a letra sob o mouse acende e apaga
-    devagar), onda (as letras sobem e acendem em sequência), créditos (as
-    letras se afastam e clareiam) e ribalta (uma luz quente sobe e enche as
-    letras). Vídeos e prints em `portfolio-estetica/vamos-conversar-3`. Escolhida
-    uma, as outras saem; embaixo, um texto curto e aberto ("Uma ideia, um projeto ou só
+    "conversar." vazado (`titulo-luz.tsx`). Depois de três levas de mocks
+    (luz que varria e seguia o mouse, e versões sempre animadas, que ele
+    achou parecidas e piscando demais), ele escolheu em 28/11 o rastro:
+    parado e limpo, com luz só no hover, letra a letra. No "Vamos", a letra
+    sob o mouse acende em branco (`rastro-claro`); no "conversar.", que tem
+    uma luz vinho fixa e discreta por dentro, ela se enche dessa luz
+    (`rastro-vinho`). As duas apagam devagar. Nada se mexe sozinho nem
+    pisca. Embaixo, um texto curto e aberto ("Uma ideia, um projeto ou só
     uma dúvida. Respondo rápido."), a disponibilidade como no hero, com a
     bolinha verde, e o botão "Baixar currículo". No cabeçalho, o hover (ou o
     foco) no "Falar comigo" faz um botão "CV" deslizar para fora ao lado e
