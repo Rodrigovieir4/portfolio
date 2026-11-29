@@ -344,6 +344,16 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     para o topo e para o contato, sem rolar suave, porque a rolagem
     atravessava as seções presas pelo GSAP e engasgava. As entradas que
     ficam para trás num salto aparecem na hora; só o que está na tela anima.
+  - página de casos (29/11, pedido dele: cartões mais premium, com o máximo
+    de foto ou vídeo): nove opções em `casos/cartoes-mocks.tsx`, pelo
+    `?card=`: cheio (a padrão; foto no cartão inteiro, texto no pé), poster
+    (vertical, só o título; resumo sobe no hover), metrica (número do caso em
+    destaque), moldura (foto como impressão, legenda embaixo), revelar (painel
+    de vidro sobe no hover), vidro (barra de vidro fosco no pé), lista (um
+    por linha, foto grande e texto ao lado), cinema (tela larga, título no
+    centro) e mosaico (o primeiro grande). As fotos passam em fade, com zoom
+    lento no hover. Os casos da DB Store ainda não têm foto: usam as de
+    outros projetos só nos mocks. Todos os seis casos aparecem.
   - troca de idioma do cabeçalho (28-29/11, pedido dele: um componente só
     no lugar dos três links soltos): entre oito opções ele escolheu o
     expansível (`IdiomasExpande` em `idiomas.tsx`): só o idioma atual à

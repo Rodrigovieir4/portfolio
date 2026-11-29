@@ -384,7 +384,8 @@
   },
   "casosPagina": {
     "titulo": "Cases",
-    "descricao": "Real engineering stories in production: the problem, the decision and the outcome of each one."
+    "descricao": "Real engineering stories in production: the problem, the decision and the outcome of each one.",
+    "ler": "Read the case"
   },
   "projeto": {
     "voltar": "All projects",

@@ -691,6 +691,29 @@
   }
 }
 
+/* Texto que abre no hover dos cartões de caso (cartoes-mocks.tsx). */
+@utility linhas-fechadas {
+  grid-template-rows: 0fr;
+}
+
+@utility linhas-abertas {
+  grid-template-rows: 1fr;
+}
+
+/* Mosaico dos casos: o primeiro ocupa duas colunas e duas linhas. */
+@utility grade-mosaico {
+  @media (width >= 64rem) {
+    & > li:first-child {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    & > li:first-child > a {
+      height: 100%;
+    }
+  }
+}
+
 /* O título do contato, solto no fim da página: grande, sem estourar a tela. */
 @utility texto-chamada {
   font-size: clamp(4.5rem, 8.5vw, 9rem);

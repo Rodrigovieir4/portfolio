@@ -74,6 +74,10 @@ Atualizado em 24/11/2026.
 - [x] Contato em lista e rodapé novo (27/11)
 - [x] "Vamos conversar." com o rastro no hover, letra a letra (escolha dele, 28/11)
 - [x] Troca de idioma do cabeçalho expansível (escolha dele, 29/11)
+- [ ] Rodrigo escolher o cartão da página de casos (?card=cheio, poster, metrica,
+      moldura, revelar, vidro, lista, cinema ou mosaico) e apagar os outros
+- [ ] Vídeo ou foto de cada caso (os da DB Store usam fotos provisórias de
+      outros projetos nos mocks)
 - [ ] Rodrigo escolher o canto do rodapé (?rodape=jogo, copiar, comando ou cv)
       e apagar as outras
 - [ ] Fotos do CS2 Cortex, DB Store, DB Connect e Memoreba para os cartões de
