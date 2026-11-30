@@ -370,13 +370,22 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     de celular, o backoffice de perto, os números e o fecho, com grão de filme
     e corte pelo preto. Feito quadro a quadro numa página HTML com as fontes e
     cores do site e montado com ffmpeg; o roteiro e os arquivos ficam em
-    `D:workspaceClaude outputsportfolio-esteticaideos-projetos`. Aprovado
+    `D:/workspace/Claude outputs/portfolio-estetica/videos-projetos`. Aprovado
     o de referência, os outros seguem o mesmo método. Pedido dele (29/11): cada vídeo com a
     cara do próprio projeto (cores, fontes, fotos e clima da marca dele), não
     a do portfólio; só a assinatura `❯ rodrigo-vieira` no fim liga ao site. O
     do Esplêndido foi refeito assim: claro e calmo, Poppins e Inter, o
     degradê céu do app, o azul-marinho com o dourado das medalhas, brilhos do
     logo e cortes que clareiam até o branco.
+    Em 30/11 ficaram prontos os sete, com trilha e efeitos sintetizados para
+    cada um (sem música de terceiros): Esplêndido, CS2 Cortex (HUD escuro e
+    chiptune 8-bit), Daisy (azul sobre quase preto, diálogo de obra), DB
+    Store (preto e vermelho, roleta e Pix gravados da landing), DB Connect
+    (dourado, telas recriadas com dados fictícios), Memoreba (creme e roxo,
+    abertura com o logo e o miolo no admin e no coach, que são o trabalho
+    dele; telas recriadas porque o Supabase local não instalou no Windows) e
+    ELOS (solda dourada, site e Workspace). Cada um tem versão `-web.mp4` em 1280. Antes de publicar: a ELOS depende de autorização do David e o DB
+    Connect, do OK do cliente para mostrar nome e logo.
   - decisões de 29/11: o canto do rodapé é o botão de baixar o currículo,
     alinhado na coluna dos contatos (o "Jogar o portfólio" estava fora da
     grade); a bolinha de disponível é verde em todo o site, inclusive no

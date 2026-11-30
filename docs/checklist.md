@@ -79,9 +79,12 @@ Atualizado em 24/11/2026.
       o do Esplêndido tem um vídeo provisório feito das capturas)
 - [x] Canto do rodapé: botão de baixar o currículo, na coluna dos contatos (29/11)
 - [x] Bolinha de disponível verde em todo o site (29/11)
-- [ ] Vídeo cinema de cada projeto, gravado do próprio sistema rodando (29/11:
-      um de referência primeiro; aprovado, os outros seguem o mesmo roteiro).
-      Saem do site: o de xadrez, a API de e-commerce e o gerenciador de tarefas
+- [x] Vídeo cinema de cada projeto, cada um com a cara do próprio projeto e
+      trilha própria (os sete prontos em 30/11, fora do repositório)
+- [ ] Rodrigo aprovar os sete vídeos
+- [ ] Autorizações antes de publicar: David (ELOS) e cliente (DB Connect)
+- [ ] Ligar os vídeos ao site: campo `video` no projeto, cartões e página do
+      projeto, versões `-web.mp4` em `apps/web/public`
 - [x] DB Store foi freela e levou à DBC; DBC sem vínculo formal (29/11)
 - [ ] Atualizar o PDF do currículo com isso (DBC desde jul/2026, como freela)
 
