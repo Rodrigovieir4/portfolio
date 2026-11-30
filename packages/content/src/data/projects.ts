@@ -647,69 +647,6 @@ const raw = [
     ],
     links: {},
   },
-
-  {
-    slug: "arka",
-    name: "Arka",
-    year: "2026",
-    start: "2026-03",
-    end: "2026-03",
-    engagement: "freelance",
-    status: "wip",
-    codeVisibility: "private",
-    featured: false,
-    accent: "signal",
-    role: {
-      pt: "Frontend e engine de canvas",
-      en: "Frontend and canvas engine",
-      es: "Frontend y motor de canvas",
-    },
-    summary: {
-      pt: "Ferramenta de especificação e prototipagem de produto, com árvore de regras, quadro Kanban e um canvas de wireframe escrito do zero.",
-      en: "A product specification and prototyping tool, with a rule tree, a Kanban board and a wireframe canvas written from scratch.",
-      es: "Herramienta de especificación y prototipado de producto, con árbol de reglas, tablero Kanban y un canvas de wireframe escrito desde cero.",
-    },
-    description: {
-      pt: [
-        "A ferramenta junta num mesmo lugar a árvore hierárquica de regras do produto, o quadro de tarefas e o canvas onde a tela é desenhada.",
-        "Trabalhei na engine do canvas: pranchetas, guias inteligentes que aparecem quando um elemento se alinha a outro, atalhos de teclado e reconhecimento de gesto e de forma, para o traço à mão livre virar retângulo ou seta.",
-        "É a parte de frontend mais próxima de software gráfico que já escrevi. Coordenada, matriz de transformação e teste de colisão deixam de ser teoria quando o usuário arrasta um elemento e espera que ele encoste exatamente onde deveria.",
-      ],
-      en: [
-        "The tool brings together, in one place, the hierarchical tree of product rules, the task board and the canvas where the screen is drawn.",
-        "I worked on the canvas engine: artboards, smart guides that appear when one element aligns with another, keyboard shortcuts, and gesture and shape recognition so a freehand stroke becomes a rectangle or an arrow.",
-        "It is the closest to graphics software I have written on the front end. Coordinates, transformation matrices and hit testing stop being theory the moment a user drags an element and expects it to land exactly where it should.",
-      ],
-      es: [
-        "La herramienta reúne en un mismo lugar el árbol jerárquico de reglas del producto, el tablero de tareas y el canvas donde se dibuja la pantalla.",
-        "Trabajé en el motor del canvas: mesas de trabajo, guías inteligentes que aparecen cuando un elemento se alinea con otro, atajos de teclado y reconocimiento de gesto y de forma, para que el trazo a mano alzada se convierta en rectángulo o flecha.",
-        "Es la parte de frontend más cercana a software gráfico que he escrito. Coordenada, matriz de transformación y prueba de colisión dejan de ser teoría cuando el usuario arrastra un elemento y espera que encaje exactamente donde debe.",
-      ],
-    },
-    highlights: {
-      pt: [
-        "Engine de canvas com pranchetas e guias inteligentes de alinhamento",
-        "Reconhecimento de gesto e de forma no traço à mão livre",
-        "Atalhos de teclado para o fluxo inteiro de edição",
-        "Árvore hierárquica de regras ligada ao quadro de tarefas",
-      ],
-      en: [
-        "A canvas engine with artboards and smart alignment guides",
-        "Gesture and shape recognition on freehand strokes",
-        "Keyboard shortcuts across the whole editing flow",
-        "A hierarchical rule tree wired to the task board",
-      ],
-      es: [
-        "Motor de canvas con mesas de trabajo y guías inteligentes de alineación",
-        "Reconocimiento de gesto y de forma en el trazo a mano alzada",
-        "Atajos de teclado para todo el flujo de edición",
-        "Árbol jerárquico de reglas conectado al tablero de tareas",
-      ],
-    },
-    metrics: [],
-    stack: ["TypeScript", "Next.js", "React", "Konva", "Zustand", "Turborepo"],
-    links: {},
-  },
 ]
 
 export const projects: Project[] = parseCollection(projectSchema, {

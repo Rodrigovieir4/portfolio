@@ -358,6 +358,8 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     um vídeo provisório (as capturas do projeto em movimento, feito com
     ffmpeg). Os casos da DB Store ainda não têm foto: usam a de outro projeto
     até ter a própria, antes de publicar. Todos os seis casos aparecem.
+  - Arka (29/11): saiu do site. O repositório é privado de terceiro e as notas
+    dele mandam não publicar o nome sem autorização do dono.
   - projetos (29/11, pedido dele): saíram do site o XADRAMA, a API de
     E-commerce e o Gerenciador de Tarefas (os próprios e acadêmicos); a página
     de projetos esconde o grupo que fica vazio. Vídeos dos projetos: um "de
