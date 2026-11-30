@@ -629,7 +629,10 @@ azul-noite + ciano, papel + laranja) ficaram para trás.
   24/02/2027; narração sempre em primeira pessoa. Voz clonada no Higgsfield
   ("Rodrigo (narrador)"). Molde dos vídeos e o vídeo do post 1 em
   `D:/workspace/Claude outputs/linkedin-videos/` (fluxo e calendário em
-  `docs/linkedin-posts.md`). **Formato escolhido (30/11): terminal ao vivo (❯RV).** Uma janela que alterna
+  `docs/linkedin-posts.md`). **Decisão de 30/11 (vale para a série):** ele grava os vídeos falando, com o
+  áudio; o agente faz as ilustrações (tela dividida: ele em cima, quadro creme
+  com diagramas embaixo, `molde/split.js`) e a edição. Sem fala gerada por IA,
+  sem custo de créditos. **Formato escolhido (30/11): terminal ao vivo (❯RV).** Uma janela que alterna
   terminal, conversa e revisão de código, com a cabeça real dele (9
   expressões geradas das fotos, em `molde/cabeca/`) numa facecam "AO VIVO".
   Humor leve e a favor dele (é autopromoção): nada de piada que o diminua.
