@@ -369,7 +369,12 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     e corte pelo preto. Feito quadro a quadro numa página HTML com as fontes e
     cores do site e montado com ffmpeg; o roteiro e os arquivos ficam em
     `D:workspaceClaude outputsportfolio-esteticaideos-projetos`. Aprovado
-    o de referência, os outros seguem o mesmo roteiro.
+    o de referência, os outros seguem o mesmo método. Pedido dele (29/11): cada vídeo com a
+    cara do próprio projeto (cores, fontes, fotos e clima da marca dele), não
+    a do portfólio; só a assinatura `❯ rodrigo-vieira` no fim liga ao site. O
+    do Esplêndido foi refeito assim: claro e calmo, Poppins e Inter, o
+    degradê céu do app, o azul-marinho com o dourado das medalhas, brilhos do
+    logo e cortes que clareiam até o branco.
   - decisões de 29/11: o canto do rodapé é o botão de baixar o currículo,
     alinhado na coluna dos contatos (o "Jogar o portfólio" estava fora da
     grade); a bolinha de disponível é verde em todo o site, inclusive no
