@@ -124,6 +124,12 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   11); no 10 o pedido sumia para os profissionais e a correção foi em duas
   camadas (conexão e banco); no C8 99 + 75 + 45 = 219, os outros 6 foram
   tirados de propósito.
+- **Página de casos** (01/12, pedido dele): paginação de 6 em 6 (duas linhas
+  de três), com o mesmo componente dos certificados, agora em
+  `components/paginacao.tsx`; ao trocar de página a tela salta para o topo
+  da grade. Desfoque gradual na borda de baixo da tela (GradualBlur do React
+  Bits, `reactbits/gradual-blur.tsx`), que some no fim da página e fica fora
+  em máquina fraca.
 - **Servidor de desenvolvimento** (24/11): site na porta 3400 (a 3300 passou a
   ser do Daisy), API na 3001.
 - **Currículo e projetos** (24/11): vale o currículo atualizado (DBC desde

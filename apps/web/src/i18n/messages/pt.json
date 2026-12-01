@@ -385,7 +385,11 @@
   "casosPagina": {
     "titulo": "Casos",
     "descricao": "Histórias reais de engenharia em produção: o problema, a decisão e o resultado de cada uma.",
-    "ler": "Ler o caso"
+    "ler": "Ler o caso",
+    "anterior": "Página anterior",
+    "pagina": "Página",
+    "paginacao": "Páginas dos casos",
+    "proxima": "Próxima página"
   },
   "projeto": {
     "voltar": "Todos os projetos",

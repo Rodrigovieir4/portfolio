@@ -4,6 +4,8 @@ import { type Locale, cases } from "@portfolio/content"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 
 import { CartaoCaso } from "@/components/casos/cartao-caso"
+import { CasosPaginados } from "@/components/casos/casos-paginados"
+import { DesfoqueBorda } from "@/components/casos/desfoque-borda"
 import { alternativas } from "@/i18n/caminho"
 import { routing } from "@/i18n/routing"
 
@@ -44,13 +46,19 @@ export default async function CasosPage({
       <p className="mt-6 max-w-2xl text-lg text-pretty text-muted-foreground">
         {t("descricao")}
       </p>
-      <ul className="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {cases.map((caso) => (
-          <li key={caso.slug}>
-            <CartaoCaso caso={caso} locale={locale as Locale} />
-          </li>
-        ))}
-      </ul>
+      <CasosPaginados
+        cartoes={cases.map((caso) => ({
+          cartao: <CartaoCaso caso={caso} locale={locale as Locale} />,
+          chave: caso.slug,
+        }))}
+        rotulos={{
+          anterior: t("anterior"),
+          pagina: t("pagina"),
+          paginacao: t("paginacao"),
+          proxima: t("proxima"),
+        }}
+      />
+      <DesfoqueBorda />
     </section>
   )
 }

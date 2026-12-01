@@ -133,6 +133,23 @@ test("os certificados vêm em páginas de duas linhas", async ({ page }) => {
   )
 })
 
+test("a página de casos mostra seis por página", async ({ page }) => {
+  await page.goto("/pt/casos")
+  const grade = page.locator("main ul").first()
+  const paginas = page.getByRole("navigation", { name: "Páginas dos casos" })
+  await expect(grade.getByRole("listitem")).toHaveCount(6)
+  const ultima = paginas.getByRole("button", { name: /^Página \d+$/ }).last()
+  await ultima.click()
+  await expect(ultima).toHaveAttribute("aria-current", "page")
+  // A última página leva o que sobra: entre 1 e 6 casos.
+  const resto = await grade.getByRole("listitem").count()
+  expect(resto).toBeGreaterThan(0)
+  expect(resto).toBeLessThanOrEqual(6)
+  await expect(
+    paginas.getByRole("button", { name: "Próxima página" }),
+  ).toBeDisabled()
+})
+
 test("as páginas do site existem nos três idiomas", async ({ page }) => {
   for (const path of [
     "/pt/projetos",

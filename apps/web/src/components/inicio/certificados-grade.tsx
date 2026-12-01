@@ -1,13 +1,11 @@
 "use client"
 
-import { Button } from "@portfolio/ui/components/button"
 import {
   ToggleGroup,
   ToggleGroupItem,
 } from "@portfolio/ui/components/toggle-group"
 import gsap from "gsap"
 import { Flip } from "gsap/Flip"
-import { ArrowLeft, ArrowRight } from "lucide-react"
 import {
   type RefObject,
   useLayoutEffect,
@@ -16,18 +14,16 @@ import {
   useSyncExternalStore,
 } from "react"
 
+import { type RotulosPaginacao, Paginacao } from "@/components/paginacao"
+
 import {
   type Certificado,
   type RotulosCartao,
   Cartao,
 } from "./certificado-cartao"
 
-interface Rotulos extends RotulosCartao {
-  anterior: string
+interface Rotulos extends RotulosCartao, RotulosPaginacao {
   categorias: Record<string, string>
-  pagina: string
-  paginacao: string
-  proxima: string
   titulo: string
   todos: string
 }
@@ -109,59 +105,6 @@ function usePaginas(filtrados: Certificado[]) {
   const atual = Math.min(pagina, Math.max(paginas - 1, 0))
   const visiveis = filtrados.slice(atual * porPagina, (atual + 1) * porPagina)
   return { atual, paginas, setPagina, visiveis }
-}
-
-/** Anterior, os números das páginas e próxima. Some com uma página só. */
-function Paginacao({
-  ir,
-  pagina,
-  paginas,
-  rotulos,
-}: {
-  ir: (pagina: number) => void
-  pagina: number
-  paginas: number
-  rotulos: Rotulos
-}) {
-  if (paginas < 2) return null
-  return (
-    <nav
-      aria-label={rotulos.paginacao}
-      className="mt-8 flex items-center justify-center gap-2"
-    >
-      <Button
-        variant="secondary"
-        size="icon-lg"
-        aria-label={rotulos.anterior}
-        disabled={pagina === 0}
-        onClick={() => ir(pagina - 1)}
-      >
-        <ArrowLeft />
-      </Button>
-      {Array.from({ length: paginas }, (_, indice) => (
-        <Button
-          key={indice}
-          variant={indice === pagina ? "default" : "ghost"}
-          size="icon-lg"
-          aria-label={`${rotulos.pagina} ${indice + 1}`}
-          aria-current={indice === pagina ? "page" : undefined}
-          onClick={() => ir(indice)}
-          className="font-mono"
-        >
-          {indice + 1}
-        </Button>
-      ))}
-      <Button
-        variant="secondary"
-        size="icon-lg"
-        aria-label={rotulos.proxima}
-        disabled={pagina === paginas - 1}
-        onClick={() => ir(pagina + 1)}
-      >
-        <ArrowRight />
-      </Button>
-    </nav>
-  )
 }
 
 export function CertificadosGrade({
