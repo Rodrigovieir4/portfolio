@@ -142,6 +142,15 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   Medido quadro a quadro: de 9 reversões para 0. Junto: o desfoque da página
   de casos olhava a janela, que não rola (o site rola no ScrollArea), e
   nunca aparecia; e o `lote()` deixou de avisar "target not found".
+- **Prévia de estilos para /projetos** (01/12, pedido dele: a página só
+  tinha texto; quer imagens e um visual próprio, diferente das outras). Oito
+  opções pelo `?estilo=` (editorial, vitrine, janelas, bento, indice, trilho,
+  contato, planta), com uma barra embaixo para trocar. Código em
+  `components/projetos/mocks/`; sai quando ele escolher. Enquanto isso a
+  página é dinâmica (lê o parâmetro). Fotos dos projetos sem galeria tiradas
+  dos vídeos de projeto, em `apps/web/public/mocks-projetos/`, fora do git
+  (ELOS e DB Connect ainda dependem de autorização). Capturas em
+  `D:/workspace/Claude outputs/portfolio-estetica/projetos-mocks/`.
 - **Servidor de desenvolvimento** (24/11): site na porta 3400 (a 3300 passou a
   ser do Daisy), API na 3001.
 - **Currículo e projetos** (24/11): vale o currículo atualizado (DBC desde

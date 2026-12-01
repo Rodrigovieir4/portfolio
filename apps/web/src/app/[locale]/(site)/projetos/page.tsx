@@ -9,6 +9,10 @@ import {
 } from "@portfolio/content"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 
+import {
+  eEstilo,
+  ProjetosMocks,
+} from "@/components/projetos/mocks/projetos-mocks"
 import { alternativas } from "@/i18n/caminho"
 import { Link } from "@/i18n/navigation"
 import { routing } from "@/i18n/routing"
@@ -83,11 +87,18 @@ async function Grupo({
 
 export default async function ProjetosPage({
   params,
+  searchParams,
 }: {
   params: Promise<Params>
+  searchParams: Promise<{ estilo?: string }>
 }) {
   const { locale } = await params
   setRequestLocale(locale)
+  // Prévia temporária dos estilos (01/12): sai quando ele escolher um.
+  const { estilo } = await searchParams
+  if (eEstilo(estilo)) {
+    return <ProjetosMocks estilo={estilo} locale={locale as Locale} />
+  }
   const t = await getTranslations("projetosPagina")
 
   return (

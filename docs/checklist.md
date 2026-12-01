@@ -77,6 +77,7 @@ Atualizado em 24/11/2026.
 - [x] Cartão dos casos: foto parada e vídeo no hover (o "revelar", 29/11)
 - [x] Um caso por post técnico da série de 29 posts: 23 casos (01/12)
 - [x] Paginação e desfoque gradual na página de casos (01/12)
+- [ ] Escolher o estilo de /projetos entre as 8 prévias (`?estilo=`)
 - [ ] Vídeo e foto de cada caso (os da DB Store usam a foto de outro projeto;
       o do Esplêndido tem um vídeo provisório feito das capturas)
 - [x] Canto do rodapé: botão de baixar o currículo, na coluna dos contatos (29/11)
