@@ -101,7 +101,8 @@ Atualizado em 24/11/2026.
 - [x] Aprovar a série revisada (29 posts, de 30/11 a 24/02)
 - [x] Voz clonada no Higgsfield
 - [x] Molde dos vídeos e vídeo do post 1
-- [ ] Vídeo do post 20 (busca de vaga) para 02/12
+- [x] Post 1 publicado em 30/11 com o vídeo do terminal ao vivo
+- [ ] Vídeo do post 20 (busca de vaga) para 02/12 (ele grava; agente ilustra e edita)
 - [ ] Vídeo do C1 (o que é o CS2 Cortex) para 04/12
 - [ ] Post 20 reescrito como abertura (sai em 02/12)
 - [ ] Revisar os outros posts e gerar os vídeos, uma semana antes de cada data
