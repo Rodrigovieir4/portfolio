@@ -143,13 +143,21 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   de casos olhava a janela, que não rola (o site rola no ScrollArea), e
   nunca aparecia; e o `lote()` deixou de avisar "target not found".
 - **Prévia de estilos para /projetos** (01/12, pedido dele: a página só
-  tinha texto; quer imagens e um visual próprio, diferente das outras). Oito
-  opções pelo `?estilo=` (editorial, vitrine, janelas, bento, indice, trilho,
-  contato, planta), com uma barra embaixo para trocar. Código em
-  `components/projetos/mocks/`; sai quando ele escolher. Enquanto isso a
-  página é dinâmica (lê o parâmetro). Fotos dos projetos sem galeria tiradas
-  dos vídeos de projeto, em `apps/web/public/mocks-projetos/`, fora do git
-  (ELOS e DB Connect ainda dependem de autorização). Capturas em
+  tinha texto; quer imagens e um layout próprio). A primeira rodada (8
+  estilos com cores e fontes de fora) ele recusou: o visual tem de ser o do
+  site (grafite, creme, vinho, Geist, comando de terminal), e o que muda é o
+  layout e os componentes, que não podem repetir os das outras páginas (a
+  home já usa grade bento e carrossel espremido; /casos, grade de
+  cartões). Segunda rodada pelo `?estilo=`: seletor (lista e painel preso),
+  pilha (cartões empilhando), acordeao (linhas que abrem), terminal (sessão
+  com `cat`), trilho (rolagem que empurra para o lado), dividida (foto presa
+  que troca com o texto), leque (cartas em leque) e tabela (ficha
+  comparativa). Os melhores primeiro, na ordem da home (pedido dele):
+  CS2 Cortex, Esplêndido, DB Store, Daisy, DB Connect, Memoreba, ELOS.
+  Código em `components/projetos/mocks/`; sai quando ele escolher. Enquanto
+  isso a página é dinâmica. Fotos dos projetos sem galeria tiradas dos
+  vídeos de projeto, em `apps/web/public/mocks-projetos/`, fora do git (ELOS
+  e DB Connect dependem de autorização). Capturas em
   `D:/workspace/Claude outputs/portfolio-estetica/projetos-mocks/`.
 - **Servidor de desenvolvimento** (24/11): site na porta 3400 (a 3300 passou a
   ser do Daisy), API na 3001.
