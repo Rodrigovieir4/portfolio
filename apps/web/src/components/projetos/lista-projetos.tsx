@@ -4,7 +4,6 @@ import Image from "next/image"
 import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 
 import { maquinaLeve } from "@/components/inicio/capacidade"
-import { areaDeRolagem } from "@/components/inicio/rolagem"
 import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
@@ -27,65 +26,54 @@ interface Rotulos {
 const nadaMuda = () => () => {}
 
 /**
- * Vídeo só com movimento permitido e máquina que aguenta; senão, fica o
- * banner parado.
+ * Vídeo só com mouse, movimento permitido e máquina que aguenta: sem hover
+ * (toque) ou sem essas condições, fica o banner parado.
  */
 function useVideoPermitido() {
   return useSyncExternalStore(
     nadaMuda,
     () =>
       !maquinaLeve() &&
+      matchMedia("(pointer: fine)").matches &&
       matchMedia("(prefers-reduced-motion: no-preference)").matches,
     () => false,
   )
 }
 
-/**
- * Toca o preview enquanto a linha está aberta e na tela; fora dela não gasta
- * processador. O vídeo só existe depois de hidratar (useVideoPermitido), por
- * isso o observador espera ele aparecer.
- */
-function useTocar(video: string | undefined, tocando: boolean) {
+/** Toca o preview com o mouse no banner; ao sair, para e volta ao início. */
+function useTocar() {
   const filme = useRef<HTMLVideoElement>(null)
   const [pronto, setPronto] = useState(false)
-  const [naTela, setNaTela] = useState(false)
-
-  useEffect(() => {
-    const atual = filme.current
-    if (!atual) return
-    const observador = new IntersectionObserver(
-      ([entrada]) => setNaTela(Boolean(entrada?.isIntersecting)),
-      { root: areaDeRolagem() },
-    )
-    observador.observe(atual)
-    return () => observador.disconnect()
-  }, [video])
-
-  useEffect(() => {
-    const atual = filme.current
-    if (!atual) return
+  const [tocando, setTocando] = useState(false)
+  const tocar = () => {
+    setTocando(true)
     // O navegador pode recusar o play (economia de dados): fica o banner.
-    if (tocando && naTela) atual.play().catch(() => {})
-    else atual.pause()
-    if (!tocando) atual.currentTime = 0
-  }, [tocando, naTela, video])
-
-  return { filme, pronto, setPronto }
+    filme.current?.play().catch(() => {})
+  }
+  const parar = () => {
+    setTocando(false)
+    const atual = filme.current
+    if (!atual) return
+    atual.pause()
+    atual.currentTime = 0
+  }
+  return { filme, parar, pronto, setPronto, tocando, tocar }
 }
 
-/** O banner do projeto; com a linha aberta, o preview roda por cima. */
+/**
+ * O banner do projeto, desenhado com a cara dele; com o mouse em cima, o
+ * preview do projeto roda por cima.
+ */
 function Banner({
   capa,
   emBreve,
-  tocando,
   video,
 }: {
   capa?: string
   emBreve: string
-  tocando: boolean
   video?: string
 }) {
-  const { filme, pronto, setPronto } = useTocar(video, tocando)
+  const { filme, parar, pronto, setPronto, tocando, tocar } = useTocar()
 
   if (!capa) {
     return (
@@ -95,7 +83,11 @@ function Banner({
     )
   }
   return (
-    <span className="relative block aspect-video overflow-hidden rounded-xl border border-border">
+    <span
+      className="relative block aspect-video overflow-hidden rounded-xl border border-border"
+      onPointerEnter={video ? tocar : undefined}
+      onPointerLeave={video ? parar : undefined}
+    >
       <Image
         src={capa}
         alt=""
@@ -128,12 +120,10 @@ function Banner({
 function Detalhe({
   item,
   rotulos,
-  tocando,
   video,
 }: {
   item: ItemProjeto
   rotulos: Rotulos
-  tocando: boolean
   video: boolean
 }) {
   return (
@@ -142,7 +132,6 @@ function Detalhe({
         <Banner
           capa={item.capa}
           emBreve={rotulos.emBreve}
-          tocando={tocando}
           video={video ? item.video : undefined}
         />
       </span>
@@ -204,7 +193,6 @@ function Linha({
   indice,
   item,
   rotulos,
-  tocando,
   video,
 }: {
   aberta: boolean
@@ -212,7 +200,6 @@ function Linha({
   indice: number
   item: ItemProjeto
   rotulos: Rotulos
-  tocando: boolean
   video: boolean
 }) {
   return (
@@ -239,12 +226,7 @@ function Linha({
         )}
       >
         <span className="overflow-hidden">
-          <Detalhe
-            item={item}
-            rotulos={rotulos}
-            tocando={tocando}
-            video={video}
-          />
+          <Detalhe item={item} rotulos={rotulos} video={video} />
         </span>
       </span>
     </Link>
@@ -300,7 +282,6 @@ export function ListaProjetos({
             indice={i}
             item={item}
             rotulos={rotulos}
-            tocando={aberto === i}
             video={video}
           />
         </li>

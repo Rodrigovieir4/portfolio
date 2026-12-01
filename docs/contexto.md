@@ -149,9 +149,12 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   alinhado ao nome, a primeira já aberta; aberta, mostra um banner, o
   resumo, 2 números e quantos casos tem. Com o mouse, a linha abre quando o
   mouse para nela (a rolagem que passa a linha por baixo do cursor não abre).
-  A linha aberta roda o preview do projeto sobre o banner, com ou sem hover
-  (pedido dele), e pausa fora da tela; com menos movimento ou em máquina
-  fraca, fica só o banner. A linha aberta é compacta: banner em 5 de 12
+  A linha aberta mostra o banner parado; com o mouse em cima do banner, o
+  preview do projeto roda por cima e, ao sair, para e volta ao início
+  (pedido dele, 01/12). No toque, com menos movimento ou em máquina fraca,
+  fica só o banner. Cada banner tem a cara do projeto: fundo, cores e logo
+  dele, com uma tela do produto inclinada, sem frase (não tem idioma);
+  montado numa página-modelo e salvo em `public/projetos/<slug>/banner.webp`. A linha aberta é compacta: banner em 5 de 12
   colunas, texto e números ao lado. No toque, o primeiro toque abre e o
   segundo leva ao projeto. Ordem: os melhores primeiro, a mesma do início
   (`ORDEM` em `inicio/projetos.tsx`), com o resto depois. Banners e vídeos

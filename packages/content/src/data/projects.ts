@@ -16,7 +16,7 @@ import { type Project, parseCollection, projectSchema } from "../schema"
 const raw = [
   {
     slug: "esplendido",
-    cover: "/projetos/esplendido/01.webp",
+    cover: "/projetos/esplendido/banner.webp",
     video: "/projetos/esplendido/preview.mp4",
     markets: ["PT", "IE"],
     name: "Esplêndido",
@@ -128,7 +128,7 @@ const raw = [
 
   {
     slug: "db-store",
-    cover: "/projetos/db-store/capa.webp",
+    cover: "/projetos/db-store/banner.webp",
     video: "/projetos/db-store/preview.mp4",
     markets: ["BR"],
     name: "DB Store",
@@ -317,7 +317,7 @@ const raw = [
 
   {
     slug: "daisy",
-    cover: "/projetos/daisy/01.webp",
+    cover: "/projetos/daisy/banner.webp",
     video: "/projetos/daisy/preview.mp4",
     markets: ["PT"],
     name: "Daisy",
@@ -406,7 +406,7 @@ const raw = [
 
   {
     slug: "memoreba",
-    cover: "/projetos/memoreba/capa.webp",
+    cover: "/projetos/memoreba/banner.webp",
     video: "/projetos/memoreba/preview.mp4",
     markets: ["BR"],
     name: "Memoreba",
@@ -497,7 +497,7 @@ const raw = [
 
   {
     slug: "cs2-cortex",
-    cover: "/projetos/cs2-cortex/capa.webp",
+    cover: "/projetos/cs2-cortex/banner.webp",
     video: "/projetos/cs2-cortex/preview.mp4",
     markets: ["PT"],
     name: "CS2 Cortex",
