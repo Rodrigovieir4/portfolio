@@ -79,7 +79,7 @@ function Banner({
         src={capa}
         alt=""
         fill
-        sizes="(min-width: 768px) 60vw, 100vw"
+        sizes="(min-width: 768px) 40vw, 100vw"
         className="object-cover object-top"
       />
       {video ? (
@@ -116,8 +116,8 @@ function Detalhe({
   video: boolean
 }) {
   return (
-    <span className="grid gap-6 pb-10 md:grid-cols-12 md:pl-16">
-      <span className="md:col-span-8">
+    <span className="grid gap-6 pb-8 md:grid-cols-12 md:gap-10 md:pl-16">
+      <span className="md:col-span-5">
         <Banner
           capa={item.capa}
           emBreve={rotulos.emBreve}
@@ -125,9 +125,9 @@ function Detalhe({
           video={video ? item.video : undefined}
         />
       </span>
-      <span className="flex flex-col gap-6 md:col-span-4">
+      <span className="flex flex-col gap-5 md:col-span-7 md:py-1">
         <span className="text-pretty text-muted-foreground">{item.resumo}</span>
-        <span className="grid grid-cols-2 gap-4 border-t border-border pt-5">
+        <span className="grid max-w-md grid-cols-2 gap-4 border-t border-border pt-4">
           {item.metricas.slice(0, 2).map((m) => (
             <span key={m.rotulo}>
               <span className="block font-numeros text-4xl">{m.valor}</span>
