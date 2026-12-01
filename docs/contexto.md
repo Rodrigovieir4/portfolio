@@ -130,6 +130,11 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   da grade. Desfoque gradual na borda de baixo da tela (GradualBlur do React
   Bits, `reactbits/gradual-blur.tsx`), que some no fim da página e fica fora
   em máquina fraca.
+- **Casos no início** (01/12, pedido dele): o carrossel mostra os 6
+  primeiros casos da série, com a foto do próprio projeto no painel (escura,
+  com degradê para o texto). Caso sem foto própria fica com o painel liso:
+  a foto emprestada de outro projeto, que os cartões de `/casos` ainda usam,
+  enganaria aqui.
 - **Servidor de desenvolvimento** (24/11): site na porta 3400 (a 3300 passou a
   ser do Daisy), API na 3001.
 - **Currículo e projetos** (24/11): vale o currículo atualizado (DBC desde

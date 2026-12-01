@@ -1,4 +1,9 @@
-import { type Locale, cases, t as traduzir } from "@portfolio/content"
+import {
+  type Locale,
+  cases,
+  projectBySlug,
+  t as traduzir,
+} from "@portfolio/content"
 import { getLocale, getTranslations } from "next-intl/server"
 
 import { Link } from "@/i18n/navigation"
@@ -35,6 +40,8 @@ export async function Casos() {
           }
           // No início só os 6 primeiros da série; /casos mostra todos.
           casos={cases.slice(0, 6).map((caso) => ({
+            // Só a foto do próprio projeto: a emprestada de outro engana aqui.
+            foto: projectBySlug(caso.project)?.gallery[0],
             resumo: traduzir(caso.summary, locale),
             slug: caso.slug,
             stack: caso.stack.slice(0, 2).join(" · "),

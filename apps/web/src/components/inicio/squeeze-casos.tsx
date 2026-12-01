@@ -4,12 +4,14 @@ import type { KeyboardEvent, ReactNode } from "react"
 
 import { Button } from "@portfolio/ui/components/button"
 import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react"
+import Image from "next/image"
 import { useEffect, useRef, useState } from "react"
 
 import { Link, useRouter } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
 export interface CasoVitrine {
+  foto?: string
   resumo: string
   slug: string
   stack: string
@@ -26,6 +28,31 @@ interface Rotulos {
 function distancia(indice: number, aberto: number) {
   const d = indice - aberto
   return d >= -2 && d <= 3 ? String(d) : "longe"
+}
+
+/**
+ * A foto do caso no painel, a mesma do cartão em /casos. As faixas mostram
+ * uma fatia dela; o degradê embaixo segura a leitura do texto.
+ */
+function FotoPainel({ ativo, foto }: { ativo: boolean; foto: string }) {
+  return (
+    <>
+      <Image
+        src={foto}
+        alt=""
+        fill
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        className={cn(
+          "object-cover object-top transition-opacity duration-500",
+          ativo ? "opacity-70" : "opacity-50",
+        )}
+      />
+      <span
+        aria-hidden
+        className="absolute inset-0 bg-linear-to-t from-background via-background/85 to-background/40"
+      />
+    </>
+  )
 }
 
 /** Um painel: largo quando aberto, uma faixa estreita quando não. */
@@ -60,15 +87,14 @@ function Painel({
         indice % 2 === 1 ? "bloco-vinho" : "bg-card",
       )}
     >
+      {caso.foto ? <FotoPainel ativo={ativo} foto={caso.foto} /> : null}
       <span
         aria-hidden
         className="absolute top-4 left-4 font-mono text-xs text-foreground/70"
       >
         {String(indice + 1).padStart(2, "0")}
       </span>
-      {/* Sem imagem nos casos ainda: o painel aberto mostra o título grande
-          e o resumo embaixo dele. Largura fixa: o texto não se rearruma
-          enquanto o painel cresce. */}
+      {/* Largura fixa: o texto não se rearruma enquanto o painel cresce. */}
       <span
         aria-hidden
         className={cn(
