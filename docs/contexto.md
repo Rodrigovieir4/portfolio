@@ -142,23 +142,21 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   Medido quadro a quadro: de 9 reversões para 0. Junto: o desfoque da página
   de casos olhava a janela, que não rola (o site rola no ScrollArea), e
   nunca aparecia; e o `lote()` deixou de avisar "target not found".
-- **Prévia de estilos para /projetos** (01/12, pedido dele: a página só
-  tinha texto; quer imagens e um layout próprio). A primeira rodada (8
-  estilos com cores e fontes de fora) ele recusou: o visual tem de ser o do
-  site (grafite, creme, vinho, Geist, comando de terminal), e o que muda é o
-  layout e os componentes, que não podem repetir os das outras páginas (a
-  home já usa grade bento e carrossel espremido; /casos, grade de
-  cartões). Segunda rodada pelo `?estilo=`: seletor (lista e painel preso),
-  pilha (cartões empilhando), acordeao (linhas que abrem), terminal (sessão
-  com `cat`), trilho (rolagem que empurra para o lado), dividida (foto presa
-  que troca com o texto), leque (cartas em leque) e tabela (ficha
-  comparativa). Os melhores primeiro, na ordem da home (pedido dele):
-  CS2 Cortex, Esplêndido, DB Store, Daisy, DB Connect, Memoreba, ELOS.
-  Código em `components/projetos/mocks/`; sai quando ele escolher. Enquanto
-  isso a página é dinâmica. Fotos dos projetos sem galeria tiradas dos
-  vídeos de projeto, em `apps/web/public/mocks-projetos/`, fora do git (ELOS
-  e DB Connect dependem de autorização). Capturas em
-  `D:/workspace/Claude outputs/portfolio-estetica/projetos-mocks/`.
+- **Página de projetos** (01/12, pedido dele: só tinha texto; quer imagens e
+  um layout próprio, no visual do site). Duas rodadas de 8 prévias; a
+  primeira (cores e fontes de fora) ele recusou. Escolheu o acordeão
+  (`components/projetos/lista-projetos.tsx`): uma linha por projeto, número
+  alinhado ao nome, a primeira já aberta; aberta, mostra um banner, o
+  resumo, 2 números e quantos casos tem. Com o mouse, a linha abre quando o
+  mouse para nela (a rolagem que passa a linha por baixo do cursor não abre)
+  e o vídeo do projeto roda sobre o banner; sem mouse, com menos movimento
+  ou em máquina fraca, fica só o banner. No toque, o primeiro toque abre e o
+  segundo leva ao projeto. Ordem: os melhores primeiro, a mesma do início
+  (`ORDEM` em `inicio/projetos.tsx`), com o resto depois. Banners e vídeos
+  (`cover` e `video` no projeto, em `public/projetos/<slug>/`, vídeos sem som
+  em 960 px) para CS2 Cortex, Esplêndido, DB Store, Daisy e Memoreba. ELOS e
+  DB Connect ficam com "imagens em breve" até as autorizações. As prévias
+  estão em `D:/workspace/Claude outputs/portfolio-estetica/projetos-mocks/`.
 - **Servidor de desenvolvimento** (24/11): site na porta 3400 (a 3300 passou a
   ser do Daisy), API na 3001.
 - **Currículo e projetos** (24/11): vale o currículo atualizado (DBC desde

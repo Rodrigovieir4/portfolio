@@ -422,7 +422,9 @@
     "titulo": "Projects",
     "descricao": "Products live in Brazil, Portugal and Ireland, and the personal projects that came before them.",
     "clientes": "For clients",
-    "proprios": "Personal and study"
+    "proprios": "Personal and study",
+    "casos": "{n, plural, =0 {cases coming soon} one {# case} other {# cases}}",
+    "ver": "View project"
   },
   "sobrePagina": {
     "rotulo": "About",

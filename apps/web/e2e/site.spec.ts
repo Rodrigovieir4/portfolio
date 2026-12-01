@@ -133,6 +133,20 @@ test("os certificados vêm em páginas de duas linhas", async ({ page }) => {
   )
 })
 
+test("os projetos abrem em acordeão, o melhor primeiro", async ({ page }) => {
+  await page.goto("/pt/projetos")
+  const linhas = page.locator("main ol > li > a")
+  await expect(linhas.first()).toHaveAttribute("aria-expanded", "true")
+  await expect(linhas.first()).toContainText("CS2 Cortex")
+  // Linha fechada: o primeiro clique abre, o segundo leva ao projeto.
+  const segunda = linhas.nth(1)
+  await segunda.click()
+  await expect(segunda).toHaveAttribute("aria-expanded", "true")
+  await expect(page).toHaveURL(/\/pt\/projetos$/)
+  await segunda.click()
+  await expect(page).toHaveURL(/\/pt\/projetos\/esplendido$/)
+})
+
 test("a página de casos mostra seis por página", async ({ page }) => {
   await page.goto("/pt/casos")
   const grade = page.locator("main ul").first()

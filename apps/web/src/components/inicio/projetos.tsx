@@ -17,7 +17,7 @@ import { FotosProjeto } from "./fotos-projeto"
  * Seis projetos no ar, para fechar a grade (um grande e cinco menores). O CS2
  * Cortex abre em destaque (pedido do Rodrigo, 27/11: o mais bem produzido).
  */
-const ORDEM = [
+export const ORDEM = [
   "cs2-cortex",
   "esplendido",
   "db-store",

@@ -1,20 +1,15 @@
 import type { Metadata } from "next"
 
-import {
-  type Locale,
-  type Project,
-  clientProjects,
-  personalProjects,
-  t as traduzir,
-} from "@portfolio/content"
+import { type Locale, cases, projects, t as traduzir } from "@portfolio/content"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 
+import { Comando } from "@/components/inicio/comando"
+import { ORDEM } from "@/components/inicio/projetos"
 import {
-  eEstilo,
-  ProjetosMocks,
-} from "@/components/projetos/mocks/projetos-mocks"
+  type ItemProjeto,
+  ListaProjetos,
+} from "@/components/projetos/lista-projetos"
 import { alternativas } from "@/i18n/caminho"
-import { Link } from "@/i18n/navigation"
 import { routing } from "@/i18n/routing"
 
 type Params = { locale: string }
@@ -37,72 +32,45 @@ export async function generateMetadata({
   }
 }
 
-async function Grupo({
-  locale,
-  lista,
-  titulo,
-}: {
-  locale: Locale
-  lista: Project[]
-  titulo: string
-}) {
-  // Grupo vazio (hoje, os próprios: os três saíram em 29/11) não aparece.
-  if (lista.length === 0) return null
-  const t = await getTranslations("projeto")
-
-  return (
-    <section className="mt-20">
-      <h2 className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
-        {titulo}
-      </h2>
-      <ol className="mt-6 border-t border-border">
-        {lista.map((projeto, indice) => (
-          <li key={projeto.slug} data-mov="subir">
-            <Link
-              href={{
-                params: { slug: projeto.slug },
-                pathname: "/projetos/[slug]",
-              }}
-              className="group grid gap-3 border-b border-border py-8 transition-colors hover:bg-card md:grid-cols-12 md:items-baseline md:px-4"
-            >
-              <span className="font-numeros text-2xl text-muted-foreground md:col-span-1">
-                {String(indice + 1).padStart(2, "0")}
-              </span>
-              <span className="text-4xl font-semibold tracking-tight transition-colors group-hover:text-vinho-claro md:col-span-4 md:text-5xl">
-                {projeto.name}
-              </span>
-              <span className="text-pretty text-muted-foreground md:col-span-5">
-                {traduzir(projeto.summary, locale)}
-              </span>
-              <span className="font-mono text-xs text-muted-foreground uppercase md:col-span-2 md:text-right">
-                {projeto.year} · {t(`status.${projeto.status}`)}
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ol>
-    </section>
-  )
+/** Os melhores primeiro, na ordem da vitrine do início; o resto depois. */
+function posicao(slug: string) {
+  const indice = ORDEM.indexOf(slug)
+  return indice === -1 ? ORDEM.length : indice
 }
 
 export default async function ProjetosPage({
   params,
-  searchParams,
 }: {
   params: Promise<Params>
-  searchParams: Promise<{ estilo?: string }>
 }) {
   const { locale } = await params
   setRequestLocale(locale)
-  // Prévia temporária dos estilos (01/12): sai quando ele escolher um.
-  const { estilo } = await searchParams
-  if (eEstilo(estilo)) {
-    return <ProjetosMocks estilo={estilo} locale={locale as Locale} />
-  }
+  const idioma = locale as Locale
   const t = await getTranslations("projetosPagina")
+  const p = await getTranslations("projeto")
+  const c = await getTranslations("inicio.comandos")
+
+  const itens: ItemProjeto[] = [...projects]
+    .sort((a, b) => posicao(a.slug) - posicao(b.slug))
+    .map((projeto) => ({
+      capa: projeto.cover,
+      casos: t("casos", {
+        n: cases.filter((caso) => caso.project === projeto.slug).length,
+      }),
+      metricas: projeto.metrics.map((m) => ({
+        rotulo: traduzir(m.label, idioma),
+        valor: m.value,
+      })),
+      nome: projeto.name,
+      resumo: traduzir(projeto.summary, idioma),
+      slug: projeto.slug,
+      stack: projeto.stack.slice(0, 3).join(" · "),
+      video: projeto.video,
+    }))
 
   return (
     <div className="mx-auto max-w-7xl px-4 pt-32 pb-24 lg:px-8 lg:pt-40">
+      <Comando texto={c("projetos")} className="mb-4" />
       <h1
         data-mov="titulo"
         className="text-6xl font-semibold tracking-tight md:text-8xl"
@@ -115,15 +83,9 @@ export default async function ProjetosPage({
       >
         {t("descricao")}
       </p>
-      <Grupo
-        locale={locale as Locale}
-        lista={clientProjects}
-        titulo={t("clientes")}
-      />
-      <Grupo
-        locale={locale as Locale}
-        lista={personalProjects}
-        titulo={t("proprios")}
+      <ListaProjetos
+        itens={itens}
+        rotulos={{ emBreve: p("emBreve"), ver: t("ver") }}
       />
     </div>
   )

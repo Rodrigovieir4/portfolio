@@ -144,7 +144,10 @@ export const projectSchema = z.object({
     demo: z.string().url().optional(),
     article: z.string().url().optional(),
   }),
+  /** Banner do projeto na lista de /projetos. */
   cover: z.string().optional(),
+  /** Vídeo curto do projeto, sem som, que roda no hover do banner. */
+  video: z.string().optional(),
   /**
    * Fotos do projeto para o fundo do cartão no início, em ordem (passam como
    * slide). Caminhos em apps/web/public. Só capturas sem dado de cliente.

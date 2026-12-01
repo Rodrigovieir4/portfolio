@@ -422,7 +422,9 @@
     "titulo": "Projetos",
     "descricao": "Produtos no ar no Brasil, em Portugal e na Irlanda, e os projetos próprios que vieram antes.",
     "clientes": "Para clientes",
-    "proprios": "Próprios e de estudo"
+    "proprios": "Próprios e de estudo",
+    "casos": "{n, plural, =0 {casos em breve} one {# caso} other {# casos}}",
+    "ver": "Ver projeto"
   },
   "sobrePagina": {
     "rotulo": "Sobre",
