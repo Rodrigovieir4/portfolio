@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react"
 
 import { maquinaLeve } from "@/components/inicio/capacidade"
+import { ROLAGEM } from "@/components/inicio/rolagem"
 import GradualBlur from "@/components/reactbits/gradual-blur"
 
 /**
@@ -30,6 +31,8 @@ export function DesfoqueBorda() {
       layers={6}
       curve="bezier"
       autoHide
+      // O site rola no ScrollArea, não na janela: é ele que o efeito observa.
+      container={ROLAGEM}
       zIndex={40}
     />
   )

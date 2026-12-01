@@ -135,6 +135,13 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   com degradê para o texto). Caso sem foto própria fica com o painel liso:
   a foto emprestada de outro projeto, que os cartões de `/casos` ainda usam,
   enganaria aqui.
+- **Rolagem tremendo** (01/12, relato dele): as seções presas (casos e o
+  palco do sobre) tremiam ao rolar, porque o ScrollTrigger só recalculava no
+  evento de scroll do navegador, um quadro depois do Lenis. Agora ele escuta
+  o scroll do próprio Lenis (`useRolagemSincronizada` em `movimento.tsx`).
+  Medido quadro a quadro: de 9 reversões para 0. Junto: o desfoque da página
+  de casos olhava a janela, que não rola (o site rola no ScrollArea), e
+  nunca aparecia; e o `lote()` deixou de avisar "target not found".
 - **Servidor de desenvolvimento** (24/11): site na porta 3400 (a 3300 passou a
   ser do Daisy), API na 3001.
 - **Currículo e projetos** (24/11): vale o currículo atualizado (DBC desde

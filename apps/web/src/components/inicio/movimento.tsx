@@ -1,5 +1,6 @@
 "use client"
 
+import { useLenis } from "@portfolio/ui"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { SplitText } from "gsap/SplitText"
@@ -36,6 +37,7 @@ const SAIDA = "expo.out"
  */
 export function Movimento() {
   const pathname = usePathname()
+  useRolagemSincronizada()
 
   useEffect(() => {
     const leve = maquinaLeve()
@@ -90,6 +92,35 @@ export function Movimento() {
   }, [pathname])
 
   return null
+}
+
+/**
+ * O ScrollTrigger recalcula no mesmo quadro em que o Lenis move a rolagem.
+ * Esperando o evento de scroll do navegador, ele chega um quadro depois e a
+ * seção presa (casos e sobre) treme. O Lenis nasce depois deste componente
+ * (o efeito do pai roda depois), então espera ele aparecer; com menos
+ * movimento pedido ele não existe, e a rolagem nativa já chega a tempo.
+ */
+function useRolagemSincronizada() {
+  const lenis = useLenis()
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    let quadro = 0
+    let soltar: (() => void) | undefined
+    const ligar = () => {
+      const instancia = lenis()
+      if (!instancia) {
+        quadro = requestAnimationFrame(ligar)
+        return
+      }
+      soltar = instancia.on("scroll", ScrollTrigger.update)
+    }
+    ligar()
+    return () => {
+      cancelAnimationFrame(quadro)
+      soltar?.()
+    }
+  }, [lenis])
 }
 
 function um(seletor: string) {
@@ -357,9 +388,13 @@ function lote(
       // Num salto (marca, "Falar comigo"), tudo que ficou para trás entra
       // junto: aparece na hora, e só o que está na tela anima, sem fila.
       const passou = (item: Element) => item.getBoundingClientRect().bottom < 0
-      gsap.set(grupo.filter(passou), para)
+      const atras = grupo.filter(passou)
       const naTela = grupo.filter((item) => !passou(item))
-      gsap.to(naTela, { ...para, duration: 1.1, ease: SAIDA, stagger: 0.09 })
+      // Lista vazia faz o GSAP avisar "target not found" no console.
+      if (atras.length > 0) gsap.set(atras, para)
+      if (naTela.length > 0) {
+        gsap.to(naTela, { ...para, duration: 1.1, ease: SAIDA, stagger: 0.09 })
+      }
     },
     start: "top 90%",
   })
