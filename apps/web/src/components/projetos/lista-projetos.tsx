@@ -4,6 +4,7 @@ import Image from "next/image"
 import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 
 import { maquinaLeve } from "@/components/inicio/capacidade"
+import { areaDeRolagem } from "@/components/inicio/rolagem"
 import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
@@ -26,21 +27,53 @@ interface Rotulos {
 const nadaMuda = () => () => {}
 
 /**
- * Vídeo só com mouse, movimento permitido e máquina que aguenta: no toque
- * ele gastaria dados sem ninguém pedir, e fica o banner.
+ * Vídeo só com movimento permitido e máquina que aguenta; senão, fica o
+ * banner parado.
  */
 function useVideoPermitido() {
   return useSyncExternalStore(
     nadaMuda,
     () =>
       !maquinaLeve() &&
-      matchMedia("(pointer: fine)").matches &&
       matchMedia("(prefers-reduced-motion: no-preference)").matches,
     () => false,
   )
 }
 
-/** O banner do projeto; com o mouse em cima da linha, o vídeo roda por cima. */
+/**
+ * Toca o preview enquanto a linha está aberta e na tela; fora dela não gasta
+ * processador. O vídeo só existe depois de hidratar (useVideoPermitido), por
+ * isso o observador espera ele aparecer.
+ */
+function useTocar(video: string | undefined, tocando: boolean) {
+  const filme = useRef<HTMLVideoElement>(null)
+  const [pronto, setPronto] = useState(false)
+  const [naTela, setNaTela] = useState(false)
+
+  useEffect(() => {
+    const atual = filme.current
+    if (!atual) return
+    const observador = new IntersectionObserver(
+      ([entrada]) => setNaTela(Boolean(entrada?.isIntersecting)),
+      { root: areaDeRolagem() },
+    )
+    observador.observe(atual)
+    return () => observador.disconnect()
+  }, [video])
+
+  useEffect(() => {
+    const atual = filme.current
+    if (!atual) return
+    // O navegador pode recusar o play (economia de dados): fica o banner.
+    if (tocando && naTela) atual.play().catch(() => {})
+    else atual.pause()
+    if (!tocando) atual.currentTime = 0
+  }, [tocando, naTela, video])
+
+  return { filme, pronto, setPronto }
+}
+
+/** O banner do projeto; com a linha aberta, o preview roda por cima. */
 function Banner({
   capa,
   emBreve,
@@ -52,19 +85,7 @@ function Banner({
   tocando: boolean
   video?: string
 }) {
-  const filme = useRef<HTMLVideoElement>(null)
-  const [pronto, setPronto] = useState(false)
-
-  useEffect(() => {
-    const atual = filme.current
-    if (!atual) return
-    // O navegador pode recusar o play (economia de dados): fica o banner.
-    if (tocando) atual.play().catch(() => {})
-    else {
-      atual.pause()
-      atual.currentTime = 0
-    }
-  }, [tocando])
+  const { filme, pronto, setPronto } = useTocar(video, tocando)
 
   if (!capa) {
     return (
@@ -232,9 +253,9 @@ function Linha({
 
 /**
  * Lista de projetos em acordeão (escolhida pelo Rodrigo em 01/12): uma linha
- * por projeto, a primeira já aberta. Com o mouse, a linha abre e o vídeo do
- * projeto roda no banner; no toque, o primeiro toque abre e o segundo leva à
- * página do projeto.
+ * por projeto, a primeira já aberta. A linha aberta roda o vídeo do projeto
+ * no banner. Com o mouse, a linha abre quando ele para nela; no toque, o
+ * primeiro toque abre e o segundo leva à página do projeto.
  */
 export function ListaProjetos({
   itens,
@@ -244,7 +265,6 @@ export function ListaProjetos({
   rotulos: Rotulos
 }) {
   const [aberto, setAberto] = useState(0)
-  const [emCima, setEmCima] = useState<null | number>(null)
   const video = useVideoPermitido()
   const espera = useRef(0)
   // Abre depois de o mouse parar um instante na linha, não no caminho.
@@ -252,20 +272,13 @@ export function ListaProjetos({
     clearTimeout(espera.current)
     espera.current = window.setTimeout(() => {
       setAberto(i)
-      setEmCima(i)
     }, 120)
   }
   const cancelar = () => clearTimeout(espera.current)
   useEffect(() => () => clearTimeout(espera.current), [])
 
   return (
-    <ol
-      className="mt-16 border-t border-border"
-      onPointerLeave={() => {
-        cancelar()
-        setEmCima(null)
-      }}
-    >
+    <ol className="mt-16 border-t border-border" onPointerLeave={cancelar}>
       {itens.map((item, i) => (
         <li
           key={item.slug}
@@ -277,7 +290,7 @@ export function ListaProjetos({
             if (e.pointerType !== "mouse" || (!e.movementX && !e.movementY)) {
               return
             }
-            if (emCima === i) return
+            if (aberto === i) return
             agendar(i)
           }}
         >
@@ -287,7 +300,7 @@ export function ListaProjetos({
             indice={i}
             item={item}
             rotulos={rotulos}
-            tocando={emCima === i}
+            tocando={aberto === i}
             video={video}
           />
         </li>

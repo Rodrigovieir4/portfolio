@@ -148,14 +148,19 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   (`components/projetos/lista-projetos.tsx`): uma linha por projeto, número
   alinhado ao nome, a primeira já aberta; aberta, mostra um banner, o
   resumo, 2 números e quantos casos tem. Com o mouse, a linha abre quando o
-  mouse para nela (a rolagem que passa a linha por baixo do cursor não abre)
-  e o vídeo do projeto roda sobre o banner; sem mouse, com menos movimento
-  ou em máquina fraca, fica só o banner. No toque, o primeiro toque abre e o
+  mouse para nela (a rolagem que passa a linha por baixo do cursor não abre).
+  A linha aberta roda o preview do projeto sobre o banner, com ou sem hover
+  (pedido dele), e pausa fora da tela; com menos movimento ou em máquina
+  fraca, fica só o banner. A linha aberta é compacta: banner em 5 de 12
+  colunas, texto e números ao lado. No toque, o primeiro toque abre e o
   segundo leva ao projeto. Ordem: os melhores primeiro, a mesma do início
   (`ORDEM` em `inicio/projetos.tsx`), com o resto depois. Banners e vídeos
-  (`cover` e `video` no projeto, em `public/projetos/<slug>/`, vídeos sem som
-  em 960 px) para CS2 Cortex, Esplêndido, DB Store, Daisy e Memoreba. ELOS e
-  DB Connect ficam com "imagens em breve" até as autorizações. As prévias
+  (`cover` e `video` no projeto, em `public/projetos/<slug>/`; o vídeo é o
+  `preview.mp4`, um loop de 11 a 13 s só com telas do produto, sem som, em
+  960 px e com menos de 700 KB) para CS2 Cortex, Esplêndido, DB Store, Daisy e Memoreba. ELOS e
+  DB Connect ficam com "imagens em breve" até as autorizações; os previews
+  deles já estão em
+  `D:/workspace/Claude outputs/portfolio-estetica/projetos-previews/`. As prévias
   estão em `D:/workspace/Claude outputs/portfolio-estetica/projetos-mocks/`.
 - **Servidor de desenvolvimento** (24/11): site na porta 3400 (a 3300 passou a
   ser do Daisy), API na 3001.
