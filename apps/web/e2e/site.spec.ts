@@ -162,27 +162,30 @@ test.describe("casos parados", () => {
   }) => {
     await page.goto("/pt")
     const casos = page.locator("#casos")
-    // A faixa do caso abre o painel; o botão embaixo leva à história. Na
+    // A faixa de um caso fechado (o segundo; o primeiro já abre aberto)
+    // abre o painel; o botão embaixo leva à história. Na
     // máquina lenta do CI o clique pode chegar antes da hidratação: repete até
     // o painel abrir.
-    const faixa = casos.getByRole("button", { name: "Duas pessoas, uma cota" })
+    const faixa = casos.getByRole("button", {
+      name: "Trocar de round em 0,1 s",
+    })
     await expect(async () => {
       await faixa.click()
       await expect(
-        casos.getByRole("button", { name: /Ler o caso: Duas pessoas/ }),
+        casos.getByRole("button", { name: /Ler o caso: Trocar de round/ }),
       ).toBeVisible({ timeout: 1000 })
     }).toPass()
     await casos.getByRole("link", { name: /Ler o caso/ }).click()
-    await expect(page).toHaveURL(/\/pt\/casos\/duas-pessoas-uma-cota$/)
+    await expect(page).toHaveURL(/\/pt\/casos\/trocar-de-round-em-0-1-s$/)
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      "Duas pessoas, uma cota",
+      "Trocar de round em 0,1 s",
     )
     for (const parte of ["Problema", "Decisão", "Resultado"]) {
       await expect(page.getByRole("heading", { name: parte })).toBeVisible()
     }
 
     await page.getByRole("link", { name: /Próximo caso/ }).click()
-    await expect(page).toHaveURL(/\/pt\/casos\/o-webhook-que-respondia-ok$/)
+    await expect(page).toHaveURL(/\/pt\/casos\/o-codigo-que-le-o-recibo$/)
   })
 
   test("o carrossel dos casos passa com as setas", async ({ page }) => {

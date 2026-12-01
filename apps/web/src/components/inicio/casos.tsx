@@ -33,7 +33,8 @@ export async function Casos() {
               </h2>
             </div>
           }
-          casos={cases.map((caso) => ({
+          // No início só os 6 primeiros da série; /casos mostra todos.
+          casos={cases.slice(0, 6).map((caso) => ({
             resumo: traduzir(caso.summary, locale),
             slug: caso.slug,
             stack: caso.stack.slice(0, 2).join(" · "),

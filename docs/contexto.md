@@ -111,6 +111,19 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   casos tirados dos posts 2, 3, 8, 11, 12 e 14, nos três idiomas. Páginas
   `/casos` e `/casos/[caso]` (`/en/cases`), no sitemap. Mostram todos, inclusive
   os de data futura (decisão B do Rodrigo, 24/11).
+- **Casos da série de 29 posts** (01/12): 23 casos, um por post técnico do
+  calendário aprovado em 29/11, com a data do post. Ficam fora: 1 (Lucas), 20
+  (busca de vaga), C1 (apresenta o CS2 Cortex), 4 (é ideia), 5 (o jogo, sem
+  projeto no site) e 9 (Arka, que saiu do site). Saiu o caso do post 12, que
+  foi cortado da série; o 13 está dentro do caso da Daisy "Três apps, três
+  logins, uma conta". Fatos conferidos no git de cada repositório (só
+  leitura). O início mostra só os 6 primeiros no carrossel; `/casos` mostra
+  todos. A ideia do post 4 foi para 20/01/2027. Correções que valem para os
+  posts: no 7 era uma credencial IAM só de S3 (não uma role) e "o deploy
+  passava" (o backend não tem CI); no 6 são 12 workflows desde 27/11 (eram
+  11); no 10 o pedido sumia para os profissionais e a correção foi em duas
+  camadas (conexão e banco); no C8 99 + 75 + 45 = 219, os outros 6 foram
+  tirados de propósito.
 - **Servidor de desenvolvimento** (24/11): site na porta 3400 (a 3300 passou a
   ser do Daisy), API na 3001.
 - **Currículo e projetos** (24/11): vale o currículo atualizado (DBC desde
