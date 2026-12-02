@@ -8,10 +8,12 @@ import { IdiomasExpande } from "./idiomas"
 import { Marca } from "./marca"
 import { MenuCelular } from "./menu-celular"
 
+// Na ordem em que as seções aparecem no início (sobre, casos, projetos);
+// ideias não tem seção lá e fica por último (pedido do Rodrigo, 02/12).
 export const PAGINAS = [
+  ["sobre", "/sobre"],
   ["casos", "/casos"],
   ["projetos", "/projetos"],
-  ["sobre", "/sobre"],
   ["ideias", "/ideias"],
 ] as const
 

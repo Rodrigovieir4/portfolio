@@ -180,6 +180,10 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   entre os outros projetos a cada carregamento (o F5 traz outra vitrine),
   com os que têm arte primeiro. O sorteio é no navegador
   (`inicio/vitrine-sorteada.tsx`), sem quebrar a hidratação.
+- **Menu** (02/12): os links seguem a ordem das seções no início (Sobre,
+  Casos, Projetos) e Ideias, que não tem seção lá, fica por último. Vale no
+  cabeçalho, no menu do celular e no rodapé (`PAGINAS` em
+  `inicio/cabecalho.tsx`).
 - **Vídeos de apresentação** (02/12): o do CS2 Cortex (55 s, telas reais do
   Watch 2D e do Viewer 3D, muito texto, trilha 8-bit do Higgsfield) é a
   referência; o 16:9 foi para o LinkedIn e a versão sem som, em 960 px
