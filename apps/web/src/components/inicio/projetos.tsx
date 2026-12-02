@@ -7,10 +7,13 @@ import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
 import { Comando } from "./comando"
+import { VitrineSorteada } from "./vitrine-sorteada"
 
 /*
- * Seis projetos no ar, para fechar a grade (um grande e cinco menores). O CS2
- * Cortex abre em destaque (pedido do Rodrigo, 27/11: o mais bem produzido).
+ * A ordem dos melhores primeiro, usada pela página de projetos. No início, o
+ * CS2 Cortex fica sempre em destaque (pedido do Rodrigo, 27/11: o mais bem
+ * produzido) e as cinco vagas menores são sorteadas entre os outros a cada
+ * carregamento (pedido dele, 02/12).
  */
 export const ORDEM = [
   "cs2-cortex",
@@ -20,9 +23,8 @@ export const ORDEM = [
   "db-connect",
   "memoreba",
 ]
-const VITRINE = ORDEM.flatMap(
-  (slug) => projects.find((p) => p.slug === slug) ?? [],
-)
+const DESTAQUE = "cs2-cortex"
+const VAGAS = 5
 
 /**
  * Um projeto da vitrine, no bento de sempre (um grande e cinco menores): só a
@@ -81,6 +83,8 @@ export async function Projetos() {
   const t = await getTranslations("inicio.projetos")
   const c = await getTranslations("inicio.comandos")
   const p = await getTranslations("projeto")
+  const emBreve = p("emBreve")
+  const principal = projects.find((projeto) => projeto.slug === DESTAQUE)
 
   return (
     <section id="projetos" className="mx-auto max-w-7xl px-4 py-12 lg:px-8">
@@ -106,16 +110,23 @@ export async function Projetos() {
             {t("verTodos")} →
           </Link>
         </div>
-        <ul className="mt-6 grid auto-rows-fr gap-3 md:grid-cols-3">
-          {VITRINE.map((projeto, indice) => (
-            <CartaoProjeto
-              key={projeto.slug}
-              emBreve={p("emBreve")}
-              indice={indice}
-              projeto={projeto}
-            />
-          ))}
-        </ul>
+        <VitrineSorteada
+          destaque={
+            principal ? (
+              <CartaoProjeto emBreve={emBreve} indice={0} projeto={principal} />
+            ) : null
+          }
+          outros={projects
+            .filter((projeto) => projeto.slug !== DESTAQUE)
+            .map((projeto) => ({
+              arte: Boolean(projeto.cover),
+              cartao: (
+                <CartaoProjeto emBreve={emBreve} indice={1} projeto={projeto} />
+              ),
+              slug: projeto.slug,
+            }))}
+          vagas={VAGAS}
+        />
       </div>
     </section>
   )

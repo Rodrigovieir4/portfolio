@@ -176,6 +176,10 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   (`md:max-w-[calc(200svh_-_568px)]`; em 1440x900 já usa a largura toda). O
   título é compacto, com o "ver todos" ao lado. Recusadas: seis cartões
   iguais e o texto em faixa embaixo da arte.
+  O CS2 Cortex fica sempre no destaque; as cinco vagas menores são sorteadas
+  entre os outros projetos a cada carregamento (o F5 traz outra vitrine),
+  com os que têm arte primeiro. O sorteio é no navegador
+  (`inicio/vitrine-sorteada.tsx`), sem quebrar a hidratação.
 - **Vídeos de apresentação** (02/12): o do CS2 Cortex (55 s, telas reais do
   Watch 2D e do Viewer 3D, muito texto, trilha 8-bit do Higgsfield) é a
   referência; o 16:9 foi para o LinkedIn e a versão sem som, em 960 px
