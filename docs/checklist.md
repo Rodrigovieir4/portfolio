@@ -81,7 +81,7 @@ Atualizado em 24/11/2026.
 - [x] Artes dos projetos em código, aprovadas, na lista e na vitrine do início (02/12)
 - [x] Vídeo de apresentação do CS2 Cortex no hover da arte (02/12)
 - [ ] Vídeos de apresentação dos outros projetos, no molde do Cortex
-- [ ] Arte da ELOS e do DB Connect no repositório (depois das autorizações)
+- [x] Arte da ELOS e do DB Connect no repositório (autorizações confirmadas por ele em 02/12)
 - [ ] Vídeo e foto de cada caso (os da DB Store usam a foto de outro projeto;
       o do Esplêndido tem um vídeo provisório feito das capturas)
 - [x] Canto do rodapé: botão de baixar o currículo, na coluna dos contatos (29/11)
@@ -89,7 +89,7 @@ Atualizado em 24/11/2026.
 - [x] Vídeo cinema de cada projeto, cada um com a cara do próprio projeto e
       trilha própria (os sete prontos em 30/11, fora do repositório)
 - [ ] Rodrigo aprovar os sete vídeos
-- [ ] Autorizações antes de publicar: David (ELOS) e cliente (DB Connect)
+- [x] Autorizações antes de publicar: David (ELOS) e cliente (DB Connect) (02/12)
 - [ ] Ligar os vídeos ao site: campo `video` no projeto, cartões e página do
       projeto, versões `-web.mp4` em `apps/web/public`
 - [x] DB Store foi freela e levou à DBC; DBC sem vínculo formal (29/11)

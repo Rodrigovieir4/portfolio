@@ -165,8 +165,8 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   pixel art não borrar. O componente é `components/projetos/banner-projeto.tsx`,
   usado na lista de projetos e na vitrine do início. A página-modelo e os
   scripts das artes ficaram fora do repositório. ELOS e DB Connect têm arte
-  aprovada, mas só entram no repositório (que é público) depois das
-  autorizações; até lá aparecem como "imagens em breve".
+  aprovada e entraram no repositório em 02/12, quando ele confirmou as
+  autorizações do David (ELOS) e do cliente (DB Connect).
 - **Vitrine do início** (02/12): o bento de sempre (o CS2 Cortex grande, em
   duas colunas e duas linhas, e cinco menores), só com as artes, que já
   trazem o logo e o nome (o link tem o nome em `aria-label`). Com o mouse na

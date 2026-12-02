@@ -229,6 +229,7 @@ const raw = [
 
   {
     slug: "db-connect",
+    cover: "/projetos/db-connect/arte-v11.webp",
     markets: ["EU"],
     name: "DB Connect",
     year: "2026",
@@ -576,6 +577,7 @@ const raw = [
 
   {
     slug: "elos-imobiliaria",
+    cover: "/projetos/elos-imobiliaria/arte-v9.webp",
     markets: ["PT"],
     name: "ELOS Imobiliária",
     year: "2026",
