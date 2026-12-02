@@ -5,6 +5,7 @@ import {
   projects,
   t as traduzir,
 } from "@portfolio/content"
+import { Badge } from "@portfolio/ui/components/badge"
 import { Button } from "@portfolio/ui/components/button"
 import { Card } from "@portfolio/ui/components/card"
 import { getTranslations } from "next-intl/server"
@@ -97,7 +98,19 @@ async function Corpo({ locale, projeto }: Props) {
         .filter(Boolean)
         .join(" · "),
     ],
-    ["stack", projeto.stack.join(" · ")],
+    [
+      "stack",
+      // A stack inteira: a lista de projetos não mostra mais nenhuma parte.
+      <ul key="stack" className="flex flex-wrap gap-2">
+        {projeto.stack.map((item) => (
+          <li key={item}>
+            <Badge variant="outline" className="normal-case">
+              {item}
+            </Badge>
+          </li>
+        ))}
+      </ul>,
+    ],
   ] as const
 
   return (

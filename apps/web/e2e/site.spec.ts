@@ -138,6 +138,8 @@ test("os projetos abrem em acordeão, o melhor primeiro", async ({ page }) => {
   const linhas = page.locator("main ol > li > a")
   await expect(linhas.first()).toHaveAttribute("aria-expanded", "true")
   await expect(linhas.first()).toContainText("CS2 Cortex")
+  // À direita do nome, o status, os mercados e o ano (a stack saiu dali).
+  await expect(linhas.first()).toContainText("no ar · PT · 2026")
   // Linha fechada: o primeiro clique abre, o segundo leva ao projeto.
   const segunda = linhas.nth(1)
   await segunda.click()
@@ -145,6 +147,14 @@ test("os projetos abrem em acordeão, o melhor primeiro", async ({ page }) => {
   await expect(page).toHaveURL(/\/pt\/projetos$/)
   await segunda.click()
   await expect(page).toHaveURL(/\/pt\/projetos\/esplendido$/)
+})
+
+test("a página do projeto mostra a stack inteira", async ({ page }) => {
+  await page.goto("/pt/projetos/esplendido")
+  const stack = page.locator("dt", { hasText: /^Stack$/ }).locator("+ dd li")
+  // Os nove itens do Esplêndido, sem corte.
+  await expect(stack).toHaveCount(9)
+  await expect(stack.last()).toHaveText("Stripe Connect")
 })
 
 test("a página de casos mostra seis por página", async ({ page }) => {

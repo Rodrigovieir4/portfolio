@@ -61,10 +61,13 @@ export default async function ProjetosPage({
         rotulo: traduzir(m.label, idioma),
         valor: m.value,
       })),
+      noAr: projeto.status === "live",
       nome: projeto.name,
+      onde: [...projeto.markets, projeto.year].join(" · "),
+      papel: traduzir(projeto.role, idioma),
       resumo: traduzir(projeto.summary, idioma),
       slug: projeto.slug,
-      stack: projeto.stack.slice(0, 3).join(" · "),
+      status: p(`status.${projeto.status}`),
       video: projeto.video,
     }))
 

@@ -78,6 +78,7 @@ Atualizado em 24/11/2026.
 - [x] Um caso por post técnico da série de 29 posts: 23 casos (01/12)
 - [x] Paginação e desfoque gradual na página de casos (01/12)
 - [x] Página de projetos em acordeão, com banner e vídeo no hover (01/12)
+- [x] Linha de projetos com papel, status, mercados e ano; stack completa só na página do projeto (02/12)
 - [x] Artes dos projetos em código, aprovadas, na lista e na vitrine do início (02/12)
 - [x] Vídeo de apresentação do CS2 Cortex no hover da arte (02/12)
 - [ ] Vídeos de apresentação dos outros projetos, no molde do Cortex

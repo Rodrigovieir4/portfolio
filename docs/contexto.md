@@ -156,6 +156,12 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   números ao lado. No toque, o primeiro toque abre e o segundo leva ao
   projeto. Ordem: os melhores primeiro, a mesma do início (`ORDEM` em
   `inicio/projetos.tsx`), com o resto depois.
+  À direita do nome (02/12, pedido dele: a stack resumida saiu dali), o
+  papel dele no projeto e, embaixo, o status (em vinho quando está no ar),
+  os mercados e o ano: "Full-stack, pagamentos e segurança" / "no ar · BR ·
+  2026". No celular, o papel some e o status, os mercados e o ano descem
+  para baixo do nome. A stack completa, sem corte, fica na página de cada
+  projeto, na ficha ao lado da descrição, um `Badge` por item.
 - **Artes dos projetos** (aprovadas por ele em 02/12): uma arte 16:9 por
   projeto, feita em código com peças reais de cada repositório (logos,
   telas, fotos, modelos 3D renderizados em three.js), limpa e com o logo em

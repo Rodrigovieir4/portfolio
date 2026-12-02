@@ -12,9 +12,13 @@ export interface ItemProjeto {
   casos: string
   metricas: { rotulo: string; valor: string }[]
   nome: string
+  noAr: boolean
+  /** Mercados e ano, já juntos: "PT · IE · 2026". */
+  onde: string
+  papel: string
   resumo: string
   slug: string
-  stack: string
+  status: string
   video?: string
 }
 
@@ -56,7 +60,11 @@ function Detalhe({ item, rotulos }: { item: ItemProjeto; rotulos: Rotulos }) {
   )
 }
 
-/** Número e nome alinhados no centro, e a stack na ponta direita. */
+/**
+ * Número e nome alinhados no centro e, na ponta direita, o papel dele e onde o
+ * projeto está (status, mercados e ano). No celular, o papel sai e o resto
+ * desce para baixo do nome. A stack completa fica na página do projeto.
+ */
 function Titulo({
   aberta,
   indice,
@@ -67,7 +75,7 @@ function Titulo({
   item: ItemProjeto
 }) {
   return (
-    <span className="flex items-center gap-6 py-6">
+    <span className="flex flex-wrap items-center gap-x-6 gap-y-1 py-6">
       <span className="w-10 shrink-0 font-mono text-sm text-vinho-claro">
         {String(indice + 1).padStart(2, "0")}
       </span>
@@ -79,8 +87,14 @@ function Titulo({
       >
         {item.nome}
       </span>
-      <span className="ml-auto hidden font-mono text-xs text-muted-foreground md:block">
-        {item.stack}
+      <span className="flex w-full flex-col gap-1 pl-16 font-mono text-xs text-muted-foreground md:ml-auto md:w-auto md:items-end md:pl-0 md:text-right">
+        <span className="hidden md:block">{item.papel}</span>
+        <span>
+          <span className={cn(item.noAr && "text-vinho-claro")}>
+            {item.status}
+          </span>
+          {` · ${item.onde}`}
+        </span>
       </span>
     </span>
   )
