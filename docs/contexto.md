@@ -167,10 +167,12 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   scripts das artes ficaram fora do repositório. ELOS e DB Connect têm arte
   aprovada, mas só entram no repositório (que é público) depois das
   autorizações; até lá aparecem como "imagens em breve".
-- **Vitrine do início** (02/12): seis cartões do mesmo tamanho em três
-  colunas (as artes são 16:9, o cartão grande deixava um buraco), cada um
-  com a arte em cima e o nome, o resumo e a stack embaixo; com o mouse na
-  arte, roda o vídeo, como na lista. O CS2 Cortex continua abrindo a grade.
+- **Vitrine do início** (02/12): o bento de sempre (o CS2 Cortex grande, em
+  duas colunas e duas linhas, e cinco menores). A arte ocupa o cartão, limpa,
+  sem véu; o nome e a stack ficam numa faixa embaixo, e o resumo só no
+  grande. Com o mouse na arte, roda o vídeo, como na lista. Ele pediu para
+  manter o bento e só trocar as fotos pelas artes (uma versão com seis
+  cartões iguais foi recusada).
 - **Vídeos de apresentação** (02/12): o do CS2 Cortex (55 s, telas reais do
   Watch 2D e do Viewer 3D, muito texto, trilha 8-bit do Higgsfield) é a
   referência; o 16:9 foi para o LinkedIn e a versão sem som, em 960 px

@@ -9,12 +9,13 @@ import { getLocale, getTranslations } from "next-intl/server"
 
 import { BannerProjeto } from "@/components/projetos/banner-projeto"
 import { Link } from "@/i18n/navigation"
+import { cn } from "@/lib/utils"
 
 import { Comando } from "./comando"
 
 /*
- * Seis projetos no ar, para fechar a grade de três colunas. O CS2 Cortex abre
- * a grade (pedido do Rodrigo, 27/11: o mais bem produzido).
+ * Seis projetos no ar, para fechar a grade (um grande e cinco menores). O CS2
+ * Cortex abre em destaque (pedido do Rodrigo, 27/11: o mais bem produzido).
  */
 export const ORDEM = [
   "cs2-cortex",
@@ -28,27 +29,70 @@ const VITRINE = ORDEM.flatMap(
   (slug) => projects.find((p) => p.slug === slug) ?? [],
 )
 
-/**
- * Um projeto da vitrine: a arte do projeto em cima (com o mouse nela, roda o
- * vídeo de apresentação, como na lista de projetos) e o texto embaixo. As
- * artes são 16:9, então os seis cartões têm o mesmo tamanho; o CS2 Cortex
- * continua abrindo a grade.
- */
-function CartaoProjeto({
-  emBreve,
+/** Faixa embaixo da arte: nome e stack; o resumo só no cartão grande. */
+function FaixaTexto({
+  destaque,
   locale,
   projeto,
 }: {
-  emBreve: string
+  destaque: boolean
   locale: Locale
   projeto: Project
 }) {
   return (
-    <li data-mov="subir">
+    <span
+      className={cn(
+        "flex flex-col gap-2 border-t border-border",
+        destaque ? "p-6" : "px-5 py-4",
+      )}
+    >
+      <span
+        className={cn(
+          "font-semibold tracking-tight transition-colors group-hover:text-vinho-claro",
+          destaque ? "text-3xl" : "text-xl",
+        )}
+      >
+        {projeto.name} →
+      </span>
+      {destaque ? (
+        <span className="max-w-xl text-sm text-pretty text-muted-foreground">
+          {traduzir(projeto.summary, locale)}
+        </span>
+      ) : null}
+      <span className="font-mono text-xs text-muted-foreground">
+        {projeto.stack.slice(0, 3).join(" · ")}
+      </span>
+    </span>
+  )
+}
+
+/**
+ * Um projeto da vitrine, no bento de sempre (um grande e cinco menores): a
+ * arte ocupa o cartão, limpa, sem véu por cima (com o mouse nela, roda o
+ * vídeo de apresentação, como na lista de projetos); o nome e a stack ficam
+ * numa faixa embaixo, e o resumo só no cartão grande.
+ */
+function CartaoProjeto({
+  emBreve,
+  indice,
+  locale,
+  projeto,
+}: {
+  emBreve: string
+  indice: number
+  locale: Locale
+  projeto: Project
+}) {
+  const destaque = indice === 0
+  return (
+    <li
+      data-mov="subir"
+      className={cn(destaque && "md:col-span-2 md:row-span-2")}
+    >
       <Card
         asChild
         variant="contorno"
-        className="h-full gap-0 overflow-hidden bg-transparent p-0"
+        className="group h-full gap-0 overflow-hidden bg-transparent p-0 transition-colors hover:border-foreground/30"
       >
         <Link
           href={{
@@ -58,22 +102,20 @@ function CartaoProjeto({
         >
           <BannerProjeto
             capa={projeto.cover}
-            className="rounded-none border-0 border-b"
+            className={cn(
+              "rounded-none border-0",
+              // O grande ocupa as duas linhas: a arte estica até o texto.
+              destaque && "md:aspect-auto md:flex-1",
+            )}
             emBreve={emBreve}
-            sizes="(min-width: 768px) 28rem, 100vw"
+            sizes={
+              destaque
+                ? "(min-width: 768px) 56rem, 100vw"
+                : "(min-width: 768px) 28rem, 100vw"
+            }
             video={projeto.video}
           />
-          <span className="flex flex-1 flex-col justify-end gap-3 p-6">
-            <span className="text-3xl font-semibold tracking-tight">
-              {projeto.name} →
-            </span>
-            <span className="max-w-md text-sm text-pretty text-muted-foreground">
-              {traduzir(projeto.summary, locale)}
-            </span>
-            <span className="font-mono text-xs text-muted-foreground">
-              {projeto.stack.slice(0, 3).join(" · ")}
-            </span>
-          </span>
+          <FaixaTexto destaque={destaque} locale={locale} projeto={projeto} />
         </Link>
       </Card>
     </li>
@@ -99,10 +141,11 @@ export async function Projetos() {
         {t("titulo")}
       </h2>
       <ul className="mt-12 grid auto-rows-fr gap-4 md:grid-cols-3">
-        {VITRINE.map((projeto) => (
+        {VITRINE.map((projeto, indice) => (
           <CartaoProjeto
             key={projeto.slug}
             emBreve={p("emBreve")}
+            indice={indice}
             locale={locale}
             projeto={projeto}
           />
