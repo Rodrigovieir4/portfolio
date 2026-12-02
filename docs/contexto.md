@@ -149,21 +149,35 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   alinhado ao nome, a primeira já aberta; aberta, mostra um banner, o
   resumo, 2 números e quantos casos tem. Com o mouse, a linha abre quando o
   mouse para nela (a rolagem que passa a linha por baixo do cursor não abre).
-  A linha aberta mostra o banner parado; com o mouse em cima do banner, o
-  preview do projeto roda por cima e, ao sair, para e volta ao início
-  (pedido dele, 01/12). No toque, com menos movimento ou em máquina fraca,
-  fica só o banner. Cada banner tem a cara do projeto: fundo, cores e logo
-  dele, com uma tela do produto inclinada, sem frase (não tem idioma);
-  montado numa página-modelo e salvo em `public/projetos/<slug>/banner.webp`. A linha aberta é compacta: banner em 5 de 12
-  colunas, texto e números ao lado. No toque, o primeiro toque abre e o
-  segundo leva ao projeto. Ordem: os melhores primeiro, a mesma do início
-  (`ORDEM` em `inicio/projetos.tsx`), com o resto depois. Banners e vídeos
-  (`cover` e `video` no projeto, em `public/projetos/<slug>/`; o vídeo é o
-  `preview.mp4`, um loop de 11 a 13 s só com telas do produto, sem som, em
-  960 px e com menos de 700 KB) para CS2 Cortex, Esplêndido, DB Store, Daisy e Memoreba. ELOS e
-  DB Connect ficam com "imagens em breve" até as autorizações; os previews
-  deles já estão em
-  `D:/workspace/Claude outputs/portfolio-estetica/projetos-previews/`. As prévias
+  A linha aberta mostra a arte do projeto parada; com o mouse em cima da
+  arte, o vídeo de apresentação roda por cima, sem som, e ao sair para e
+  volta ao início. No toque, com menos movimento ou em máquina fraca, fica
+  só a arte. A linha aberta é compacta: arte em 5 de 12 colunas, texto e
+  números ao lado. No toque, o primeiro toque abre e o segundo leva ao
+  projeto. Ordem: os melhores primeiro, a mesma do início (`ORDEM` em
+  `inicio/projetos.tsx`), com o resto depois.
+- **Artes dos projetos** (aprovadas por ele em 02/12): uma arte 16:9 por
+  projeto, feita em código com peças reais de cada repositório (logos,
+  telas, fotos, modelos 3D renderizados em three.js), limpa e com o logo em
+  destaque, sem specs nem preços. Ficam em `public/projetos/<slug>/arte-vN.webp`
+  (o número muda a cada versão para furar o cache) e entram como `cover` no
+  projeto; o `next/image` serve sem recomprimir (`unoptimized`), para o
+  pixel art não borrar. O componente é `components/projetos/banner-projeto.tsx`,
+  usado na lista de projetos e na vitrine do início. A página-modelo e os
+  scripts das artes ficaram fora do repositório. ELOS e DB Connect têm arte
+  aprovada, mas só entram no repositório (que é público) depois das
+  autorizações; até lá aparecem como "imagens em breve".
+- **Vitrine do início** (02/12): seis cartões do mesmo tamanho em três
+  colunas (as artes são 16:9, o cartão grande deixava um buraco), cada um
+  com a arte em cima e o nome, o resumo e a stack embaixo; com o mouse na
+  arte, roda o vídeo, como na lista. O CS2 Cortex continua abrindo a grade.
+- **Vídeos de apresentação** (02/12): o do CS2 Cortex (55 s, telas reais do
+  Watch 2D e do Viewer 3D, muito texto, trilha 8-bit do Higgsfield) é a
+  referência; o 16:9 foi para o LinkedIn e a versão sem som, em 960 px
+  (`public/projetos/cs2-cortex/apresentacao.mp4`, 2 MB), roda no hover. Os
+  previews antigos (`preview.mp4`) e os banners antigos (`banner.webp`) saíram
+  porque ele os recusou; os outros projetos ficam sem vídeo até os novos,
+  feitos no mesmo molde do Cortex. As prévias
   estão em `D:/workspace/Claude outputs/portfolio-estetica/projetos-mocks/`.
 - **Servidor de desenvolvimento** (24/11): site na porta 3400 (a 3300 passou a
   ser do Daisy), API na 3001.

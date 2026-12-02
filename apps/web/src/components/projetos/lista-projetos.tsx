@@ -1,11 +1,11 @@
 "use client"
 
-import Image from "next/image"
-import { useEffect, useRef, useState, useSyncExternalStore } from "react"
+import { useEffect, useRef, useState } from "react"
 
-import { maquinaLeve } from "@/components/inicio/capacidade"
 import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
+
+import { BannerProjeto } from "./banner-projeto"
 
 export interface ItemProjeto {
   capa?: string
@@ -23,116 +23,16 @@ interface Rotulos {
   ver: string
 }
 
-const nadaMuda = () => () => {}
-
-/**
- * Vídeo só com mouse, movimento permitido e máquina que aguenta: sem hover
- * (toque) ou sem essas condições, fica o banner parado.
- */
-function useVideoPermitido() {
-  return useSyncExternalStore(
-    nadaMuda,
-    () =>
-      !maquinaLeve() &&
-      matchMedia("(pointer: fine)").matches &&
-      matchMedia("(prefers-reduced-motion: no-preference)").matches,
-    () => false,
-  )
-}
-
-/** Toca o preview com o mouse no banner; ao sair, para e volta ao início. */
-function useTocar() {
-  const filme = useRef<HTMLVideoElement>(null)
-  const [pronto, setPronto] = useState(false)
-  const [tocando, setTocando] = useState(false)
-  const tocar = () => {
-    setTocando(true)
-    // O navegador pode recusar o play (economia de dados): fica o banner.
-    filme.current?.play().catch(() => {})
-  }
-  const parar = () => {
-    setTocando(false)
-    const atual = filme.current
-    if (!atual) return
-    atual.pause()
-    atual.currentTime = 0
-  }
-  return { filme, parar, pronto, setPronto, tocando, tocar }
-}
-
-/**
- * O banner do projeto, desenhado com a cara dele; com o mouse em cima, o
- * preview do projeto roda por cima.
- */
-function Banner({
-  capa,
-  emBreve,
-  video,
-}: {
-  capa?: string
-  emBreve: string
-  video?: string
-}) {
-  const { filme, parar, pronto, setPronto, tocando, tocar } = useTocar()
-
-  if (!capa) {
-    return (
-      <span className="flex aspect-video items-center justify-center rounded-xl border border-border fundo-pontos font-mono text-xs text-muted-foreground">
-        {emBreve}
-      </span>
-    )
-  }
-  return (
-    <span
-      className="relative block aspect-video overflow-hidden rounded-xl border border-border"
-      onPointerEnter={video ? tocar : undefined}
-      onPointerLeave={video ? parar : undefined}
-    >
-      <Image
-        src={capa}
-        alt=""
-        fill
-        sizes="(min-width: 768px) 40vw, 100vw"
-        className="object-cover object-top"
-      />
-      {video ? (
-        <video
-          ref={filme}
-          src={video}
-          muted
-          loop
-          playsInline
-          preload="none"
-          aria-hidden
-          onPlaying={() => setPronto(true)}
-          onPause={() => setPronto(false)}
-          className={cn(
-            "absolute inset-0 size-full object-cover object-top transition-opacity duration-500",
-            tocando && pronto ? "opacity-100" : "opacity-0",
-          )}
-        />
-      ) : null}
-    </span>
-  )
-}
-
 /** O que a linha aberta mostra: banner, resumo, números e o link. */
-function Detalhe({
-  item,
-  rotulos,
-  video,
-}: {
-  item: ItemProjeto
-  rotulos: Rotulos
-  video: boolean
-}) {
+function Detalhe({ item, rotulos }: { item: ItemProjeto; rotulos: Rotulos }) {
   return (
     <span className="grid gap-6 pb-8 md:grid-cols-12 md:gap-10 md:pl-16">
       <span className="md:col-span-5">
-        <Banner
+        <BannerProjeto
           capa={item.capa}
           emBreve={rotulos.emBreve}
-          video={video ? item.video : undefined}
+          sizes="(min-width: 768px) 40vw, 100vw"
+          video={item.video}
         />
       </span>
       <span className="flex flex-col gap-5 md:col-span-7 md:py-1">
@@ -193,14 +93,12 @@ function Linha({
   indice,
   item,
   rotulos,
-  video,
 }: {
   aberta: boolean
   abrir: () => void
   indice: number
   item: ItemProjeto
   rotulos: Rotulos
-  video: boolean
 }) {
   return (
     <Link
@@ -226,7 +124,7 @@ function Linha({
         )}
       >
         <span className="overflow-hidden">
-          <Detalhe item={item} rotulos={rotulos} video={video} />
+          <Detalhe item={item} rotulos={rotulos} />
         </span>
       </span>
     </Link>
@@ -235,9 +133,9 @@ function Linha({
 
 /**
  * Lista de projetos em acordeão (escolhida pelo Rodrigo em 01/12): uma linha
- * por projeto, a primeira já aberta. A linha aberta roda o vídeo do projeto
- * no banner. Com o mouse, a linha abre quando ele para nela; no toque, o
- * primeiro toque abre e o segundo leva à página do projeto.
+ * por projeto, a primeira já aberta, com a arte do projeto; com o mouse na
+ * arte, roda o vídeo. Com o mouse, a linha abre quando ele para nela; no
+ * toque, o primeiro toque abre e o segundo leva à página do projeto.
  */
 export function ListaProjetos({
   itens,
@@ -247,7 +145,6 @@ export function ListaProjetos({
   rotulos: Rotulos
 }) {
   const [aberto, setAberto] = useState(0)
-  const video = useVideoPermitido()
   const espera = useRef(0)
   // Abre depois de o mouse parar um instante na linha, não no caminho.
   const agendar = (i: number) => {
@@ -282,7 +179,6 @@ export function ListaProjetos({
             indice={i}
             item={item}
             rotulos={rotulos}
-            video={video}
           />
         </li>
       ))}

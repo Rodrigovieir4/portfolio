@@ -78,7 +78,10 @@ Atualizado em 24/11/2026.
 - [x] Um caso por post técnico da série de 29 posts: 23 casos (01/12)
 - [x] Paginação e desfoque gradual na página de casos (01/12)
 - [x] Página de projetos em acordeão, com banner e vídeo no hover (01/12)
-- [ ] Banner e vídeo da ELOS e do DB Connect (depois das autorizações)
+- [x] Artes dos projetos em código, aprovadas, na lista e na vitrine do início (02/12)
+- [x] Vídeo de apresentação do CS2 Cortex no hover da arte (02/12)
+- [ ] Vídeos de apresentação dos outros projetos, no molde do Cortex
+- [ ] Arte da ELOS e do DB Connect no repositório (depois das autorizações)
 - [ ] Vídeo e foto de cada caso (os da DB Store usam a foto de outro projeto;
       o do Esplêndido tem um vídeo provisório feito das capturas)
 - [x] Canto do rodapé: botão de baixar o currículo, na coluna dos contatos (29/11)

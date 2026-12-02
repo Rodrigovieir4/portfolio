@@ -16,8 +16,7 @@ import { type Project, parseCollection, projectSchema } from "../schema"
 const raw = [
   {
     slug: "esplendido",
-    cover: "/projetos/esplendido/banner.webp",
-    video: "/projetos/esplendido/preview.mp4",
+    cover: "/projetos/esplendido/arte-v4.webp",
     markets: ["PT", "IE"],
     name: "Esplêndido",
     gallery: [
@@ -128,8 +127,7 @@ const raw = [
 
   {
     slug: "db-store",
-    cover: "/projetos/db-store/banner.webp",
-    video: "/projetos/db-store/preview.mp4",
+    cover: "/projetos/db-store/arte-v15.webp",
     markets: ["BR"],
     name: "DB Store",
     year: "2026",
@@ -317,8 +315,7 @@ const raw = [
 
   {
     slug: "daisy",
-    cover: "/projetos/daisy/banner.webp",
-    video: "/projetos/daisy/preview.mp4",
+    cover: "/projetos/daisy/arte-v7.webp",
     markets: ["PT"],
     name: "Daisy",
     gallery: [
@@ -406,8 +403,7 @@ const raw = [
 
   {
     slug: "memoreba",
-    cover: "/projetos/memoreba/banner.webp",
-    video: "/projetos/memoreba/preview.mp4",
+    cover: "/projetos/memoreba/arte-v6.webp",
     markets: ["BR"],
     name: "Memoreba",
     year: "2026",
@@ -497,8 +493,8 @@ const raw = [
 
   {
     slug: "cs2-cortex",
-    cover: "/projetos/cs2-cortex/banner.webp",
-    video: "/projetos/cs2-cortex/preview.mp4",
+    cover: "/projetos/cs2-cortex/arte-v4.webp",
+    video: "/projetos/cs2-cortex/apresentacao.mp4",
     markets: ["PT"],
     name: "CS2 Cortex",
     year: "2026",
