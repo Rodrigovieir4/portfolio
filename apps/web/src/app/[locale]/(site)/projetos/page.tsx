@@ -52,24 +52,24 @@ export default async function ProjetosPage({
 
   const itens: ItemProjeto[] = [...projects]
     .sort((a, b) => posicao(a.slug) - posicao(b.slug))
-    .map((projeto) => ({
-      capa: projeto.cover,
-      casos: t("casos", {
-        n: cases.filter((caso) => caso.project === projeto.slug).length,
-      }),
-      metricas: projeto.metrics.map((m) => ({
-        rotulo: traduzir(m.label, idioma),
-        valor: m.value,
-      })),
-      noAr: projeto.status === "live",
-      nome: projeto.name,
-      onde: [...projeto.markets, projeto.year].join(" · "),
-      papel: traduzir(projeto.role, idioma),
-      resumo: traduzir(projeto.summary, idioma),
-      slug: projeto.slug,
-      status: p(`status.${projeto.status}`),
-      video: projeto.video,
-    }))
+    .map((projeto) => {
+      const nCasos = cases.filter(
+        (caso) => caso.project === projeto.slug,
+      ).length
+      return {
+        capa: projeto.cover,
+        casos: t("casos", { n: nCasos }),
+        metricas: projeto.metrics.map((m) => ({
+          rotulo: traduzir(m.label, idioma),
+          valor: m.value,
+        })),
+        nCasos,
+        nome: projeto.name,
+        resumo: traduzir(projeto.summary, idioma),
+        slug: projeto.slug,
+        video: projeto.video,
+      }
+    })
 
   return (
     <div className="mx-auto max-w-7xl px-4 pt-32 pb-24 lg:px-8 lg:pt-40">

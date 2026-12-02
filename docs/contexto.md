@@ -156,12 +156,13 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   números ao lado. No toque, o primeiro toque abre e o segundo leva ao
   projeto. Ordem: os melhores primeiro, a mesma do início (`ORDEM` em
   `inicio/projetos.tsx`), com o resto depois.
-  À direita do nome (02/12, pedido dele: a stack resumida saiu dali), o
-  papel dele no projeto e, embaixo, o status (em vinho quando está no ar),
-  os mercados e o ano: "Full-stack, pagamentos e segurança" / "no ar · BR ·
-  2026". No celular, o papel some e o status, os mercados e o ano descem
-  para baixo do nome. A stack completa, sem corte, fica na página de cada
-  projeto, na ficha ao lado da descrição, um `Badge` por item.
+  À direita do nome (02/12, pedido dele: a stack resumida saiu dali), quantos
+  casos o projeto tem ("6 casos →") com um tracinho vinho por caso; ele
+  escolheu esta entre 9 opções (`D:/workspace/Claude outputs/portfolio-estetica/projetos-linha-mocks/`)
+  e recusou a versão com papel, status, mercados e ano. No celular, a linha
+  desce para baixo do nome. A contagem saiu do pé da linha aberta, que ficou
+  só com o "ver projeto". A stack completa, sem corte, fica na página de
+  cada projeto, na ficha ao lado da descrição, um `Badge` por item.
 - **Artes dos projetos** (aprovadas por ele em 02/12): uma arte 16:9 por
   projeto, feita em código com peças reais de cada repositório (logos,
   telas, fotos, modelos 3D renderizados em three.js), limpa e com o logo em
@@ -192,11 +193,24 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   `inicio/cabecalho.tsx`).
 - **Vídeos de apresentação** (02/12): o do CS2 Cortex (55 s, telas reais do
   Watch 2D e do Viewer 3D, muito texto, trilha 8-bit do Higgsfield) é a
-  referência; o 16:9 foi para o LinkedIn e a versão sem som, em 960 px
-  (`public/projetos/cs2-cortex/apresentacao.mp4`, 2 MB), roda no hover. Os
-  previews antigos (`preview.mp4`) e os banners antigos (`banner.webp`) saíram
-  porque ele os recusou; os outros projetos ficam sem vídeo até os novos,
-  feitos no mesmo molde do Cortex. As prévias
+  referência; o 16:9 foi para o LinkedIn. No mesmo molde (55 s, cortes na
+  batida de 120 bpm, cores, fontes e transição de cada marca, trilha própria
+  do Higgsfield e efeitos sintetizados) ficaram prontos DB Store, Esplêndido,
+  DB Connect, Memoreba e ELOS, em 16:9 e 4:5, em
+  `D:/workspace/Claude outputs/portfolio-estetica/videos-projetos/<slug>-v2/`.
+  A versão sem som, em 960 px, é o `public/projetos/<slug>/apresentacao.mp4`
+  que roda no hover da arte. De onde veio cada tela: DB Store e Memoreba, das
+  landings em produção (na DB Store, as fotos das skins não carregam em
+  produção porque o armazenamento do Supabase deles responde 402; na
+  gravação foram trocadas pelos renders 3D do repositório); Esplêndido, das
+  capturas de apresentação do repositório (`_ativos/apresentacao`, dados de
+  demonstração); DB Connect, do app real servido localmente com o Supabase
+  interceptado e dados fictícios (nada foi à produção); Memoreba (admin e
+  coach), das gravações de teste do repositório; ELOS, do repositório
+  rodando local com a base de demonstração (a produção ainda serve o site
+  antigo). A Daisy fica para depois: ele está mudando a UI. Os previews e
+  banners antigos saíram porque ele os recusou. O motor e as configurações
+  dos vídeos ficaram fora do repositório. As prévias
   estão em `D:/workspace/Claude outputs/portfolio-estetica/projetos-mocks/`.
 - **Servidor de desenvolvimento** (24/11): site na porta 3400 (a 3300 passou a
   ser do Daisy), API na 3001.

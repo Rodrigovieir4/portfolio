@@ -17,6 +17,7 @@ const raw = [
   {
     slug: "esplendido",
     cover: "/projetos/esplendido/arte-v4.webp",
+    video: "/projetos/esplendido/apresentacao.mp4",
     markets: ["PT", "IE"],
     name: "Esplêndido",
     gallery: [
@@ -128,6 +129,7 @@ const raw = [
   {
     slug: "db-store",
     cover: "/projetos/db-store/arte-v15.webp",
+    video: "/projetos/db-store/apresentacao.mp4",
     markets: ["BR"],
     name: "DB Store",
     year: "2026",
@@ -230,6 +232,7 @@ const raw = [
   {
     slug: "db-connect",
     cover: "/projetos/db-connect/arte-v11.webp",
+    video: "/projetos/db-connect/apresentacao.mp4",
     markets: ["EU"],
     name: "DB Connect",
     year: "2026",
@@ -405,6 +408,7 @@ const raw = [
   {
     slug: "memoreba",
     cover: "/projetos/memoreba/arte-v6.webp",
+    video: "/projetos/memoreba/apresentacao.mp4",
     markets: ["BR"],
     name: "Memoreba",
     year: "2026",
@@ -578,6 +582,7 @@ const raw = [
   {
     slug: "elos-imobiliaria",
     cover: "/projetos/elos-imobiliaria/arte-v9.webp",
+    video: "/projetos/elos-imobiliaria/apresentacao.mp4",
     markets: ["PT"],
     name: "ELOS Imobiliária",
     year: "2026",

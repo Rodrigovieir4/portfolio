@@ -12,13 +12,10 @@ export interface ItemProjeto {
   casos: string
   metricas: { rotulo: string; valor: string }[]
   nome: string
-  noAr: boolean
-  /** Mercados e ano, já juntos: "PT · IE · 2026". */
-  onde: string
-  papel: string
+  /** Quantos casos o projeto tem: um tracinho por caso, à direita da linha. */
+  nCasos: number
   resumo: string
   slug: string
-  status: string
   video?: string
 }
 
@@ -51,8 +48,7 @@ function Detalhe({ item, rotulos }: { item: ItemProjeto; rotulos: Rotulos }) {
             </span>
           ))}
         </span>
-        <span className="mt-auto flex items-center justify-between font-mono text-xs">
-          <span className="text-muted-foreground">{item.casos}</span>
+        <span className="mt-auto flex items-center justify-end font-mono text-xs">
           <span className="text-vinho-claro">{rotulos.ver} →</span>
         </span>
       </span>
@@ -87,14 +83,17 @@ function Titulo({
       >
         {item.nome}
       </span>
-      <span className="flex w-full flex-col gap-1 pl-16 font-mono text-xs text-muted-foreground md:ml-auto md:w-auto md:items-end md:pl-0 md:text-right">
-        <span className="hidden md:block">{item.papel}</span>
-        <span>
-          <span className={cn(item.noAr && "text-vinho-claro")}>
-            {item.status}
+      {/* À direita: quantos casos o projeto tem, com um tracinho por caso
+          (escolha do Rodrigo entre 9 opções, 02/12). */}
+      <span className="flex w-full flex-col gap-1.5 pl-16 font-mono text-xs md:ml-auto md:w-auto md:items-end md:pl-0">
+        <span className="text-foreground">{item.casos} →</span>
+        {item.nCasos > 0 ? (
+          <span aria-hidden className="flex gap-1">
+            {Array.from({ length: item.nCasos }, (_, i) => (
+              <span key={i} className="h-1 w-3.5 rounded-full bg-vinho-claro" />
+            ))}
           </span>
-          {` · ${item.onde}`}
-        </span>
+        ) : null}
       </span>
     </span>
   )

@@ -138,8 +138,8 @@ test("os projetos abrem em acordeão, o melhor primeiro", async ({ page }) => {
   const linhas = page.locator("main ol > li > a")
   await expect(linhas.first()).toHaveAttribute("aria-expanded", "true")
   await expect(linhas.first()).toContainText("CS2 Cortex")
-  // À direita do nome, o status, os mercados e o ano (a stack saiu dali).
-  await expect(linhas.first()).toContainText("no ar · PT · 2026")
+  // À direita do nome, quantos casos o projeto tem (a stack saiu dali).
+  await expect(linhas.first()).toContainText(/\d+ casos →/)
   // Linha fechada: o primeiro clique abre, o segundo leva ao projeto.
   const segunda = linhas.nth(1)
   await segunda.click()
