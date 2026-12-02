@@ -168,11 +168,14 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   aprovada, mas só entram no repositório (que é público) depois das
   autorizações; até lá aparecem como "imagens em breve".
 - **Vitrine do início** (02/12): o bento de sempre (o CS2 Cortex grande, em
-  duas colunas e duas linhas, e cinco menores). A arte ocupa o cartão, limpa,
-  sem véu; o nome e a stack ficam numa faixa embaixo, e o resumo só no
-  grande. Com o mouse na arte, roda o vídeo, como na lista. Ele pediu para
-  manter o bento e só trocar as fotos pelas artes (uma versão com seis
-  cartões iguais foi recusada).
+  duas colunas e duas linhas, e cinco menores), só com as artes, que já
+  trazem o logo e o nome (o link tem o nome em `aria-label`). Com o mouse na
+  arte, roda o vídeo, como na lista. A seção cabe na tela sem rolar e usa a
+  largura (pedidos dele): os menores ficam em 2:1, um corte leve das artes
+  16:9, e a largura da vitrine segue a altura da janela
+  (`md:max-w-[calc(200svh_-_568px)]`; em 1440x900 já usa a largura toda). O
+  título é compacto, com o "ver todos" ao lado. Recusadas: seis cartões
+  iguais e o texto em faixa embaixo da arte.
 - **Vídeos de apresentação** (02/12): o do CS2 Cortex (55 s, telas reais do
   Watch 2D e do Viewer 3D, muito texto, trilha 8-bit do Higgsfield) é a
   referência; o 16:9 foi para o LinkedIn e a versão sem som, em 960 px

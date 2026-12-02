@@ -96,7 +96,7 @@ export function BannerProjeto({
         sizes={sizes}
         // A arte já sai otimizada em 3200 px; recomprimir borra o pixel art.
         unoptimized
-        className="object-cover object-top"
+        className="object-cover"
       />
       {comVideo ? (
         <video
@@ -110,7 +110,7 @@ export function BannerProjeto({
           onPlaying={() => setPronto(true)}
           onPause={() => setPronto(false)}
           className={cn(
-            "absolute inset-0 size-full object-cover object-top transition-opacity duration-500",
+            "absolute inset-0 size-full object-cover transition-opacity duration-500",
             tocando && pronto ? "opacity-100" : "opacity-0",
           )}
         />
