@@ -744,6 +744,13 @@ azul-noite + ciano, papel + laranja) ficaram para trás.
   `docs/linkedin-posts.md`). **Decisões de 01/12:** post 1 publicado em 30/11 (vídeo do terminal). Troca:
   C1 (CS2 Cortex) sai em 02/12 e o post 20 (vaga) em 04/12. Os posts não citam
   o CS profissional: o foco é a experiência como dev, para atrair vagas.
+  **02/12:** C1 publicado com o vídeo de apresentação (telas reais) e uma
+  miniatura feita em código sobre um quadro real do 3D. Miniaturas geradas por
+  IA foram recusadas ("cara de IA"): capas e vídeos dos posts saem de telas
+  reais montadas em código. Imagem do jogo (o viewer 3D) liberada nos vídeos.
+  **03/12:** vídeo do post 20 sem gravação dele: cartões no visual do
+  portfólio e trechos dos vídeos de apresentação (DB Store, Esplêndido, Daisy,
+  CS2 Cortex), em `linkedin-videos/post-20/`.
   **Decisão de 30/11 (vale para a série):** ele grava os vídeos falando, com o
   áudio; o agente faz as ilustrações (tela dividida: ele em cima, quadro creme
   com diagramas embaixo, `molde/split.js`) e a edição. Sem fala gerada por IA,

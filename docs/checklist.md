@@ -111,9 +111,11 @@ Atualizado em 24/11/2026.
 - [x] Voz clonada no Higgsfield
 - [x] Molde dos vídeos e vídeo do post 1
 - [x] Post 1 publicado em 30/11 com o vídeo do terminal ao vivo
-- [ ] Vídeo do post 20 (busca de vaga) para 02/12 (ele grava; agente ilustra e edita)
-- [ ] Vídeo do C1 (o que é o CS2 Cortex) para 04/12
-- [ ] Post 20 reescrito como abertura (sai em 02/12)
+- [x] C1 (o que é o CS2 Cortex) publicado em 02/12, com o vídeo de apresentação
+      16:9 e a miniatura do 3D dentro do navegador
+- [x] Vídeo e texto do post 20 (busca de vaga) montados em 03/12, com trechos
+      dos vídeos de apresentação dos projetos
+- [ ] Rodrigo aprovar o post 20 e publicar em 04/12
 - [ ] Revisar os outros posts e gerar os vídeos, uma semana antes de cada data
 - [ ] Jogo no tema CS, com modelos próprios
 - [ ] Admin no `apps/api`
