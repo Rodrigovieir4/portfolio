@@ -191,6 +191,17 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   Casos, Projetos) e Ideias, que não tem seção lá, fica por último. Vale no
   cabeçalho, no menu do celular e no rodapé (`PAGINAS` em
   `inicio/cabecalho.tsx`).
+- **Página de cada projeto** (02/12, pedido dele): no lugar de "imagens em
+  breve", o vídeo de apresentação com som (`presentation` no projeto,
+  `public/projetos/<slug>/apresentacao-completa.mp4`, 1280 px, 2 a 5 MB,
+  só carrega quando a pessoa dá play, com a arte de capa) e, embaixo, um
+  carrossel com as telas reais do produto (`gallery`, em
+  `public/projetos/<slug>/galeria/`), com setas e a imagem ampliada ao
+  clicar (`components/projetos/midia-projeto.tsx`). As telas saíram das
+  mesmas gravações dos vídeos e das capturas oficiais dos repositórios; o
+  script que monta as galerias ficou fora do repositório. A primeira tela da
+  galeria também vira a foto dos casos do projeto. A Daisy segue com as 3
+  fotos antigas até a UI nova.
 - **Vídeos de apresentação** (02/12): o do CS2 Cortex (55 s, telas reais do
   Watch 2D e do Viewer 3D, muito texto, trilha 8-bit do Higgsfield) é a
   referência; o 16:9 foi para o LinkedIn. No mesmo molde (55 s, cortes na

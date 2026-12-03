@@ -149,6 +149,11 @@ export const projectSchema = z.object({
   /** Vídeo curto do projeto, sem som, que roda no hover do banner. */
   video: z.string().optional(),
   /**
+   * Vídeo de apresentação com som, que abre a página do projeto (o `video`
+   * é a versão curta e muda do hover). Caminho em apps/web/public.
+   */
+  presentation: z.string().optional(),
+  /**
    * Fotos do projeto para o fundo do cartão no início, em ordem (passam como
    * slide). Caminhos em apps/web/public. Só capturas sem dado de cliente.
    */

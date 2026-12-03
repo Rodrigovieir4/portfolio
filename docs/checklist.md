@@ -82,7 +82,8 @@ Atualizado em 24/11/2026.
 - [x] Artes dos projetos em código, aprovadas, na lista e na vitrine do início (02/12)
 - [x] Vídeo de apresentação do CS2 Cortex no hover da arte (02/12)
 - [x] Vídeos de apresentação de DB Store, Esplêndido, DB Connect, Memoreba e ELOS, no hover (02/12)
-- [ ] Vídeo de apresentação da Daisy (depois da UI nova)
+- [x] Página do projeto com o vídeo de apresentação e o carrossel de telas (02/12)
+- [ ] Vídeo de apresentação e telas da Daisy (depois da UI nova)
 - [ ] Avisar o cliente da DB Store: as fotos das skins não carregam em produção (Supabase responde 402)
 - [x] Arte da ELOS e do DB Connect no repositório (autorizações confirmadas por ele em 02/12)
 - [ ] Vídeo e foto de cada caso (os da DB Store usam a foto de outro projeto;

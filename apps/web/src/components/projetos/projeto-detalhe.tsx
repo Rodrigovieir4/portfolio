@@ -13,6 +13,8 @@ import { getTranslations } from "next-intl/server"
 import { CartaoCaso } from "@/components/casos/cartao-caso"
 import { Link } from "@/i18n/navigation"
 
+import { MidiaProjeto } from "./midia-projeto"
+
 type Props = { locale: Locale; projeto: Project }
 
 const ROTULO =
@@ -81,9 +83,21 @@ async function Topo({ locale, projeto }: Props) {
         {traduzir(projeto.summary, locale)}
       </p>
       <Acoes projeto={projeto} />
-      <div className="mt-4 flex aspect-video w-full items-end rounded-3xl bloco-vinho p-6">
-        <span className="font-mono text-sm">{t("emBreve")}</span>
-      </div>
+      <MidiaProjeto
+        capa={projeto.cover}
+        fotos={projeto.gallery}
+        idioma={locale}
+        nome={projeto.name}
+        rotulos={{
+          ampliar: t("midia.ampliar"),
+          anterior: t("midia.anterior"),
+          emBreve: t("emBreve"),
+          galeria: t("midia.galeria"),
+          legenda: t("midia.legenda"),
+          proxima: t("midia.proxima"),
+        }}
+        video={projeto.presentation}
+      />
     </header>
   )
 }

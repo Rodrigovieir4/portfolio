@@ -416,6 +416,13 @@
       "freelance": "Freelance",
       "proprio": "Personal project",
       "academico": "Study project"
+    },
+    "midia": {
+      "galeria": "Project screens",
+      "anterior": "Previous image",
+      "proxima": "Next image",
+      "ampliar": "Enlarge image",
+      "legenda": "English"
     }
   },
   "projetosPagina": {

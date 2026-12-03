@@ -149,6 +149,16 @@ test("os projetos abrem em acordeão, o melhor primeiro", async ({ page }) => {
   await expect(page).toHaveURL(/\/pt\/projetos\/esplendido$/)
 })
 
+test("a página do projeto abre com o vídeo e as telas", async ({ page }) => {
+  await page.goto("/pt/projetos/db-store")
+  await expect(page.locator("main video[controls]")).toHaveAttribute(
+    "src",
+    /apresentacao-completa\.mp4$/,
+  )
+  await page.getByRole("button", { name: "Ampliar a imagem 2" }).click()
+  await expect(page.getByRole("dialog")).toContainText("DB Store · 2/7")
+})
+
 test("a página do projeto mostra a stack inteira", async ({ page }) => {
   await page.goto("/pt/projetos/esplendido")
   const stack = page.locator("dt", { hasText: /^Stack$/ }).locator("+ dd li")

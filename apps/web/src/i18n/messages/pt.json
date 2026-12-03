@@ -416,6 +416,13 @@
       "freelance": "Freelance",
       "proprio": "Projeto próprio",
       "academico": "Projeto de estudo"
+    },
+    "midia": {
+      "galeria": "Telas do projeto",
+      "anterior": "Imagem anterior",
+      "proxima": "Próxima imagem",
+      "ampliar": "Ampliar a imagem",
+      "legenda": "Português"
     }
   },
   "projetosPagina": {
