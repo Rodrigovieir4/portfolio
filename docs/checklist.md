@@ -101,7 +101,7 @@ Atualizado em 24/11/2026.
 
 ## Publicação
 
-- [ ] Domínio
+- [x] Domínio `rodrigovsousa.dev` (comprado em 05/12)
 - [ ] Deploy na Vercel com `NEXT_PUBLIC_SITE_URL`
 
 ## Depois do site

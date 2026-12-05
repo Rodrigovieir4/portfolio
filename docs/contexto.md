@@ -38,7 +38,9 @@ fio. Atualizado em 24/11/2026. O passo a passo do que falta está em
   `packages/ui/src/styles/globals.css`. Código antigo fica numa lista de
   legado do lint até ser reescrito.
 - SocratiCode indexado (`.socraticode.json`).
-- Ainda não publicado: o deploy na Vercel espera o domínio.
+- Domínio `rodrigovsousa.dev` comprado em 05/12/2026 (já é o
+  `NEXT_PUBLIC_SITE_URL` do `.env.example`). Ainda não publicado: falta o
+  deploy na Vercel com o domínio apontado.
 - Servidores de desenvolvimento: site na porta 3400 e API na 3001 (as portas
   3000 e 3100 costumam estar ocupadas por outros projetos).
 
@@ -780,4 +782,4 @@ azul-noite + ciano, papel + laranja) ficaram para trás.
 - Jogo no tema CS: modelos próprios em low-poly. Os do `D:/workspace/cs2cortex`
   são da Valve e pesam cerca de 612 MB por visita; não servem para o site.
 - Admin no `apps/api` com banco e armazenamento de mídia.
-- Deploy na Vercel com domínio próprio.
+- Deploy na Vercel com o domínio `rodrigovsousa.dev`.
