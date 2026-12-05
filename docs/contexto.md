@@ -191,6 +191,14 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   Casos, Projetos) e Ideias, que não tem seção lá, fica por último. Vale no
   cabeçalho, no menu do celular e no rodapé (`PAGINAS` em
   `inicio/cabecalho.tsx`).
+- **Página Sobre** (03/12, pedido dele: estava fora do estilo e não podia
+  repetir a home): virou um README aberto num terminal, escolhido entre 8
+  mocks (`D:/workspace/Claude outputs/portfolio-estetica/sobre-mocks/`). A
+  cara de arquivo fica só na moldura (barra com três pontos e
+  `~/rodrigo-vieira/README.md`) e nos marcadores (#, ##, ✓); o texto é
+  normal, para quem não é da área ler sem esforço. Tudo cabe na janela:
+  texto, nota sobre IA, princípios, trajetória com o resumo de cada item e,
+  na coluna da direita, o retrato, a stack por área e os idiomas.
 - **Página de cada projeto** (02/12, pedido dele): no lugar de "imagens em
   breve", o vídeo de apresentação com som (`presentation` no projeto,
   `public/projetos/<slug>/apresentacao-completa.mp4`, 1280 px, 2 a 5 MB,
