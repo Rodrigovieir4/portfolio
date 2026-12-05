@@ -62,3 +62,17 @@ digita é ele; o agente só usa a sessão já aberta.
 - Variáveis: `NEXT_PUBLIC_SITE_URL` (obrigatória em produção). As chaves ficam
   em `.env.example`; os valores, só no painel da Vercel.
 - Voltar atrás: no painel da Vercel, promover o deploy anterior.
+- Domínio `rodrigovsousa.dev`, registrado na Cloudflare (DNS lá, proxy
+  desligado nos registros que apontam para a Vercel).
+- MCPs `vercel` e `cloudflare` no escopo local desta pasta, com OAuth. A
+  Vercel usa a conta `dbctechnology2026-2519` (entra com o GitHub do Rodrigo).
+  O conector "claude.ai Vercel" duplica o local e fica bloqueado em
+  `.claude/settings.json`. Para refazer numa máquina nova, num terminal
+  interativo:
+
+  ```bash
+  claude mcp add --transport http --scope local vercel https://mcp.vercel.com
+  claude mcp add --transport http --scope local cloudflare https://mcp.cloudflare.com/mcp
+  claude mcp login vercel
+  claude mcp login cloudflare
+  ```

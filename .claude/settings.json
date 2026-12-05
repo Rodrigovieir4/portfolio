@@ -31,6 +31,6 @@
     ]
   },
   "permissions": {
-    "deny": ["mcp__claude_ai_Videos"]
+    "deny": ["mcp__claude_ai_Videos", "mcp__claude_ai_Vercel"]
   }
 }
