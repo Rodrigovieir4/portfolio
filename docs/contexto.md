@@ -42,9 +42,11 @@ fio. Atualizado em 24/11/2026. O passo a passo do que falta está em
   `NEXT_PUBLIC_SITE_URL` do `.env.example`). Em 07/12: projeto `portfolio` na
   Vercel (time `dbc-software`, ligado ao GitHub; cada push na `main` publica),
   com `NEXT_PUBLIC_SITE_URL` em produção e os domínios `rodrigovsousa.dev` e
-  `www` (redireciona 308 para o principal). Falta criar o DNS na Cloudflare:
-  `A` no domínio para `216.150.1.1` e `216.150.16.1`, `CNAME` do `www` para
-  `9cbd492cfed04ebc.vercel-dns-016.com`, todos com proxy desligado.
+  `www` (redireciona 308 para o principal). DNS na Cloudflare, com proxy
+  desligado: `A` no domínio para `216.150.1.1` e `216.150.16.1`, `CNAME` do
+  `www` para `9cbd492cfed04ebc.vercel-dns-016.com`. **No ar desde 07/12/2026**
+  em `https://rodrigovsousa.dev`, com HTTPS. Os endereços `*.vercel.app` pedem
+  login (proteção padrão do time); só o domínio próprio é público.
 - Servidores de desenvolvimento: site na porta 3400 e API na 3001 (as portas
   3000 e 3100 costumam estar ocupadas por outros projetos).
 
@@ -786,4 +788,3 @@ azul-noite + ciano, papel + laranja) ficaram para trás.
 - Jogo no tema CS: modelos próprios em low-poly. Os do `D:/workspace/cs2cortex`
   são da Valve e pesam cerca de 612 MB por visita; não servem para o site.
 - Admin no `apps/api` com banco e armazenamento de mídia.
-- Deploy na Vercel com o domínio `rodrigovsousa.dev`.

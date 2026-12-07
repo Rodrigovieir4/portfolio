@@ -103,7 +103,7 @@ Atualizado em 24/11/2026.
 
 - [x] Domínio `rodrigovsousa.dev` (comprado em 05/12)
 - [x] Projeto na Vercel com `NEXT_PUBLIC_SITE_URL` e os domínios (07/12)
-- [ ] DNS na Cloudflare apontando para a Vercel e HTTPS no ar
+- [x] DNS na Cloudflare apontando para a Vercel e HTTPS no ar (07/12)
 
 ## Depois do site
 
