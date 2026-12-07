@@ -38,9 +38,13 @@ fio. Atualizado em 24/11/2026. O passo a passo do que falta está em
   `packages/ui/src/styles/globals.css`. Código antigo fica numa lista de
   legado do lint até ser reescrito.
 - SocratiCode indexado (`.socraticode.json`).
-- Domínio `rodrigovsousa.dev` comprado em 05/12/2026 (já é o
-  `NEXT_PUBLIC_SITE_URL` do `.env.example`). Ainda não publicado: falta o
-  deploy na Vercel com o domínio apontado.
+- Domínio `rodrigovsousa.dev` comprado na Cloudflare em 05/12/2026 (já é o
+  `NEXT_PUBLIC_SITE_URL` do `.env.example`). Em 07/12: projeto `portfolio` na
+  Vercel (time `dbc-software`, ligado ao GitHub; cada push na `main` publica),
+  com `NEXT_PUBLIC_SITE_URL` em produção e os domínios `rodrigovsousa.dev` e
+  `www` (redireciona 308 para o principal). Falta criar o DNS na Cloudflare:
+  `A` no domínio para `216.150.1.1` e `216.150.16.1`, `CNAME` do `www` para
+  `9cbd492cfed04ebc.vercel-dns-016.com`, todos com proxy desligado.
 - Servidores de desenvolvimento: site na porta 3400 e API na 3001 (as portas
   3000 e 3100 costumam estar ocupadas por outros projetos).
 
