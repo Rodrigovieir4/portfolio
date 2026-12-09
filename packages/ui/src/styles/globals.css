@@ -831,31 +831,6 @@
   }
 }
 
-/*
- * Mocks da galeria de casos (galeria-vistas.tsx, ?galeria=): o rótulo em
- * pé das fatias e a tela do índice entrando como cortina.
- */
-@utility texto-vertical {
-  writing-mode: vertical-rl;
-  rotate: 180deg;
-}
-
-@utility revelar-cortina {
-  animation: cortina 0.9s cubic-bezier(0.7, 0, 0.2, 1) both;
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-}
-
-@keyframes cortina {
-  from {
-    clip-path: inset(0 0 0 100%);
-  }
-  to {
-    clip-path: inset(0);
-  }
-}
-
 @keyframes girar-borda {
   to {
     --giro-borda: 360deg;

@@ -3,6 +3,8 @@ import type { PointerEvent, RefObject } from "react"
 import gsap from "gsap"
 import { useCallback, useEffect, useRef, useState } from "react"
 
+import type { Efeito, Variante } from "./galeria-variantes"
+
 import { type Medidas, forma } from "./faixa-curva"
 import { useRevelar } from "./revelar-pixels"
 
@@ -17,6 +19,8 @@ export const semMovimento = () =>
   matchMedia("(prefers-reduced-motion: reduce)").matches
 
 export interface Faixa extends Medidas {
+  /** O efeito da variante em teste, se houver (galeria-variantes.ts). */
+  efeito?: Efeito
   /** Caso no centro, contínuo (2,5 = entre o terceiro e o quarto). */
   pos: number
 }
@@ -24,18 +28,30 @@ export interface Faixa extends Medidas {
 /** A moldura (a tela recortada) e o rótulo de cada cartão. */
 const pecas = new WeakMap<
   HTMLElement,
-  { moldura: HTMLElement | null; rotulo: HTMLElement | null }
+  Record<"moldura" | "reflexo" | "rotulo", HTMLElement | null>
 >()
 function pecasDo(cartao: HTMLElement) {
   let achadas = pecas.get(cartao)
   if (!achadas) {
     achadas = {
       moldura: cartao.querySelector<HTMLElement>("[data-moldura]"),
+      reflexo: cartao.querySelector<HTMLElement>("[data-reflexo]"),
       rotulo: cartao.querySelector<HTMLElement>("[data-rotulo]"),
     }
     pecas.set(cartao, achadas)
   }
   return achadas
+}
+
+/** O reflexo cola no pé visível da moldura e espelha a tela inteira dela. */
+function refletir(
+  reflexo: HTMLElement,
+  { alto, topo }: { alto: number; topo: number },
+) {
+  const no = reflexo
+  no.style.transform = `translateY(${-topo}px)`
+  const tela = no.firstElementChild
+  if (tela instanceof HTMLElement) tela.style.height = `${alto + topo}px`
 }
 
 /**
@@ -47,11 +63,14 @@ function moldar(
   { d, faixa }: { d: number; faixa: Faixa },
 ) {
   const { alto, sobeD, sobeE, x } = forma(d, faixa)
-  const { moldura, rotulo } = pecasDo(cartao)
+  const { moldura, reflexo, rotulo } = pecasDo(cartao)
   const topo = Math.max(sobeD, sobeE)
+  const extra = faixa.efeito?.({ d, x }, faixa)
   const no = cartao
-  no.style.transform = `translate3d(${x}px, 0, 0)`
+  no.style.transform = extra?.transform ?? `translate3d(${x}px, 0, 0)`
+  if (reflexo) refletir(reflexo, { alto, topo })
   if (moldura) {
+    moldura.style.filter = extra?.filtro ?? ""
     moldura.style.height = `${alto + topo}px`
     moldura.style.transform = `translateY(${-topo}px)`
     moldura.style.clipPath =
@@ -187,18 +206,25 @@ function useRoda({
   }, [aplicar, faixaRef, ir, onMexeu, palcoRef])
 }
 
-/** Mede a largura do cartão ao montar e a cada resize. */
+/**
+ * Mede a largura do cartão ao montar, a cada resize e quando a variante
+ * muda (ela troca a largura e a forma).
+ */
 function useMedir({
   aplicar,
   cartoesRef,
   faixaRef,
+  variante,
 }: {
   aplicar: () => void
   cartoesRef: RefObject<(HTMLElement | null)[]>
   faixaRef: RefObject<Faixa>
+  variante: Variante
 }) {
   useEffect(() => {
     const faixa = faixaRef.current
+    faixa.curva = variante.curva
+    faixa.efeito = variante.efeito
     const medir = () => {
       const cartao = cartoesRef.current[0]
       faixa.largura = cartao?.offsetWidth ?? faixa.largura
@@ -211,7 +237,7 @@ function useMedir({
       removeEventListener("resize", medir)
       gsap.killTweensOf(faixa)
     }
-  }, [aplicar, cartoesRef, faixaRef])
+  }, [aplicar, cartoesRef, faixaRef, variante])
 }
 
 /** Quantos casos passam durante a trava da seção (movimento.tsx). */
@@ -269,9 +295,11 @@ function useRolarPagina({
 export function useFaixa({
   onMexeu,
   total,
+  variante,
 }: {
   onMexeu: () => void
   total: number
+  variante: Variante
 }) {
   const palcoRef = useRef<HTMLDivElement>(null)
   const cartoesRef = useRef<(HTMLElement | null)[]>([])
@@ -316,7 +344,7 @@ export function useFaixa({
     [ir, total],
   )
 
-  useMedir({ aplicar, cartoesRef, faixaRef })
+  useMedir({ aplicar, cartoesRef, faixaRef, variante })
   useRevelar({ cartoesRef, faixaRef })
 
   const arrastar = useArrastar({ aplicar, faixaRef, ir, onMexeu })

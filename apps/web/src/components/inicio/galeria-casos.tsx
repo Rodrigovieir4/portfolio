@@ -14,7 +14,9 @@ import Image from "next/image"
 import { useCallback, useEffect, useRef, useState } from "react"
 
 import { Link } from "@/i18n/navigation"
+import { cn } from "@/lib/utils"
 
+import { type Variante, useVariante } from "./galeria-variantes"
 import { useEntrada } from "./use-entrada"
 import { modulo, useAvancar, useFaixa, usePassagem } from "./use-faixa"
 
@@ -27,13 +29,13 @@ export interface CasoGaleria {
   titulo: string
 }
 
-export interface Rotulos {
+interface Rotulos {
   anterior: string
   ler: string
   proximo: string
 }
 
-export const doisDigitos = (n: number) => String(n).padStart(2, "0")
+const doisDigitos = (n: number) => String(n).padStart(2, "0")
 
 /**
  * A tela do projeto, que entra em desfoque na primeira vez e clareia um pouco
@@ -86,6 +88,27 @@ function Legenda({
   )
 }
 
+/** Só na variante "reflexo": a tela espelhada embaixo, sumindo. */
+function Reflexo({ foto }: { foto: string }) {
+  return (
+    <span
+      data-reflexo
+      aria-hidden
+      className="pointer-events-none relative mt-2 block h-20 overflow-hidden rounded-2xl mask-b-from-0% opacity-30"
+    >
+      <span className="absolute inset-x-0 top-0 block h-[calc(var(--cartao)*var(--proporcao))] -scale-y-100">
+        <Image
+          src={foto}
+          alt=""
+          fill
+          sizes="(min-width: 1024px) 20vw, 70vw"
+          className="object-cover object-top"
+        />
+      </span>
+    </span>
+  )
+}
+
 /**
  * Um cartão da faixa: em cima, o rótulo em mono (o número e o projeto); a
  * moldura com a tela, que a faixa encurta e recorta (use-faixa.ts); no do
@@ -102,6 +125,7 @@ function Cartao({
     onClick: () => void
     onKeyDown: (evento: KeyboardEvent) => void
     refCartao: (no: HTMLElement | null) => void
+    reflexo?: boolean
     rotuloLer: string
   }
   caso: CasoGaleria
@@ -117,7 +141,7 @@ function Cartao({
       onClick={onClick}
       onKeyDown={onKeyDown}
       data-ativo={ativo}
-      className="group absolute top-(--topo) left-1/2 -ml-[calc(var(--cartao)/2)] w-(--cartao) text-left will-change-transform outline-none select-none"
+      className="group absolute top-(--topo) left-1/2 -ml-[calc(var(--cartao)/2)] w-(--cartao) origin-top text-left will-change-transform outline-none select-none"
     >
       <span
         data-rotulo
@@ -130,17 +154,18 @@ function Cartao({
       </span>
       <span
         data-moldura
-        className="relative block h-[calc(var(--cartao)*1.43)] overflow-hidden rounded-2xl bg-card ring-1 ring-border transition-shadow duration-500 group-focus-visible:ring-2 group-focus-visible:ring-vinho-claro group-data-[ativo=true]:ring-vinho-claro/60"
+        className="relative block h-[calc(var(--cartao)*var(--proporcao))] overflow-hidden rounded-2xl bg-card ring-1 ring-border transition-shadow duration-500 group-focus-visible:ring-2 group-focus-visible:ring-vinho-claro group-data-[ativo=true]:ring-vinho-claro/60"
       >
         <Midia foto={caso.foto} />
         <Legenda caso={caso} rotuloLer={rotuloLer} />
       </span>
+      {acoes.reflexo ? <Reflexo foto={caso.foto} /> : null}
     </button>
   )
 }
 
 /** O detalhe do caso: a tela de um lado e, do outro, o resumo e o link. */
-export function Detalhe({
+function Detalhe({
   caso,
   estado,
 }: {
@@ -194,7 +219,7 @@ export function Detalhe({
 }
 
 /** As setas de anterior e próximo. */
-export function Setas({
+function Setas({
   ativo,
   escolher,
   rotulos,
@@ -226,9 +251,9 @@ export function Setas({
 }
 
 /** A faixa, a passagem sozinha e o detalhe, ligados num lugar só. */
-function useGaleria(total: number) {
+function useGaleria(total: number, variante: Variante) {
   const passagem = usePassagem()
-  const faixa = useFaixa({ onMexeu: passagem.mexer, total })
+  const faixa = useFaixa({ onMexeu: passagem.mexer, total, variante })
   const { ativo, cartoesRef, centrar, palcoRef } = faixa
   const ativoRef = useRef(ativo)
   useEffect(() => {
@@ -279,10 +304,12 @@ function Palco({
   casos,
   galeria,
   rotuloLer,
+  variante,
 }: {
   casos: CasoGaleria[]
   galeria: ReturnType<typeof useGaleria>
   rotuloLer: string
+  variante: Variante
 }) {
   const { arrastar, ativo, cartoesRef, clicar, palcoRef, tecla } = galeria
   const total = doisDigitos(casos.length)
@@ -291,7 +318,10 @@ function Palco({
       <div
         ref={palcoRef}
         {...arrastar.handlers}
-        className="relative h-[calc(var(--cartao)*1.43+var(--topo)+1rem)] cursor-grab touch-pan-y [--cartao:70vw] [--topo:3rem] active:cursor-grabbing lg:[--cartao:20vw] lg:[--topo:4rem]"
+        className={cn(
+          "relative h-[calc(var(--cartao)*var(--proporcao)*var(--escala)+var(--topo)+var(--extra))] cursor-grab touch-pan-y active:cursor-grabbing",
+          variante.classe,
+        )}
       >
         {casos.map((item, indice) => (
           <Cartao
@@ -305,6 +335,7 @@ function Palco({
               refCartao: (no) => {
                 cartoesRef.current[indice] = no
               },
+              reflexo: variante.reflexo,
               rotuloLer,
             }}
           />
@@ -371,7 +402,8 @@ export function GaleriaCasos({
   /** Link para todos os casos, à direita do título. */
   todos: ReactNode
 }) {
-  const galeria = useGaleria(casos.length)
+  const variante = useVariante()
+  const galeria = useGaleria(casos.length, variante)
   const { alvoRef, ativo, pausa } = galeria
   const caso = casos[ativo]
 
@@ -381,7 +413,12 @@ export function GaleriaCasos({
         {cabecalho}
         {todos}
       </div>
-      <Palco casos={casos} galeria={galeria} rotuloLer={rotulos.ler} />
+      <Palco
+        casos={casos}
+        galeria={galeria}
+        rotuloLer={rotulos.ler}
+        variante={variante}
+      />
       {caso ? (
         <Rodape
           caso={caso}

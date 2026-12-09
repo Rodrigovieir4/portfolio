@@ -191,16 +191,18 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   surge do void do início e o pé segue direto nos casos. No computador, a luz
   dos lados dos casos se apaga junto com o grão, em vez de sobrar nas bordas
   quando o meio já virou o fundo dos números. E ele "ainda não gostou
-  totalmente" da galeria, sem saber dizer o quê: pediu mais cinco, no que se
-  usa hoje. Em teste pelo endereço `?galeria=` (`inicio/galeria-mocks.tsx` e
-  `inicio/galeria-vistas.tsx`; sem nada, a atual): `fatias` (acordeão de
-  telas, a ativa abre larga e as outras viram fatias em preto e branco),
-  `indice` (lista tipográfica com a tela grande ao lado, entrando como
-  cortina), `trilho` (telas largas de cinema com paralaxe por dentro),
-  `destaque` (um caso grande, como capa de streaming, e a tira de
-  miniaturas embaixo) e `mosaico` (bento: o ativo no bloco grande e os quatro
-  seguintes em volta). Todas com a passagem sozinha, a rolagem presa, setas,
-  teclado e o detalhe. Escolhida uma, as outras saem.
+  totalmente" da galeria, sem saber dizer o quê, e pediu mais cinco
+  inspiradas na atual. A primeira leva fugiu demais dela (fatias, índice,
+  trilho, destaque, mosaico) e saiu. As cinco de agora são a mesma faixa da
+  prévia, com rótulos, numeração, blocos, setas e rolagem, mudando a forma
+  ou um efeito (`inicio/galeria-variantes.ts`, pelo endereço `?galeria=`;
+  sem nada, a atual): `foco` (o do centro cresce e os de fora encolhem,
+  escurecem e desfocam, como ele pediu numa rodada antes), `reflexo` (cada
+  tela refletida embaixo, como num chão de vidro), `paisagem` (cartões
+  deitados, que mostram mais das telas de site), `cilindro` (uma parede
+  curva de verdade, em 3D, em volta de quem vê) e `panorama` (cartões
+  menores, mais casos na tela e a curva mais forte). Escolhida uma, as
+  outras saem.
 - **Fundo do sobre** (09/12): a grade de pontos "não combinava". Entre 7
   opções, ele escolheu a mistura do "contínuo" (a luz vinho que desce do topo)
   com o "grão" (grão de filme e bordas escuras): utilitário `fundo-sobre` no

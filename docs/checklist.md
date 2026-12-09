@@ -106,7 +106,7 @@ Atualizado em 24/11/2026.
 - [x] Fundo dos casos: grão do sobre em degradê até os números (09/12)
 - [ ] Rodrigo decidir se os cartões de fora voltam a ficar desfocados (a prévia não tem, 09/12)
 - [x] Fundo contínuo do sobre aos números, também no celular (09/12)
-- [ ] Rodrigo escolher a galeria de casos entre a atual e as 5 novas (`?galeria=fatias`, `indice`, `trilho`, `destaque`, `mosaico`, 09/12)
+- [ ] Rodrigo escolher a galeria de casos entre a atual e as 5 variações dela (`?galeria=foco`, `reflexo`, `paisagem`, `cilindro`, `panorama`, 09/12)
 - [x] Datas padronizadas em 08/12/2026 (site, LinkedIn e currículo): DBC jul/2026; freela out/2025 a jul/2026; MBA set/2025 a abr/2027; ADS fev/2023 a jun/2025; atleta jan/2019 a mai/2025
 
 ## Publicação
