@@ -51,14 +51,13 @@ const raw = {
   phone: "+5511970421998",
   avatar: "/images/rodrigo.png",
 
-  // Por enquanto só existe o currículo em português, então os três idiomas
-  // apontam para ele. Assim ninguém cai num link quebrado. Ao gerar as versões
-  // traduzidas, coloque os PDFs em apps/web/public/curriculo com os nomes
-  // -en.pdf e -es.pdf e troque os caminhos abaixo.
+  // O PDF em português é o do Word do Rodrigo; o inglês e o espanhol são
+  // traduções dele no mesmo layout, geradas por um script fora do repositório
+  // (ver docs/contexto.md, "Currículo em PDF").
   resumeUrl: {
     pt: "/curriculo/rodrigo-vieira-de-sousa-pt.pdf",
-    en: "/curriculo/rodrigo-vieira-de-sousa-pt.pdf",
-    es: "/curriculo/rodrigo-vieira-de-sousa-pt.pdf",
+    en: "/curriculo/rodrigo-vieira-de-sousa-en.pdf",
+    es: "/curriculo/rodrigo-vieira-de-sousa-es.pdf",
   },
 
   availability: {

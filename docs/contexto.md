@@ -245,6 +245,15 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   out/2025; freela de out/2025 a jul/2026). Daisy e ELOS Imobiliária entraram
   em `projects.ts`. Prints e vídeos dos projetos: o agente tira e monta
   depois, não agora.
+- **Currículo em PDF** (09/12): o português é o PDF novo do Rodrigo, feito no
+  Word (`public/curriculo/rodrigo-vieira-de-sousa-pt.pdf`), com as datas
+  padronizadas em 08/12. O inglês e o espanhol (`-en.pdf` e `-es.pdf`) são
+  traduções dele no mesmo layout (Arial, A4, uma página), geradas pelo agente
+  com o Chromium do Playwright; o script fica fora do repositório, em
+  `D:/workspace/Claude outputs/portfolio-estetica/curriculo/gerar.mjs`. As
+  traduções acrescentam "Português nativo" nos idiomas. Ao mudar o PDF em
+  português, atualizar os textos do script e gerar de novo. Cada idioma do
+  site baixa o seu.
 - **IA** (24/11): o site diz que ele trabalha com IA no dia a dia, mas sem
   depender dela (frase no sobre, nos três idiomas).
 - **Movimento** (24/11): GSAP 3.15 (ScrollTrigger e SplitText) num componente
@@ -488,6 +497,8 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     até ter a própria, antes de publicar. Todos os seis casos aparecem.
   - Arka (29/11): saiu do site. O repositório é privado de terceiro e as notas
     dele mandam não publicar o nome sem autorização do dono.
+    Em 09/12 o Rodrigo disse que é um dos donos e liberou o nome: o Arka
+    aparece no currículo em PDF. Voltar com ele ao site ainda não foi pedido.
   - projetos (29/11, pedido dele): saíram do site o XADRAMA, a API de
     E-commerce e o Gerenciador de Tarefas (os próprios e acadêmicos); a página
     de projetos esconde o grupo que fica vazio. Vídeos dos projetos: um "de

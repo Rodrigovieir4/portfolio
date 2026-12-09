@@ -183,7 +183,7 @@ async function Lateral({ locale }: Props) {
         alt={t("retratoAlt")}
         width={1792}
         height={2400}
-        quality={90}
+        quality={92}
         priority
         sizes="(min-width: 1024px) 360px, 90vw"
         data-mov="retrato"
