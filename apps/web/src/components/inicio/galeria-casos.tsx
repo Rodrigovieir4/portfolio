@@ -40,21 +40,29 @@ const doisDigitos = (n: number) => String(n).padStart(2, "0")
 /**
  * A tela do projeto, que entra em desfoque na primeira vez e clareia um pouco
  * com o mouse em cima; por cima, os blocos que a revelam quando o cartão entra
- * pela borda (revelar-pixels.ts).
+ * pela borda (revelar-pixels.ts). O invólucro `data-revelar` e a linha
+ * `data-laser` servem aos outros jeitos de revelar (revelar-efeitos.ts).
  */
 function Midia({ foto }: { foto: string }) {
   return (
     <>
-      <span className="absolute inset-0 entrada-desfoque">
-        <Image
-          src={foto}
-          alt=""
-          fill
-          draggable={false}
-          sizes="(min-width: 1024px) 20vw, 70vw"
-          className="object-cover object-top transition duration-300 group-hover:scale-[1.015] group-hover:brightness-110"
-        />
+      <span data-revelar className="absolute inset-0">
+        <span className="absolute inset-0 entrada-desfoque">
+          <Image
+            src={foto}
+            alt=""
+            fill
+            draggable={false}
+            sizes="(min-width: 1024px) 20vw, 70vw"
+            className="object-cover object-top transition duration-300 group-hover:scale-[1.015] group-hover:brightness-110"
+          />
+        </span>
       </span>
+      <span
+        data-laser
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 bg-vinho-claro opacity-0 luz-vinho"
+      />
       <canvas
         aria-hidden
         width={5}

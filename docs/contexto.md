@@ -203,6 +203,17 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   curva de verdade, em 3D, em volta de quem vê) e `panorama` (cartões
   menores, mais casos na tela e a curva mais forte). Escolhida uma, as
   outras saem.
+  Quinta rodada (09/12): sem escolher ainda a variação, ele pediu outros
+  jeitos de o cartão aparecer quando entra pela borda ao girar; os blocos da
+  prévia "parecem um glitch". Cinco opções, pelo endereço `?revelar=` (junta
+  com `?galeria=`; sem nada, os blocos), em `inicio/revelar-efeitos.ts`:
+  `laser` (uma linha vinho cruza o meio do cartão e a tela abre dela para
+  cima e para baixo, como o laser da abertura), `desfoque` (o mesmo da
+  entrada: a tela sai de um borrão grande), `cortina` (a tela abre a partir
+  da borda que vem na frente), `acender` (sai do escuro e de perto, como um
+  corte de cinema) e `virar` (gira de lado, presa na borda da frente).
+  Todos usam a mesma hora de começar dos blocos e não rodam sem movimento
+  nem em máquina fraca. Escolhido um, os outros saem.
 - **Fundo do sobre** (09/12): a grade de pontos "não combinava". Entre 7
   opções, ele escolheu a mistura do "contínuo" (a luz vinho que desce do topo)
   com o "grão" (grão de filme e bordas escuras): utilitário `fundo-sobre` no

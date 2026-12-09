@@ -5,12 +5,14 @@ import { useEffect } from "react"
 
 import { maquinaLeve } from "./capacidade"
 import { type Medidas, passo } from "./faixa-curva"
+import { type Revelacao, limpar, revelacaoDoEndereco } from "./revelar-efeitos"
 
 /**
  * Cartões que entram pela borda da tela se revelam em blocos, como na "Image
  * Gallery" do Jainil (o shader de lá, refeito num canvas de 5×7 px por cartão,
  * ampliado sem suavizar): cada bloco abre numa hora sorteada e, por um
- * instante, mostra a cor média dele antes da tela de verdade.
+ * instante, mostra a cor média dele antes da tela de verdade. Com
+ * `?revelar=` no endereço, troca pelos outros jeitos de revelar-efeitos.ts.
  */
 
 const COLUNAS = 5
@@ -25,6 +27,8 @@ interface Estado {
   cores: null | Uint8ClampedArray
   /** Quando a revelação começa (ms); `null` sem revelação. */
   inicio: null | number
+  /** De onde o cartão entrou: 1, da direita; -1, da esquerda. */
+  lado: -1 | 1
   semente: number
   visivel: boolean
 }
@@ -87,6 +91,32 @@ function desenhar(
   ctx.putImageData(quadro, 0, 0)
 }
 
+/** Um quadro da revelação no cartão; com `rev` em 1, devolve tudo. */
+type Pintar = (
+  cartao: HTMLElement,
+  momento: { estado: Estado; rev: number },
+) => void
+
+const pintarBlocos: Pintar = (cartao, { estado, rev }) => {
+  const tela = cartao.querySelector("canvas")
+  if (!tela) return
+  if (rev >= 1) tela.getContext("2d")?.clearRect(0, 0, COLUNAS, LINHAS)
+  else desenhar(tela, { estado, rev })
+}
+
+const pintarCom =
+  (revelacao: Revelacao): Pintar =>
+  (cartao, { estado, rev }) => {
+    const tela = cartao.querySelector<HTMLElement>("[data-revelar]")
+    if (!tela) return
+    const partes = {
+      luz: cartao.querySelector<HTMLElement>("[data-laser]"),
+      tela,
+    }
+    if (rev >= 1) limpar(partes)
+    else revelacao.quadro(partes, { lado: estado.lado, rev })
+  }
+
 /**
  * A cada quadro, vê quais cartões cruzaram a borda: quem entra começa a
  * revelação (com um atraso sorteado de até 120 ms, como no original); quem
@@ -104,6 +134,9 @@ export function useRevelar({
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || maquinaLeve())
       return
+    const revelacao = revelacaoDoEndereco()
+    const pintar = revelacao ? pintarCom(revelacao) : pintarBlocos
+    const duracao = revelacao?.duracao ?? DURACAO
     const estados = new Map<number, Estado>()
     const tique = () => {
       const faixa = faixaRef.current
@@ -112,8 +145,7 @@ export function useRevelar({
       if (!faixa.tela || !total) return
       const agora = performance.now()
       for (const [indice, cartao] of cartoes.entries()) {
-        const tela = cartao?.querySelector("canvas")
-        if (!cartao || !tela) continue
+        if (!cartao) continue
         const d =
           ((((indice - faixa.pos) % total) + total * 1.5) % total) - total / 2
         const visivel = Math.abs((d * passo(faixa)) / faixa.tela) < BORDA
@@ -122,6 +154,7 @@ export function useRevelar({
           estados.set(indice, {
             cores: null,
             inicio: null,
+            lado: 1,
             semente: Math.random() * 100,
             visivel,
           })
@@ -129,15 +162,14 @@ export function useRevelar({
         }
         if (visivel && !estado.visivel) {
           estado.inicio = agora + Math.random() * 120
+          estado.lado = d > 0 ? 1 : -1
           estado.cores ??= coresDaTela(cartao)
         }
         estado.visivel = visivel
         if (estado.inicio === null) continue
-        const rev = (agora - estado.inicio) / DURACAO
-        if (rev >= 1) {
-          tela.getContext("2d")?.clearRect(0, 0, COLUNAS, LINHAS)
-          estado.inicio = null
-        } else desenhar(tela, { estado, rev: Math.max(rev, 0) })
+        const rev = Math.max((agora - estado.inicio) / duracao, 0)
+        pintar(cartao, { estado, rev: Math.min(rev, 1) })
+        if (rev >= 1) estado.inicio = null
       }
     }
     gsap.ticker.add(tique)
