@@ -148,24 +148,24 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   casos (23) na "Image Gallery" do Jainil no 21st.dev. O código de lá exige
   login; foi refeita pela prévia pública, em CSS 3D e GSAP no lugar do WebGL
   (`inicio/galeria-casos.tsx` e `inicio/use-faixa.ts`): os cartões numa faixa
-  curva, como o lado de dentro de um cilindro, que dá a volta, se arrasta com
-  inércia e anda com a roda na horizontal, as setas e o teclado. O caso do
-  centro acende (os de fora ficam sob um véu escuro; um filter some no
-  Chromium com 3D) e o título dele aparece enorme, em mono, embaralhando como
-  os rótulos do sobre (`inicio/embaralhar.ts`, dividido com o sobre). Clicar
-  no caso do centro abre o detalhe (Dialog do shadcn) com a tela, o resumo, a
-  stack e o "Ler o caso". Embaixo, o contador, uma linha de progresso e as
-  setas. Luzes vinho à deriva nas bordas. Continua passando sozinho a cada
-  3,5 s até a pessoa mexer. Cada caso usa uma tela da galeria do próprio
-  projeto, diferente para cada caso do mesmo projeto. Saíram o
+  que dá a volta, se arrasta com inércia e anda com a roda na horizontal, as
+  setas e o teclado. O caso do centro acende (os de fora ficam sob um véu
+  escuro; um filter some no Chromium com 3D). Clicar nele abre o detalhe
+  (Dialog do shadcn) com a tela, o resumo, a stack e o "Ler o caso". Passa
+  sozinho a cada 3,5 s até a pessoa mexer. Cada caso usa uma tela da galeria
+  do próprio projeto, diferente para cada caso do mesmo projeto. Saíram o
   `squeeze-casos.tsx` e o CSS dele.
-- **Fundo do sobre** (09/12, pedido dele: a grade de pontos "não combina"):
-  7 opções para ele escolher, pelo endereço `?fundo=` (`continuo`, `feixe`,
-  `horizonte`, `vinho`, `grao`, `grade`, `codigo`; `pontos` é a atual), em
-  `inicio/fundo-sobre-mocks.tsx` e utilitários `fundo-sobre-*` no
-  globals.css. Prints e a folha comparando em
-  `D:/workspace/Claude outputs/portfolio-estetica/sobre-fundos/`. Escolhida
-  uma, as outras saem.
+  Na primeira versão ele não gostou (09/12): o título gigante em mono,
+  embaralhando, fugia da estética do site, e os rótulos em cima dos cartões
+  passavam perto do título da seção. Agora os cartões não têm rótulo, a faixa
+  desceu e, embaixo, ficam só o projeto em mono e o título em sans, que entra
+  subindo. O movimento da faixa está em teste: 6 modos pelo endereço
+  `?carrossel=` (`curva`, a atual; `plano`, `capas`, `roda`, `pilha`,
+  `anel`), em `inicio/carrossel-mocks.ts`. Escolhido um, os outros saem.
+- **Fundo do sobre** (09/12): a grade de pontos "não combinava". Entre 7
+  opções, ele escolheu a mistura do "contínuo" (a luz vinho que desce do topo)
+  com o "grão" (grão de filme e bordas escuras): utilitário `fundo-sobre` no
+  globals.css.
 - **Rolagem tremendo** (01/12, relato dele): as seções presas (casos e o
   palco do sobre) tremiam ao rolar, porque o ScrollTrigger só recalculava no
   evento de scroll do navegador, um quadro depois do Lenis. Agora ele escuta

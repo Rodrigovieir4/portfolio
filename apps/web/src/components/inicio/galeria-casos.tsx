@@ -11,18 +11,12 @@ import {
 } from "@portfolio/ui/components/dialog"
 import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react"
 import Image from "next/image"
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 
 import { Link } from "@/i18n/navigation"
 
-import { decodificar } from "./embaralhar"
-import {
-  modulo,
-  semMovimento,
-  useAvancar,
-  useFaixa,
-  usePassagem,
-} from "./use-faixa"
+import { type Modo, useModoCarrossel } from "./carrossel-mocks"
+import { modulo, useAvancar, useFaixa, usePassagem } from "./use-faixa"
 
 export interface CasoGaleria {
   foto: string
@@ -41,14 +35,13 @@ interface Rotulos {
 
 const doisDigitos = (n: number) => String(n).padStart(2, "0")
 
-/** Um cartão da faixa: a tela do projeto e, em cima, o rótulo em mono. */
+/** Um cartão da faixa: só a tela do projeto. */
 function Cartao({
   acoes,
   caso,
 }: {
   acoes: {
     ativo: boolean
-    indice: number
     onClick: () => void
     onKeyDown: (evento: KeyboardEvent) => void
     refCartao: (no: HTMLElement | null) => void
@@ -56,7 +49,7 @@ function Cartao({
   }
   caso: CasoGaleria
 }) {
-  const { ativo, indice, onClick, onKeyDown, refCartao, rotuloLer } = acoes
+  const { ativo, onClick, onKeyDown, refCartao, rotuloLer } = acoes
   return (
     <button
       ref={refCartao}
@@ -67,11 +60,8 @@ function Cartao({
       onClick={onClick}
       onKeyDown={onKeyDown}
       data-ativo={ativo}
-      className="group absolute top-0 left-1/2 -ml-[calc(var(--cartao)/2)] w-(--cartao) text-left will-change-transform outline-none select-none"
+      className="group absolute top-(--topo) left-1/2 -ml-[calc(var(--cartao)/2)] w-(--cartao) text-left will-change-transform outline-none select-none"
     >
-      <span className="mb-2 block truncate font-mono text-xs tracking-widest text-muted-foreground uppercase transition-colors group-data-[ativo=true]:text-vinho-claro">
-        {doisDigitos(indice + 1)} · {caso.projeto}
-      </span>
       <span className="relative block aspect-square overflow-hidden rounded-xl bg-card ring-1 ring-border transition-shadow duration-500 group-focus-visible:ring-2 group-focus-visible:ring-vinho-claro group-data-[ativo=true]:luz-vinho-fraca group-data-[ativo=true]:ring-vinho-claro/60">
         <Image
           src={caso.foto}
@@ -145,36 +135,6 @@ function Detalhe({
   )
 }
 
-/** Título gigante do caso do centro, que se embaralha a cada troca. */
-function TituloAtivo({ titulo }: { titulo: string }) {
-  const ref = useRef<HTMLParagraphElement>(null)
-  useEffect(() => {
-    const no = ref.current
-    if (!no) return
-    if (semMovimento()) {
-      no.textContent = titulo
-      return
-    }
-    const animacao = decodificar({
-      atraso: 0,
-      escrever: (texto) => (no.textContent = texto),
-      final: titulo,
-    })
-    return () => {
-      animacao.kill()
-    }
-  }, [titulo])
-  return (
-    <p
-      ref={ref}
-      aria-hidden
-      className="line-clamp-2 titulo-galeria max-w-5xl font-mono font-light tracking-tight text-balance uppercase"
-    >
-      {titulo}
-    </p>
-  )
-}
-
 /** Luzes vinho nas bordas da faixa, à deriva devagar. */
 function LuzesBorda() {
   return (
@@ -191,18 +151,14 @@ function LuzesBorda() {
   )
 }
 
-/** Contador, linha de progresso e setas, embaixo do título. */
-function Controles({
+/** Contador e linha de progresso, no pé da seção. */
+function Progresso({
   ativo,
-  escolher,
   linhaRef,
-  rotulos,
   total,
 }: {
   ativo: number
-  escolher: (indice: number) => void
   linhaRef: RefObject<HTMLSpanElement | null>
-  rotulos: Rotulos
   total: number
 }) {
   return (
@@ -216,32 +172,46 @@ function Controles({
           className="absolute top-1/2 h-3 w-px -translate-y-1/2 bg-vinho-claro"
         />
       </span>
-      <div className="flex gap-2">
-        <Button
-          variant="secondary"
-          size="icon-lg"
-          aria-label={rotulos.anterior}
-          onClick={() => escolher(ativo - 1)}
-        >
-          <ArrowLeft />
-        </Button>
-        <Button
-          variant="secondary"
-          size="icon-lg"
-          aria-label={rotulos.proximo}
-          onClick={() => escolher(ativo + 1)}
-        >
-          <ArrowRight />
-        </Button>
-      </div>
+    </div>
+  )
+}
+
+/** As setas de anterior e próximo. */
+function Setas({
+  ativo,
+  escolher,
+  rotulos,
+}: {
+  ativo: number
+  escolher: (indice: number) => void
+  rotulos: Rotulos
+}) {
+  return (
+    <div className="flex shrink-0 gap-2">
+      <Button
+        variant="secondary"
+        size="icon-lg"
+        aria-label={rotulos.anterior}
+        onClick={() => escolher(ativo - 1)}
+      >
+        <ArrowLeft />
+      </Button>
+      <Button
+        variant="secondary"
+        size="icon-lg"
+        aria-label={rotulos.proximo}
+        onClick={() => escolher(ativo + 1)}
+      >
+        <ArrowRight />
+      </Button>
     </div>
   )
 }
 
 /** A faixa, a passagem sozinha e o detalhe, ligados num lugar só. */
-function useGaleria(total: number) {
+function useGaleria({ modo, total }: { modo: Modo; total: number }) {
   const passagem = usePassagem()
-  const faixa = useFaixa({ onMexeu: passagem.mexer, total })
+  const faixa = useFaixa({ modo, onMexeu: passagem.mexer, total })
   const { ativo, cartoesRef, centrar, palcoRef } = faixa
   const [detalhe, setDetalhe] = useState(false)
 
@@ -286,10 +256,12 @@ function useGaleria(total: number) {
 function Palco({
   casos,
   galeria,
+  modo,
   rotuloLer,
 }: {
   casos: CasoGaleria[]
   galeria: ReturnType<typeof useGaleria>
+  modo: Modo
   rotuloLer: string
 }) {
   const { arrastar, ativo, cartoesRef, clicar, palcoRef, tecla } = galeria
@@ -299,7 +271,8 @@ function Palco({
       <div
         ref={palcoRef}
         {...arrastar.handlers}
-        className="relative h-[calc(var(--cartao)+6rem)] cursor-grab touch-pan-y pt-24 [--cartao:min(62vw,17rem)] perspective-[1400px] transform-3d active:cursor-grabbing lg:h-[calc(var(--cartao)+9rem)] lg:pt-36 lg:[--cartao:min(19vw,20rem)]"
+        data-modo={modo}
+        className="relative h-[calc(var(--cartao)+var(--topo)+2rem)] cursor-grab touch-pan-y [--cartao:min(62vw,17rem)] [--topo:3rem] perspective-[1400px] transform-3d active:cursor-grabbing data-[modo=roda]:h-[calc(var(--cartao)*1.35+var(--topo))] lg:[--cartao:min(19vw,20rem)] lg:[--topo:5rem]"
       >
         {casos.map((item, indice) => (
           <Cartao
@@ -307,7 +280,6 @@ function Palco({
             caso={item}
             acoes={{
               ativo: indice === ativo,
-              indice,
               onClick: () => clicar(indice),
               onKeyDown: tecla,
               refCartao: (no) => {
@@ -322,7 +294,25 @@ function Palco({
   )
 }
 
-/** Embaixo da faixa: o título gigante, os controles e o detalhe. */
+/** O caso do centro: o projeto e o título, que entram subindo a cada troca. */
+function CasoAtivo({ caso }: { caso: CasoGaleria }) {
+  return (
+    <div
+      key={caso.slug}
+      aria-hidden
+      className="min-w-0 animate-in duration-700 ease-out fade-in slide-in-from-bottom-3 motion-reduce:animate-none"
+    >
+      <p className="mb-3 font-mono text-xs tracking-widest text-vinho-claro uppercase">
+        {caso.projeto}
+      </p>
+      <p className="line-clamp-2 titulo-galeria max-w-3xl font-semibold tracking-tight text-balance">
+        {caso.titulo}
+      </p>
+    </div>
+  )
+}
+
+/** Embaixo da faixa: o caso do centro, as setas, o progresso e o detalhe. */
 function Rodape({
   caso,
   galeria,
@@ -336,15 +326,12 @@ function Rodape({
 }) {
   const { ativo, detalhe, escolher, linhaRef, setDetalhe } = galeria
   return (
-    <div className="mx-auto mt-8 flex max-w-7xl flex-col gap-6 px-4 lg:px-8">
-      <TituloAtivo titulo={caso.titulo} />
-      <Controles
-        ativo={ativo}
-        escolher={escolher}
-        linhaRef={linhaRef}
-        rotulos={rotulos}
-        total={total}
-      />
+    <div className="mx-auto mt-12 flex max-w-7xl flex-col gap-8 px-4 lg:mt-16 lg:px-8">
+      <div className="flex items-end justify-between gap-8">
+        <CasoAtivo key={caso.slug} caso={caso} />
+        <Setas ativo={ativo} escolher={escolher} rotulos={rotulos} />
+      </div>
+      <Progresso ativo={ativo} linhaRef={linhaRef} total={total} />
       <p aria-live="polite" className="sr-only">
         {caso.titulo}: {caso.resumo}
       </p>
@@ -366,8 +353,9 @@ function Rodape({
  * 09/12), refeita em CSS 3D e GSAP no lugar do WebGL: todos os casos numa
  * faixa curva que dá a volta, se arrasta com inércia e anda com a roda na
  * horizontal, as setas e o teclado. O caso do centro acende e o título dele
- * aparece enorme, em mono, embaralhando; clicar nele abre o detalhe, com o
- * link para a história. Passa sozinho até a pessoa mexer.
+ * entra embaixo, limpo (09/12: o título gigante embaralhando fugia do site);
+ * clicar nele abre o detalhe, com o link para a história. Passa sozinho até a
+ * pessoa mexer. O movimento da faixa está em teste (carrossel-mocks.ts).
  */
 export function GaleriaCasos({
   cabecalho,
@@ -382,17 +370,23 @@ export function GaleriaCasos({
   /** Link para todos os casos, à direita do título. */
   todos: ReactNode
 }) {
-  const galeria = useGaleria(casos.length)
+  const modo = useModoCarrossel()
+  const galeria = useGaleria({ modo, total: casos.length })
   const { alvoRef, ativo, pausa } = galeria
   const caso = casos[ativo]
 
   return (
     <div ref={alvoRef} {...pausa}>
-      <div className="mx-auto mb-16 flex max-w-7xl items-end justify-between gap-6 px-4 lg:px-8">
+      <div className="mx-auto mb-10 flex max-w-7xl items-end justify-between gap-6 px-4 lg:px-8">
         {cabecalho}
         {todos}
       </div>
-      <Palco casos={casos} galeria={galeria} rotuloLer={rotulos.ler} />
+      <Palco
+        casos={casos}
+        galeria={galeria}
+        modo={modo}
+        rotuloLer={rotulos.ler}
+      />
       {caso ? (
         <Rodape
           caso={caso}

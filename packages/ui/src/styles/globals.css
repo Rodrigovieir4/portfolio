@@ -722,119 +722,30 @@
 }
 
 /*
- * Opções de fundo do painel do sobre, em teste (09/12, ver
- * fundo-sobre-mocks.tsx). Escolhida uma, as outras saem daqui.
+ * Fundo do painel do sobre (escolha do Rodrigo em 09/12, entre 7 opções): a
+ * luz vinho que desce do topo, como no resto da página, com um grão de filme
+ * por cima e as bordas mais escuras.
  */
-@utility fundo-sobre-continuo {
+@utility fundo-sobre {
   background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
     radial-gradient(
       ellipse 70% 45% at 50% 0%,
       color-mix(in oklch, var(--color-vinho) 28%, transparent),
       transparent 70%
     ),
-    var(--color-background);
-}
-
-@utility fundo-sobre-feixe {
-  background:
-    linear-gradient(
-      90deg,
-      transparent calc(88% - 10px),
-      color-mix(in oklch, var(--color-vinho-claro) 18%, transparent) 88%,
-      transparent calc(88% + 10px)
-    ),
-    linear-gradient(
-      90deg,
-      transparent calc(88% - 1px),
-      var(--color-vinho-claro) 88%,
-      transparent calc(88% + 1px)
-    ),
     radial-gradient(
-      ellipse 22% 30% at 88% 100%,
-      color-mix(in oklch, var(--color-vinho) 55%, transparent),
-      transparent 70%
-    ),
-    var(--color-background);
-  mask-image: linear-gradient(transparent, #000 35%);
-}
-
-@utility fundo-sobre-horizonte {
-  background:
-    linear-gradient(
-      transparent calc(86% - 1px),
-      color-mix(in oklch, var(--color-vinho-claro) 80%, transparent) 86%,
-      transparent calc(86% + 1px)
-    ),
-    radial-gradient(
-      ellipse 55% 30% at 50% 86%,
-      color-mix(in oklch, var(--color-vinho) 40%, transparent),
-      transparent 75%
+      ellipse 80% 75% at 50% 45%,
+      transparent 45%,
+      rgb(0 0 0 / 0.45)
     ),
     var(--color-background);
 }
 
-@utility fundo-sobre-vinho {
-  background: radial-gradient(
-    ellipse 80% 75% at 35% 45%,
-    color-mix(in oklch, var(--color-vinho), black 45%),
-    var(--color-background) 75%
-  );
-}
-
-@utility fundo-sobre-grao {
-  background:
-    radial-gradient(
-      ellipse 75% 70% at 45% 45%,
-      transparent 40%,
-      rgb(0 0 0 / 0.55)
-    ),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
-    var(--color-background);
-}
-
-@utility fundo-sobre-grade {
-  background:
-    radial-gradient(
-      ellipse 45% 40% at 85% 90%,
-      color-mix(in oklch, var(--color-vinho) 35%, transparent),
-      transparent 70%
-    ),
-    linear-gradient(
-        color-mix(in oklch, var(--color-foreground) 6%, transparent) 1px,
-        transparent 1px
-      )
-      0 0 / 72px 72px,
-    linear-gradient(
-        90deg,
-        color-mix(in oklch, var(--color-foreground) 6%, transparent) 1px,
-        transparent 1px
-      )
-      0 0 / 72px 72px,
-    var(--color-background);
-}
-
-@utility fundo-sobre-codigo {
-  background:
-    radial-gradient(
-      ellipse 50% 50% at 0% 0%,
-      color-mix(in oklch, var(--color-vinho) 22%, transparent),
-      transparent 70%
-    ),
-    var(--color-background);
-}
-
-/* O sobre.md apagado ao fundo, em mono, à direita (opção "codigo"). */
-@utility codigo-fundo {
-  font-size: 1.6vw;
-  line-height: 1.35;
-  color: color-mix(in oklch, var(--color-foreground) 5%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 70%);
-}
-
-/* Título gigante do caso do centro, na galeria de casos: até duas linhas. */
+/* Título do caso do centro, na galeria de casos: sempre o espaço de duas linhas. */
 @utility titulo-galeria {
-  font-size: clamp(1.75rem, 4.2vw, 4.5rem);
-  line-height: 1.02;
+  font-size: clamp(1.5rem, 2.6vw, 2.5rem);
+  line-height: 1.15;
   min-height: 2lh;
 }
 

@@ -3,6 +3,8 @@ import type { PointerEvent, RefObject } from "react"
 import gsap from "gsap"
 import { useCallback, useEffect, useRef, useState } from "react"
 
+import { type Modo, MODOS } from "./carrossel-mocks"
+
 /** Quantos cartões de cada lado ficam à vista; os outros nem pintam. */
 const VISIVEIS = 5
 /** Até quantos pixels um toque ainda é clique, não arraste. */
@@ -22,36 +24,30 @@ interface Faixa {
   pos: number
 }
 
-/**
- * Onde fica um cartão a `d` posições do centro: numa faixa curva, como o
- * lado de dentro de um cilindro visto de perto. Os de fora chegam mais perto,
- * sobem (o "sorriso") e giram para o centro.
- */
-function transformar(d: number, { curva, largura }: Faixa & { curva: number }) {
-  const x = d * largura * 1.06
-  const z = curva * 30 * d * d
-  const y = -curva * 9 * d * d
-  return `translate3d(${x}px, ${y}px, ${z}px) rotateY(${-d * curva * 9}deg)`
-}
-
 /** Põe cada cartão no lugar e devolve o índice do caso do centro. */
 function posicionar({
   cartoes,
   faixa,
   linha,
+  modo,
 }: {
   cartoes: (HTMLElement | null)[]
   faixa: Faixa
   linha: HTMLElement | null
+  modo: Modo
 }) {
   const total = cartoes.length
-  const curva = innerWidth >= 1024 ? 1 : 0.45
+  const largo = innerWidth >= 1024
+  const pose = MODOS[modo]
   for (const [indice, cartao] of cartoes.entries()) {
     if (!cartao) continue
     const d = naVolta(indice - faixa.pos, total)
-    const longe = Math.abs(d) > VISIVEIS
+    const { opacidade, transform } = pose({ d, largo, largura: faixa.largura })
+    const longe = Math.abs(d) > VISIVEIS || opacidade === 0
     cartao.style.visibility = longe ? "hidden" : ""
-    if (!longe) cartao.style.transform = transformar(d, { ...faixa, curva })
+    if (longe) continue
+    cartao.style.transform = transform
+    cartao.style.opacity = String(opacidade)
   }
   const marca = linha
   if (marca) marca.style.left = `${(modulo(faixa.pos, total) / total) * 100}%`
@@ -190,9 +186,11 @@ function useMedir({
  * A faixa dá a volta: depois do último caso vem o primeiro.
  */
 export function useFaixa({
+  modo,
   onMexeu,
   total,
 }: {
+  modo: Modo
   onMexeu: () => void
   total: number
 }) {
@@ -208,9 +206,10 @@ export function useFaixa({
         cartoes: cartoesRef.current.slice(0, total),
         faixa: faixaRef.current,
         linha: linhaRef.current,
+        modo,
       }),
     )
-  }, [total])
+  }, [modo, total])
 
   const ir = useCallback(
     (alvo: number, duracao = 0.9) => {
