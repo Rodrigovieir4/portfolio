@@ -1,6 +1,6 @@
 "use client"
 
-import type { KeyboardEvent, ReactNode, RefObject } from "react"
+import type { KeyboardEvent, ReactNode } from "react"
 
 import { Button } from "@portfolio/ui/components/button"
 import {
@@ -15,7 +15,8 @@ import { useCallback, useEffect, useRef, useState } from "react"
 
 import { Link } from "@/i18n/navigation"
 
-import { type Efeito, EFEITOS, useEfeito, useEntrada } from "./entrada-mocks"
+import { type ModoRolagem, useRolagem } from "./rolagem-mocks"
+import { useEntrada } from "./use-entrada"
 import { modulo, useAvancar, useFaixa, usePassagem } from "./use-faixa"
 
 export interface CasoGaleria {
@@ -35,68 +36,18 @@ interface Rotulos {
 
 const doisDigitos = (n: number) => String(n).padStart(2, "0")
 
-/** Os mosaicos do efeito "pixel": a tela em 12, 28 e 72 px de largura. */
-const MOSAICOS = [12, 28, 72] as const
-
-/**
- * Desenha a tela do cartão, já carregada, em cada mosaico (em cima, como o
- * object-top). O navegador amplia sem suavizar (utilitário `pixelado`).
- */
-function usePixelar(ref: RefObject<HTMLSpanElement | null>, ligado: boolean) {
-  useEffect(() => {
-    const no = ref.current
-    const img = no?.querySelector("img")
-    if (!ligado || !no || !img) return
-    const desenhar = () => {
-      for (const tela of no.querySelectorAll("canvas")) {
-        const ctx = tela.getContext("2d")
-        if (!ctx || !img.naturalWidth) continue
-        const escala = Math.max(
-          tela.width / img.naturalWidth,
-          tela.height / img.naturalHeight,
-        )
-        const largura = img.naturalWidth * escala
-        const x = (tela.width - largura) / 2
-        ctx.drawImage(img, x, 0, largura, img.naturalHeight * escala)
-      }
-    }
-    if (img.complete) desenhar()
-    img.addEventListener("load", desenhar)
-    return () => img.removeEventListener("load", desenhar)
-  }, [ligado, ref])
-}
-
-/** A tela do projeto, com a entrada do efeito em teste. */
-function Midia({ caso, efeito }: { caso: CasoGaleria; efeito: Efeito }) {
-  const ref = useRef<HTMLSpanElement>(null)
-  usePixelar(ref, efeito === "pixel")
+/** A tela do projeto, que entra em desfoque na primeira vez. */
+function Midia({ foto }: { foto: string }) {
   return (
-    <span ref={ref} className="absolute inset-0">
-      <span className={`absolute inset-0 ${EFEITOS[efeito]}`}>
-        <Image
-          src={caso.foto}
-          alt=""
-          fill
-          draggable={false}
-          sizes="(min-width: 1024px) 26rem, 74vw"
-          className="object-cover object-top"
-        />
-      </span>
-      {efeito === "pixel"
-        ? MOSAICOS.map((largura, nivel) => (
-            <canvas
-              key={largura}
-              aria-hidden
-              width={largura}
-              height={largura * 1.25}
-              data-pixel={nivel + 1}
-              className="absolute inset-0 size-full pixelado"
-            />
-          ))
-        : null}
-      {efeito === "laser" ? (
-        <span aria-hidden className="laser-entrada" />
-      ) : null}
+    <span className="absolute inset-0 entrada-desfoque">
+      <Image
+        src={foto}
+        alt=""
+        fill
+        draggable={false}
+        sizes="(min-width: 1024px) 26rem, 74vw"
+        className="object-cover object-top"
+      />
     </span>
   )
 }
@@ -131,7 +82,8 @@ function Cartao({
 }: {
   acoes: {
     ativo: boolean
-    efeito: Efeito
+    /** "07 / 23", no canto do cartão, para ninguém se perder na volta. */
+    numero: string
     onClick: () => void
     onKeyDown: (evento: KeyboardEvent) => void
     refCartao: (no: HTMLElement | null) => void
@@ -139,7 +91,7 @@ function Cartao({
   }
   caso: CasoGaleria
 }) {
-  const { ativo, efeito, onClick, onKeyDown, refCartao, rotuloLer } = acoes
+  const { ativo, numero, onClick, onKeyDown, refCartao, rotuloLer } = acoes
   return (
     <button
       ref={refCartao}
@@ -153,7 +105,13 @@ function Cartao({
       className="group absolute top-(--topo) left-1/2 -ml-[calc(var(--cartao)/2)] w-(--cartao) text-left will-change-transform outline-none select-none"
     >
       <span className="relative block aspect-4/5 overflow-hidden rounded-2xl bg-card ring-1 ring-border transition-shadow duration-500 group-focus-visible:ring-2 group-focus-visible:ring-vinho-claro group-data-[ativo=true]:luz-vinho-fraca group-data-[ativo=true]:ring-vinho-claro/60">
-        <Midia caso={caso} efeito={efeito} />
+        <Midia foto={caso.foto} />
+        <span
+          data-numero
+          className="absolute top-4 left-4 rounded-full bg-background/70 px-2.5 py-1 font-mono text-xs text-foreground tabular-nums backdrop-blur-sm"
+        >
+          {numero}
+        </span>
         <Legenda caso={caso} rotuloLer={rotuloLer} />
       </span>
     </button>
@@ -214,47 +172,6 @@ function Detalhe({
   )
 }
 
-/** Luzes vinho nas bordas da faixa, à deriva devagar. */
-function LuzesBorda() {
-  return (
-    <>
-      <span
-        aria-hidden
-        className="pointer-events-none absolute top-1/2 -left-40 size-72 -translate-y-1/2 animate-deriva rounded-full bg-vinho/25 blur-3xl motion-reduce:animate-none lg:size-120"
-      />
-      <span
-        aria-hidden
-        className="pointer-events-none absolute top-1/3 -right-40 size-72 animate-deriva rounded-full bg-vinho/20 blur-3xl [animation-delay:-6s] motion-reduce:animate-none lg:size-120"
-      />
-    </>
-  )
-}
-
-/** Contador e linha de progresso, no pé da seção. */
-function Progresso({
-  ativo,
-  linhaRef,
-  total,
-}: {
-  ativo: number
-  linhaRef: RefObject<HTMLSpanElement | null>
-  total: number
-}) {
-  return (
-    <div className="flex items-center gap-6">
-      <span className="font-mono text-xs text-muted-foreground tabular-nums">
-        {`${doisDigitos(ativo + 1)} / ${doisDigitos(total)}`}
-      </span>
-      <span aria-hidden className="relative h-px flex-1 bg-border">
-        <span
-          ref={linhaRef}
-          className="absolute top-1/2 h-3 w-px -translate-y-1/2 bg-vinho-claro"
-        />
-      </span>
-    </div>
-  )
-}
-
 /** As setas de anterior e próximo. */
 function Setas({
   ativo,
@@ -288,9 +205,9 @@ function Setas({
 }
 
 /** A faixa, a passagem sozinha e o detalhe, ligados num lugar só. */
-function useGaleria(total: number) {
+function useGaleria({ modo, total }: { modo: ModoRolagem; total: number }) {
   const passagem = usePassagem()
-  const faixa = useFaixa({ onMexeu: passagem.mexer, total })
+  const faixa = useFaixa({ modo, onMexeu: passagem.mexer, total })
   const { ativo, cartoesRef, centrar, palcoRef } = faixa
   const ativoRef = useRef(ativo)
   useEffect(() => {
@@ -336,26 +253,38 @@ function useGaleria(total: number) {
   }
 }
 
+/** O desfoque só na horizontal do efeito "rastro" (rolagem-mocks.ts). */
+function FiltroRastro() {
+  return (
+    <svg aria-hidden className="absolute size-0">
+      <filter id="rastro-casos" x="-20%" width="140%">
+        <feGaussianBlur id="rastro-casos-blur" stdDeviation="0 0" />
+      </filter>
+    </svg>
+  )
+}
+
 /** A faixa com os cartões, que se arrasta. */
 function Palco({
   casos,
-  efeito,
   galeria,
+  modo,
   rotuloLer,
 }: {
   casos: CasoGaleria[]
   galeria: ReturnType<typeof useGaleria>
-  efeito: Efeito
+  modo: ModoRolagem
   rotuloLer: string
 }) {
   const { arrastar, ativo, cartoesRef, clicar, palcoRef, tecla } = galeria
+  const total = doisDigitos(casos.length)
   return (
     <div className="relative overflow-x-clip">
-      <LuzesBorda />
+      {modo === "rastro" ? <FiltroRastro /> : null}
       <div
         ref={palcoRef}
         {...arrastar.handlers}
-        className="relative h-[calc(var(--cartao)*1.25+var(--topo)+1rem)] cursor-grab touch-pan-y [--cartao:min(74vw,20rem)] [--topo:2rem] active:cursor-grabbing lg:[--cartao:min(24vw,26rem)] lg:[--topo:3rem]"
+        className="relative h-[calc(var(--cartao)*1.25+var(--topo)+1rem)] cursor-grab touch-pan-y [--cartao:min(74vw,20rem)] [--topo:2rem] perspective-[1400px] active:cursor-grabbing lg:[--cartao:min(24vw,26rem)] lg:[--topo:3rem]"
       >
         {casos.map((item, indice) => (
           <Cartao
@@ -363,7 +292,7 @@ function Palco({
             caso={item}
             acoes={{
               ativo: indice === ativo,
-              efeito,
+              numero: `${doisDigitos(indice + 1)} / ${total}`,
               onClick: () => clicar(indice),
               onKeyDown: tecla,
               refCartao: (no) => {
@@ -378,7 +307,7 @@ function Palco({
   )
 }
 
-/** Embaixo da faixa: o progresso, as setas e o detalhe. */
+/** Embaixo do cartão do centro: só as setas, como numa volta sem fim. */
 function Rodape({
   caso,
   galeria,
@@ -390,15 +319,10 @@ function Rodape({
   rotulos: Rotulos
   total: number
 }) {
-  const { ativo, detalhe, escolher, linhaRef, setDetalhe } = galeria
+  const { ativo, detalhe, escolher, setDetalhe } = galeria
   return (
-    <div className="mx-auto mt-12 flex max-w-7xl flex-col gap-8 px-4 lg:mt-16 lg:px-8">
-      <div className="flex items-center gap-8">
-        <div className="flex-1">
-          <Progresso ativo={ativo} linhaRef={linhaRef} total={total} />
-        </div>
-        <Setas ativo={ativo} escolher={escolher} rotulos={rotulos} />
-      </div>
+    <div className="mt-10 flex justify-center lg:mt-12">
+      <Setas ativo={ativo} escolher={escolher} rotulos={rotulos} />
       <p aria-live="polite" className="sr-only">
         {caso.titulo}: {caso.resumo}
       </p>
@@ -421,9 +345,9 @@ function Rodape({
  * fileira que dá a volta, se arrasta com inércia e anda com a roda na
  * horizontal, as setas e o teclado. O caso do centro fica nítido, com o
  * projeto e o título dentro do cartão; os de fora, menores e desfocados.
- * Clicar no do centro abre o detalhe, com o link para a história. Passa
- * sozinho até a pessoa mexer. A entrada dos cartões está em teste
- * (entrada-mocks.ts).
+ * Cada cartão traz o número dele; embaixo, só as setas. Clicar no do centro
+ * abre o detalhe, com o link para a história. Passa sozinho até a pessoa
+ * mexer. Os efeitos enquanto a faixa anda estão em teste (rolagem-mocks.ts).
  */
 export function GaleriaCasos({
   cabecalho,
@@ -438,21 +362,21 @@ export function GaleriaCasos({
   /** Link para todos os casos, à direita do título. */
   todos: ReactNode
 }) {
-  const efeito = useEfeito()
-  const galeria = useGaleria(casos.length)
+  const modo = useRolagem()
+  const galeria = useGaleria({ modo, total: casos.length })
   const { alvoRef, ativo, pausa } = galeria
   const caso = casos[ativo]
 
   return (
-    <div ref={alvoRef} {...pausa}>
+    <div ref={alvoRef} {...pausa} className="relative">
       <div className="mx-auto mb-10 flex max-w-7xl items-end justify-between gap-6 px-4 lg:px-8">
         {cabecalho}
         {todos}
       </div>
       <Palco
         casos={casos}
-        efeito={efeito}
         galeria={galeria}
+        modo={modo}
         rotuloLer={rotulos.ler}
       />
       {caso ? (

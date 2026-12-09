@@ -4,6 +4,7 @@ import gsap from "gsap"
 import { useCallback, useEffect, useRef, useState } from "react"
 
 import { maquinaLeve } from "./capacidade"
+import { type ModoRolagem, ROLAGENS } from "./rolagem-mocks"
 
 /** Quantos cartões de cada lado ficam à vista; os outros nem pintam. */
 const VISIVEIS = 5
@@ -22,6 +23,8 @@ interface Faixa {
   largura: number
   /** Caso no centro, contínuo (2,5 = entre o terceiro e o quarto). */
   pos: number
+  /** Velocidade suavizada, de -1 a 1, para os efeitos de rolagem. */
+  vel: number
 }
 
 /** Some aos poucos de `de` até `ate` posições do centro. */
@@ -53,14 +56,16 @@ let leveCache: boolean | undefined
 function posicionar({
   cartoes,
   faixa,
-  linha,
+  modo,
 }: {
   cartoes: (HTMLElement | null)[]
   faixa: Faixa
-  linha: HTMLElement | null
+  modo: ModoRolagem
 }) {
   const total = cartoes.length
   leveCache ??= maquinaLeve()
+  const rolagem = ROLAGENS[modo]
+  rolagem.quadro?.(faixa.vel)
   for (const [indice, cartao] of cartoes.entries()) {
     if (!cartao) continue
     const d = naVolta(indice - faixa.pos, total)
@@ -72,12 +77,13 @@ function posicionar({
     const longe = Math.abs(d) > VISIVEIS || opacidade === 0
     cartao.style.visibility = longe ? "hidden" : ""
     if (longe) continue
-    cartao.style.transform = transform
+    const extra = rolagem.cartao(d, faixa.vel)
+    cartao.style.transform = [extra.antes, transform, extra.depois]
+      .filter(Boolean)
+      .join(" ")
     cartao.style.opacity = String(opacidade)
-    cartao.style.filter = filtro
+    cartao.style.filter = [extra.filtro, filtro].filter(Boolean).join(" ")
   }
-  const marca = linha
-  if (marca) marca.style.left = `${(modulo(faixa.pos, total) / total) * 100}%`
   return modulo(Math.round(faixa.pos), total)
 }
 
@@ -208,21 +214,57 @@ function useMedir({
 }
 
 /**
+ * Mede a velocidade da faixa a cada quadro, suavizada, para os efeitos de
+ * rolagem; quando ela para, a velocidade desce até zero e os cartões voltam.
+ */
+function useVelocidade({
+  aplicar,
+  faixaRef,
+  ligado,
+}: {
+  aplicar: () => void
+  faixaRef: RefObject<Faixa>
+  ligado: boolean
+}) {
+  useEffect(() => {
+    if (!ligado || semMovimento() || maquinaLeve()) return
+    const faixa = faixaRef.current
+    let antes = faixa.pos
+    const tique = (_tempo: number, passo: number) => {
+      // Em posições por segundo; 4 por segundo já é o efeito inteiro.
+      const v = ((faixa.pos - antes) / Math.max(passo, 1)) * 1000
+      antes = faixa.pos
+      const alvo = Math.max(-1, Math.min(1, v / 4))
+      const nova = faixa.vel + (alvo - faixa.vel) * 0.18
+      if (Math.abs(nova) < 0.002 && faixa.vel === 0) return
+      faixa.vel = Math.abs(nova) < 0.002 ? 0 : nova
+      aplicar()
+    }
+    gsap.ticker.add(tique)
+    return () => {
+      gsap.ticker.remove(tique)
+      faixa.vel = 0
+    }
+  }, [aplicar, faixaRef, ligado])
+}
+
+/**
  * A faixa da galeria de casos: a posição contínua, levada por GSAP, e
  * os cartões posicionados direto no DOM a cada quadro (sem render do React).
  * A faixa dá a volta: depois do último caso vem o primeiro.
  */
 export function useFaixa({
+  modo,
   onMexeu,
   total,
 }: {
+  modo: ModoRolagem
   onMexeu: () => void
   total: number
 }) {
   const palcoRef = useRef<HTMLDivElement>(null)
   const cartoesRef = useRef<(HTMLElement | null)[]>([])
-  const linhaRef = useRef<HTMLSpanElement>(null)
-  const faixaRef = useRef<Faixa>({ largura: 280, pos: 0 })
+  const faixaRef = useRef<Faixa>({ largura: 280, pos: 0, vel: 0 })
   const [ativo, setAtivo] = useState(0)
 
   const aplicar = useCallback(() => {
@@ -230,10 +272,10 @@ export function useFaixa({
       posicionar({
         cartoes: cartoesRef.current.slice(0, total),
         faixa: faixaRef.current,
-        linha: linhaRef.current,
+        modo,
       }),
     )
-  }, [total])
+  }, [modo, total])
 
   const ir = useCallback(
     (alvo: number, duracao = 0.9) => {
@@ -265,11 +307,12 @@ export function useFaixa({
   )
 
   useMedir({ aplicar, cartoesRef, faixaRef })
+  useVelocidade({ aplicar, faixaRef, ligado: modo !== "nenhum" })
 
   const arrastar = useArrastar({ aplicar, faixaRef, ir, onMexeu })
   useRoda({ aplicar, faixaRef, ir, onMexeu, palcoRef })
 
-  return { arrastar, ativo, cartoesRef, centrar, linhaRef, palcoRef }
+  return { arrastar, ativo, cartoesRef, centrar, palcoRef }
 }
 
 /**

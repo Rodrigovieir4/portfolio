@@ -251,17 +251,18 @@ test.describe("casos parados", () => {
     await page.goto("/pt")
     const casos = page.locator("#casos")
     await casos.scrollIntoViewIfNeeded()
-    const contador = casos.getByText(/^\d{2} \/ \d{2}$/)
-    await expect(contador).toHaveText(/^01 \//)
+    // O número do cartão do centro ("01 / 23").
+    const numero = casos.locator("[aria-current=true] [data-numero]")
+    await expect(numero).toHaveText(/^01 \//)
     await expect(async () => {
       await casos.getByRole("button", { name: "Próximo caso" }).click()
-      await expect(contador).toHaveText(/^02 \//, { timeout: 1000 })
+      await expect(numero).toHaveText(/^02 \//, { timeout: 1000 })
     }).toPass()
     // Antes do primeiro vem o último.
     await casos.getByRole("button", { name: "Caso anterior" }).click()
     await casos.getByRole("button", { name: "Caso anterior" }).click()
-    const total = (await contador.textContent())?.split(" / ")[1]
-    await expect(contador).toHaveText(`${total} / ${total}`)
+    const total = (await numero.textContent())?.split(" / ")[1]
+    await expect(numero).toHaveText(`${total} / ${total}`)
   })
 })
 

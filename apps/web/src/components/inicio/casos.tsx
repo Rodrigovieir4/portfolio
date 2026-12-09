@@ -9,6 +9,7 @@ import { getLocale, getTranslations } from "next-intl/server"
 import { Link } from "@/i18n/navigation"
 
 import { Comando } from "./comando"
+import { FundoCasos } from "./fundo-casos-mocks"
 import { type CasoGaleria, GaleriaCasos } from "./galeria-casos"
 
 /**
@@ -51,7 +52,8 @@ export async function Casos() {
     <section id="casos">
       {/* O GSAP prende este div, não a seção: se prendesse um filho direto do
           <main>, o React não acharia o nó ao trocar de página. */}
-      <div data-mov="arco" className="py-24 lg:py-32">
+      <div data-mov="arco" className="relative py-24 lg:py-32">
+        <FundoCasos />
         <GaleriaCasos
           cabecalho={
             <div>

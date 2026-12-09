@@ -162,10 +162,19 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   cartões maiores (agora 4:5, até 26rem) e a legenda dentro do cartão do
   centro (projeto, título e "Ler o caso"). O do centro fica nítido; os de
   fora, menores, desfocados e mais escuros (em máquina fraca, só escuros).
-  A entrada dos cartões, quando a faixa aparece na tela, está em teste: 5
-  efeitos pelo endereço `?efeito=` (`desfoque`, `cortina`, `laser`, `pixel`,
-  `glitch`), em `inicio/entrada-mocks.ts` e utilitários `entrada-*` no
-  globals.css. Escolhido um, os outros saem.
+  A entrada dos cartões: entre 5 efeitos (desfoque, cortina, laser, pixel,
+  glitch), ele escolheu o **desfoque**, e só na primeira vez que a faixa
+  aparece na visita (`inicio/use-entrada.ts`, utilitário `entrada-desfoque`).
+  Saiu a linha do tempo de baixo: ficam só as setas, centradas embaixo do
+  cartão do centro, como numa volta sem fim, e cada cartão traz o número
+  dele ("07 / 23") no canto, para ninguém se perder.
+  Em teste (09/12): os efeitos enquanto a faixa anda, pelo endereço
+  `?rolagem=` (`inclinar`, `curvar`, `rastro`, `cromatico`, `recuar`; sem
+  nada, `nenhum`), em `inicio/rolagem-mocks.ts`, levados pela velocidade da
+  faixa (`useVelocidade` em `use-faixa.ts`); e o fundo da seção, pelo
+  endereço `?fundo=` (`luzes`, o atual, que ele não gostou; `palco`,
+  `feixe`, `chao`, `grao`, `colunas`), em `inicio/fundo-casos-mocks.tsx` e
+  utilitários `fundo-casos-*`. Escolhidos, os outros saem.
 - **Fundo do sobre** (09/12): a grade de pontos "não combinava". Entre 7
   opções, ele escolheu a mistura do "contínuo" (a luz vinho que desce do topo)
   com o "grão" (grão de filme e bordas escuras): utilitário `fundo-sobre` no
