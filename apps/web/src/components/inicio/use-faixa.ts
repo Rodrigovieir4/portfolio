@@ -3,7 +3,7 @@ import type { PointerEvent, RefObject } from "react"
 import gsap from "gsap"
 import { useCallback, useEffect, useRef, useState } from "react"
 
-import { type Modo, MODOS } from "./carrossel-mocks"
+import { maquinaLeve } from "./capacidade"
 
 /** Quantos cartões de cada lado ficam à vista; os outros nem pintam. */
 const VISIVEIS = 5
@@ -13,7 +13,7 @@ const CLIQUE = 6
 /** Resto que nunca é negativo: a faixa dá a volta. */
 export const modulo = (x: number, n: number) => ((x % n) + n) % n
 /** Distância mais curta na volta, de -n/2 a n/2. */
-const naVolta = (x: number, n: number) => modulo(x + n / 2, n) - n / 2
+export const naVolta = (x: number, n: number) => modulo(x + n / 2, n) - n / 2
 export const semMovimento = () =>
   matchMedia("(prefers-reduced-motion: reduce)").matches
 
@@ -24,30 +24,57 @@ interface Faixa {
   pos: number
 }
 
+/** Some aos poucos de `de` até `ate` posições do centro. */
+const sumir = (a: number, [de, ate]: [number, number]) =>
+  Math.min(1, Math.max(0, 1 - (a - de) / (ate - de)))
+
+/**
+ * Uma fileira reta (escolha do Rodrigo, 09/12, entre seis movimentos): o do
+ * centro maior e nítido; os de fora menores, desfocados, mais escuros e
+ * sumindo nas pontas. Em máquina fraca, só escurecem (o blur pesa).
+ */
+function pose({ d, largura, leve }: Faixa & { d: number; leve: boolean }) {
+  const a = Math.abs(d)
+  const perto = Math.min(a, 1)
+  const x =
+    Math.sign(d) *
+    (perto * largura * 0.96 + Math.max(a - 1, 0) * largura * 0.86)
+  const escuro = `brightness(${1 - 0.5 * perto})`
+  return {
+    filtro: leve ? escuro : `blur(${perto * 5}px) ${escuro}`,
+    opacidade: sumir(a, [2.5, 4]),
+    transform: `translate3d(${x}px, 0, 0) scale(${1 - 0.2 * perto})`,
+  }
+}
+
+let leveCache: boolean | undefined
+
 /** Põe cada cartão no lugar e devolve o índice do caso do centro. */
 function posicionar({
   cartoes,
   faixa,
   linha,
-  modo,
 }: {
   cartoes: (HTMLElement | null)[]
   faixa: Faixa
   linha: HTMLElement | null
-  modo: Modo
 }) {
   const total = cartoes.length
-  const largo = innerWidth >= 1024
-  const pose = MODOS[modo]
+  leveCache ??= maquinaLeve()
   for (const [indice, cartao] of cartoes.entries()) {
     if (!cartao) continue
     const d = naVolta(indice - faixa.pos, total)
-    const { opacidade, transform } = pose({ d, largo, largura: faixa.largura })
+    const { filtro, opacidade, transform } = pose({
+      ...faixa,
+      d,
+      leve: leveCache,
+    })
     const longe = Math.abs(d) > VISIVEIS || opacidade === 0
     cartao.style.visibility = longe ? "hidden" : ""
     if (longe) continue
     cartao.style.transform = transform
     cartao.style.opacity = String(opacidade)
+    cartao.style.filter = filtro
   }
   const marca = linha
   if (marca) marca.style.left = `${(modulo(faixa.pos, total) / total) * 100}%`
@@ -181,16 +208,14 @@ function useMedir({
 }
 
 /**
- * A faixa curva da galeria de casos: a posição contínua, levada por GSAP, e
+ * A faixa da galeria de casos: a posição contínua, levada por GSAP, e
  * os cartões posicionados direto no DOM a cada quadro (sem render do React).
  * A faixa dá a volta: depois do último caso vem o primeiro.
  */
 export function useFaixa({
-  modo,
   onMexeu,
   total,
 }: {
-  modo: Modo
   onMexeu: () => void
   total: number
 }) {
@@ -206,10 +231,9 @@ export function useFaixa({
         cartoes: cartoesRef.current.slice(0, total),
         faixa: faixaRef.current,
         linha: linhaRef.current,
-        modo,
       }),
     )
-  }, [modo, total])
+  }, [total])
 
   const ir = useCallback(
     (alvo: number, duracao = 0.9) => {

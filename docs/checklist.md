@@ -100,7 +100,8 @@ Atualizado em 24/11/2026.
 - [x] PDF do currículo novo, com as versões em inglês e espanhol (09/12)
 - [ ] Rodrigo aprovar a galeria de casos no início (branch `feat/galeria-casos`, 09/12)
 - [x] Fundo do sobre: contínuo com grão (09/12)
-- [ ] Rodrigo escolher o movimento da galeria de casos entre os 6 modos (`?carrossel=`, 09/12)
+- [x] Movimento da galeria de casos: plano, com cartões maiores e legenda dentro (09/12)
+- [ ] Rodrigo escolher a entrada dos cartões entre os 5 efeitos (`?efeito=`, 09/12)
 - [x] Datas padronizadas em 08/12/2026 (site, LinkedIn e currículo): DBC jul/2026; freela out/2025 a jul/2026; MBA set/2025 a abr/2027; ADS fev/2023 a jun/2025; atleta jan/2019 a mai/2025
 
 ## Publicação

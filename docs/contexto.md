@@ -157,11 +157,15 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   `squeeze-casos.tsx` e o CSS dele.
   Na primeira versão ele não gostou (09/12): o título gigante em mono,
   embaralhando, fugia da estética do site, e os rótulos em cima dos cartões
-  passavam perto do título da seção. Agora os cartões não têm rótulo, a faixa
-  desceu e, embaixo, ficam só o projeto em mono e o título em sans, que entra
-  subindo. O movimento da faixa está em teste: 6 modos pelo endereço
-  `?carrossel=` (`curva`, a atual; `plano`, `capas`, `roda`, `pilha`,
-  `anel`), em `inicio/carrossel-mocks.ts`. Escolhido um, os outros saem.
+  passavam perto do título da seção. Entre seis movimentos (curva, plano,
+  capas, roda, pilha, anel), ele escolheu o **plano**: uma fileira reta. Pediu
+  cartões maiores (agora 4:5, até 26rem) e a legenda dentro do cartão do
+  centro (projeto, título e "Ler o caso"). O do centro fica nítido; os de
+  fora, menores, desfocados e mais escuros (em máquina fraca, só escuros).
+  A entrada dos cartões, quando a faixa aparece na tela, está em teste: 5
+  efeitos pelo endereço `?efeito=` (`desfoque`, `cortina`, `laser`, `pixel`,
+  `glitch`), em `inicio/entrada-mocks.ts` e utilitários `entrada-*` no
+  globals.css. Escolhido um, os outros saem.
 - **Fundo do sobre** (09/12): a grade de pontos "não combinava". Entre 7
   opções, ele escolheu a mistura do "contínuo" (a luz vinho que desce do topo)
   com o "grão" (grão de filme e bordas escuras): utilitário `fundo-sobre` no
