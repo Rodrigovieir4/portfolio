@@ -8,8 +8,10 @@ import { getLocale, getTranslations } from "next-intl/server"
 
 import { Link } from "@/i18n/navigation"
 
+import type { CasoGaleria } from "./galeria-casos"
+
 import { Comando } from "./comando"
-import { type CasoGaleria, GaleriaCasos } from "./galeria-casos"
+import { GaleriaEscolhida } from "./galeria-mocks"
 
 /**
  * Todos os casos com uma tela do próprio projeto. Casos do mesmo projeto
@@ -62,7 +64,7 @@ export async function Casos() {
           aria-hidden
           className="pointer-events-none absolute inset-0 borda-luz"
         />
-        <GaleriaCasos
+        <GaleriaEscolhida
           cabecalho={
             <div>
               <Comando texto={c("casos")} className="mb-4" />

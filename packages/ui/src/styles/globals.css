@@ -745,6 +745,11 @@
       rgb(0 0 0 / 0.45)
     ),
     var(--color-background);
+  /* No celular a seção não abre de uma linha: o topo surge do void do
+     início, sem borda, e o pé segue direto no fundo dos casos. */
+  @media (width < 64rem) {
+    mask-image: linear-gradient(transparent, #000 10rem);
+  }
 }
 
 /*
@@ -818,11 +823,36 @@
   opacity: 0.28;
   mask-image:
     linear-gradient(90deg, #000, transparent 12%, transparent 88%, #000),
-    linear-gradient(transparent, #000 25%, #000 75%, transparent);
+    linear-gradient(transparent, #000 25%, #000 50%, transparent 90%);
   mask-composite: intersect;
   animation: girar-borda 24s linear infinite;
   @media (prefers-reduced-motion: reduce) {
     animation: none;
+  }
+}
+
+/*
+ * Mocks da galeria de casos (galeria-vistas.tsx, ?galeria=): o rótulo em
+ * pé das fatias e a tela do índice entrando como cortina.
+ */
+@utility texto-vertical {
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+}
+
+@utility revelar-cortina {
+  animation: cortina 0.9s cubic-bezier(0.7, 0, 0.2, 1) both;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes cortina {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
   }
 }
 

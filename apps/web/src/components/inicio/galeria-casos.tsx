@@ -27,13 +27,13 @@ export interface CasoGaleria {
   titulo: string
 }
 
-interface Rotulos {
+export interface Rotulos {
   anterior: string
   ler: string
   proximo: string
 }
 
-const doisDigitos = (n: number) => String(n).padStart(2, "0")
+export const doisDigitos = (n: number) => String(n).padStart(2, "0")
 
 /**
  * A tela do projeto, que entra em desfoque na primeira vez e clareia um pouco
@@ -140,7 +140,7 @@ function Cartao({
 }
 
 /** O detalhe do caso: a tela de um lado e, do outro, o resumo e o link. */
-function Detalhe({
+export function Detalhe({
   caso,
   estado,
 }: {
@@ -194,7 +194,7 @@ function Detalhe({
 }
 
 /** As setas de anterior e próximo. */
-function Setas({
+export function Setas({
   ativo,
   escolher,
   rotulos,

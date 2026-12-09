@@ -185,6 +185,22 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   Fundo da seção (pedido dele): o grão do sobre continua e vira degradê até
   o fundo dos números (utilitário `fundo-casos`): começa no grafite com grão
   e a mesma vinheta do pé do sobre, sem emenda, e se apaga até o void do body.
+  Quarta rodada (09/12): ele ainda via o fundo como blocos separados. No
+  celular o sobre era um cartão arredondado sobre o void, com uma faixa preta
+  antes do grafite dos casos; agora a seção vai de ponta a ponta, o topo
+  surge do void do início e o pé segue direto nos casos. No computador, a luz
+  dos lados dos casos se apaga junto com o grão, em vez de sobrar nas bordas
+  quando o meio já virou o fundo dos números. E ele "ainda não gostou
+  totalmente" da galeria, sem saber dizer o quê: pediu mais cinco, no que se
+  usa hoje. Em teste pelo endereço `?galeria=` (`inicio/galeria-mocks.tsx` e
+  `inicio/galeria-vistas.tsx`; sem nada, a atual): `fatias` (acordeão de
+  telas, a ativa abre larga e as outras viram fatias em preto e branco),
+  `indice` (lista tipográfica com a tela grande ao lado, entrando como
+  cortina), `trilho` (telas largas de cinema com paralaxe por dentro),
+  `destaque` (um caso grande, como capa de streaming, e a tira de
+  miniaturas embaixo) e `mosaico` (bento: o ativo no bloco grande e os quatro
+  seguintes em volta). Todas com a passagem sozinha, a rolagem presa, setas,
+  teclado e o detalhe. Escolhida uma, as outras saem.
 - **Fundo do sobre** (09/12): a grade de pontos "não combinava". Entre 7
   opções, ele escolheu a mistura do "contínuo" (a luz vinho que desce do topo)
   com o "grão" (grão de filme e bordas escuras): utilitário `fundo-sobre` no

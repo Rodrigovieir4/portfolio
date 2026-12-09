@@ -68,14 +68,11 @@ export async function Sobre() {
 
   return (
     <section id="sobre">
-      <div
-        data-sobre-palco
-        className="relative overflow-hidden px-4 py-24 lg:h-dvh lg:p-0"
-      >
+      <div data-sobre-palco className="relative overflow-hidden lg:h-dvh">
         <CapaSobre a={t("fundoA")} b={t("fundoB")} />
         <div
           data-sobre-painel
-          className="relative overflow-hidden rounded-3xl border border-border bg-card lg:absolute lg:inset-0 lg:rounded-none lg:border-0"
+          className="relative overflow-hidden lg:absolute lg:inset-0"
         >
           <div
             aria-hidden
@@ -83,7 +80,7 @@ export async function Sobre() {
           />
           <div
             data-sobre-conteudo
-            className="relative mx-auto flex h-full max-w-7xl flex-col justify-center gap-10 px-6 py-16 lg:px-8 lg:pt-28"
+            className="relative mx-auto flex h-full max-w-7xl flex-col justify-center gap-10 px-4 py-28 lg:px-8 lg:pt-28 lg:pb-16"
           >
             <Comando manual texto={c("sobre")} />
             <p
