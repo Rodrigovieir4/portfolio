@@ -497,15 +497,18 @@ function retrato() {
 }
 
 /**
- * A rolagem dá só uma travadinha nos casos: a seção fica presa no meio da
- * tela por meia tela de rolagem, para o carrossel ser visto, e nada se mexe
- * com a rolagem.
+ * Os casos ficam presos no meio da tela por uma tela e meia de rolagem e,
+ * enquanto isso, rolar a página anda pela faixa, como a roda na "Image
+ * Gallery" (pedido do Rodrigo, 09/12). O progresso sai no evento
+ * "rolar-casos", que a galeria ouve (use-faixa.ts, useRolarPagina).
  */
 function travarCasos() {
   const secao = um("arco")
   if (!secao) return
   ScrollTrigger.create({
-    end: "+=50%",
+    end: "+=150%",
+    onUpdate: ({ progress }) =>
+      secao.dispatchEvent(new CustomEvent("rolar-casos", { detail: progress })),
     pin: true,
     start: "center center",
     trigger: secao,

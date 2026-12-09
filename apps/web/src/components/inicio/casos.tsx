@@ -9,7 +9,6 @@ import { getLocale, getTranslations } from "next-intl/server"
 import { Link } from "@/i18n/navigation"
 
 import { Comando } from "./comando"
-import { FundoCasos } from "./fundo-casos-mocks"
 import { type CasoGaleria, GaleriaCasos } from "./galeria-casos"
 
 /**
@@ -53,7 +52,16 @@ export async function Casos() {
       {/* O GSAP prende este div, não a seção: se prendesse um filho direto do
           <main>, o React não acharia o nó ao trocar de página. */}
       <div data-mov="arco" className="relative py-24 lg:py-32">
-        <FundoCasos />
+        {/* O grão do sobre continua e se apaga até o fundo dos números;
+            dos lados, a luz que gira devagar, como a borda do original. */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 fundo-casos"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 borda-luz"
+        />
         <GaleriaCasos
           cabecalho={
             <div>

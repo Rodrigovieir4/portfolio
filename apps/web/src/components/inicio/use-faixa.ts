@@ -3,11 +3,9 @@ import type { PointerEvent, RefObject } from "react"
 import gsap from "gsap"
 import { useCallback, useEffect, useRef, useState } from "react"
 
-import { maquinaLeve } from "./capacidade"
-import { type ModoRolagem, ROLAGENS } from "./rolagem-mocks"
+import { type Medidas, forma } from "./faixa-curva"
+import { useRevelar } from "./revelar-pixels"
 
-/** Quantos cartões de cada lado ficam à vista; os outros nem pintam. */
-const VISIVEIS = 5
 /** Até quantos pixels um toque ainda é clique, não arraste. */
 const CLIQUE = 6
 
@@ -18,71 +16,72 @@ export const naVolta = (x: number, n: number) => modulo(x + n / 2, n) - n / 2
 export const semMovimento = () =>
   matchMedia("(prefers-reduced-motion: reduce)").matches
 
-interface Faixa {
-  /** Largura de um cartão, em px. */
-  largura: number
+export interface Faixa extends Medidas {
   /** Caso no centro, contínuo (2,5 = entre o terceiro e o quarto). */
   pos: number
-  /** Velocidade suavizada, de -1 a 1, para os efeitos de rolagem. */
-  vel: number
 }
 
-/** Some aos poucos de `de` até `ate` posições do centro. */
-const sumir = (a: number, [de, ate]: [number, number]) =>
-  Math.min(1, Math.max(0, 1 - (a - de) / (ate - de)))
+/** A moldura (a tela recortada) e o rótulo de cada cartão. */
+const pecas = new WeakMap<
+  HTMLElement,
+  { moldura: HTMLElement | null; rotulo: HTMLElement | null }
+>()
+function pecasDo(cartao: HTMLElement) {
+  let achadas = pecas.get(cartao)
+  if (!achadas) {
+    achadas = {
+      moldura: cartao.querySelector<HTMLElement>("[data-moldura]"),
+      rotulo: cartao.querySelector<HTMLElement>("[data-rotulo]"),
+    }
+    pecas.set(cartao, achadas)
+  }
+  return achadas
+}
 
 /**
- * Uma fileira reta (escolha do Rodrigo, 09/12, entre seis movimentos): o do
- * centro maior e nítido; os de fora menores, desfocados, mais escuros e
- * sumindo nas pontas. Em máquina fraca, só escurecem (o blur pesa).
+ * Dá a forma a um cartão (faixa-curva.ts): a moldura com a altura dele e, se
+ * a borda de cima sobe, recortada em diagonal; o rótulo acompanha a borda.
  */
-function pose({ d, largura, leve }: Faixa & { d: number; leve: boolean }) {
-  const a = Math.abs(d)
-  const perto = Math.min(a, 1)
-  const x =
-    Math.sign(d) *
-    (perto * largura * 0.96 + Math.max(a - 1, 0) * largura * 0.86)
-  const escuro = `brightness(${1 - 0.5 * perto})`
-  return {
-    filtro: leve ? escuro : `blur(${perto * 5}px) ${escuro}`,
-    opacidade: sumir(a, [2.5, 4]),
-    transform: `translate3d(${x}px, 0, 0) scale(${1 - 0.2 * perto})`,
+function moldar(
+  cartao: HTMLElement,
+  { d, faixa }: { d: number; faixa: Faixa },
+) {
+  const { alto, sobeD, sobeE, x } = forma(d, faixa)
+  const { moldura, rotulo } = pecasDo(cartao)
+  const topo = Math.max(sobeD, sobeE)
+  const no = cartao
+  no.style.transform = `translate3d(${x}px, 0, 0)`
+  if (moldura) {
+    moldura.style.height = `${alto + topo}px`
+    moldura.style.transform = `translateY(${-topo}px)`
+    moldura.style.clipPath =
+      topo > 0.5
+        ? `polygon(0 ${topo - sobeE}px, 100% ${topo - sobeD}px, 100% 100%, 0 100%)`
+        : ""
+  }
+  if (rotulo) {
+    const giro = Math.atan2(sobeE - sobeD, faixa.largura)
+    rotulo.style.transform = `translateY(${-sobeE}px) rotate(${giro}rad)`
   }
 }
-
-let leveCache: boolean | undefined
 
 /** Põe cada cartão no lugar e devolve o índice do caso do centro. */
 function posicionar({
   cartoes,
   faixa,
-  modo,
 }: {
   cartoes: (HTMLElement | null)[]
   faixa: Faixa
-  modo: ModoRolagem
 }) {
   const total = cartoes.length
-  leveCache ??= maquinaLeve()
-  const rolagem = ROLAGENS[modo]
-  rolagem.quadro?.(faixa.vel)
   for (const [indice, cartao] of cartoes.entries()) {
     if (!cartao) continue
     const d = naVolta(indice - faixa.pos, total)
-    const { filtro, opacidade, transform } = pose({
-      ...faixa,
-      d,
-      leve: leveCache,
-    })
-    const longe = Math.abs(d) > VISIVEIS || opacidade === 0
+    // Só pinta quem pode aparecer: até um cartão além da borda da tela.
+    const longe =
+      Math.abs(d) * faixa.largura > faixa.tela / 2 + faixa.largura * 2
     cartao.style.visibility = longe ? "hidden" : ""
-    if (longe) continue
-    const extra = rolagem.cartao(d, faixa.vel)
-    cartao.style.transform = [extra.antes, transform, extra.depois]
-      .filter(Boolean)
-      .join(" ")
-    cartao.style.opacity = String(opacidade)
-    cartao.style.filter = [extra.filtro, filtro].filter(Boolean).join(" ")
+    if (!longe) moldar(cartao, { d, faixa })
   }
   return modulo(Math.round(faixa.pos), total)
 }
@@ -201,7 +200,9 @@ function useMedir({
   useEffect(() => {
     const faixa = faixaRef.current
     const medir = () => {
-      faixa.largura = cartoesRef.current[0]?.offsetWidth ?? faixa.largura
+      const cartao = cartoesRef.current[0]
+      faixa.largura = cartao?.offsetWidth ?? faixa.largura
+      faixa.tela = cartao?.parentElement?.offsetWidth ?? faixa.tela
       aplicar()
     }
     medir()
@@ -213,39 +214,51 @@ function useMedir({
   }, [aplicar, cartoesRef, faixaRef])
 }
 
+/** Quantos casos passam durante a trava da seção (movimento.tsx). */
+const NA_TRAVA = 4
+
 /**
- * Mede a velocidade da faixa a cada quadro, suavizada, para os efeitos de
- * rolagem; quando ela para, a velocidade desce até zero e os cartões voltam.
+ * No computador, a seção fica presa um tempo na rolagem (movimento.tsx avisa
+ * o progresso com o evento "rolar-casos"): rolar a página anda pela faixa,
+ * como a roda na "Image Gallery". Parou de rolar, ela assenta num caso.
  */
-function useVelocidade({
+function useRolarPagina({
   aplicar,
   faixaRef,
-  ligado,
+  ir,
+  onMexeu,
+  palcoRef,
 }: {
   aplicar: () => void
   faixaRef: RefObject<Faixa>
-  ligado: boolean
+  ir: (alvo: number, duracao?: number) => void
+  onMexeu: () => void
+  palcoRef: RefObject<HTMLDivElement | null>
 }) {
   useEffect(() => {
-    if (!ligado || semMovimento() || maquinaLeve()) return
-    const faixa = faixaRef.current
-    let antes = faixa.pos
-    const tique = (_tempo: number, passo: number) => {
-      // Em posições por segundo; 4 por segundo já é o efeito inteiro.
-      const v = ((faixa.pos - antes) / Math.max(passo, 1)) * 1000
-      antes = faixa.pos
-      const alvo = Math.max(-1, Math.min(1, v / 4))
-      const nova = faixa.vel + (alvo - faixa.vel) * 0.18
-      if (Math.abs(nova) < 0.002 && faixa.vel === 0) return
-      faixa.vel = Math.abs(nova) < 0.002 ? 0 : nova
+    const secao = palcoRef.current?.closest('[data-mov="arco"]')
+    if (!secao) return
+    let antes: null | number = null
+    let pausa = 0
+    const rolar = (evento: Event) => {
+      const progresso = (evento as CustomEvent<number>).detail
+      const delta = antes === null ? 0 : (progresso - antes) * NA_TRAVA
+      antes = progresso
+      if (!delta) return
+      onMexeu()
+      const faixa = faixaRef.current
+      gsap.killTweensOf(faixa)
+      faixa.pos += delta
       aplicar()
+      clearTimeout(pausa)
+      pausa = window.setTimeout(() => ir(faixa.pos, 0.5), 160)
     }
-    gsap.ticker.add(tique)
+    secao.addEventListener("rolar-casos", rolar)
     return () => {
-      gsap.ticker.remove(tique)
-      faixa.vel = 0
+      secao.removeEventListener("rolar-casos", rolar)
+      clearTimeout(pausa)
     }
-  }, [aplicar, faixaRef, ligado])
+  }, [aplicar, faixaRef, ir, onMexeu, palcoRef])
 }
 
 /**
@@ -254,17 +267,15 @@ function useVelocidade({
  * A faixa dá a volta: depois do último caso vem o primeiro.
  */
 export function useFaixa({
-  modo,
   onMexeu,
   total,
 }: {
-  modo: ModoRolagem
   onMexeu: () => void
   total: number
 }) {
   const palcoRef = useRef<HTMLDivElement>(null)
   const cartoesRef = useRef<(HTMLElement | null)[]>([])
-  const faixaRef = useRef<Faixa>({ largura: 280, pos: 0, vel: 0 })
+  const faixaRef = useRef<Faixa>({ largura: 280, pos: 0, tela: 1280 })
   const [ativo, setAtivo] = useState(0)
 
   const aplicar = useCallback(() => {
@@ -272,10 +283,9 @@ export function useFaixa({
       posicionar({
         cartoes: cartoesRef.current.slice(0, total),
         faixa: faixaRef.current,
-        modo,
       }),
     )
-  }, [modo, total])
+  }, [total])
 
   const ir = useCallback(
     (alvo: number, duracao = 0.9) => {
@@ -307,10 +317,11 @@ export function useFaixa({
   )
 
   useMedir({ aplicar, cartoesRef, faixaRef })
-  useVelocidade({ aplicar, faixaRef, ligado: modo !== "nenhum" })
+  useRevelar({ cartoesRef, faixaRef })
 
   const arrastar = useArrastar({ aplicar, faixaRef, ir, onMexeu })
   useRoda({ aplicar, faixaRef, ir, onMexeu, palcoRef })
+  useRolarPagina({ aplicar, faixaRef, ir, onMexeu, palcoRef })
 
   return { arrastar, ativo, cartoesRef, centrar, palcoRef }
 }

@@ -149,8 +149,7 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   login; foi refeita pela prévia pública, em CSS 3D e GSAP no lugar do WebGL
   (`inicio/galeria-casos.tsx` e `inicio/use-faixa.ts`): os cartões numa faixa
   que dá a volta, se arrasta com inércia e anda com a roda na horizontal, as
-  setas e o teclado. O caso do centro acende (os de fora ficam sob um véu
-  escuro; um filter some no Chromium com 3D). Clicar nele abre o detalhe
+  setas e o teclado. O caso do centro acende. Clicar nele abre o detalhe
   (Dialog do shadcn) com a tela, o resumo, a stack e o "Ler o caso". Passa
   sozinho a cada 3,5 s até a pessoa mexer. Cada caso usa uma tela da galeria
   do próprio projeto, diferente para cada caso do mesmo projeto. Saíram o
@@ -168,13 +167,24 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   Saiu a linha do tempo de baixo: ficam só as setas, centradas embaixo do
   cartão do centro, como numa volta sem fim, e cada cartão traz o número
   dele ("07 / 23") no canto, para ninguém se perder.
-  Em teste (09/12): os efeitos enquanto a faixa anda, pelo endereço
-  `?rolagem=` (`inclinar`, `curvar`, `rastro`, `cromatico`, `recuar`; sem
-  nada, `nenhum`), em `inicio/rolagem-mocks.ts`, levados pela velocidade da
-  faixa (`useVelocidade` em `use-faixa.ts`); e o fundo da seção, pelo
-  endereço `?fundo=` (`luzes`, o atual, que ele não gostou; `palco`,
-  `feixe`, `chao`, `grao`, `colunas`), em `inicio/fundo-casos-mocks.tsx` e
-  utilitários `fundo-casos-*`. Escolhidos, os outros saem.
+  Terceira rodada (09/12): ele pediu a galeria "com os efeitos e o estilo
+  mesmo" da prévia do Jainil. Saíram os mocks de rolagem e de fundo
+  (`?rolagem=` e `?fundo=`). A conta da prévia foi tirada do código público
+  dela e refeita em CSS, sem WebGL (`inicio/faixa-curva.ts`): os cartões de
+  fora encurtam por baixo e a borda de cima sobe nas pontas, como uma tela
+  curva; o rótulo ("07 / 23 · PROJETO") vai em cima de cada cartão e
+  acompanha a curva. Quem entra pela borda aparece em quadradinhos (grade
+  5x7, 750 ms, `inicio/revelar-pixels.ts`, num canvas). Passar o mouse
+  clareia 10% e cresce 1,5%. Dos lados, uma luz vinho e roxa gira devagar
+  (utilitário `borda-luz`), no lugar da borda arco-íris de lá. No computador,
+  a rolagem da página leva a faixa: a seção prende por 1,5 tela, que andam 4
+  casos, e quando a rolagem para a faixa assenta no caso mais perto. Como na
+  prévia, os de fora não ficam mais desfocados nem escuros (ele tinha pedido
+  isso antes; ficou para ele decidir). Ficaram de fora da prévia o título
+  gigante embaralhando (ele já tinha recusado) e o menu dela.
+  Fundo da seção (pedido dele): o grão do sobre continua e vira degradê até
+  o fundo dos números (utilitário `fundo-casos`): começa no grafite com grão
+  e a mesma vinheta do pé do sobre, sem emenda, e se apaga até o void do body.
 - **Fundo do sobre** (09/12): a grade de pontos "não combinava". Entre 7
   opções, ele escolheu a mistura do "contínuo" (a luz vinho que desce do topo)
   com o "grão" (grão de filme e bordas escuras): utilitário `fundo-sobre` no

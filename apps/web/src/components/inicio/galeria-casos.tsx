@@ -15,7 +15,6 @@ import { useCallback, useEffect, useRef, useState } from "react"
 
 import { Link } from "@/i18n/navigation"
 
-import { type ModoRolagem, useRolagem } from "./rolagem-mocks"
 import { useEntrada } from "./use-entrada"
 import { modulo, useAvancar, useFaixa, usePassagem } from "./use-faixa"
 
@@ -36,19 +35,31 @@ interface Rotulos {
 
 const doisDigitos = (n: number) => String(n).padStart(2, "0")
 
-/** A tela do projeto, que entra em desfoque na primeira vez. */
+/**
+ * A tela do projeto, que entra em desfoque na primeira vez e clareia um pouco
+ * com o mouse em cima; por cima, os blocos que a revelam quando o cartão entra
+ * pela borda (revelar-pixels.ts).
+ */
 function Midia({ foto }: { foto: string }) {
   return (
-    <span className="absolute inset-0 entrada-desfoque">
-      <Image
-        src={foto}
-        alt=""
-        fill
-        draggable={false}
-        sizes="(min-width: 1024px) 26rem, 74vw"
-        className="object-cover object-top"
+    <>
+      <span className="absolute inset-0 entrada-desfoque">
+        <Image
+          src={foto}
+          alt=""
+          fill
+          draggable={false}
+          sizes="(min-width: 1024px) 20vw, 70vw"
+          className="object-cover object-top transition duration-300 group-hover:scale-[1.015] group-hover:brightness-110"
+        />
+      </span>
+      <canvas
+        aria-hidden
+        width={5}
+        height={7}
+        className="pointer-events-none absolute inset-0 size-full pixelado"
       />
-    </span>
+    </>
   )
 }
 
@@ -75,14 +86,18 @@ function Legenda({
   )
 }
 
-/** Um cartão da faixa: a tela do projeto e, no do centro, a legenda. */
+/**
+ * Um cartão da faixa: em cima, o rótulo em mono (o número e o projeto); a
+ * moldura com a tela, que a faixa encurta e recorta (use-faixa.ts); no do
+ * centro, a legenda.
+ */
 function Cartao({
   acoes,
   caso,
 }: {
   acoes: {
     ativo: boolean
-    /** "07 / 23", no canto do cartão, para ninguém se perder na volta. */
+    /** "07 / 23", no rótulo, para ninguém se perder na volta. */
     numero: string
     onClick: () => void
     onKeyDown: (evento: KeyboardEvent) => void
@@ -104,14 +119,20 @@ function Cartao({
       data-ativo={ativo}
       className="group absolute top-(--topo) left-1/2 -ml-[calc(var(--cartao)/2)] w-(--cartao) text-left will-change-transform outline-none select-none"
     >
-      <span className="relative block aspect-4/5 overflow-hidden rounded-2xl bg-card ring-1 ring-border transition-shadow duration-500 group-focus-visible:ring-2 group-focus-visible:ring-vinho-claro group-data-[ativo=true]:luz-vinho-fraca group-data-[ativo=true]:ring-vinho-claro/60">
-        <Midia foto={caso.foto} />
-        <span
-          data-numero
-          className="absolute top-4 left-4 rounded-full bg-background/70 px-2.5 py-1 font-mono text-xs text-foreground tabular-nums backdrop-blur-sm"
-        >
+      <span
+        data-rotulo
+        className="absolute top-0 left-0 max-w-full origin-bottom-left -translate-y-[calc(100%+0.5rem)] truncate font-mono text-xs tracking-widest text-muted-foreground uppercase transition-colors group-data-[ativo=true]:text-vinho-claro"
+      >
+        <span data-numero className="tabular-nums">
           {numero}
-        </span>
+        </span>{" "}
+        · {caso.projeto}
+      </span>
+      <span
+        data-moldura
+        className="relative block h-[calc(var(--cartao)*1.43)] overflow-hidden rounded-2xl bg-card ring-1 ring-border transition-shadow duration-500 group-focus-visible:ring-2 group-focus-visible:ring-vinho-claro group-data-[ativo=true]:ring-vinho-claro/60"
+      >
+        <Midia foto={caso.foto} />
         <Legenda caso={caso} rotuloLer={rotuloLer} />
       </span>
     </button>
@@ -205,9 +226,9 @@ function Setas({
 }
 
 /** A faixa, a passagem sozinha e o detalhe, ligados num lugar só. */
-function useGaleria({ modo, total }: { modo: ModoRolagem; total: number }) {
+function useGaleria(total: number) {
   const passagem = usePassagem()
-  const faixa = useFaixa({ modo, onMexeu: passagem.mexer, total })
+  const faixa = useFaixa({ onMexeu: passagem.mexer, total })
   const { ativo, cartoesRef, centrar, palcoRef } = faixa
   const ativoRef = useRef(ativo)
   useEffect(() => {
@@ -253,38 +274,24 @@ function useGaleria({ modo, total }: { modo: ModoRolagem; total: number }) {
   }
 }
 
-/** O desfoque só na horizontal do efeito "rastro" (rolagem-mocks.ts). */
-function FiltroRastro() {
-  return (
-    <svg aria-hidden className="absolute size-0">
-      <filter id="rastro-casos" x="-20%" width="140%">
-        <feGaussianBlur id="rastro-casos-blur" stdDeviation="0 0" />
-      </filter>
-    </svg>
-  )
-}
-
 /** A faixa com os cartões, que se arrasta. */
 function Palco({
   casos,
   galeria,
-  modo,
   rotuloLer,
 }: {
   casos: CasoGaleria[]
   galeria: ReturnType<typeof useGaleria>
-  modo: ModoRolagem
   rotuloLer: string
 }) {
   const { arrastar, ativo, cartoesRef, clicar, palcoRef, tecla } = galeria
   const total = doisDigitos(casos.length)
   return (
     <div className="relative overflow-x-clip">
-      {modo === "rastro" ? <FiltroRastro /> : null}
       <div
         ref={palcoRef}
         {...arrastar.handlers}
-        className="relative h-[calc(var(--cartao)*1.25+var(--topo)+1rem)] cursor-grab touch-pan-y [--cartao:min(74vw,20rem)] [--topo:2rem] perspective-[1400px] active:cursor-grabbing lg:[--cartao:min(24vw,26rem)] lg:[--topo:3rem]"
+        className="relative h-[calc(var(--cartao)*1.43+var(--topo)+1rem)] cursor-grab touch-pan-y [--cartao:70vw] [--topo:3rem] active:cursor-grabbing lg:[--cartao:20vw] lg:[--topo:4rem]"
       >
         {casos.map((item, indice) => (
           <Cartao
@@ -343,11 +350,13 @@ function Rodape({
  * Casos como a "Image Gallery" (Jainil, 21st.dev, pedido do Rodrigo em
  * 09/12), refeita em CSS e GSAP no lugar do WebGL: todos os casos numa
  * fileira que dá a volta, se arrasta com inércia e anda com a roda na
- * horizontal, as setas e o teclado. O caso do centro fica nítido, com o
- * projeto e o título dentro do cartão; os de fora, menores e desfocados.
- * Cada cartão traz o número dele; embaixo, só as setas. Clicar no do centro
- * abre o detalhe, com o link para a história. Passa sozinho até a pessoa
- * mexer. Os efeitos enquanto a faixa anda estão em teste (rolagem-mocks.ts).
+ * horizontal, as setas, o teclado e, no computador, a rolagem da página.
+ * A forma é a do original (faixa-curva.ts): os de fora encurtam e a borda de
+ * cima curva perto da borda da tela; quem entra pela borda se revela em
+ * blocos (revelar-pixels.ts). Cada cartão traz em cima o número e o projeto;
+ * o do centro, a legenda por dentro. Embaixo, só as setas. Clicar no do
+ * centro abre o detalhe, com o link para a história. Passa sozinho até a
+ * pessoa mexer.
  */
 export function GaleriaCasos({
   cabecalho,
@@ -362,23 +371,17 @@ export function GaleriaCasos({
   /** Link para todos os casos, à direita do título. */
   todos: ReactNode
 }) {
-  const modo = useRolagem()
-  const galeria = useGaleria({ modo, total: casos.length })
+  const galeria = useGaleria(casos.length)
   const { alvoRef, ativo, pausa } = galeria
   const caso = casos[ativo]
 
   return (
     <div ref={alvoRef} {...pausa} className="relative">
-      <div className="mx-auto mb-10 flex max-w-7xl items-end justify-between gap-6 px-4 lg:px-8">
+      <div className="mx-auto mb-12 flex max-w-7xl items-end justify-between gap-6 px-4 lg:px-8">
         {cabecalho}
         {todos}
       </div>
-      <Palco
-        casos={casos}
-        galeria={galeria}
-        modo={modo}
-        rotuloLer={rotulos.ler}
-      />
+      <Palco casos={casos} galeria={galeria} rotuloLer={rotulos.ler} />
       {caso ? (
         <Rodape
           caso={caso}
