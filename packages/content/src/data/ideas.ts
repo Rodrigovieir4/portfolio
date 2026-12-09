@@ -10,7 +10,7 @@ import { type Idea, ideaSchema, parseCollection } from "../schema"
 const raw = [
   {
     slug: "programo-com-ia-as-regras",
-    publishedAt: "2027-01-20",
+    publishedAt: "2027-01-25",
     title: {
       pt: "Programo com IA: as regras",
       en: "I code with AI: the rules",

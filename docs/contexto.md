@@ -767,6 +767,15 @@ azul-noite + ciano, papel + laranja) ficaram para trás.
   **03/12:** vídeo do post 20 sem gravação dele: cartões no visual do
   portfólio e trechos dos vídeos de apresentação (DB Store, Esplêndido, Daisy,
   CS2 Cortex), em `linkedin-videos/post-20/`.
+  **08/12:** o post 20 atrasou; calendário refeito com a mesma ordem: post 20
+  na qua 09/12, depois 3, C4, 2 e N1 até 18/12, pausa de 21/12 a 01/01 e de
+  08/02 a 12/02, fim em 01/03/2027 (tabela em `docs/linkedin-posts.md`). As
+  datas dos casos e da ideia no site andaram junto. Cada post técnico termina
+  com o link do caso no site; o post 20 leva `rodrigovsousa.dev` no texto e no
+  cartão final do vídeo. Textos e roteiros de 3, C4, 2 e N1 prontos; os vídeos
+  esperam a aprovação da narração (cerca de 4 créditos cada). A conversa
+  compartilhada do claude.ai que ele mandou não abre sem login no perfil do
+  Orca.
   **Decisão de 30/11 (vale para a série):** ele grava os vídeos falando, com o
   áudio; o agente faz as ilustrações (tela dividida: ele em cima, quadro creme
   com diagramas embaixo, `molde/split.js`) e a edição. Sem fala gerada por IA,

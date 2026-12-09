@@ -11,7 +11,7 @@ const raw = [
   {
     slug: "o-codigo-que-le-o-recibo",
     project: "esplendido",
-    publishedAt: "2026-12-11",
+    publishedAt: "2026-12-16",
     // Provisório: as capturas do projeto em movimento, até o vídeo do caso.
     video: "/casos/o-codigo-que-le-o-recibo.mp4",
     stack: ["NestJS", "TypeScript", "PostgreSQL"],
@@ -79,7 +79,7 @@ const raw = [
   {
     slug: "duas-pessoas-uma-cota",
     project: "db-store",
-    publishedAt: "2026-12-07",
+    publishedAt: "2026-12-11",
     stack: ["PostgreSQL", "Supabase", "Docker"],
     title: {
       pt: "Duas pessoas, uma cota",
@@ -145,7 +145,7 @@ const raw = [
   {
     slug: "o-webhook-que-respondia-ok",
     project: "db-store",
-    publishedAt: "2026-12-18",
+    publishedAt: "2027-01-06",
     stack: ["Pix", "PostgreSQL", "TypeScript"],
     title: {
       pt: "O webhook que respondia ok",
@@ -193,7 +193,7 @@ const raw = [
   {
     slug: "90-ms-para-3-5-ms",
     project: "db-store",
-    publishedAt: "2027-01-15",
+    publishedAt: "2027-01-20",
     stack: ["PostgreSQL", "Supabase", "RLS"],
     title: {
       pt: "90 ms para 3,5 ms sem tocar na consulta",
@@ -275,7 +275,7 @@ const raw = [
   {
     slug: "o-sorteio-que-girou-sozinho",
     project: "db-store",
-    publishedAt: "2027-02-05",
+    publishedAt: "2027-02-17",
     stack: ["PostgreSQL", "Vercel", "Trigger.dev"],
     title: {
       pt: "O sorteio que girou sozinho",
@@ -333,7 +333,7 @@ const raw = [
   {
     slug: "parser-proprio-de-demos",
     project: "cs2-cortex",
-    publishedAt: "2026-12-16",
+    publishedAt: "2027-01-04",
     stack: ["Rust", "WebAssembly", "Python"],
     title: {
       pt: "Documentar a demo antes de escrever o parser",
@@ -399,7 +399,7 @@ const raw = [
   {
     slug: "de-200-ms-para-30-ms-por-round",
     project: "cs2-cortex",
-    publishedAt: "2027-01-06",
+    publishedAt: "2027-01-11",
     stack: ["Rust", "WebAssembly", "Web Workers"],
     title: {
       pt: "De 200 ms para 30 ms por round",
@@ -465,7 +465,7 @@ const raw = [
   {
     slug: "trocar-de-round-em-0-1-s",
     project: "cs2-cortex",
-    publishedAt: "2026-12-09",
+    publishedAt: "2026-12-14",
     stack: ["WebGPU", "JavaScript", "WebAssembly"],
     title: {
       pt: "Trocar de round em 0,1 s",
@@ -531,7 +531,7 @@ const raw = [
   {
     slug: "sombras-eram-metade-do-frame",
     project: "cs2-cortex",
-    publishedAt: "2027-01-13",
+    publishedAt: "2027-01-18",
     stack: ["WebGPU", "WGSL", "JavaScript"],
     title: {
       pt: "Sombras eram metade do frame",
@@ -597,7 +597,7 @@ const raw = [
   {
     slug: "travamentos-fora-do-javascript",
     project: "cs2-cortex",
-    publishedAt: "2027-01-27",
+    publishedAt: "2027-02-01",
     stack: ["WebGL", "WebGPU", "PixiJS"],
     title: {
       pt: "Travamentos fora do JavaScript",
@@ -663,7 +663,7 @@ const raw = [
   {
     slug: "auditoria-do-viewer-com-11-agentes",
     project: "cs2-cortex",
-    publishedAt: "2027-01-22",
+    publishedAt: "2027-01-27",
     stack: ["Claude", "PixiJS", "React"],
     title: {
       pt: "Auditoria do viewer com 11 agentes",
@@ -729,7 +729,7 @@ const raw = [
   {
     slug: "tres-apps-uma-conta",
     project: "daisy",
-    publishedAt: "2026-12-14",
+    publishedAt: "2026-12-18",
     stack: ["Next.js", "PostgreSQL", "Bun"],
     title: {
       pt: "Três apps, três logins, uma conta",
@@ -795,7 +795,7 @@ const raw = [
   {
     slug: "dois-bugs-pequenos-de-seguranca",
     project: "daisy",
-    publishedAt: "2027-02-15",
+    publishedAt: "2027-02-19",
     stack: ["TypeScript", "Next.js", "bcrypt"],
     title: {
       pt: "Dois bugs pequenos de segurança",
@@ -861,7 +861,7 @@ const raw = [
   {
     slug: "o-admin-que-falhava-em-silencio",
     project: "db-connect",
-    publishedAt: "2027-01-29",
+    publishedAt: "2027-02-03",
     stack: ["Supabase", "PostgreSQL", "RLS"],
     title: {
       pt: "O admin que falhava em silêncio",
@@ -927,7 +927,7 @@ const raw = [
   {
     slug: "a-landing-de-7-9-mb",
     project: "db-store",
-    publishedAt: "2027-01-08",
+    publishedAt: "2027-01-13",
     stack: ["Next.js", "three.js", "gltf-transform"],
     title: {
       pt: "A landing de 7,9 MB",
@@ -993,7 +993,7 @@ const raw = [
   {
     slug: "o-e-mail-que-parava-o-servidor",
     project: "elos-imobiliaria",
-    publishedAt: "2027-02-01",
+    publishedAt: "2027-02-05",
     stack: ["Node.js", "TypeScript", "Vitest"],
     title: {
       pt: "O e-mail que parava o servidor",
@@ -1059,7 +1059,7 @@ const raw = [
   {
     slug: "dois-livros-caixa",
     project: "esplendido",
-    publishedAt: "2027-01-18",
+    publishedAt: "2027-01-22",
     stack: ["NestJS", "Stripe Connect", "Next.js"],
     title: {
       pt: "Dois livros-caixa que não batiam",
@@ -1125,7 +1125,7 @@ const raw = [
   {
     slug: "sem-perfil-nao-e-sem-restricao",
     project: "esplendido",
-    publishedAt: "2027-02-17",
+    publishedAt: "2027-02-22",
     stack: ["NestJS", "PostgreSQL", "TypeORM"],
     title: {
       pt: '"Sem perfil" não é "sem restrição"',
@@ -1191,7 +1191,7 @@ const raw = [
   {
     slug: "herdar-um-sistema-em-producao",
     project: "esplendido",
-    publishedAt: "2027-01-04",
+    publishedAt: "2027-01-08",
     stack: ["AWS App Runner", "NestJS", "TypeORM"],
     title: {
       pt: "Herdar um sistema em produção",
@@ -1257,7 +1257,7 @@ const raw = [
   {
     slug: "as-rejeicoes-da-apple",
     project: "esplendido",
-    publishedAt: "2027-02-19",
+    publishedAt: "2027-02-24",
     stack: ["Flutter", "GitHub Actions", "NestJS"],
     title: {
       pt: "As rejeições da Apple",
@@ -1323,7 +1323,7 @@ const raw = [
   {
     slug: "pedidos-invisiveis-por-uma-hora",
     project: "esplendido",
-    publishedAt: "2027-01-25",
+    publishedAt: "2027-01-29",
     stack: ["PostgreSQL", "TypeORM", "NestJS"],
     title: {
       pt: "Pedidos invisíveis por uma hora",
@@ -1389,7 +1389,7 @@ const raw = [
   {
     slug: "seis-semanas-sem-causa",
     project: "esplendido",
-    publishedAt: "2027-01-11",
+    publishedAt: "2027-01-15",
     stack: ["NestJS", "Flutter", "Jest"],
     title: {
       pt: "Seis semanas sem causa",
@@ -1455,7 +1455,7 @@ const raw = [
   {
     slug: "o-11-visitante",
     project: "esplendido",
-    publishedAt: "2027-02-22",
+    publishedAt: "2027-02-26",
     stack: ["NestJS", "Next.js", "PostgreSQL"],
     title: {
       pt: "O 11.º visitante",

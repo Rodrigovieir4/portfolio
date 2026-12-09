@@ -116,7 +116,14 @@ Atualizado em 24/11/2026.
       16:9 e a miniatura do 3D dentro do navegador
 - [x] Vídeo e texto do post 20 (busca de vaga) montados em 03/12, com trechos
       dos vídeos de apresentação dos projetos
-- [ ] Rodrigo aprovar o post 20 e publicar em 04/12
+- [x] Calendário refeito em 08/12 (mesma ordem, fim em 01/03/2027); datas dos
+      casos no site acompanham
+- [x] Post 20 com o link do site no texto e no vídeo (08/12)
+- [ ] Rodrigo publicar o post 20 na qua 09/12
+- [x] Textos e roteiros dos posts 3, C4, 2 e N1 (até 18/12)
+- [ ] Rodrigo aprovar a narração dos vídeos de 3, C4, 2 e N1 (~16 créditos)
+- [ ] Vídeos de 3, C4, 2 e N1 prontos até sex 11/12
+- [ ] Textos, roteiros e vídeos de janeiro (C2 a N3) prontos até 01/01
 - [ ] Revisar os outros posts e gerar os vídeos, uma semana antes de cada data
 - [ ] Jogo no tema CS, com modelos próprios
 - [ ] Admin no `apps/api`
