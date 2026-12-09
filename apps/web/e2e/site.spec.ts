@@ -202,7 +202,7 @@ test("as páginas do site existem nos três idiomas", async ({ page }) => {
 })
 
 /*
- * Os casos passam sozinhos a cada 5 s; com movimento reduzido não passam, e o
+ * Os casos passam sozinhos a cada 3,5 s; com movimento reduzido não passam, e o
  * caso aberto fica o que o teste escolheu.
  */
 test.describe("casos parados", () => {
@@ -213,20 +213,26 @@ test.describe("casos parados", () => {
   }) => {
     await page.goto("/pt")
     const casos = page.locator("#casos")
-    // A faixa de um caso fechado (o segundo; o primeiro já abre aberto)
-    // abre o painel; o botão embaixo leva à história. Na
-    // máquina lenta do CI o clique pode chegar antes da hidratação: repete até
-    // o painel abrir.
-    const faixa = casos.getByRole("button", {
+    // O cartão de um caso fora do centro (o segundo) vem para o centro; o
+    // do centro abre o detalhe, com o link para a história. Na máquina lenta
+    // do CI o clique pode chegar antes da hidratação: repete até centrar.
+    const cartao = casos.getByRole("button", {
       name: "Trocar de round em 0,1 s",
     })
     await expect(async () => {
-      await faixa.click()
+      await cartao.click()
       await expect(
         casos.getByRole("button", { name: /Ler o caso: Trocar de round/ }),
       ).toBeVisible({ timeout: 1000 })
     }).toPass()
-    await casos.getByRole("link", { name: /Ler o caso/ }).click()
+    await casos
+      .getByRole("button", { name: /Ler o caso: Trocar de round/ })
+      .click()
+    const detalhe = page.getByRole("dialog")
+    await expect(
+      detalhe.getByRole("heading", { name: "Trocar de round em 0,1 s" }),
+    ).toBeVisible()
+    await detalhe.getByRole("link", { name: /Ler o caso/ }).click()
     await expect(page).toHaveURL(/\/pt\/casos\/trocar-de-round-em-0-1-s$/)
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       "Trocar de round em 0,1 s",
@@ -239,15 +245,23 @@ test.describe("casos parados", () => {
     await expect(page).toHaveURL(/\/pt\/casos\/o-codigo-que-le-o-recibo$/)
   })
 
-  test("o carrossel dos casos passa com as setas", async ({ page }) => {
+  test("o carrossel dos casos passa com as setas e dá a volta", async ({
+    page,
+  }) => {
     await page.goto("/pt")
     const casos = page.locator("#casos")
-    const anterior = casos.getByRole("button", { name: "Caso anterior" })
     await casos.scrollIntoViewIfNeeded()
-    // No começo não há para onde voltar; depois de avançar, há.
-    await expect(anterior).toBeDisabled()
-    await casos.getByRole("button", { name: "Próximo caso" }).click()
-    await expect(anterior).toBeEnabled()
+    const contador = casos.getByText(/^\d{2} \/ \d{2}$/)
+    await expect(contador).toHaveText(/^01 \//)
+    await expect(async () => {
+      await casos.getByRole("button", { name: "Próximo caso" }).click()
+      await expect(contador).toHaveText(/^02 \//, { timeout: 1000 })
+    }).toPass()
+    // Antes do primeiro vem o último.
+    await casos.getByRole("button", { name: "Caso anterior" }).click()
+    await casos.getByRole("button", { name: "Caso anterior" }).click()
+    const total = (await contador.textContent())?.split(" / ")[1]
+    await expect(contador).toHaveText(`${total} / ${total}`)
   })
 })
 

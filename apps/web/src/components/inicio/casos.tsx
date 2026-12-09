@@ -9,12 +9,38 @@ import { getLocale, getTranslations } from "next-intl/server"
 import { Link } from "@/i18n/navigation"
 
 import { Comando } from "./comando"
-import { SqueezeCasos } from "./squeeze-casos"
+import { type CasoGaleria, GaleriaCasos } from "./galeria-casos"
 
 /**
- * Casos no "Squeeze Carousel" (squeeze-casos.tsx): um painel aberto e os
- * outros espremidos em faixas. No computador, a rolagem dá uma travadinha na
- * seção (movimento.tsx).
+ * Todos os casos com uma tela do próprio projeto. Casos do mesmo projeto
+ * pegam telas diferentes da galeria, para a faixa não repetir a foto; sem
+ * galeria, fica a arte do projeto.
+ */
+function casosComFoto(locale: Locale): CasoGaleria[] {
+  const usados = new Map<string, number>()
+  return cases.flatMap((caso) => {
+    const projeto = projectBySlug(caso.project)
+    const vez = usados.get(caso.project) ?? 0
+    usados.set(caso.project, vez + 1)
+    const galeria = projeto?.gallery ?? []
+    const foto = galeria[vez % Math.max(galeria.length, 1)] ?? projeto?.cover
+    if (!projeto || !foto) return []
+    return [
+      {
+        foto,
+        projeto: projeto.name,
+        resumo: traduzir(caso.summary, locale),
+        slug: caso.slug,
+        stack: caso.stack.slice(0, 3).join(" · "),
+        titulo: traduzir(caso.title, locale),
+      },
+    ]
+  })
+}
+
+/**
+ * Casos na galeria curva (galeria-casos.tsx), todos eles (pedido do Rodrigo,
+ * 09/12). No computador, a rolagem dá uma travadinha na seção (movimento.tsx).
  */
 export async function Casos() {
   const t = await getTranslations("inicio.casos")
@@ -26,7 +52,7 @@ export async function Casos() {
       {/* O GSAP prende este div, não a seção: se prendesse um filho direto do
           <main>, o React não acharia o nó ao trocar de página. */}
       <div data-mov="arco" className="py-24 lg:py-32">
-        <SqueezeCasos
+        <GaleriaCasos
           cabecalho={
             <div>
               <Comando texto={c("casos")} className="mb-4" />
@@ -38,15 +64,7 @@ export async function Casos() {
               </h2>
             </div>
           }
-          // No início só os 6 primeiros da série; /casos mostra todos.
-          casos={cases.slice(0, 6).map((caso) => ({
-            // Só a foto do próprio projeto: a emprestada de outro engana aqui.
-            foto: projectBySlug(caso.project)?.gallery[0],
-            resumo: traduzir(caso.summary, locale),
-            slug: caso.slug,
-            stack: caso.stack.slice(0, 2).join(" · "),
-            titulo: traduzir(caso.title, locale),
-          }))}
+          casos={casosComFoto(locale)}
           rotulos={{
             anterior: t("anterior"),
             ler: t("ler"),

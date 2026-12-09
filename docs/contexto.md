@@ -143,6 +143,29 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   com degradê para o texto). Caso sem foto própria fica com o painel liso:
   a foto emprestada de outro projeto, que os cartões de `/casos` ainda usam,
   enganaria aqui.
+- **Galeria de casos no início** (09/12, pedido dele, branch
+  `feat/galeria-casos`, esperando aprovação): no lugar do Squeeze, todos os
+  casos (23) na "Image Gallery" do Jainil no 21st.dev. O código de lá exige
+  login; foi refeita pela prévia pública, em CSS 3D e GSAP no lugar do WebGL
+  (`inicio/galeria-casos.tsx` e `inicio/use-faixa.ts`): os cartões numa faixa
+  curva, como o lado de dentro de um cilindro, que dá a volta, se arrasta com
+  inércia e anda com a roda na horizontal, as setas e o teclado. O caso do
+  centro acende (os de fora ficam sob um véu escuro; um filter some no
+  Chromium com 3D) e o título dele aparece enorme, em mono, embaralhando como
+  os rótulos do sobre (`inicio/embaralhar.ts`, dividido com o sobre). Clicar
+  no caso do centro abre o detalhe (Dialog do shadcn) com a tela, o resumo, a
+  stack e o "Ler o caso". Embaixo, o contador, uma linha de progresso e as
+  setas. Luzes vinho à deriva nas bordas. Continua passando sozinho a cada
+  3,5 s até a pessoa mexer. Cada caso usa uma tela da galeria do próprio
+  projeto, diferente para cada caso do mesmo projeto. Saíram o
+  `squeeze-casos.tsx` e o CSS dele.
+- **Fundo do sobre** (09/12, pedido dele: a grade de pontos "não combina"):
+  7 opções para ele escolher, pelo endereço `?fundo=` (`continuo`, `feixe`,
+  `horizonte`, `vinho`, `grao`, `grade`, `codigo`; `pontos` é a atual), em
+  `inicio/fundo-sobre-mocks.tsx` e utilitários `fundo-sobre-*` no
+  globals.css. Prints e a folha comparando em
+  `D:/workspace/Claude outputs/portfolio-estetica/sobre-fundos/`. Escolhida
+  uma, as outras saem.
 - **Rolagem tremendo** (01/12, relato dele): as seções presas (casos e o
   palco do sobre) tremiam ao rolar, porque o ScrollTrigger só recalculava no
   evento de scroll do navegador, um quadro depois do Lenis. Agora ele escuta
@@ -498,7 +521,8 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   - Arka (29/11): saiu do site. O repositório é privado de terceiro e as notas
     dele mandam não publicar o nome sem autorização do dono.
     Em 09/12 o Rodrigo disse que é um dos donos e liberou o nome: o Arka
-    aparece no currículo em PDF. Voltar com ele ao site ainda não foi pedido.
+    aparece no currículo em PDF. Decisão dele no mesmo dia: por enquanto fica
+    só no currículo, fora do site.
   - projetos (29/11, pedido dele): saíram do site o XADRAMA, a API de
     E-commerce e o Gerenciador de Tarefas (os próprios e acadêmicos); a página
     de projetos esconde o grupo que fica vazio. Vídeos dos projetos: um "de
