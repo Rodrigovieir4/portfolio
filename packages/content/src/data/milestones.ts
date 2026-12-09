@@ -59,7 +59,7 @@ const raw = [
   },
   {
     id: "mba-usp",
-    date: "2026-02",
+    date: "2025-09",
     kind: "education",
     title: {
       pt: "MBA em Engenharia de Software, USP",
@@ -67,9 +67,9 @@ const raw = [
       es: "MBA en Ingeniería de Software, USP",
     },
     text: {
-      pt: "Em andamento, até dez/2027: arquitetura, cloud, segurança e DevOps.",
-      en: "In progress, until Dec 2027: architecture, cloud, security and DevOps.",
-      es: "En curso, hasta dic/2027: arquitectura, cloud, seguridad y DevOps.",
+      pt: "Em andamento, até abr/2027: arquitetura, cloud, segurança e DevOps.",
+      en: "In progress, until Apr 2027: architecture, cloud, security and DevOps.",
+      es: "En curso, hasta abr/2027: arquitectura, cloud, seguridad y DevOps.",
     },
   },
   {

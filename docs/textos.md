@@ -24,7 +24,7 @@ na Irlanda, com pagamentos, segurança e desempenho de verdade.
 24/11). Os números ficam só na seção de números.
 
 **Senioridade:** o currículo mostra pouco mais de um ano como full stack
-(DBC Software desde outubro de 2025, freela de outubro de 2025 a julho de
+(freela de outubro de 2025 a julho de 2026, DBC Software desde julho de
 2026). O texto não declara nível; mostra responsabilidade e números. Se o
 Rodrigo quiser um nível no cargo, entra na linha do cargo.
 

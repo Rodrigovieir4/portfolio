@@ -3,14 +3,10 @@ import { type Experience, experienceSchema, parseCollection } from "../schema"
 /**
  * Linha do tempo da trajetória.
  *
- * ============================ ATENÇÃO ============================
- * Os meses marcados com "CONFIRMAR" são estimativas: o currículo trazia só o
- * ano. Ajuste antes de divulgar o link. São eles:
- *   - usp-mba      -> start
- *   - usjt-ads     -> start e end
- *   - atleta       -> start e end
- * Todo o resto veio do histórico git dos repositórios em D:\workspace.
- * =================================================================
+ * Datas confirmadas pelo Rodrigo em 08/12/2026 (iguais ao currículo e ao
+ * LinkedIn): DBC jul/2026 até hoje; freela out/2025 a jul/2026; MBA USP
+ * set/2025 a abr/2027; ADS São Judas fev/2023 a jun/2025; atleta jan/2019 a
+ * mai/2025.
  *
  * `kind` controla o rótulo e a cor do marcador:
  *   work         atuação profissional
@@ -138,13 +134,13 @@ const raw = [
     },
     organization: "Universidade de São Paulo",
     organizationUrl: "https://www5.usp.br",
-    start: "2026-02",
+    start: "2025-09",
     end: null,
     location: "São Paulo, SP",
     summary: {
-      pt: "Em andamento, com conclusão prevista para dezembro de 2027. Ênfase em arquitetura de microsserviços, cloud, segurança da informação e DevOps.",
-      en: "In progress, expected to finish in December 2027. Focused on microservice architecture, cloud, information security and DevOps.",
-      es: "En curso, con conclusión prevista para diciembre de 2027. Énfasis en arquitectura de microservicios, cloud, seguridad de la información y DevOps.",
+      pt: "Em andamento, com conclusão prevista para abril de 2027. Ênfase em arquitetura de microsserviços, cloud, segurança da informação e DevOps.",
+      en: "In progress, expected to finish in April 2027. Focused on microservice architecture, cloud, information security and DevOps.",
+      es: "En curso, con conclusión prevista para abril de 2027. Énfasis en arquitectura de microservicios, cloud, seguridad de la información y DevOps.",
     },
     highlights: {
       pt: [
@@ -180,7 +176,7 @@ const raw = [
     organization: "Universidade São Judas Tadeu",
     organizationUrl: "https://www.usjt.br",
     start: "2023-02",
-    end: "2025-12",
+    end: "2025-06",
     location: "São Paulo, SP",
     summary: {
       pt: "Graduação concluída, com dez unidades curriculares certificadas. Base em desenvolvimento full-stack com Java, Python e JavaScript, modelagem de software e sistemas distribuídos.",
@@ -227,8 +223,8 @@ const raw = [
       es: "Atleta profesional",
     },
     organization: "Futebol e Counter-Strike",
-    start: "2019-01", // CONFIRMAR o mês
-    end: "2025-12", // CONFIRMAR o mês
+    start: "2019-01",
+    end: "2025-05",
     location: "São Paulo, SP",
     summary: {
       pt: "Seis anos competindo em alto rendimento, no futebol e no Counter-Strike. Foi jogando competitivo que a curiosidade virou do jogo para o que rodava por baixo dele.",
