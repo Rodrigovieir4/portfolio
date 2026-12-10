@@ -32,9 +32,9 @@ function molduraDo(cartao: HTMLElement) {
 }
 
 /** Graus que o cartão gira na beira da tela, com a lente toda. */
-const GIRO_LENTE = 13
+const GIRO_LENTE = 18
 /** Quanto as cores se separam na beira da tela, em px, com a lente toda. */
-const FRANJA = 4
+const FRANJA = 5
 
 /**
  * A lente da beira da tela, como na "Image Gallery": o cartão inteiro gira

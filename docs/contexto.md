@@ -253,8 +253,9 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   Lendo o shader de lá: é uma lente na tela inteira, que estica para fora o
   que chega perto da beira e separa as cores (vermelho para fora). Aqui, sem
   WebGL: o cartão inteiro (moldura e tela) gira em 3D preso no canto de
-  baixo do lado de dentro, até 13°, então o lado de fora cresce e o topo
-  sobe, e uma franja vermelha escapa para fora (`entortar` em
+  baixo do lado de dentro, até 18° (era 13°; ele pediu mais forte), então o
+  lado de fora cresce e o topo sobe, e uma franja vermelha de até 5 px
+  escapa para fora (`entortar` em
   `use-faixa.ts`, `lente` em `faixa-curva.ts`). A franja azul do lado de
   dentro saiu porque parecia borda. Na grade não entorta. No celular os
   cartões são largos e a lente pega cedo: arrastando, os dois da tela
