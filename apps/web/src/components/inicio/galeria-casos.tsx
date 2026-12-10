@@ -87,7 +87,7 @@ function Reflexo({ foto }: { foto: string }) {
     <span
       data-reflexo
       aria-hidden
-      className="pointer-events-none relative mt-2 block h-16 overflow-hidden rounded-2xl mask-b-from-0% opacity-30"
+      className="pointer-events-none relative mt-2 block h-10 overflow-hidden rounded-2xl mask-b-from-0% opacity-15"
     >
       <span className="absolute inset-x-0 top-0 block h-[calc(var(--cartao)*1.43)] -scale-y-100">
         <Image
@@ -103,9 +103,10 @@ function Reflexo({ foto }: { foto: string }) {
 }
 
 /**
- * Um cartão da faixa: em cima, o rótulo em mono (o número e o projeto); a
- * moldura com a tela, que a faixa encurta e recorta (use-faixa.ts); no do
- * centro, a legenda; embaixo, o reflexo.
+ * Um cartão da faixa: a moldura com a tela, que a faixa encurta e recorta
+ * (use-faixa.ts); dentro dela, no alto, o rótulo em mono (o número e o
+ * projeto, pedido do Rodrigo em 10/12) e, no do centro, a legenda; embaixo,
+ * o reflexo.
  */
 function Cartao({
   acoes,
@@ -136,19 +137,20 @@ function Cartao({
       className="group absolute top-(--topo) left-1/2 -ml-[calc(var(--cartao)/2)] w-(--cartao) origin-top text-left will-change-transform outline-none select-none"
     >
       <span
-        data-rotulo
-        className="absolute top-0 left-0 max-w-full origin-bottom-left -translate-y-[calc(100%+0.5rem)] truncate font-mono text-xs tracking-widest text-muted-foreground uppercase transition-colors group-data-[ativo=true]:text-vinho-claro"
-      >
-        <span data-numero className="tabular-nums">
-          {numero}
-        </span>{" "}
-        · {caso.projeto}
-      </span>
-      <span
         data-moldura
         className="relative block h-[calc(var(--cartao)*1.43)] overflow-hidden rounded-2xl bg-card ring-1 ring-border transition-shadow duration-500 group-focus-visible:ring-2 group-focus-visible:ring-vinho-claro group-data-[ativo=true]:ring-vinho-claro/60"
       >
         <Midia foto={caso.foto} />
+        {/* Num fundo escuro, para ler também sobre telas claras. */}
+        <span
+          data-rotulo
+          className="absolute top-3 left-3 max-w-[calc(100%-1.5rem)] origin-top-left truncate rounded-full bg-background/90 px-2.5 py-1 font-mono text-xs tracking-widest text-muted-foreground uppercase transition-colors group-data-[ativo=true]:text-vinho-claro"
+        >
+          <span data-numero className="tabular-nums">
+            {numero}
+          </span>{" "}
+          · {caso.projeto}
+        </span>
         <Legenda caso={caso} rotuloLer={rotuloLer} />
       </span>
       <Reflexo foto={caso.foto} />
@@ -294,8 +296,10 @@ function useGaleria(total: number) {
 /**
  * A faixa com os cartões, que se arrasta. O cartão sai da largura da tela ou
  * da altura, o que for menor, para a seção inteira caber numa tela (pedido
- * do Rodrigo, 10/12): o que não é cartão (cabeçalho do site, título, rótulos,
- * reflexo, setas e folgas) soma uns 25rem no celular e 27rem no computador.
+ * do Rodrigo, 10/12): o que não é cartão (cabeçalho do site, título,
+ * reflexo, setas e folgas) soma uns 20,5rem no celular e 21,5rem no
+ * computador. Em cima, `--topo` é a folga para a borda que sobe nos de fora
+ * (até 0,068 da altura, faixa-curva.ts), por isso 0,1 da largura.
  * A altura é a `svh`, a da tela com as barras do navegador à mostra, para o
  * cartão não mudar de tamanho quando elas somem.
  */
@@ -315,7 +319,7 @@ function Palco({
       <div
         ref={palcoRef}
         {...arrastar.handlers}
-        className="relative h-[calc(var(--cartao)*1.43+var(--topo)+4.5rem)] cursor-grab touch-pan-y [--cartao:min(70vw,calc((100svh_-_25rem)/1.43))] [--topo:3rem] active:cursor-grabbing lg:[--cartao:min(20vw,calc((100svh_-_27rem)/1.43))] lg:[--topo:4rem]"
+        className="relative h-[calc(var(--cartao)*1.43+var(--topo)+3rem)] cursor-grab touch-pan-y [--cartao:min(70vw,calc((100svh_-_20.5rem)/1.53))] [--topo:calc(var(--cartao)*0.1)] active:cursor-grabbing lg:[--cartao:min(20vw,calc((100svh_-_21.5rem)/1.53))]"
       >
         {casos.map((item, indice) => (
           <Cartao

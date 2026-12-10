@@ -223,6 +223,10 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   navegador do celular somem), e a seção tem a altura da tela, com o topo
   livre para o cabeçalho fixo. Medido de 1280×720 a 1920×1080 e em
   celulares de 375×667 a 412×915: do título às setas, tudo à vista.
+  Depois (10/12) ele pediu o reflexo mais discreto (agora mais baixo e mais
+  apagado) e o rótulo do número e do projeto dentro do cartão: fica no alto
+  da tela, numa pílula escura para ler sobre telas claras, e segue a borda
+  que sobe nos de fora. A folga em cima dos cartões ficou só a dessa borda.
 - **Fundo do sobre** (09/12): a grade de pontos "não combinava". Entre 7
   opções, ele escolheu a mistura do "contínuo" (a luz vinho que desce do topo)
   com o "grão" (grão de filme e bordas escuras): utilitário `fundo-sobre` no

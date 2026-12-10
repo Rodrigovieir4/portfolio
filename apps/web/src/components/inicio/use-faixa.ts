@@ -52,7 +52,8 @@ function refletir(
 
 /**
  * Dá a forma a um cartão (faixa-curva.ts): a moldura com a altura dele e, se
- * a borda de cima sobe, recortada em diagonal; o rótulo acompanha a borda.
+ * a borda de cima sobe, recortada em diagonal; o rótulo, dentro dela,
+ * acompanha a borda.
  */
 function moldar(
   cartao: HTMLElement,
@@ -74,7 +75,7 @@ function moldar(
   }
   if (rotulo) {
     const giro = Math.atan2(sobeE - sobeD, faixa.largura)
-    rotulo.style.transform = `translateY(${-sobeE}px) rotate(${giro}rad)`
+    rotulo.style.transform = `translateY(${topo - sobeE}px) rotate(${giro}rad)`
   }
 }
 
