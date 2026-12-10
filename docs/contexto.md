@@ -272,6 +272,12 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   laser); some com a grade. A 60 quadros por segundo com e sem ela. A luz
   das laterais (`borda-luz`) subiu de 0,28 para 0,36, pelo ar de cinema
   que ele quer, nas cores do site.
+  Ele escolheu também a luz em cima e embaixo (opção b): com a seção
+  enchendo a tela (mais de 92% da altura; no computador, o tempo todo em
+  que ela fica presa), a luz vira moldura: as laterais vão até o canto e
+  acendem faixas em cima (19%) e embaixo (9%), as medidas de lá, em 0,8 s.
+  Entrando ou saindo da seção, só as laterais, que somem nas pontas, para
+  a luz não cortar seco na emenda (`borda-luz.tsx`, `data-cheia`).
 - **Fundo do sobre** (09/12): a grade de pontos "não combinava". Entre 7
   opções, ele escolheu a mistura do "contínuo" (a luz vinho que desce do topo)
   com o "grão" (grão de filme e bordas escuras): utilitário `fundo-sobre` no

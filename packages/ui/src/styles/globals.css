@@ -800,14 +800,23 @@
 }
 
 /*
- * A luz dos lados da galeria de casos, como a borda colorida da "Image
- * Gallery": um degradê em volta que gira devagar, só nas laterais e sumindo
- * em cima e embaixo.
+ * A luz em volta da galeria de casos, como a borda colorida da "Image
+ * Gallery": um degradê que gira devagar. Dos lados sempre; em cima e
+ * embaixo (pedido do Rodrigo, 10/12) só com a seção enchendo a tela
+ * (data-cheia, borda-luz.tsx): aí as laterais vão até o canto e as faixas
+ * de cima (19%) e de baixo (9%, as medidas de lá) acendem. Fora disso, as
+ * laterais somem em cima e embaixo, como antes, sem emenda cortada.
  */
 @property --giro-borda {
   syntax: "<angle>";
   inherits: false;
   initial-value: 0deg;
+}
+
+@property --luz-cheia {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
 }
 
 @utility borda-luz {
@@ -821,11 +830,27 @@
     var(--color-vinho)
   );
   opacity: 0.36;
+  /* (cima e embaixo) + (laterais ∩ o sumiço delas nas pontas) */
   mask-image:
+    linear-gradient(
+      rgb(0 0 0 / var(--luz-cheia)),
+      transparent 19%,
+      transparent 91%,
+      rgb(0 0 0 / var(--luz-cheia))
+    ),
     linear-gradient(90deg, #000, transparent 12%, transparent 88%, #000),
-    linear-gradient(transparent, #000 25%, #000 50%, transparent 90%);
-  mask-composite: intersect;
+    linear-gradient(
+      rgb(0 0 0 / var(--luz-cheia)),
+      #000 25%,
+      #000 50%,
+      rgb(0 0 0 / var(--luz-cheia)) 90%
+    );
+  mask-composite: add, intersect;
+  transition: --luz-cheia 0.8s ease-out;
   animation: girar-borda 24s linear infinite;
+  &[data-cheia="true"] {
+    --luz-cheia: 1;
+  }
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }

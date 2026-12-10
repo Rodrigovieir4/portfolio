@@ -8,6 +8,7 @@ import { getLocale, getTranslations } from "next-intl/server"
 
 import { Link } from "@/i18n/navigation"
 
+import { BordaLuz } from "./borda-luz"
 import { Comando } from "./comando"
 import { type CasoGaleria, GaleriaCasos } from "./galeria-casos"
 
@@ -59,15 +60,12 @@ export async function Casos() {
         className="relative flex min-h-svh flex-col justify-center pt-20 pb-6"
       >
         {/* O grão do sobre continua e se apaga até o fundo dos números;
-            dos lados, a luz que gira devagar, como a borda do original. */}
+            em volta, a luz que gira devagar, como a borda do original. */}
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 fundo-casos"
         />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 borda-luz"
-        />
+        <BordaLuz />
         <GaleriaCasos
           cabecalho={
             <div>
