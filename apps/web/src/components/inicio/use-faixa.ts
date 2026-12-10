@@ -4,6 +4,7 @@ import gsap from "gsap"
 import { useCallback, useEffect, useRef, useState } from "react"
 
 import { type Medidas, celula, forma, passo, PROPORCAO } from "./faixa-curva"
+import { useLente } from "./lente"
 import { useRevelar } from "./revelar"
 
 /** Até quantos pixels um toque ainda é clique, não arraste. */
@@ -31,41 +32,11 @@ function molduraDo(cartao: HTMLElement) {
   return molduras.get(cartao) ?? null
 }
 
-/** Graus que o cartão gira na beira da tela, com a lente toda. */
-const GIRO_LENTE = 18
-/** Quanto as cores se separam na beira da tela, em px, com a lente toda. */
-const FRANJA = 5
-
-/**
- * A lente da beira da tela, como na "Image Gallery": o cartão inteiro gira
- * em 3D preso no canto de baixo do lado de dentro, então o lado de fora vem
- * para a frente, cresce e sobe o topo; e o vermelho escapa para fora, como
- * na borda de um vidro curvo (do lado de dentro a lente é fraca: sem cor).
- */
-function entortar(
-  cartao: HTMLElement,
-  { d, forca, largura }: Record<"d" | "forca" | "largura", number>,
-) {
-  const no = cartao
-  const moldura = molduraDo(cartao)
-  if (forca < 0.001) {
-    no.style.filter = ""
-    if (moldura) moldura.style.transform = ""
-    return
-  }
-  const fora = d < 0 ? -1 : 1
-  const franja = forca * FRANJA
-  no.style.filter = `drop-shadow(${fora * franja}px 0 0 rgb(255 40 70 / 0.6))`
-  if (!moldura) return
-  moldura.style.transformOrigin = d < 0 ? "right bottom" : "left bottom"
-  moldura.style.transform = `perspective(${largura * 2}px) rotateY(${-fora * forca * GIRO_LENTE}deg)`
-}
-
 /**
  * Dá a forma a um cartão (faixa-curva.ts): no carrossel, o lugar na faixa, a
- * moldura com a altura dele, que só encurta por baixo, e o cartão entortado
- * perto da borda; na grade, a célula dele, reta. Trocando, fica no meio do
- * caminho entre os dois.
+ * moldura com a altura dele, que só encurta por baixo (a lente da beira é
+ * o filtro de lente.tsx); na grade, a célula dele, reta. Trocando, fica no
+ * meio do caminho entre os dois.
  */
 function moldar(
   cartao: HTMLElement,
@@ -78,7 +49,7 @@ function moldar(
     faixa: Faixa
   },
 ) {
-  const { alto, lente, x } = forma(d, faixa)
+  const { alto, x } = forma(d, faixa)
   const { grade: g } = faixa
   const no = cartao
   const moldura = molduraDo(cartao)
@@ -90,7 +61,6 @@ function moldar(
     no.style.transform = `translate3d(${mix(x, celulaDele.x)}px, ${mix(0, celulaDele.topo)}px, 0) scale(${mix(1, celulaDele.escala)})`
   } else no.style.transform = `translate3d(${x}px, 0, 0)`
   if (moldura) moldura.style.height = `${altura}px`
-  entortar(cartao, { d, forca: lente * (1 - g), largura: faixa.largura })
 }
 
 /** Põe cada cartão no lugar e devolve o índice do caso do centro. */
@@ -366,6 +336,7 @@ export function useFaixa({
     ativo,
     cartoesRef,
     centrar,
+    filtroRef: useLente({ faixaRef, palcoRef }),
     palcoRef,
     ...useGrade({ aplicar, faixaRef }),
   }

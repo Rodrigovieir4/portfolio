@@ -820,7 +820,7 @@
     var(--color-plasma),
     var(--color-vinho)
   );
-  opacity: 0.28;
+  opacity: 0.36;
   mask-image:
     linear-gradient(90deg, #000, transparent 12%, transparent 88%, #000),
     linear-gradient(transparent, #000 25%, #000 50%, transparent 90%);

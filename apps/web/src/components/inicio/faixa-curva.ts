@@ -36,11 +36,9 @@ function suave([de, ate]: [number, number], x: number) {
 export const passo = ({ largura, tela }: Medidas) => largura + VAO * tela
 
 /**
- * Onde fica um cartão a `d` posições do centro: `x` do centro dele, a
- * altura, já encurtada, e a `lente`, de 0 a 1, o quanto a tela dele entorta
- * perto da borda da tela (o vidro curvo do original, pedido do Rodrigo em
- * 10/12). No celular tudo começa mais perto do centro (o `uDistMul` de 1,6
- * do original).
+ * Onde fica um cartão a `d` posições do centro: `x` do centro dele e a
+ * altura, já encurtada. No celular encurta mais perto do centro (o
+ * `uDistMul` de 1,6 do original).
  */
 export function forma(d: number, medidas: Medidas) {
   const { largura, tela } = medidas
@@ -49,7 +47,6 @@ export function forma(d: number, medidas: Medidas) {
   const fora = (Math.abs(x) / tela) * (tela < 760 ? 1.6 : 1)
   return {
     alto: alto - ENCURTA * alto * suave([0.12, 0.39], fora),
-    lente: suave([0.28, 0.5], fora),
     x,
   }
 }

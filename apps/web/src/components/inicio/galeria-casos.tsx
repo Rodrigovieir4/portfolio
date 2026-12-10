@@ -19,6 +19,7 @@ import { useCallback, useEffect, useRef, useState } from "react"
 
 import { Link } from "@/i18n/navigation"
 
+import { FiltroLente } from "./lente"
 import { useEntrada } from "./use-entrada"
 import { modulo, useAvancar, useFaixa, usePassagem } from "./use-faixa"
 
@@ -347,10 +348,12 @@ function Palco({
   galeria: ReturnType<typeof useGaleria>
   rotuloLer: string
 }) {
-  const { arrastar, ativo, cartoesRef, clicar, grade, palcoRef } = galeria
+  const { arrastar, ativo, cartoesRef, clicar, filtroRef, grade, palcoRef } =
+    galeria
   const total = doisDigitos(casos.length)
   return (
     <div className="relative overflow-x-clip">
+      <FiltroLente filtroRef={filtroRef} />
       <div
         ref={palcoRef}
         {...arrastar.handlers}
@@ -415,7 +418,7 @@ function Rodape({
  * fileira que dá a volta e anda arrastando (como lá, sem embalo), com a roda
  * na horizontal, as setas do teclado e, no computador, a rolagem da
  * página. Os de fora só encurtam por baixo e, perto da borda da tela, o
- * cartão entorta como numa lente (use-faixa.ts); quem entra pela borda sai
+ * carrossel distorce como numa lente (lente.tsx); quem entra pela borda sai
  * de um borrão (revelar.ts). O do centro traz o número em cima e a legenda
  * embaixo, por dentro. Embaixo, o switch de carrossel e grade. Clicar no
  * do centro (ou em qualquer um, na grade) abre o detalhe, com o

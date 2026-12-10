@@ -261,6 +261,17 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   cartões são largos e a lente pega cedo: arrastando, os dois da tela
   entortam. O botão de som saiu, e com ele o som todo (`som.ts`); o switch
   ficou sozinho à direita.
+  Décima rodada (10/12): girar o cartão "virava" o cartão; lá ele
+  distorce. Saiu o giro e entrou a lente de verdade, um filtro SVG sobre o
+  carrossel (`lente.tsx`) com a conta do shader de pós de lá: perto das
+  laterais (20% do menor lado da janela) cada ponto mostra o que está mais
+  para dentro, então a ponta estica e borra para fora; o vermelho desloca
+  6% a mais e o azul 6% a menos (as cores se separam); e a imagem cresce
+  para cima presa embaixo, então o topo sobe em curva na ponta. Só liga
+  com placa de vídeo e fora de máquina fraca (`aguentaShader`, o corte do
+  laser); some com a grade. A 60 quadros por segundo com e sem ela. A luz
+  das laterais (`borda-luz`) subiu de 0,28 para 0,36, pelo ar de cinema
+  que ele quer, nas cores do site.
 - **Fundo do sobre** (09/12): a grade de pontos "não combinava". Entre 7
   opções, ele escolheu a mistura do "contínuo" (a luz vinho que desce do topo)
   com o "grão" (grão de filme e bordas escuras): utilitário `fundo-sobre` no
