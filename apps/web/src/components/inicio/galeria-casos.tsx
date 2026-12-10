@@ -104,9 +104,9 @@ function Reflexo({ foto }: { foto: string }) {
 
 /**
  * Um cartão da faixa: a moldura com a tela, que a faixa encurta e recorta
- * (use-faixa.ts); dentro dela, no alto, o rótulo em mono (o número e o
- * projeto, pedido do Rodrigo em 10/12) e, no do centro, a legenda; embaixo,
- * o reflexo.
+ * (use-faixa.ts); dentro dela, só no do centro, o rótulo em mono no alto
+ * (o número e o projeto, pedido do Rodrigo em 10/12) e a legenda embaixo;
+ * depois, o reflexo.
  */
 function Cartao({
   acoes,
@@ -141,10 +141,11 @@ function Cartao({
         className="relative block h-[calc(var(--cartao)*1.43)] overflow-hidden rounded-2xl bg-card ring-1 ring-border transition-shadow duration-500 group-focus-visible:ring-2 group-focus-visible:ring-vinho-claro group-data-[ativo=true]:ring-vinho-claro/60"
       >
         <Midia foto={caso.foto} />
-        {/* Num fundo escuro, para ler também sobre telas claras. */}
+        {/* Só no do centro (pedido do Rodrigo, 10/12: os outros ficam só com
+            a tela), num fundo escuro, para ler também sobre telas claras. */}
         <span
           data-rotulo
-          className="absolute top-3 left-3 max-w-[calc(100%-1.5rem)] origin-top-left truncate rounded-full bg-background/90 px-2.5 py-1 font-mono text-xs tracking-widest text-muted-foreground uppercase transition-colors group-data-[ativo=true]:text-vinho-claro"
+          className="absolute top-3 left-3 max-w-[calc(100%-1.5rem)] origin-top-left truncate rounded-full bg-background/90 px-2.5 py-1 font-mono text-xs tracking-widest text-vinho-claro uppercase opacity-0 transition-opacity duration-500 group-data-[ativo=true]:opacity-100"
         >
           <span data-numero className="tabular-nums">
             {numero}
