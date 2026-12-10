@@ -19,6 +19,7 @@ import { useCallback, useEffect, useRef, useState } from "react"
 
 import { Link } from "@/i18n/navigation"
 
+import { Claquete } from "./claquete"
 import { FiltroLente } from "./lente"
 import { useEntrada } from "./use-entrada"
 import { modulo, useAvancar, useFaixa, usePassagem } from "./use-faixa"
@@ -105,6 +106,8 @@ function Cartao({
   acoes: {
     ativo: boolean
     grade: boolean
+    /** Posição na faixa, do zero: dá o timecode da claquete. */
+    indice: number
     /** "07 / 23", no rótulo, para ninguém se perder na volta. */
     numero: string
     onClick: () => void
@@ -113,7 +116,7 @@ function Cartao({
   }
   caso: CasoGaleria
 }) {
-  const { ativo, grade, numero, onClick, refCartao, rotuloLer } = acoes
+  const { ativo, grade, indice, numero, onClick, refCartao, rotuloLer } = acoes
   return (
     <button
       ref={refCartao}
@@ -135,12 +138,13 @@ function Cartao({
             o número ler sobre telas com texto em cima. */}
         <span
           data-rotulo
-          className="pointer-events-none absolute inset-x-0 top-0 bg-linear-to-b from-background via-background/60 to-transparent px-4 pt-4 pb-10 font-mono text-xs tracking-widest text-vinho-claro opacity-0 transition-opacity duration-500 group-data-[ativo=true]:opacity-100 lg:px-5"
+          className="pointer-events-none absolute inset-x-0 top-0 bg-linear-to-b from-background via-background/60 to-transparent px-6 pt-5 pb-10 font-mono text-xs tracking-widest text-vinho-claro opacity-0 transition-opacity duration-500 group-data-[ativo=true]:opacity-100"
         >
           <span data-numero className="tabular-nums">
             {numero}
           </span>
         </span>
+        <Claquete indice={indice} projeto={caso.projeto} />
         <Legenda caso={caso} rotuloLer={rotuloLer} />
       </span>
     </button>
@@ -366,6 +370,7 @@ function Palco({
             acoes={{
               ativo: indice === ativo && !grade,
               grade,
+              indice,
               numero: `${doisDigitos(indice + 1)} / ${total}`,
               onClick: () => clicar(indice),
               refCartao: (no) => {

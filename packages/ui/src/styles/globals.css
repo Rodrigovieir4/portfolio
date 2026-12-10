@@ -802,9 +802,10 @@
 /*
  * A luz dos lados da galeria de casos, como a borda colorida da "Image
  * Gallery": um degradê que gira devagar, por cima dos cartões e somando luz
- * (screen), o que suaviza as bordas do carrossel. Só nas laterais, sumindo
- * em cima e embaixo (a moldura com faixas em cima e embaixo saiu, pedido
- * do Rodrigo, 10/12).
+ * (screen), o que suaviza as bordas do carrossel. Só nas laterais (a
+ * moldura com faixas em cima e embaixo saiu, pedido do Rodrigo, 10/12):
+ * entra devagar sob o sobre e desce até o fim da seção, apagando aos poucos
+ * para virar o fundo dos números sem corte.
  */
 @property --giro-borda {
   syntax: "<angle>";
@@ -826,7 +827,15 @@
   mix-blend-mode: screen;
   mask-image:
     linear-gradient(90deg, #000, transparent 12%, transparent 88%, #000),
-    linear-gradient(transparent, #000 25%, #000 50%, transparent 90%);
+    linear-gradient(
+      transparent,
+      #000 22%,
+      #000 62%,
+      rgb(0 0 0 / 0.75) 76%,
+      rgb(0 0 0 / 0.45) 87%,
+      rgb(0 0 0 / 0.18) 95%,
+      transparent
+    );
   mask-composite: intersect;
   animation: girar-borda 24s linear infinite;
   @media (prefers-reduced-motion: reduce) {

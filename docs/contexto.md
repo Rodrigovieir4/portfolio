@@ -290,6 +290,17 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   parada: ficou só a luz das laterais, por cima dos cartões (`screen`), a
   0,5 (era 0,36), sumindo em cima e embaixo como antes. Saiu
   `borda-luz.ts` e o `--luz-giro`.
+  Depois: a luz das laterais desce até o fim da seção, apagando aos poucos
+  (vários degraus no fim da máscara), para virar o fundo dos números sem
+  corte. E cada cartão ganhou um visor de câmera (`claquete.tsx`), pelo ar
+  de cinema: marcas de enquadramento nos quatro cantos (em `difference`)
+  e, fora do centro, a sigla do projeto em cima, no jeito das de lá ("CS2
+  CRTX", "DB STR", "DSY": sem vogais depois da primeira letra, até 4
+  letras por palavra) e um timecode de mentira embaixo (00:MM:SS:QQ, fixo
+  por cartão), cada um numa faixa escura leve, tipo letterbox, para ler
+  sobre tela clara. No centro a sigla e o timecode somem: o número e a
+  legenda ocupam o lugar e a sigla repetiria o nome do projeto. O número
+  desceu um pouco (px-6 pt-5) para não bater na marca do canto.
 - **Fundo do sobre** (09/12): a grade de pontos "não combinava". Entre 7
   opções, ele escolheu a mistura do "contínuo" (a luz vinho que desce do topo)
   com o "grão" (grão de filme e bordas escuras): utilitário `fundo-sobre` no
