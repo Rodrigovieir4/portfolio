@@ -277,7 +277,15 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   que ela fica presa), a luz vira moldura: as laterais vão até o canto e
   acendem faixas em cima (19%) e embaixo (9%), as medidas de lá, em 0,8 s.
   Entrando ou saindo da seção, só as laterais, que somem nas pontas, para
-  a luz não cortar seco na emenda (`borda-luz.tsx`, `data-cheia`).
+  a luz não cortar seco na emenda.
+  Logo depois ele corrigiu: a moldura deve acender quando o carrossel
+  gira, e a luz deve passar por cima dos cartões, suavizando as bordas,
+  como lá. Agora a luz fica por cima (z-10, somando luz com `screen`);
+  parada, só as laterais; girando, a velocidade da faixa vira
+  `--luz-giro` (0 a 1, cheia a 1,5 caso por segundo) na seção, que acende
+  a moldura rápido e apaga devagar, como luz de projetor
+  (`borda-luz.ts`, chamado por `useLente`). Só com a seção enchendo a
+  tela; nada na grade nem com menos movimento.
 - **Fundo do sobre** (09/12): a grade de pontos "não combinava". Entre 7
   opções, ele escolheu a mistura do "contínuo" (a luz vinho que desce do topo)
   com o "grão" (grão de filme e bordas escuras): utilitário `fundo-sobre` no

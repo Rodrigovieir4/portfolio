@@ -326,7 +326,6 @@ export function useFaixa({
 
   useMedir({ aplicar, cartoesRef, faixaRef })
   useRevelar({ cartoesRef, faixaRef })
-
   const arrastar = useArrastar({ aplicar, faixaRef, onMexeu })
   useRoda({ aplicar, faixaRef, ir, onMexeu, palcoRef })
   useRolarPagina({ aplicar, faixaRef, ir, onMexeu, palcoRef })

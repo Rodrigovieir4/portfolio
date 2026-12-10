@@ -117,7 +117,7 @@ Atualizado em 24/11/2026.
 - [x] Cartões das pontas do carrossel entortam inteiros como lente, com franja vermelha, como na "Image Gallery" (10/12)
 - [x] Som da galeria removido, com o botão (10/12)
 - [x] Lente de verdade na beira do carrossel (filtro SVG: estica, separa as cores, topo em curva), sem girar o cartão (10/12)
-- [x] Luz colorida em moldura nos casos: em cima e embaixo também, com a seção enchendo a tela (10/12)
+- [x] Luz colorida por cima dos cartões; a moldura (em cima e embaixo também) acende quando o carrossel gira (10/12)
 - [x] Datas padronizadas em 08/12/2026 (site, LinkedIn e currículo): DBC jul/2026; freela out/2025 a jul/2026; MBA set/2025 a abr/2027; ADS fev/2023 a jun/2025; atleta jan/2019 a mai/2025
 
 ## Publicação

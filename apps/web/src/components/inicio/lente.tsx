@@ -5,6 +5,7 @@ import type { RefObject } from "react"
 import gsap from "gsap"
 import { Fragment, useEffect, useRef } from "react"
 
+import { useLuzGiro } from "./borda-luz"
 import { aguentaShader } from "./capacidade"
 
 /*
@@ -132,10 +133,18 @@ export function FiltroLente({
   )
 }
 
+/** Espera o mapa novo decodificar, para o filtro não usar um vazio. */
+async function decodificar(url: string) {
+  const previa = new Image()
+  previa.src = url
+  await previa.decode().catch(() => undefined)
+}
+
 /**
- * Liga a lente no palco. Só com placa de vídeo e fora de máquina fraca (o
- * mesmo corte do laser): sem ela o filtro roda no processador a cada
- * quadro. Some junto com a grade (`faixa.grade`) e se refaz quando o palco
+ * Liga a lente no palco (e a luz que acende quando ele gira, borda-luz.ts,
+ * que vale mesmo sem a lente). Só com placa de vídeo e fora de máquina
+ * fraca (o mesmo corte do laser): sem ela o filtro roda no processador a
+ * cada quadro. Some junto com a grade (`faixa.grade`) e se refaz quando o palco
  * muda de tamanho; enquanto o mapa novo carrega, fica desligada, para não
  * piscar deslocada.
  */
@@ -143,10 +152,11 @@ export function useLente({
   faixaRef,
   palcoRef,
 }: {
-  faixaRef: RefObject<{ grade: number }>
+  faixaRef: RefObject<{ grade: number; pos: number }>
   palcoRef: RefObject<HTMLElement | null>
 }) {
   const filtroRef = useRef<SVGFilterElement>(null)
+  useLuzGiro({ faixaRef, palcoRef })
   useEffect(() => {
     const palco = palcoRef.current
     const filtro = filtroRef.current
@@ -179,9 +189,7 @@ export function useLente({
         filtro.setAttribute(nome, String(valor))
         mapa.setAttribute(nome, String(valor))
       }
-      const previa = new Image()
-      previa.src = novo.url
-      await previa.decode().catch(() => undefined)
+      await decodificar(novo.url)
       mapa.setAttribute("href", novo.url)
       requestAnimationFrame(() => {
         estado.escala = novo.escala
