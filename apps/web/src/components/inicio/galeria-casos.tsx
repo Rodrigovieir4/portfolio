@@ -15,8 +15,6 @@ import {
   ToggleGroupItem,
 } from "@portfolio/ui/components/toggle-group"
 import {
-  ArrowLeft,
-  ArrowRight,
   ChevronRight,
   GalleryHorizontal,
   LayoutGrid,
@@ -42,16 +40,18 @@ export interface CasoGaleria {
 }
 
 interface Rotulos {
-  anterior: string
   carrossel: string
   grade: string
   ler: string
-  proximo: string
   som: string
   vista: string
 }
 
 const doisDigitos = (n: number) => String(n).padStart(2, "0")
+
+/** Os botões de ícone embaixo: sem fundo, apagados, claros quando ligados. */
+const ICONE =
+  "bg-transparent px-1.5 text-muted-foreground hover:bg-transparent hover:text-foreground aria-pressed:bg-transparent aria-pressed:text-foreground data-[state=on]:bg-transparent data-[state=on]:text-foreground"
 
 /**
  * A tela do projeto, que entra em desfoque na primeira vez. O invólucro
@@ -99,33 +99,12 @@ function Legenda({
   )
 }
 
-/** A tela espelhada embaixo, sumindo, como num chão de vidro. */
-function Reflexo({ foto }: { foto: string }) {
-  return (
-    <span
-      data-reflexo
-      aria-hidden
-      className="pointer-events-none relative mt-2 block h-10 overflow-hidden rounded-2xl mask-b-from-0% opacity-15"
-    >
-      <span className="absolute inset-x-0 top-0 block h-[calc(var(--cartao)*1.43)] -scale-y-100">
-        <Image
-          src={foto}
-          alt=""
-          fill
-          sizes="(min-width: 1024px) 20vw, 70vw"
-          className="object-cover object-top"
-        />
-      </span>
-    </span>
-  )
-}
-
 /**
  * Um cartão da faixa: a moldura com a tela, que a faixa encurta por baixo
  * (use-faixa.ts); dentro dela, só no do centro, o rótulo em mono no alto
- * (só o número; o projeto já está na legenda, pedido do Rodrigo em 10/12) e
- * a legenda embaixo; depois, o reflexo. Com o mouse em cima, o cartão cresce
- * 1,5% e clareia 8%, como na "Image Gallery". Na grade, todos vão no Tab.
+ * (só o número, sem fundo; o projeto já está na legenda, pedido do Rodrigo
+ * em 10/12) e a legenda embaixo. Com o mouse em cima, o cartão cresce 1,5% e
+ * clareia 8%, como na "Image Gallery". Na grade, todos vão no Tab.
  */
 function Cartao({
   acoes,
@@ -156,14 +135,15 @@ function Cartao({
     >
       <span
         data-moldura
-        className="relative block h-[calc(var(--cartao)*1.43)] overflow-hidden rounded-2xl bg-card ring-1 ring-border transition-[box-shadow,scale,filter] duration-300 group-hover:scale-[1.015] group-hover:brightness-108 group-focus-visible:ring-2 group-focus-visible:ring-vinho-claro group-data-[ativo=true]:ring-vinho-claro/60"
+        className="relative block h-[calc(var(--cartao)*1.43)] overflow-hidden rounded-2xl bg-card ring-1 ring-border transition-[box-shadow,scale,filter] duration-300 group-hover:scale-[1.015] group-hover:brightness-108 group-focus-visible:ring-2 group-focus-visible:ring-vinho-claro"
       >
         <Midia foto={caso.foto} />
-        {/* Só no do centro (pedido do Rodrigo, 10/12: os outros ficam só com
-            a tela), num fundo escuro, para ler também sobre telas claras. */}
+        {/* Só no do centro (pedido do Rodrigo, 10/12: os outros ficam só
+            com a tela), sem caixa: o degradê da legenda, espelhado, deixa
+            o número ler sobre telas com texto em cima. */}
         <span
           data-rotulo
-          className="absolute top-3 left-3 origin-top-left rounded-full bg-background/90 px-2.5 py-1 font-mono text-xs tracking-widest text-vinho-claro opacity-0 transition-opacity duration-500 group-data-[ativo=true]:opacity-100"
+          className="pointer-events-none absolute inset-x-0 top-0 bg-linear-to-b from-background via-background/60 to-transparent px-4 pt-4 pb-10 font-mono text-xs tracking-widest text-vinho-claro opacity-0 transition-opacity duration-500 group-data-[ativo=true]:opacity-100 lg:px-5"
         >
           <span data-numero className="tabular-nums">
             {numero}
@@ -171,7 +151,6 @@ function Cartao({
         </span>
         <Legenda caso={caso} rotuloLer={rotuloLer} />
       </span>
-      <Reflexo foto={caso.foto} />
     </button>
   )
 }
@@ -231,8 +210,9 @@ function Detalhe({
 }
 
 /**
- * Embaixo: o som à esquerda; as setas no meio, que somem na grade; o switch
- * de carrossel e grade, só com ícones, à direita (pedidos do Rodrigo, 10/12).
+ * Embaixo: o som à esquerda e o switch de carrossel e grade à direita, só
+ * ícones, sem borda nem fundo, como os links do site (pedidos do Rodrigo,
+ * 10/12); o ligado fica claro, o resto apagado.
  */
 function Controles({
   galeria,
@@ -241,75 +221,39 @@ function Controles({
   galeria: ReturnType<typeof useGaleria>
   rotulos: Rotulos
 }) {
-  const { ativo, escolher, grade, ligarSom, som, trocarVista } = galeria
+  const { grade, ligarSom, som, trocarVista } = galeria
   return (
-    <div className="mx-auto mt-2 grid max-w-7xl grid-cols-3 items-center px-4 lg:px-8">
+    <div className="mx-auto mt-4 flex max-w-7xl items-center justify-between px-4 lg:px-8">
       <Toggle
-        variant="outline"
-        size="lg"
         pressed={som}
         onPressedChange={ligarSom}
         aria-label={rotulos.som}
-        className="justify-self-start"
+        className={ICONE}
       >
         {som ? <Volume2 /> : <VolumeX />}
       </Toggle>
-      <div
-        className={
-          grade ? "invisible justify-self-center" : "justify-self-center"
-        }
-      >
-        <Setas ativo={ativo} escolher={escolher} rotulos={rotulos} />
-      </div>
       <ToggleGroup
         type="single"
-        variant="outline"
-        size="lg"
-        spacing={0}
+        spacing={1}
         value={grade ? "grade" : "carrossel"}
         onValueChange={trocarVista}
         aria-label={rotulos.vista}
-        className="justify-self-end"
       >
-        <ToggleGroupItem value="carrossel" aria-label={rotulos.carrossel}>
+        <ToggleGroupItem
+          value="carrossel"
+          aria-label={rotulos.carrossel}
+          className={ICONE}
+        >
           <GalleryHorizontal />
         </ToggleGroupItem>
-        <ToggleGroupItem value="grade" aria-label={rotulos.grade}>
+        <ToggleGroupItem
+          value="grade"
+          aria-label={rotulos.grade}
+          className={ICONE}
+        >
           <LayoutGrid />
         </ToggleGroupItem>
       </ToggleGroup>
-    </div>
-  )
-}
-
-/** As setas de anterior e próximo. */
-function Setas({
-  ativo,
-  escolher,
-  rotulos,
-}: {
-  ativo: number
-  escolher: (indice: number) => void
-  rotulos: Rotulos
-}) {
-  return (
-    <div className="flex shrink-0 gap-2">
-      <Button
-        variant="secondary"
-        size="icon-lg"
-        aria-label={rotulos.anterior}
-        onClick={() => escolher(ativo - 1)}
-      >
-        <ArrowLeft />
-      </Button>
-      <Button
-        variant="secondary"
-        size="icon-lg"
-        aria-label={rotulos.proximo}
-        onClick={() => escolher(ativo + 1)}
-      >
-        <ArrowRight />
-      </Button>
     </div>
   )
 }
@@ -420,7 +364,6 @@ function useGaleria(total: number) {
     alvoRef: passagem.alvoRef,
     clicar,
     detalhe,
-    escolher,
     grade,
     pausa: passagem.pausa,
     setDetalhe,
@@ -432,10 +375,9 @@ function useGaleria(total: number) {
  * A faixa com os cartões, que se arrasta. O cartão sai da largura da tela ou
  * da altura, o que for menor, para a seção inteira caber numa tela (pedido
  * do Rodrigo, 10/12): o que não é cartão (cabeçalho do site, título,
- * reflexo, botões e folgas) soma uns 20,5rem no celular e 21,5rem no
- * computador. A grade usa o mesmo palco. A altura é a `svh`, a da tela com
- * as barras do navegador à mostra, para o cartão não mudar de tamanho quando
- * elas somem.
+ * botões e folgas) soma uns 17,5rem no celular e 18,5rem no computador. A
+ * grade usa o mesmo palco. A altura é a `svh`, a da tela com as barras do
+ * navegador à mostra, para o cartão não mudar de tamanho quando elas somem.
  */
 function Palco({
   casos,
@@ -453,7 +395,7 @@ function Palco({
       <div
         ref={palcoRef}
         {...arrastar.handlers}
-        className="relative h-[calc(var(--cartao)*1.43+3rem)] touch-pan-y [--cartao:min(70vw,calc((100svh_-_20.5rem)/1.43))] lg:[--cartao:min(20vw,calc((100svh_-_21.5rem)/1.43))]"
+        className="relative h-[calc(var(--cartao)*1.43)] touch-pan-y [--cartao:min(70vw,calc((100svh_-_17.5rem)/1.43))] lg:[--cartao:min(20vw,calc((100svh_-_18.5rem)/1.43))]"
       >
         {casos.map((item, indice) => (
           <Cartao
@@ -512,13 +454,13 @@ function Rodape({
  * Casos como a "Image Gallery" (Jainil, 21st.dev, pedido do Rodrigo em
  * 09/12), refeita em CSS e GSAP no lugar do WebGL: todos os casos numa
  * fileira que dá a volta e anda arrastando (como lá, sem embalo), com a roda
- * na horizontal, as setas, o teclado e, no computador, a rolagem da página.
- * Os de fora só encurtam por baixo (faixa-curva.ts); quem entra pela borda
- * sai de um borrão (revelar.ts). O do centro traz o número em cima e a
- * legenda embaixo, por dentro; todos têm o reflexo. Embaixo, o som, as setas
- * e o switch de carrossel e grade. Clicar no do centro (ou em qualquer um,
- * na grade) abre o detalhe, com o link para a história. Passa sozinho até a
- * pessoa mexer.
+ * na horizontal, as setas do teclado e, no computador, a rolagem da
+ * página. Os de fora só encurtam por baixo e, perto da borda da tela, a arte
+ * entorta como numa lente (faixa-curva.ts); quem entra pela borda sai de um
+ * borrão (revelar.ts). O do centro traz o número em cima e a legenda
+ * embaixo, por dentro. Embaixo, o som e o switch de carrossel e grade.
+ * Clicar no do centro (ou em qualquer um, na grade) abre o detalhe, com o
+ * link para a história. Passa sozinho até a pessoa mexer.
  */
 export function GaleriaCasos({
   cabecalho,

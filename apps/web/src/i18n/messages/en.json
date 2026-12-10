@@ -301,8 +301,6 @@
     "casos": {
       "titulo": "Cases",
       "verTodos": "See all cases",
-      "anterior": "Previous case",
-      "proximo": "Next case",
       "ler": "Read the case",
       "carrossel": "Carousel view",
       "grade": "Grid view",

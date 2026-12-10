@@ -245,7 +245,7 @@ test.describe("casos parados", () => {
     await expect(page).toHaveURL(/\/pt\/casos\/o-codigo-que-le-o-recibo$/)
   })
 
-  test("o carrossel dos casos passa com as setas e dá a volta", async ({
+  test("o carrossel dos casos passa com as setas do teclado e dá a volta", async ({
     page,
   }) => {
     await page.goto("/pt")
@@ -254,13 +254,16 @@ test.describe("casos parados", () => {
     // O número do cartão do centro ("01 / 23").
     const numero = casos.locator("[aria-current=true] [data-numero]")
     await expect(numero).toHaveText(/^01 \//)
+    // As setas valem com a galeria na tela, sem foco nela; a tecla pode
+    // chegar antes da hidratação: repete até andar.
     await expect(async () => {
-      await casos.getByRole("button", { name: "Próximo caso" }).click()
+      await page.keyboard.press("ArrowRight")
       await expect(numero).toHaveText(/^02 \//, { timeout: 1000 })
     }).toPass()
     // Antes do primeiro vem o último.
-    await casos.getByRole("button", { name: "Caso anterior" }).click()
-    await casos.getByRole("button", { name: "Caso anterior" }).click()
+    await page.keyboard.press("ArrowLeft")
+    await expect(numero).toHaveText(/^01 \//)
+    await page.keyboard.press("ArrowLeft")
     const total = (await numero.textContent())?.split(" / ")[1]
     await expect(numero).toHaveText(`${total} / ${total}`)
   })

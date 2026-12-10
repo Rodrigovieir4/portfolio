@@ -241,6 +241,17 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   detalhe. A borda de cima subindo em diagonal nos de fora "causava
   estranheza": agora os de fora só encurtam por baixo, com o topo alinhado,
   como ele vê lá.
+  Oitava rodada (10/12): mais limpo. Saíram os botões de seta (as setas
+  do teclado continuam), o reflexo e a borda vinho do cartão do centro
+  (fica só o anel do foco de teclado). Som e switch viraram só ícones, sem
+  borda nem pílula, um em cada canto embaixo da faixa. O número do centro
+  ("01 / 23") ficou sem caixa: um degradê escuro em cima, o mesmo da
+  legenda espelhado, deixa ler sobre telas com texto. Nas pontas, a tela
+  dentro do cartão entorta como lente, igual à referência: gira em 3D
+  (até 28°, presa na borda de dentro) conforme chega perto da beira da
+  tela, e a moldura continua reta (`entortar` em `use-faixa.ts`, `lente`
+  em `faixa-curva.ts`). Sem WebGL, então serve em máquina fraca; na grade
+  não entorta.
 - **Fundo do sobre** (09/12): a grade de pontos "não combinava". Entre 7
   opções, ele escolheu a mistura do "contínuo" (a luz vinho que desce do topo)
   com o "grão" (grão de filme e bordas escuras): utilitário `fundo-sobre` no

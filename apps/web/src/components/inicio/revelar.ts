@@ -9,8 +9,7 @@ import { type Medidas, passo } from "./faixa-curva"
 /**
  * Cartões que entram pela borda da tela ao girar a faixa saem de um borrão
  * grande e assentam, como a entrada da seção (escolha do Rodrigo em 10/12,
- * no lugar dos blocos da prévia, que pareciam um glitch). O reflexo embaixo
- * desfoca junto.
+ * no lugar dos blocos da prévia, que pareciam um glitch).
  */
 
 /** Quanto dura a revelação, em ms. */
@@ -30,15 +29,12 @@ const suave = (t: number) => 1 - (1 - t) ** 3
 /** Um quadro do desfoque, com `rev` de 0 a 1; em 1, devolve o normal. */
 function desfocar(cartao: HTMLElement, rev: number) {
   const tela = cartao.querySelector<HTMLElement>("[data-revelar]")
-  const reflexo = cartao.querySelector<HTMLElement>("[data-reflexo]")
   if (!tela) return
   const e = suave(rev)
   const fim = rev >= 1
-  const filtro = fim ? "" : `blur(${((1 - e) * 18).toFixed(2)}px)`
-  tela.style.filter = filtro
+  tela.style.filter = fim ? "" : `blur(${((1 - e) * 18).toFixed(2)}px)`
   tela.style.opacity = fim ? "" : String(Math.min(1, rev * 2.5))
   tela.style.transform = fim ? "" : `scale(${1.15 - 0.15 * e})`
-  if (reflexo) reflexo.style.filter = filtro
 }
 
 /**

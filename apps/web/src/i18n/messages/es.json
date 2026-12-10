@@ -301,8 +301,6 @@
     "casos": {
       "titulo": "Casos",
       "verTodos": "Ver todos los casos",
-      "anterior": "Caso anterior",
-      "proximo": "Siguiente caso",
       "ler": "Leer el caso",
       "carrossel": "Ver en carrusel",
       "grade": "Ver en cuadrícula",

@@ -23,28 +23,50 @@ export interface Faixa extends Medidas {
   pos: number
 }
 
-/** A moldura (a tela recortada) e o reflexo de cada cartão. */
+/** A moldura (a tela recortada) e a imagem de cada cartão. */
 const pecas = new WeakMap<
   HTMLElement,
-  Record<"moldura" | "reflexo", HTMLElement | null>
+  Record<"imagem" | "moldura", HTMLElement | null>
 >()
 function pecasDo(cartao: HTMLElement) {
   let achadas = pecas.get(cartao)
   if (!achadas) {
     achadas = {
+      imagem: cartao.querySelector<HTMLElement>("[data-revelar] img"),
       moldura: cartao.querySelector<HTMLElement>("[data-moldura]"),
-      reflexo: cartao.querySelector<HTMLElement>("[data-reflexo]"),
     }
     pecas.set(cartao, achadas)
   }
   return achadas
 }
 
+/** Quanto a tela gira na borda da tela, em graus, com a lente toda. */
+const GIRO_LENTE = 28
+
 /**
- * Dá a forma a um cartão (faixa-curva.ts): no carrossel, o lugar na faixa e
- * a moldura com a altura dele, que só encurta por baixo; na grade, a célula
- * dele. Trocando, fica no meio do caminho entre os dois. O reflexo espelha a
- * tela inteira e some na grade.
+ * A lente: a imagem gira em 3D presa na borda de dentro do cartão, e o lado
+ * de fora vem para a frente e cresce, como a borda de um vidro curvo. A
+ * moldura recorta, então o cartão segue reto e só a arte entorta.
+ */
+function entortar(
+  imagem: HTMLElement,
+  { d, forca, largura }: Record<"d" | "forca" | "largura", number>,
+) {
+  const no = imagem
+  if (forca < 0.001) {
+    no.style.transform = ""
+    return
+  }
+  no.style.transformOrigin = d < 0 ? "right center" : "left center"
+  const giro = (d < 0 ? 1 : -1) * forca * GIRO_LENTE
+  no.style.transform = `perspective(${largura * 2}px) rotateY(${giro}deg)`
+}
+
+/**
+ * Dá a forma a um cartão (faixa-curva.ts): no carrossel, o lugar na faixa, a
+ * moldura com a altura dele, que só encurta por baixo, e a arte entortada
+ * perto da borda; na grade, a célula dele, reta. Trocando, fica no meio do
+ * caminho entre os dois.
  */
 function moldar(
   cartao: HTMLElement,
@@ -57,10 +79,10 @@ function moldar(
     faixa: Faixa
   },
 ) {
-  const { alto, x } = forma(d, faixa)
+  const { alto, lente, x } = forma(d, faixa)
   const { grade: g } = faixa
   const no = cartao
-  const { moldura, reflexo } = pecasDo(cartao)
+  const { imagem, moldura } = pecasDo(cartao)
   let altura = alto
   if (g > 0) {
     const celulaDele = celula(indice, { ...faixa, total })
@@ -69,10 +91,8 @@ function moldar(
     no.style.transform = `translate3d(${mix(x, celulaDele.x)}px, ${mix(0, celulaDele.topo)}px, 0) scale(${mix(1, celulaDele.escala)})`
   } else no.style.transform = `translate3d(${x}px, 0, 0)`
   if (moldura) moldura.style.height = `${altura}px`
-  if (!reflexo) return
-  reflexo.style.opacity = g > 0 ? String(0.15 * (1 - g)) : ""
-  const tela = reflexo.firstElementChild
-  if (tela instanceof HTMLElement) tela.style.height = `${altura}px`
+  if (imagem)
+    entortar(imagem, { d, forca: lente * (1 - g), largura: faixa.largura })
 }
 
 /** Põe cada cartão no lugar e devolve o índice do caso do centro. */
