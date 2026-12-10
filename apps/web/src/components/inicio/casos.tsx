@@ -59,9 +59,8 @@ export async function Casos() {
         className="relative flex min-h-svh flex-col justify-center pt-20 pb-6"
       >
         {/* O grão do sobre continua e se apaga até o fundo dos números;
-            em volta e por cima dos cartões, a luz que gira devagar, como a
-            borda do original; a moldura acende quando o carrossel gira
-            (borda-luz.ts). */}
+            dos lados e por cima dos cartões, a luz que gira devagar, como a
+            borda do original. */}
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 fundo-casos"

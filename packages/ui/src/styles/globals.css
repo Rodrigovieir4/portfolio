@@ -800,12 +800,11 @@
 }
 
 /*
- * A luz em volta da galeria de casos, como a borda colorida da "Image
+ * A luz dos lados da galeria de casos, como a borda colorida da "Image
  * Gallery": um degradê que gira devagar, por cima dos cartões e somando luz
- * (screen), o que suaviza as bordas do carrossel. Dos lados sempre, sumindo
- * em cima e embaixo; quando o carrossel gira (--luz-giro, de 0 a 1, que
- * borda-luz.ts escreve na seção), vira moldura: as laterais vão até o canto
- * e acendem as faixas de cima (19%) e de baixo (9%), as medidas de lá.
+ * (screen), o que suaviza as bordas do carrossel. Só nas laterais, sumindo
+ * em cima e embaixo (a moldura com faixas em cima e embaixo saiu, pedido
+ * do Rodrigo, 10/12).
  */
 @property --giro-borda {
   syntax: "<angle>";
@@ -823,24 +822,12 @@
     var(--color-plasma),
     var(--color-vinho)
   );
-  opacity: 0.36;
+  opacity: 0.5;
   mix-blend-mode: screen;
-  /* (cima e embaixo) + (laterais ∩ o sumiço delas nas pontas) */
   mask-image:
-    linear-gradient(
-      rgb(0 0 0 / var(--luz-giro, 0)),
-      transparent 19%,
-      transparent 91%,
-      rgb(0 0 0 / var(--luz-giro, 0))
-    ),
     linear-gradient(90deg, #000, transparent 12%, transparent 88%, #000),
-    linear-gradient(
-      rgb(0 0 0 / var(--luz-giro, 0)),
-      #000 25%,
-      #000 50%,
-      rgb(0 0 0 / var(--luz-giro, 0)) 90%
-    );
-  mask-composite: add, intersect;
+    linear-gradient(transparent, #000 25%, #000 50%, transparent 90%);
+  mask-composite: intersect;
   animation: girar-borda 24s linear infinite;
   @media (prefers-reduced-motion: reduce) {
     animation: none;

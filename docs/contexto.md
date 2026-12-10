@@ -286,6 +286,10 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   a moldura rápido e apaga devagar, como luz de projetor
   (`borda-luz.ts`, chamado por `useLente`). Só com a seção enchendo a
   tela; nada na grade nem com menos movimento.
+  Por fim ele tirou as faixas de cima e de baixo e pediu a luz mais forte
+  parada: ficou só a luz das laterais, por cima dos cartões (`screen`), a
+  0,5 (era 0,36), sumindo em cima e embaixo como antes. Saiu
+  `borda-luz.ts` e o `--luz-giro`.
 - **Fundo do sobre** (09/12): a grade de pontos "não combinava". Entre 7
   opções, ele escolheu a mistura do "contínuo" (a luz vinho que desce do topo)
   com o "grão" (grão de filme e bordas escuras): utilitário `fundo-sobre` no
