@@ -53,7 +53,7 @@ export function useRevelar({
   faixaRef,
 }: {
   cartoesRef: RefObject<(HTMLElement | null)[]>
-  faixaRef: RefObject<Medidas & { pos: number }>
+  faixaRef: RefObject<Medidas & { grade: number; pos: number }>
 }) {
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || maquinaLeve())
@@ -75,7 +75,8 @@ export function useRevelar({
           estados.set(indice, { inicio: null, visivel })
           continue
         }
-        if (visivel && !estado.visivel)
+        // Na grade, todos já estão à vista: nada se revela.
+        if (visivel && !estado.visivel && !faixa.grade)
           estado.inicio = agora + Math.random() * 120
         estado.visivel = visivel
         if (estado.inicio === null) continue

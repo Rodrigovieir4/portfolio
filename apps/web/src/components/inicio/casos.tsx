@@ -83,8 +83,12 @@ export async function Casos() {
           casos={casosComFoto(locale)}
           rotulos={{
             anterior: t("anterior"),
+            carrossel: t("carrossel"),
+            grade: t("grade"),
             ler: t("ler"),
             proximo: t("proximo"),
+            som: t("som"),
+            vista: t("vista"),
           }}
           todos={
             <Link

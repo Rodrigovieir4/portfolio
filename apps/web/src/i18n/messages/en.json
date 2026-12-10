@@ -303,7 +303,11 @@
       "verTodos": "See all cases",
       "anterior": "Previous case",
       "proximo": "Next case",
-      "ler": "Read the case"
+      "ler": "Read the case",
+      "carrossel": "Carousel view",
+      "grade": "Grid view",
+      "som": "Sound",
+      "vista": "How to view the cases"
     },
     "numeros": {
       "titulo": "Real numbers",

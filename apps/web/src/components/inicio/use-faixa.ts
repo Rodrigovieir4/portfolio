@@ -3,7 +3,7 @@ import type { PointerEvent, RefObject } from "react"
 import gsap from "gsap"
 import { useCallback, useEffect, useRef, useState } from "react"
 
-import { type Medidas, forma } from "./faixa-curva"
+import { type Medidas, celula, forma, passo, PROPORCAO } from "./faixa-curva"
 import { useRevelar } from "./revelar"
 
 /** Até quantos pixels um toque ainda é clique, não arraste. */
@@ -17,14 +17,16 @@ export const semMovimento = () =>
   matchMedia("(prefers-reduced-motion: reduce)").matches
 
 export interface Faixa extends Medidas {
+  /** De 0 (carrossel) a 1 (grade), no meio quando está trocando. */
+  grade: number
   /** Caso no centro, contínuo (2,5 = entre o terceiro e o quarto). */
   pos: number
 }
 
-/** A moldura (a tela recortada), o reflexo e o rótulo de cada cartão. */
+/** A moldura (a tela recortada) e o reflexo de cada cartão. */
 const pecas = new WeakMap<
   HTMLElement,
-  Record<"moldura" | "reflexo" | "rotulo", HTMLElement | null>
+  Record<"moldura" | "reflexo", HTMLElement | null>
 >()
 function pecasDo(cartao: HTMLElement) {
   let achadas = pecas.get(cartao)
@@ -32,51 +34,45 @@ function pecasDo(cartao: HTMLElement) {
     achadas = {
       moldura: cartao.querySelector<HTMLElement>("[data-moldura]"),
       reflexo: cartao.querySelector<HTMLElement>("[data-reflexo]"),
-      rotulo: cartao.querySelector<HTMLElement>("[data-rotulo]"),
     }
     pecas.set(cartao, achadas)
   }
   return achadas
 }
 
-/** O reflexo cola no pé visível da moldura e espelha a tela inteira dela. */
-function refletir(
-  reflexo: HTMLElement,
-  { alto, topo }: { alto: number; topo: number },
-) {
-  const no = reflexo
-  no.style.transform = `translateY(${-topo}px)`
-  const tela = no.firstElementChild
-  if (tela instanceof HTMLElement) tela.style.height = `${alto + topo}px`
-}
-
 /**
- * Dá a forma a um cartão (faixa-curva.ts): a moldura com a altura dele e, se
- * a borda de cima sobe, recortada em diagonal; o rótulo, dentro dela,
- * acompanha a borda.
+ * Dá a forma a um cartão (faixa-curva.ts): no carrossel, o lugar na faixa e
+ * a moldura com a altura dele, que só encurta por baixo; na grade, a célula
+ * dele. Trocando, fica no meio do caminho entre os dois. O reflexo espelha a
+ * tela inteira e some na grade.
  */
 function moldar(
   cartao: HTMLElement,
-  { d, faixa }: { d: number; faixa: Faixa },
+  {
+    d,
+    faixa,
+    indice,
+    total,
+  }: Record<"d" | "indice" | "total", number> & {
+    faixa: Faixa
+  },
 ) {
-  const { alto, sobeD, sobeE, x } = forma(d, faixa)
-  const { moldura, reflexo, rotulo } = pecasDo(cartao)
-  const topo = Math.max(sobeD, sobeE)
+  const { alto, x } = forma(d, faixa)
+  const { grade: g } = faixa
   const no = cartao
-  no.style.transform = `translate3d(${x}px, 0, 0)`
-  if (reflexo) refletir(reflexo, { alto, topo })
-  if (moldura) {
-    moldura.style.height = `${alto + topo}px`
-    moldura.style.transform = `translateY(${-topo}px)`
-    moldura.style.clipPath =
-      topo > 0.5
-        ? `polygon(0 ${topo - sobeE}px, 100% ${topo - sobeD}px, 100% 100%, 0 100%)`
-        : ""
-  }
-  if (rotulo) {
-    const giro = Math.atan2(sobeE - sobeD, faixa.largura)
-    rotulo.style.transform = `translateY(${topo - sobeE}px) rotate(${giro}rad)`
-  }
+  const { moldura, reflexo } = pecasDo(cartao)
+  let altura = alto
+  if (g > 0) {
+    const celulaDele = celula(indice, { ...faixa, total })
+    const mix = (de: number, ate: number) => de + (ate - de) * g
+    altura = mix(alto, faixa.largura * PROPORCAO)
+    no.style.transform = `translate3d(${mix(x, celulaDele.x)}px, ${mix(0, celulaDele.topo)}px, 0) scale(${mix(1, celulaDele.escala)})`
+  } else no.style.transform = `translate3d(${x}px, 0, 0)`
+  if (moldura) moldura.style.height = `${altura}px`
+  if (!reflexo) return
+  reflexo.style.opacity = g > 0 ? String(0.15 * (1 - g)) : ""
+  const tela = reflexo.firstElementChild
+  if (tela instanceof HTMLElement) tela.style.height = `${altura}px`
 }
 
 /** Põe cada cartão no lugar e devolve o índice do caso do centro. */
@@ -91,67 +87,62 @@ function posicionar({
   for (const [indice, cartao] of cartoes.entries()) {
     if (!cartao) continue
     const d = naVolta(indice - faixa.pos, total)
-    // Só pinta quem pode aparecer: até um cartão além da borda da tela.
+    // No carrossel, só pinta quem pode aparecer: até um cartão além da borda.
     const longe =
+      !faixa.grade &&
       Math.abs(d) * faixa.largura > faixa.tela / 2 + faixa.largura * 2
     cartao.style.visibility = longe ? "hidden" : ""
-    if (!longe) moldar(cartao, { d, faixa })
+    if (!longe) moldar(cartao, { d, faixa, indice, total })
   }
   return modulo(Math.round(faixa.pos), total)
 }
 
-const PARADO = { andou: 0, ativo: false, inicio: 0, pos: 0, t: 0, v: 0, x: 0 }
+const PARADO = { andou: 0, ativo: false, inicio: 0, pos: 0 }
 
-/** Arrastar com o mouse ou o dedo, com inércia ao soltar. */
+/**
+ * Arrastar como na "Image Gallery" (pedido do Rodrigo, 10/12): a faixa anda
+ * 1,1 vez o que o mouse ou o dedo andou e vai atrás dele suave; ao soltar,
+ * para onde está, sem embalo e sem encaixar num caso. Na grade não arrasta.
+ */
 function useArrastar({
   aplicar,
   faixaRef,
-  ir,
   onMexeu,
 }: {
   aplicar: () => void
   faixaRef: RefObject<Faixa>
-  ir: (alvo: number, duracao?: number) => void
   onMexeu: () => void
 }) {
   const arrasteRef = useRef(PARADO)
 
   const descer = (evento: PointerEvent) => {
     if (evento.pointerType === "mouse" && evento.button !== 0) return
-    gsap.killTweensOf(faixaRef.current)
-    const { clientX: x } = evento
-    const agora = performance.now()
+    const faixa = faixaRef.current
     arrasteRef.current = {
       ...PARADO,
-      ativo: true,
-      inicio: x,
-      pos: faixaRef.current.pos,
-      t: agora,
-      x,
+      ativo: !faixa.grade,
+      inicio: evento.clientX,
+      pos: faixa.pos,
     }
   }
   const mover = (evento: PointerEvent) => {
     const a = arrasteRef.current
     if (!a.ativo) return
-    const agora = performance.now()
-    a.v = (evento.clientX - a.x) / Math.max(agora - a.t, 1)
-    a.x = evento.clientX
-    a.t = agora
     a.andou = Math.abs(evento.clientX - a.inicio)
     if (a.andou <= CLIQUE) return
     evento.currentTarget.setPointerCapture(evento.pointerId)
     onMexeu()
     const faixa = faixaRef.current
-    faixa.pos = a.pos - (evento.clientX - a.inicio) / faixa.largura
-    aplicar()
+    gsap.killTweensOf(faixa, "pos")
+    gsap.to(faixa, {
+      duration: 0.6,
+      ease: "power2.out",
+      onUpdate: aplicar,
+      pos: a.pos - ((evento.clientX - a.inicio) * 1.1) / passo(faixa),
+    })
   }
   const subir = () => {
-    const a = arrasteRef.current
-    if (!a.ativo) return
-    a.ativo = false
-    // A velocidade do fim do arraste leva a faixa mais longe.
-    const { largura, pos } = faixaRef.current
-    if (a.andou > CLIQUE) ir(pos - (a.v * 260) / largura)
+    arrasteRef.current.ativo = false
   }
 
   return {
@@ -184,13 +175,14 @@ function useRoda({
     if (!no) return
     let pausa = 0
     const rodar = (evento: WheelEvent) => {
+      if (faixaRef.current.grade) return
       const dx = evento.shiftKey ? evento.deltaY : evento.deltaX
       const dy = evento.shiftKey ? 0 : evento.deltaY
       if (Math.abs(dx) <= Math.abs(dy)) return
       evento.preventDefault()
       onMexeu()
       const faixa = faixaRef.current
-      gsap.killTweensOf(faixa)
+      gsap.killTweensOf(faixa, "pos")
       faixa.pos += dx / faixa.largura
       aplicar()
       clearTimeout(pausa)
@@ -218,8 +210,10 @@ function useMedir({
     const faixa = faixaRef.current
     const medir = () => {
       const cartao = cartoesRef.current[0]
+      const palco = cartao?.parentElement
       faixa.largura = cartao?.offsetWidth ?? faixa.largura
-      faixa.tela = cartao?.parentElement?.offsetWidth ?? faixa.tela
+      faixa.tela = palco?.offsetWidth ?? faixa.tela
+      faixa.altura = palco?.offsetHeight ?? faixa.altura
       aplicar()
     }
     medir()
@@ -261,10 +255,10 @@ function useRolarPagina({
       const progresso = (evento as CustomEvent<number>).detail
       const delta = antes === null ? 0 : (progresso - antes) * NA_TRAVA
       antes = progresso
-      if (!delta) return
-      onMexeu()
       const faixa = faixaRef.current
-      gsap.killTweensOf(faixa)
+      if (!delta || faixa.grade) return
+      onMexeu()
+      gsap.killTweensOf(faixa, "pos")
       faixa.pos += delta
       aplicar()
       clearTimeout(pausa)
@@ -276,6 +270,15 @@ function useRolarPagina({
       clearTimeout(pausa)
     }
   }, [aplicar, faixaRef, ir, onMexeu, palcoRef])
+}
+
+/** Medidas até o primeiro resize medir as de verdade (useMedir). */
+const FAIXA_INICIAL: Faixa = {
+  altura: 600,
+  grade: 0,
+  largura: 280,
+  pos: 0,
+  tela: 1280,
 }
 
 /**
@@ -292,7 +295,7 @@ export function useFaixa({
 }) {
   const palcoRef = useRef<HTMLDivElement>(null)
   const cartoesRef = useRef<(HTMLElement | null)[]>([])
-  const faixaRef = useRef<Faixa>({ largura: 280, pos: 0, tela: 1280 })
+  const faixaRef = useRef<Faixa>({ ...FAIXA_INICIAL })
   const [ativo, setAtivo] = useState(0)
 
   const aplicar = useCallback(() => {
@@ -307,7 +310,7 @@ export function useFaixa({
   const ir = useCallback(
     (alvo: number, duracao = 0.9) => {
       const faixa = faixaRef.current
-      gsap.killTweensOf(faixa)
+      gsap.killTweensOf(faixa, "pos")
       if (semMovimento()) {
         faixa.pos = Math.round(alvo)
         aplicar()
@@ -336,11 +339,60 @@ export function useFaixa({
   useMedir({ aplicar, cartoesRef, faixaRef })
   useRevelar({ cartoesRef, faixaRef })
 
-  const arrastar = useArrastar({ aplicar, faixaRef, ir, onMexeu })
+  const arrastar = useArrastar({ aplicar, faixaRef, onMexeu })
   useRoda({ aplicar, faixaRef, ir, onMexeu, palcoRef })
   useRolarPagina({ aplicar, faixaRef, ir, onMexeu, palcoRef })
 
-  return { arrastar, ativo, cartoesRef, centrar, palcoRef }
+  return {
+    arrastar,
+    ativo,
+    cartoesRef,
+    centrar,
+    palcoRef,
+    ...useGrade({ aplicar, faixaRef }),
+  }
+}
+
+/**
+ * O switch de carrossel e grade: `mostrarGrade` leva a faixa à grade, ou de
+ * volta, em 0,8 s (de uma vez para quem pede menos movimento); `pular` põe
+ * um caso no centro sem animar, para o detalhe aberto da grade.
+ */
+function useGrade({
+  aplicar,
+  faixaRef,
+}: {
+  aplicar: () => void
+  faixaRef: RefObject<Faixa>
+}) {
+  const mostrarGrade = useCallback(
+    (sim: boolean) => {
+      const faixa = faixaRef.current
+      gsap.killTweensOf(faixa, "grade")
+      if (semMovimento()) {
+        faixa.grade = sim ? 1 : 0
+        aplicar()
+        return
+      }
+      gsap.to(faixa, {
+        duration: 0.8,
+        ease: "power3.inOut",
+        grade: sim ? 1 : 0,
+        onUpdate: aplicar,
+      })
+    },
+    [aplicar, faixaRef],
+  )
+  const pular = useCallback(
+    (indice: number) => {
+      const faixa = faixaRef.current
+      gsap.killTweensOf(faixa, "pos")
+      faixa.pos = indice
+      aplicar()
+    },
+    [aplicar, faixaRef],
+  )
+  return { mostrarGrade, pular }
 }
 
 /**
@@ -370,6 +422,7 @@ export function usePassagem() {
   return {
     alvoRef,
     mexer: useCallback(() => setMexeu(true), []),
+    naTela,
     passar,
     pausa: {
       onBlur: () => setParado(false),

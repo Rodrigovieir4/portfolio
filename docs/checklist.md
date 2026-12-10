@@ -110,6 +110,9 @@ Atualizado em 24/11/2026.
 - [x] Cartão que entra girando: sai de um borrão (desfoque), no lugar dos quadradinhos (10/12)
 - [x] Seção de casos inteira numa tela só, no computador e no celular (10/12)
 - [x] Reflexo mais discreto e rótulo com o número dentro do cartão do centro; os outros só com a tela (10/12)
+- [x] Da "Image Gallery": arrastar sem embalo, mouse em cima, setas do teclado e som (10/12)
+- [x] Switch de ícones entre carrossel e grade na galeria de casos (10/12)
+- [x] Cartões de fora só encurtam por baixo, sem a borda de cima em diagonal (10/12)
 - [x] Datas padronizadas em 08/12/2026 (site, LinkedIn e currículo): DBC jul/2026; freela out/2025 a jul/2026; MBA set/2025 a abr/2027; ADS fev/2023 a jun/2025; atleta jan/2019 a mai/2025
 
 ## Publicação

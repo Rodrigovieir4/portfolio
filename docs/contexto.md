@@ -229,6 +229,18 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   que sobe nos de fora. A folga em cima dos cartões ficou só a dessa borda.
   Em seguida, o rótulo só no cartão do centro (os outros ficam só com a
   tela) e só com o número, porque o projeto já está na legenda.
+  Sétima rodada (10/12): comparando com a "Image Gallery", ele pediu de lá
+  o arrastar (a faixa anda 1,1 vez o mouse, vai atrás suave e para onde
+  soltou, sem embalo nem encaixe), o mouse em cima (o cartão inteiro cresce
+  1,5% e clareia 8%), as setas do teclado (← e → andam um caso com a
+  galeria na tela, sem precisar de foco) e o som (bipes de onda quadrada ao
+  trocar de caso e abrir o detalhe, `inicio/som.ts`, desligado até ligar no
+  botão). E um switch só de ícones entre carrossel e grade: os cartões
+  deslizam da faixa para uma grade com todos os casos no mesmo palco
+  (`celula` em `faixa-curva.ts`); na grade, clicar em qualquer um abre o
+  detalhe. A borda de cima subindo em diagonal nos de fora "causava
+  estranheza": agora os de fora só encurtam por baixo, com o topo alinhado,
+  como ele vê lá.
 - **Fundo do sobre** (09/12): a grade de pontos "não combinava". Entre 7
   opções, ele escolheu a mistura do "contínuo" (a luz vinho que desce do topo)
   com o "grão" (grão de filme e bordas escuras): utilitário `fundo-sobre` no

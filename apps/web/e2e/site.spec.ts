@@ -264,6 +264,25 @@ test.describe("casos parados", () => {
     const total = (await numero.textContent())?.split(" / ")[1]
     await expect(numero).toHaveText(`${total} / ${total}`)
   })
+
+  test("a grade mostra todos os casos e abre o detalhe de qualquer um", async ({
+    page,
+  }) => {
+    await page.goto("/pt")
+    const casos = page.locator("#casos")
+    await casos.scrollIntoViewIfNeeded()
+    // O 12.º fica do outro lado da volta: no carrossel, escondido; na grade,
+    // à vista, e clicar nele abre o detalhe. O clique pode chegar antes da
+    // hidratação: repete até a grade abrir.
+    const meio = casos.locator("button:has([data-moldura])").nth(11)
+    await expect(meio).toBeHidden()
+    await expect(async () => {
+      await casos.getByRole("radio", { name: "Ver em grade" }).click()
+      await expect(meio).toBeVisible({ timeout: 1000 })
+    }).toPass()
+    await meio.click()
+    await expect(page.getByRole("dialog")).toContainText("12 / ")
+  })
 })
 
 test("quem pede menos movimento vê tudo parado e visível", async ({

@@ -303,7 +303,11 @@
       "verTodos": "Ver todos los casos",
       "anterior": "Caso anterior",
       "proximo": "Siguiente caso",
-      "ler": "Leer el caso"
+      "ler": "Leer el caso",
+      "carrossel": "Ver en carrusel",
+      "grade": "Ver en cuadrícula",
+      "som": "Sonido",
+      "vista": "Cómo ver los casos"
     },
     "numeros": {
       "titulo": "Números reales",
