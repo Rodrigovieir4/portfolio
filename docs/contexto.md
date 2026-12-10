@@ -306,6 +306,15 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   do meio da seção e chegando a zero em cima e embaixo, sem degrau na
   emenda com o sobre e com os números; um pouco mais fraca no pico (0,42,
   era 0,5).
+  Ele esperava opções do visor, não uma versão só: viraram 5 mocks na
+  galeria de verdade (com lente e luz), trocados pelo `?visor=` da página
+  (`/pt?visor=rec#casos`): `visor` (o de antes, padrão), `rec` (visor de
+  câmera gravando: cantoneiras, REC piscando, 4K · 24P, mira), `claquete`
+  (a prancheta de filmagem embaixo: listras, cena, take, FPS, sigla),
+  `pelicula` (furos de filme nas bordas e o código na margem) e `creditos`
+  (créditos de fim de filme: timecode, sigla grande, traço vinho e a
+  stack). O `?visor=` é atalho (comentário `shortcut:` em `claquete.tsx`):
+  quando ele escolher, fica só a eleita.
 - **Fundo do sobre** (09/12): a grade de pontos "não combinava". Entre 7
   opções, ele escolheu a mistura do "contínuo" (a luz vinho que desce do topo)
   com o "grão" (grão de filme e bordas escuras): utilitário `fundo-sobre` no

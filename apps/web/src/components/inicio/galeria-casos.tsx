@@ -144,7 +144,7 @@ function Cartao({
             {numero}
           </span>
         </span>
-        <Claquete indice={indice} projeto={caso.projeto} />
+        <Claquete indice={indice} projeto={caso.projeto} stack={caso.stack} />
         <Legenda caso={caso} rotuloLer={rotuloLer} />
       </span>
     </button>
