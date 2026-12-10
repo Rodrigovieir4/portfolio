@@ -19,10 +19,10 @@ import { useCallback, useEffect, useRef, useState } from "react"
 
 import { Link } from "@/i18n/navigation"
 
-import { Claquete } from "./claquete"
 import { FiltroLente } from "./lente"
 import { useEntrada } from "./use-entrada"
 import { modulo, useAvancar, useFaixa, usePassagem } from "./use-faixa"
+import { Visor } from "./visor"
 
 export interface CasoGaleria {
   foto: string
@@ -106,7 +106,7 @@ function Cartao({
   acoes: {
     ativo: boolean
     grade: boolean
-    /** Posição na faixa, do zero: dá o timecode da claquete. */
+    /** Posição na faixa, do zero: dá o número do visor. */
     indice: number
     /** "07 / 23", no rótulo, para ninguém se perder na volta. */
     numero: string
@@ -144,7 +144,12 @@ function Cartao({
             {numero}
           </span>
         </span>
-        <Claquete indice={indice} projeto={caso.projeto} stack={caso.stack} />
+        <Visor
+          indice={indice}
+          projeto={caso.projeto}
+          stack={caso.stack}
+          titulo={caso.titulo}
+        />
         <Legenda caso={caso} rotuloLer={rotuloLer} />
       </span>
     </button>

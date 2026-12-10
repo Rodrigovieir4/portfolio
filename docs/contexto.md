@@ -306,15 +306,20 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   do meio da seção e chegando a zero em cima e embaixo, sem degrau na
   emenda com o sobre e com os números; um pouco mais fraca no pico (0,42,
   era 0,5).
-  Ele esperava opções do visor, não uma versão só: viraram 5 mocks na
-  galeria de verdade (com lente e luz), trocados pelo `?visor=` da página
-  (`/pt?visor=rec#casos`): `visor` (o de antes, padrão), `rec` (visor de
-  câmera gravando: cantoneiras, REC piscando, 4K · 24P, mira), `claquete`
-  (a prancheta de filmagem embaixo: listras, cena, take, FPS, sigla),
-  `pelicula` (furos de filme nas bordas e o código na margem) e `creditos`
-  (créditos de fim de filme: timecode, sigla grande, traço vinho e a
-  stack). O `?visor=` é atalho (comentário `shortcut:` em `claquete.tsx`):
-  quando ele escolher, fica só a eleita.
+  Ele esperava opções do visor, não uma versão só. Os primeiros 5 mocks
+  foram cinema ao pé da letra (REC de câmera, claquete, película,
+  créditos) e ele recusou: "cinema" era o ar caprichado, não o tema; o
+  visor tem que ser no estilo do próprio site. Saíram a sigla, o timecode
+  e as marcas de canto (`claquete.tsx` virou `visor.tsx`). Agora são 5
+  mocks só nos cartões de fora (no do centro, número e legenda, como
+  antes), trocados pelo `?visor=` da página (`/pt?visor=vidro#casos`):
+  `prompt` (padrão: "❯ cs2-cortex" com o cursor, como o "❯ rodrigo-vieira"
+  do topo), `vidro` (o painel de vidro dos cartões da página de casos, com
+  projeto e título), `indice` (número grande no peso dos títulos e o
+  projeto em vinho), `rodape` (barra de status com projeto e número) e
+  `stack` (projeto e a stack em etiquetas). O `?visor=` é atalho
+  (comentário `shortcut:` em `visor.tsx`): quando ele escolher, fica só a
+  eleita. O vidro, com a lente ligada, segue a 60 quadros por segundo.
 - **Fundo do sobre** (09/12): a grade de pontos "não combinava". Entre 7
   opções, ele escolheu a mistura do "contínuo" (a luz vinho que desce do topo)
   com o "grão" (grão de filme e bordas escuras): utilitário `fundo-sobre` no

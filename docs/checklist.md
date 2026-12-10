@@ -119,8 +119,8 @@ Atualizado em 24/11/2026.
 - [x] Lente de verdade na beira do carrossel (filtro SVG: estica, separa as cores, topo em curva), sem girar o cartão (10/12)
 - [x] Luz colorida das laterais por cima dos cartões, mais forte (0,5); sem faixas em cima e embaixo (10/12)
 - [x] Luz das laterais em ovais: forte no meio da seção, zero em cima e embaixo, sem cara de retângulo (10/12)
-- [x] Visor de câmera nos cartões: marcas nos cantos, sigla do projeto e timecode (10/12)
-- [ ] Rodrigo escolher um dos 5 mocks do visor (`?visor=`: visor, rec, claquete, pelicula, creditos) e tirar o `?visor=` do código (10/12)
+- [x] Visor de câmera nos cartões (sigla e timecode): recusado, cinema era o ar, não o tema (10/12)
+- [ ] Rodrigo escolher um dos 5 mocks do visor no estilo do site (`?visor=`: prompt, vidro, indice, rodape, stack) e tirar o `?visor=` do código (10/12)
 - [x] Datas padronizadas em 08/12/2026 (site, LinkedIn e currículo): DBC jul/2026; freela out/2025 a jul/2026; MBA set/2025 a abr/2027; ADS fev/2023 a jun/2025; atleta jan/2019 a mai/2025
 
 ## Publicação
