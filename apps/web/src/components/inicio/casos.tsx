@@ -85,7 +85,6 @@ export async function Casos() {
             carrossel: t("carrossel"),
             grade: t("grade"),
             ler: t("ler"),
-            som: t("som"),
             vista: t("vista"),
           }}
           todos={

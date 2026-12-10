@@ -247,11 +247,19 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   borda nem pílula, um em cada canto embaixo da faixa. O número do centro
   ("01 / 23") ficou sem caixa: um degradê escuro em cima, o mesmo da
   legenda espelhado, deixa ler sobre telas com texto. Nas pontas, a tela
-  dentro do cartão entorta como lente, igual à referência: gira em 3D
-  (até 28°, presa na borda de dentro) conforme chega perto da beira da
-  tela, e a moldura continua reta (`entortar` em `use-faixa.ts`, `lente`
-  em `faixa-curva.ts`). Sem WebGL, então serve em máquina fraca; na grade
-  não entorta.
+  dentro do cartão entorta como lente (primeira versão, refeita na nona
+  rodada).
+  Nona rodada (10/12): ele mandou recortes da referência mostrando a ponta.
+  Lendo o shader de lá: é uma lente na tela inteira, que estica para fora o
+  que chega perto da beira e separa as cores (vermelho para fora). Aqui, sem
+  WebGL: o cartão inteiro (moldura e tela) gira em 3D preso no canto de
+  baixo do lado de dentro, até 13°, então o lado de fora cresce e o topo
+  sobe, e uma franja vermelha escapa para fora (`entortar` em
+  `use-faixa.ts`, `lente` em `faixa-curva.ts`). A franja azul do lado de
+  dentro saiu porque parecia borda. Na grade não entorta. No celular os
+  cartões são largos e a lente pega cedo: arrastando, os dois da tela
+  entortam. O botão de som saiu, e com ele o som todo (`som.ts`); o switch
+  ficou sozinho à direita.
 - **Fundo do sobre** (09/12): a grade de pontos "não combinava". Entre 7
   opções, ele escolheu a mistura do "contínuo" (a luz vinho que desce do topo)
   com o "grão" (grão de filme e bordas escuras): utilitário `fundo-sobre` no

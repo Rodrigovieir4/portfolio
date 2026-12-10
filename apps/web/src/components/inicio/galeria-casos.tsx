@@ -9,24 +9,16 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@portfolio/ui/components/dialog"
-import { Toggle } from "@portfolio/ui/components/toggle"
 import {
   ToggleGroup,
   ToggleGroupItem,
 } from "@portfolio/ui/components/toggle-group"
-import {
-  ChevronRight,
-  GalleryHorizontal,
-  LayoutGrid,
-  Volume2,
-  VolumeX,
-} from "lucide-react"
+import { ChevronRight, GalleryHorizontal, LayoutGrid } from "lucide-react"
 import Image from "next/image"
 import { useCallback, useEffect, useRef, useState } from "react"
 
 import { Link } from "@/i18n/navigation"
 
-import { bipe, BIPES } from "./som"
 import { useEntrada } from "./use-entrada"
 import { modulo, useAvancar, useFaixa, usePassagem } from "./use-faixa"
 
@@ -43,13 +35,12 @@ interface Rotulos {
   carrossel: string
   grade: string
   ler: string
-  som: string
   vista: string
 }
 
 const doisDigitos = (n: number) => String(n).padStart(2, "0")
 
-/** Os botões de ícone embaixo: sem fundo, apagados, claros quando ligados. */
+/** Os botões do switch: sem fundo, apagados, claro o ligado. */
 const ICONE =
   "bg-transparent px-1.5 text-muted-foreground hover:bg-transparent hover:text-foreground aria-pressed:bg-transparent aria-pressed:text-foreground data-[state=on]:bg-transparent data-[state=on]:text-foreground"
 
@@ -210,9 +201,9 @@ function Detalhe({
 }
 
 /**
- * Embaixo: o som à esquerda e o switch de carrossel e grade à direita, só
- * ícones, sem borda nem fundo, como os links do site (pedidos do Rodrigo,
- * 10/12); o ligado fica claro, o resto apagado.
+ * Embaixo, à direita: o switch de carrossel e grade, só ícones, sem borda
+ * nem fundo, como os links do site (pedidos do Rodrigo, 10/12); o ligado
+ * fica claro, o outro apagado. O som saiu (pedido dele, 10/12).
  */
 function Controles({
   galeria,
@@ -221,17 +212,9 @@ function Controles({
   galeria: ReturnType<typeof useGaleria>
   rotulos: Rotulos
 }) {
-  const { grade, ligarSom, som, trocarVista } = galeria
+  const { grade, trocarVista } = galeria
   return (
-    <div className="mx-auto mt-4 flex max-w-7xl items-center justify-between px-4 lg:px-8">
-      <Toggle
-        pressed={som}
-        onPressedChange={ligarSom}
-        aria-label={rotulos.som}
-        className={ICONE}
-      >
-        {som ? <Volume2 /> : <VolumeX />}
-      </Toggle>
+    <div className="mx-auto mt-4 flex max-w-7xl items-center justify-end px-4 lg:px-8">
       <ToggleGroup
         type="single"
         spacing={1}
@@ -256,29 +239,6 @@ function Controles({
       </ToggleGroup>
     </div>
   )
-}
-
-/**
- * O som, desligado até a pessoa ligar: bipa ao trocar o caso do centro e ao
- * abrir o detalhe (som.ts).
- */
-function useSom({ ativo, detalhe }: { ativo: number; detalhe: boolean }) {
-  const [som, setSom] = useState(false)
-  const somRef = useRef(som)
-  useEffect(() => {
-    somRef.current = som
-  }, [som])
-  useEffect(() => {
-    if (somRef.current) bipe(BIPES.trocar)
-  }, [ativo])
-  useEffect(() => {
-    if (detalhe && somRef.current) bipe(BIPES.abrir)
-  }, [detalhe])
-  const ligarSom = (ligar: boolean) => {
-    setSom(ligar)
-    if (ligar) bipe(BIPES.ligar)
-  }
-  return { ligarSom, som }
 }
 
 const PASSOS: Partial<Record<string, number>> = { ArrowLeft: -1, ArrowRight: 1 }
@@ -315,7 +275,7 @@ function useSetas({
   }, [andar, ativas])
 }
 
-/** A faixa, a passagem sozinha, a grade, o som e o detalhe, num lugar só. */
+/** A faixa, a passagem sozinha, a grade e o detalhe, num lugar só. */
 function useGaleria(total: number) {
   const passagem = usePassagem()
   const faixa = useFaixa({ onMexeu: passagem.mexer, total })
@@ -360,7 +320,6 @@ function useGaleria(total: number) {
 
   return {
     ...faixa,
-    ...useSom({ ativo, detalhe }),
     alvoRef: passagem.alvoRef,
     clicar,
     detalhe,
@@ -455,11 +414,11 @@ function Rodape({
  * 09/12), refeita em CSS e GSAP no lugar do WebGL: todos os casos numa
  * fileira que dá a volta e anda arrastando (como lá, sem embalo), com a roda
  * na horizontal, as setas do teclado e, no computador, a rolagem da
- * página. Os de fora só encurtam por baixo e, perto da borda da tela, a arte
- * entorta como numa lente (faixa-curva.ts); quem entra pela borda sai de um
- * borrão (revelar.ts). O do centro traz o número em cima e a legenda
- * embaixo, por dentro. Embaixo, o som e o switch de carrossel e grade.
- * Clicar no do centro (ou em qualquer um, na grade) abre o detalhe, com o
+ * página. Os de fora só encurtam por baixo e, perto da borda da tela, o
+ * cartão entorta como numa lente (use-faixa.ts); quem entra pela borda sai
+ * de um borrão (revelar.ts). O do centro traz o número em cima e a legenda
+ * embaixo, por dentro. Embaixo, o switch de carrossel e grade. Clicar no
+ * do centro (ou em qualquer um, na grade) abre o detalhe, com o
  * link para a história. Passa sozinho até a pessoa mexer.
  */
 export function GaleriaCasos({
