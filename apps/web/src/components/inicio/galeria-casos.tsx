@@ -106,8 +106,6 @@ function Cartao({
   acoes: {
     ativo: boolean
     grade: boolean
-    /** Posição na faixa, do zero: dá o número do visor. */
-    indice: number
     /** "07 / 23", no rótulo, para ninguém se perder na volta. */
     numero: string
     onClick: () => void
@@ -116,7 +114,7 @@ function Cartao({
   }
   caso: CasoGaleria
 }) {
-  const { ativo, grade, indice, numero, onClick, refCartao, rotuloLer } = acoes
+  const { ativo, grade, numero, onClick, refCartao, rotuloLer } = acoes
   return (
     <button
       ref={refCartao}
@@ -144,12 +142,7 @@ function Cartao({
             {numero}
           </span>
         </span>
-        <Visor
-          indice={indice}
-          projeto={caso.projeto}
-          stack={caso.stack}
-          titulo={caso.titulo}
-        />
+        <Visor projeto={caso.projeto} stack={caso.stack} />
         <Legenda caso={caso} rotuloLer={rotuloLer} />
       </span>
     </button>
@@ -375,7 +368,6 @@ function Palco({
             acoes={{
               ativo: indice === ativo && !grade,
               grade,
-              indice,
               numero: `${doisDigitos(indice + 1)} / ${total}`,
               onClick: () => clicar(indice),
               refCartao: (no) => {

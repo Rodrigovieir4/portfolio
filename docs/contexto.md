@@ -320,6 +320,9 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   `stack` (projeto e a stack em etiquetas). O `?visor=` é atalho
   (comentário `shortcut:` em `visor.tsx`): quando ele escolher, fica só a
   eleita. O vidro, com a lente ligada, segue a 60 quadros por segundo.
+  Ele escolheu o `stack`, com as etiquetas mais minimalistas: ficaram em
+  texto solto (mono, apagado, sem borda nem fundo), embaixo do nome do
+  projeto. Os outros 4 mocks e o `?visor=` saíram.
 - **Fundo do sobre** (09/12): a grade de pontos "não combinava". Entre 7
   opções, ele escolheu a mistura do "contínuo" (a luz vinho que desce do topo)
   com o "grão" (grão de filme e bordas escuras): utilitário `fundo-sobre` no
