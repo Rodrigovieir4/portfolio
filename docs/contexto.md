@@ -227,8 +227,8 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   apagado) e o rótulo do número e do projeto dentro do cartão: fica no alto
   da tela, numa pílula escura para ler sobre telas claras, e segue a borda
   que sobe nos de fora. A folga em cima dos cartões ficou só a dessa borda.
-  Em seguida, o rótulo só no cartão do centro: os outros ficam só com a
-  tela.
+  Em seguida, o rótulo só no cartão do centro (os outros ficam só com a
+  tela) e só com o número, porque o projeto já está na legenda.
 - **Fundo do sobre** (09/12): a grade de pontos "não combinava". Entre 7
   opções, ele escolheu a mistura do "contínuo" (a luz vinho que desce do topo)
   com o "grão" (grão de filme e bordas escuras): utilitário `fundo-sobre` no

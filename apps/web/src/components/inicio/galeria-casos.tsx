@@ -105,8 +105,8 @@ function Reflexo({ foto }: { foto: string }) {
 /**
  * Um cartão da faixa: a moldura com a tela, que a faixa encurta e recorta
  * (use-faixa.ts); dentro dela, só no do centro, o rótulo em mono no alto
- * (o número e o projeto, pedido do Rodrigo em 10/12) e a legenda embaixo;
- * depois, o reflexo.
+ * (só o número; o projeto já está na legenda, pedido do Rodrigo em 10/12) e
+ * a legenda embaixo; depois, o reflexo.
  */
 function Cartao({
   acoes,
@@ -145,12 +145,11 @@ function Cartao({
             a tela), num fundo escuro, para ler também sobre telas claras. */}
         <span
           data-rotulo
-          className="absolute top-3 left-3 max-w-[calc(100%-1.5rem)] origin-top-left truncate rounded-full bg-background/90 px-2.5 py-1 font-mono text-xs tracking-widest text-vinho-claro uppercase opacity-0 transition-opacity duration-500 group-data-[ativo=true]:opacity-100"
+          className="absolute top-3 left-3 origin-top-left rounded-full bg-background/90 px-2.5 py-1 font-mono text-xs tracking-widest text-vinho-claro opacity-0 transition-opacity duration-500 group-data-[ativo=true]:opacity-100"
         >
           <span data-numero className="tabular-nums">
             {numero}
-          </span>{" "}
-          · {caso.projeto}
+          </span>
         </span>
         <Legenda caso={caso} rotuloLer={rotuloLer} />
       </span>
@@ -382,8 +381,8 @@ function Rodape({
  * horizontal, as setas, o teclado e, no computador, a rolagem da página.
  * A forma é a do original (faixa-curva.ts): os de fora encurtam e a borda de
  * cima curva perto da borda da tela; quem entra pela borda sai de um borrão
- * (revelar.ts). Cada cartão traz em cima o número e o projeto; o do centro,
- * a legenda por dentro; embaixo, o reflexo. Depois, só as setas. Clicar no do
+ * (revelar.ts). O do centro traz o número em cima e a legenda embaixo, por
+ * dentro; todos têm o reflexo. Depois, só as setas. Clicar no do
  * centro abre o detalhe, com o link para a história. Passa sozinho até a
  * pessoa mexer.
  */
