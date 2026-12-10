@@ -31,9 +31,31 @@ interface Rotulos extends RotulosCartao, RotulosPaginacao {
 /** Valor do filtro que mostra todas as categorias. */
 const TODOS = "todos"
 
-// Pílula do filtro: contorno discreto; a escolhida fica preenchida.
+// Filtro em texto, sem pílula (pedido do Rodrigo, 10/12: bem minimalista):
+// apagado; o escolhido fica claro, com um traço vinho embaixo. A altura
+// invisível fica, para o dedo acertar no celular.
 const FILTRO =
-  "h-11 rounded-full border border-border px-4 font-normal text-muted-foreground hover:bg-transparent hover:text-foreground data-[state=on]:bg-primary data-[state=on]:text-primary-foreground lg:h-9"
+  "h-11 rounded-none bg-transparent px-0 font-normal text-muted-foreground hover:bg-transparent hover:text-foreground aria-pressed:bg-transparent data-[state=on]:bg-transparent data-[state=on]:text-foreground lg:h-9"
+
+/** Um filtro: o nome e, apagada ao lado, quantos certificados ele tem. */
+function ItemFiltro({
+  nome,
+  total,
+  valor,
+}: {
+  nome: string
+  total: number
+  valor: string
+}) {
+  return (
+    <ToggleGroupItem value={valor} className={FILTRO}>
+      <span className="decoration-vinho-claro underline-offset-8 group-data-[state=on]/toggle:underline">
+        {nome}
+      </span>{" "}
+      <span className="font-mono text-xs opacity-50">{total}</span>
+    </ToggleGroupItem>
+  )
+}
 
 gsap.registerPlugin(Flip)
 
@@ -120,7 +142,6 @@ export function CertificadosGrade({
   const filtrados =
     filtro === TODOS ? itens : itens.filter((i) => i.categoria === filtro)
   const { atual, paginas, setPagina, visiveis } = usePaginas(filtrados)
-  const categorias = Object.keys(rotulos.categorias)
 
   return (
     <>
@@ -134,18 +155,18 @@ export function CertificadosGrade({
           setFiltro(valor)
           setPagina(0)
         }}
-        spacing={3}
+        spacing={6}
         aria-label={rotulos.titulo}
         className="mt-8 w-full flex-wrap"
       >
-        <ToggleGroupItem value={TODOS} className={FILTRO}>
-          {rotulos.todos} ({itens.length})
-        </ToggleGroupItem>
-        {categorias.map((categoria) => (
-          <ToggleGroupItem key={categoria} value={categoria} className={FILTRO}>
-            {rotulos.categorias[categoria] ?? categoria} (
-            {itens.filter((i) => i.categoria === categoria).length})
-          </ToggleGroupItem>
+        <ItemFiltro nome={rotulos.todos} total={itens.length} valor={TODOS} />
+        {Object.keys(rotulos.categorias).map((categoria) => (
+          <ItemFiltro
+            key={categoria}
+            nome={rotulos.categorias[categoria] ?? categoria}
+            total={itens.filter((i) => i.categoria === categoria).length}
+            valor={categoria}
+          />
         ))}
       </ToggleGroup>
       <ul

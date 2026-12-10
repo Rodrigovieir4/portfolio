@@ -617,7 +617,13 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     `certifications.ts`). Os PDFs da Rocketseat mostram o RA dele; já eram
     públicos antes das capas. Também a pedido dele (27/11): paginação de
     duas linhas (8 cartões no computador, 4 no celular), com anterior,
-    números e próxima; trocar o filtro volta à página 1. Ordem: o inglês,
+    números e próxima; trocar o filtro volta à página 1. Em 10/12 ele pediu
+    filtros, paginação e setas "bem minimalistas": o filtro virou texto
+    solto, sem pílula (apagado; o escolhido claro, com traço vinho embaixo
+    do nome, e a contagem pequena e apagada ao lado), e a paginação perdeu
+    os fundos: setas finas (chevron), números em mono com dois dígitos, a
+    página atual clara com o mesmo traço vinho. A paginação é a mesma da
+    página de casos, que mudou junto. Ordem: o inglês,
     a São Judas e a Rocketseat por último (ordenado na seção por categoria, sem
     mexer no conteúdo, que o jogo também usa). O cartão é só a foto, sem borda
     (pedido dele, 27/11): embaçada e escurecida, com o emissor, o ano e o nome

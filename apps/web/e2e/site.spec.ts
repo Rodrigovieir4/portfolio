@@ -43,7 +43,7 @@ test("o filtro dos certificados mostra só a categoria escolhida", async ({
     .getByRole("heading", { name: "Certificados" })
     .locator("..")
   // Cursos cabe numa página só; a paginação tem teste próprio.
-  const filtro = grade.getByRole("radio", { name: /Cursos \(\d+\)/ })
+  const filtro = grade.getByRole("radio", { name: /Cursos\s*\d+/ })
   const total = Number((await filtro.textContent())?.match(/\d+/)?.[0])
 
   await filtro.click()

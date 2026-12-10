@@ -121,6 +121,7 @@ Atualizado em 24/11/2026.
 - [x] Luz das laterais em ovais: forte no meio da seção, zero em cima e embaixo, sem cara de retângulo (10/12)
 - [x] Visor de câmera nos cartões (sigla e timecode): recusado, cinema era o ar, não o tema (10/12)
 - [x] Texto dos cartões de fora: projeto e stack em texto solto, sem etiqueta com borda (escolhido entre 5 mocks no estilo do site, 10/12)
+- [x] Certificados minimalistas: filtro em texto, paginação e setas sem fundo, também na página de casos (10/12)
 - [x] Datas padronizadas em 08/12/2026 (site, LinkedIn e currículo): DBC jul/2026; freela out/2025 a jul/2026; MBA set/2025 a abr/2027; ADS fev/2023 a jun/2025; atleta jan/2019 a mai/2025
 
 ## Publicação
