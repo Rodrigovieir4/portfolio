@@ -3,10 +3,8 @@ import type { PointerEvent, RefObject } from "react"
 import gsap from "gsap"
 import { useCallback, useEffect, useRef, useState } from "react"
 
-import type { Efeito, Variante } from "./galeria-variantes"
-
 import { type Medidas, forma } from "./faixa-curva"
-import { useRevelar } from "./revelar-pixels"
+import { useRevelar } from "./revelar"
 
 /** Até quantos pixels um toque ainda é clique, não arraste. */
 const CLIQUE = 6
@@ -19,13 +17,11 @@ export const semMovimento = () =>
   matchMedia("(prefers-reduced-motion: reduce)").matches
 
 export interface Faixa extends Medidas {
-  /** O efeito da variante em teste, se houver (galeria-variantes.ts). */
-  efeito?: Efeito
   /** Caso no centro, contínuo (2,5 = entre o terceiro e o quarto). */
   pos: number
 }
 
-/** A moldura (a tela recortada) e o rótulo de cada cartão. */
+/** A moldura (a tela recortada), o reflexo e o rótulo de cada cartão. */
 const pecas = new WeakMap<
   HTMLElement,
   Record<"moldura" | "reflexo" | "rotulo", HTMLElement | null>
@@ -65,12 +61,10 @@ function moldar(
   const { alto, sobeD, sobeE, x } = forma(d, faixa)
   const { moldura, reflexo, rotulo } = pecasDo(cartao)
   const topo = Math.max(sobeD, sobeE)
-  const extra = faixa.efeito?.({ d, x }, faixa)
   const no = cartao
-  no.style.transform = extra?.transform ?? `translate3d(${x}px, 0, 0)`
+  no.style.transform = `translate3d(${x}px, 0, 0)`
   if (reflexo) refletir(reflexo, { alto, topo })
   if (moldura) {
-    moldura.style.filter = extra?.filtro ?? ""
     moldura.style.height = `${alto + topo}px`
     moldura.style.transform = `translateY(${-topo}px)`
     moldura.style.clipPath =
@@ -207,24 +201,20 @@ function useRoda({
 }
 
 /**
- * Mede a largura do cartão ao montar, a cada resize e quando a variante
- * muda (ela troca a largura e a forma).
+ * Mede a largura do cartão ao montar e a cada resize (ela sai da largura e
+ * da altura da tela, galeria-casos.tsx).
  */
 function useMedir({
   aplicar,
   cartoesRef,
   faixaRef,
-  variante,
 }: {
   aplicar: () => void
   cartoesRef: RefObject<(HTMLElement | null)[]>
   faixaRef: RefObject<Faixa>
-  variante: Variante
 }) {
   useEffect(() => {
     const faixa = faixaRef.current
-    faixa.curva = variante.curva
-    faixa.efeito = variante.efeito
     const medir = () => {
       const cartao = cartoesRef.current[0]
       faixa.largura = cartao?.offsetWidth ?? faixa.largura
@@ -237,7 +227,7 @@ function useMedir({
       removeEventListener("resize", medir)
       gsap.killTweensOf(faixa)
     }
-  }, [aplicar, cartoesRef, faixaRef, variante])
+  }, [aplicar, cartoesRef, faixaRef])
 }
 
 /** Quantos casos passam durante a trava da seção (movimento.tsx). */
@@ -295,11 +285,9 @@ function useRolarPagina({
 export function useFaixa({
   onMexeu,
   total,
-  variante,
 }: {
   onMexeu: () => void
   total: number
-  variante: Variante
 }) {
   const palcoRef = useRef<HTMLDivElement>(null)
   const cartoesRef = useRef<(HTMLElement | null)[]>([])
@@ -344,7 +332,7 @@ export function useFaixa({
     [ir, total],
   )
 
-  useMedir({ aplicar, cartoesRef, faixaRef, variante })
+  useMedir({ aplicar, cartoesRef, faixaRef })
   useRevelar({ cartoesRef, faixaRef })
 
   const arrastar = useArrastar({ aplicar, faixaRef, ir, onMexeu })

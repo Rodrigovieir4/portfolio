@@ -214,6 +214,15 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   corte de cinema) e `virar` (gira de lado, presa na borda da frente).
   Todos usam a mesma hora de começar dos blocos e não rodam sem movimento
   nem em máquina fraca. Escolhido um, os outros saem.
+  Sexta rodada (10/12): ele escolheu o desfoque e o reflexo ("espelho"); as
+  outras variações, os outros efeitos e os quadradinhos saíram
+  (`inicio/revelar.ts` ficou só com o desfoque, que borra o reflexo junto).
+  E pediu a seção inteira numa tela só: o cartão agora sai da largura ou da
+  altura da tela, o que for menor (`--cartao` no palco de
+  `galeria-casos.tsx`, com `svh` para não pular quando as barras do
+  navegador do celular somem), e a seção tem a altura da tela, com o topo
+  livre para o cabeçalho fixo. Medido de 1280×720 a 1920×1080 e em
+  celulares de 375×667 a 412×915: do título às setas, tudo à vista.
 - **Fundo do sobre** (09/12): a grade de pontos "não combinava". Entre 7
   opções, ele escolheu a mistura do "contínuo" (a luz vinho que desce do topo)
   com o "grão" (grão de filme e bordas escuras): utilitário `fundo-sobre` no

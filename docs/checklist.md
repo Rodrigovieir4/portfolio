@@ -104,10 +104,11 @@ Atualizado em 24/11/2026.
 - [x] Entrada dos cartões: desfoque, só na primeira vez (09/12)
 - [x] Galeria de casos com os efeitos e o estilo da prévia do Jainil: tela curva, rótulos em cima, entrada em quadradinhos, luz nas bordas, rolagem leva a faixa (09/12)
 - [x] Fundo dos casos: grão do sobre em degradê até os números (09/12)
-- [ ] Rodrigo decidir se os cartões de fora voltam a ficar desfocados (a prévia não tem, 09/12)
+- [x] Cartões de fora sem desfoque: ficou o reflexo, que não tem (10/12)
 - [x] Fundo contínuo do sobre aos números, também no celular (09/12)
-- [ ] Rodrigo escolher a galeria de casos entre a atual e as 5 variações dela (`?galeria=foco`, `reflexo`, `paisagem`, `cilindro`, `panorama`, 09/12)
-- [ ] Rodrigo escolher como o cartão aparece ao entrar girando: os blocos atuais ou `?revelar=laser`, `desfoque`, `cortina`, `acender`, `virar` (09/12)
+- [x] Galeria de casos: variação com reflexo embaixo de cada tela; as outras saíram (10/12)
+- [x] Cartão que entra girando: sai de um borrão (desfoque), no lugar dos quadradinhos (10/12)
+- [x] Seção de casos inteira numa tela só, no computador e no celular (10/12)
 - [x] Datas padronizadas em 08/12/2026 (site, LinkedIn e currículo): DBC jul/2026; freela out/2025 a jul/2026; MBA set/2025 a abr/2027; ADS fev/2023 a jun/2025; atleta jan/2019 a mai/2025
 
 ## Publicação

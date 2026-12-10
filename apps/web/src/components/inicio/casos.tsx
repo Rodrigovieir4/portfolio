@@ -40,7 +40,8 @@ function casosComFoto(locale: Locale): CasoGaleria[] {
 
 /**
  * Casos na galeria curva (galeria-casos.tsx), todos eles (pedido do Rodrigo,
- * 09/12). No computador, a rolagem dá uma travadinha na seção (movimento.tsx).
+ * 09/12), numa tela só. No computador, a rolagem dá uma travadinha na seção
+ * (movimento.tsx).
  */
 export async function Casos() {
   const t = await getTranslations("inicio.casos")
@@ -51,7 +52,12 @@ export async function Casos() {
     <section id="casos">
       {/* O GSAP prende este div, não a seção: se prendesse um filho direto do
           <main>, o React não acharia o nó ao trocar de página. */}
-      <div data-mov="arco" className="relative py-24 lg:py-32">
+      {/* Uma tela inteira (pedido do Rodrigo, 10/12): o topo deixa o
+          cabeçalho fixo do site (h-16) e o resto se centra. */}
+      <div
+        data-mov="arco"
+        className="relative flex min-h-svh flex-col justify-center pt-20 pb-6"
+      >
         {/* O grão do sobre continua e se apaga até o fundo dos números;
             dos lados, a luz que gira devagar, como a borda do original. */}
         <div

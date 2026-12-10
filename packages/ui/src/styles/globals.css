@@ -837,11 +837,6 @@
   }
 }
 
-/* Os blocos da revelação dos cartões (revelar-pixels.ts), ampliados sem suavizar. */
-@utility pixelado {
-  image-rendering: pixelated;
-}
-
 /*
  * Fotos do cartão de projeto (fotos-projeto.tsx): troca em fade de 1,2 s e
  * um zoom lento de 6 s na que está à mostra.

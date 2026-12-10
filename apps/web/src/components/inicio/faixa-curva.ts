@@ -9,28 +9,14 @@
 /** Vão entre os cartões, em fração da largura do palco (como no original). */
 const VAO = 0.0046
 
-/** O jeito da curva; as variantes em teste mudam (galeria-variantes.ts). */
-export interface Curva {
-  /** Multiplica a distância ao centro: maior, a curva começa mais perto. */
-  aperto: number
-  /** Quanto os de fora encurtam por baixo, em fração da altura. */
-  encurta: number
-  /** Altura do cartão do centro sobre a largura dele. */
-  proporcao: number
-  /** Quanto a borda de cima sobe perto da borda da tela, idem. */
-  sobe: number
-}
-
-/** As medidas do original. */
-export const CURVA_PREVIA: Curva = {
-  aperto: 1,
-  encurta: 0.305,
-  proporcao: 1.43,
-  sobe: 0.068,
-}
+/** Altura do cartão do centro sobre a largura dele (o 1,43 do CSS). */
+const PROPORCAO = 1.43
+/** Quanto os de fora encurtam por baixo, em fração da altura. */
+const ENCURTA = 0.305
+/** Quanto a borda de cima sobe perto da borda da tela, idem. */
+const SOBE = 0.068
 
 export interface Medidas {
-  curva?: Curva
   /** Largura de um cartão, em px. */
   largura: number
   /** Largura do palco (a tela toda), em px. */
@@ -52,14 +38,14 @@ export const passo = ({ largura, tela }: Medidas) => largura + VAO * tela
  * mais perto do centro (o `uDistMul` de 1,6 do original).
  */
 export function forma(d: number, medidas: Medidas) {
-  const { curva = CURVA_PREVIA, largura, tela } = medidas
+  const { largura, tela } = medidas
   const x = d * passo(medidas)
-  const alto = largura * curva.proporcao
-  const mul = (tela < 760 ? 1.6 : 1) * curva.aperto
+  const alto = largura * PROPORCAO
+  const mul = tela < 760 ? 1.6 : 1
   const fora = (px: number) => (Math.abs(px) / tela) * mul
-  const sobe = (px: number) => curva.sobe * alto * suave([0.3, 0.45], fora(px))
+  const sobe = (px: number) => SOBE * alto * suave([0.3, 0.45], fora(px))
   return {
-    alto: alto - curva.encurta * alto * suave([0.12, 0.39], fora(x)),
+    alto: alto - ENCURTA * alto * suave([0.12, 0.39], fora(x)),
     sobeD: sobe(x + largura / 2),
     sobeE: sobe(x - largura / 2),
     x,
