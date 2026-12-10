@@ -301,6 +301,11 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   sobre tela clara. No centro a sigla e o timecode somem: o número e a
   legenda ocupam o lugar e a sigla repetiria o nome do projeto. O número
   desceu um pouco (px-6 pt-5) para não bater na marca do canto.
+  A luz das laterais "estava quadradona": virou dois ovais presos nas
+  bordas (radial, 17% da largura por metade da altura), fortes na altura
+  do meio da seção e chegando a zero em cima e embaixo, sem degrau na
+  emenda com o sobre e com os números; um pouco mais fraca no pico (0,42,
+  era 0,5).
 - **Fundo do sobre** (09/12): a grade de pontos "não combinava". Entre 7
   opções, ele escolheu a mistura do "contínuo" (a luz vinho que desce do topo)
   com o "grão" (grão de filme e bordas escuras): utilitário `fundo-sobre` no
