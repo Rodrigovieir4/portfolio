@@ -98,7 +98,7 @@ Atualizado em 24/11/2026.
       projeto, versões `-web.mp4` em `apps/web/public`
 - [x] DB Store foi freela e levou à DBC; DBC sem vínculo formal (29/11)
 - [x] PDF do currículo novo, com as versões em inglês e espanhol (09/12)
-- [ ] Rodrigo aprovar a galeria de casos no início (branch `feat/galeria-casos`, 09/12)
+- [x] Rodrigo aprovar a galeria de casos no início (aprovada e na main em 10/12)
 - [x] Fundo do sobre: contínuo com grão (09/12)
 - [x] Movimento da galeria de casos: plano, com cartões maiores e legenda dentro (09/12)
 - [x] Entrada dos cartões: desfoque, só na primeira vez (09/12)

@@ -144,7 +144,7 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   a foto emprestada de outro projeto, que os cartões de `/casos` ainda usam,
   enganaria aqui.
 - **Galeria de casos no início** (09/12, pedido dele, branch
-  `feat/galeria-casos`, esperando aprovação): no lugar do Squeeze, todos os
+  `feat/galeria-casos`; aprovada e levada à main em 10/12): no lugar do Squeeze, todos os
   casos (23) na "Image Gallery" do Jainil no 21st.dev. O código de lá exige
   login; foi refeita pela prévia pública, em CSS 3D e GSAP no lugar do WebGL
   (`inicio/galeria-casos.tsx` e `inicio/use-faixa.ts`): os cartões numa faixa
