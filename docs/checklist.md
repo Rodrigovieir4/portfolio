@@ -149,6 +149,10 @@ Atualizado em 24/11/2026.
 - [ ] Rodrigo aprovar a narração dos vídeos de 3, C4, 2 e N1 (~16 créditos)
 - [ ] Vídeos de 3, C4, 2 e N1 prontos até sex 11/12
 - [ ] Textos, roteiros e vídeos de janeiro (C2 a N3) prontos até 01/01
+- [x] Texto de todos os 29 posts e página de revisão local (16/12)
+- [ ] Rodrigo revisar os textos na página e responder as dúvidas das notas
+- [ ] Decidir vídeo ou foto para cada post e gastar os créditos do Higgsfield
+- [ ] Confirmar o calendário a partir do post 20 (proposta: sex 18/12)
 - [ ] Revisar os outros posts e gerar os vídeos, uma semana antes de cada data
 - [ ] Jogo no tema CS, com modelos próprios
 - [ ] Admin no `apps/api`

@@ -978,6 +978,19 @@ azul-noite + ciano, papel + laranja) ficaram para trás.
   esperam a aprovação da narração (cerca de 4 créditos cada). A conversa
   compartilhada do claude.ai que ele mandou não abre sem login no perfil do
   Orca.
+  **16/12:** a assinatura do Higgsfield vence em 17/12 (sobram ~1.990
+  créditos), mas ele quer primeiro revisar o texto de todos os posts. Página de
+  revisão local com os 29 posts (data proposta, texto, notas e mídia):
+  `linkedin-videos/revisao/index.html`, gerada por `revisao/gerar.py` a partir
+  de `texto-linkedin.txt` e `notas.md` de cada pasta; abre pelo servidor local
+  `python -m http.server 8765` na pasta `Claude outputs` (por `file://` o Orca
+  não carrega as imagens). Depois da revisão, decidir post a post se vai vídeo
+  ou foto: a imagem tem que explicar sozinha o que ele fez, sem ler o texto.
+  DBC pode ser citada, sempre como freela sem contrato e com ele aberto a
+  propostas (entrou no post 20). Synapse não é nome certo: fora dos posts. A
+  conversa compartilhada do claude.ai não é mais necessária. Datas propostas
+  (não confirmadas): 20 em 18/12, 3 em 21/12, C4 em 23/12, 2 em 28/12, N1 em
+  30/12; de 04/01 em diante, igual.
   **Decisão de 30/11 (vale para a série):** ele grava os vídeos falando, com o
   áudio; o agente faz as ilustrações (tela dividida: ele em cima, quadro creme
   com diagramas embaixo, `molde/split.js`) e a edição. Sem fala gerada por IA,
