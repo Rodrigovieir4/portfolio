@@ -1003,6 +1003,14 @@ azul-noite + ciano, papel + laranja) ficaram para trás.
   `docs/linkedin-posts.md` seguem com o código antigo. O
   post 20 antigo perdeu "semana passada" e "Na sexta" (viraram "num post
   anterior" e "No próximo post"), para não quebrar se a data mudar.
+  **17/12, conversa do perfil:** li a conversa "Perfil profissional e busca
+  de emprego" do claude.ai (pelo Chrome); os fatos estão no `perfil.md`. O
+  que mudou nos textos: Post 3 aceita remoto, híbrido ou presencial, ganhou a
+  formação (ADS, MBA USP, FIAP em 2027, inglês C1), a Daisy como legado
+  assumido e "o que procuro" com aprender com gente mais experiente; o vídeo e
+  a miniatura dele foram refeitos (sem C# no CS2 Cortex). Post 23 nomeia o
+  Arka (liberado por ele). Posts 25 e 26 não sugerem mais que a falha foi
+  dele (regra dele: falha herdada aparece como herdada). ELOS autorizada.
   **Decisão de 30/11 (vale para a série):** ele grava os vídeos falando, com o
   áudio; o agente faz as ilustrações (tela dividida: ele em cima, quadro creme
   com diagramas embaixo, `molde/split.js`) e a edição. Sem fala gerada por IA,
