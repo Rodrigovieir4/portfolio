@@ -968,7 +968,7 @@ azul-noite + ciano, papel + laranja) ficaram para trás.
   reais montadas em código. Imagem do jogo (o viewer 3D) liberada nos vídeos.
   **03/12:** vídeo do post 20 sem gravação dele: cartões no visual do
   portfólio e trechos dos vídeos de apresentação (DB Store, Esplêndido, Daisy,
-  CS2 Cortex), em `linkedin-videos/post-20/`.
+  CS2 Cortex), em `linkedin-videos/post-03-busca-de-vaga/`.
   **08/12:** o post 20 atrasou; calendário refeito com a mesma ordem: post 20
   na qua 09/12, depois 3, C4, 2 e N1 até 18/12, pausa de 21/12 a 01/01 e de
   08/02 a 12/02, fim em 01/03/2027 (tabela em `docs/linkedin-posts.md`). As
@@ -997,7 +997,10 @@ azul-noite + ciano, papel + laranja) ficaram para trás.
   Com ele, falar pelo número novo. Equivalência: 1=1, 2=C1, 3=20, 4=3, 5=C4,
   6=2, 7=N1, 8=C2, 9=8, 10=7, 11=C3, 12=N2, 13=16, 14=C5, 15=11, 16=N3, 17=4,
   18=C8, 19=10, 20=C6, 21=17, 22=N5, 23=9, 24=14, 25=18, 26=N4, 27=6, 28=19,
-  29=5. As pastas e `docs/linkedin-posts.md` seguem com o código antigo. O
+  29=5. As pastas em `linkedin-videos/` também foram renomeadas pela ordem
+  nova, `post-NN-titulo` (ex.: `post-03-busca-de-vaga`), com um `LEIA-ME.txt`
+  na raiz; os caminhos nos docs foram ajustados. Os títulos de seção em
+  `docs/linkedin-posts.md` seguem com o código antigo. O
   post 20 antigo perdeu "semana passada" e "Na sexta" (viraram "num post
   anterior" e "No próximo post"), para não quebrar se a data mudar.
   **Decisão de 30/11 (vale para a série):** ele grava os vídeos falando, com o
@@ -1009,7 +1012,7 @@ azul-noite + ciano, papel + laranja) ficaram para trás.
   Humor leve e a favor dele (é autopromoção): nada de piada que o diminua.
   Não copiar o lz7code. Placar de partida fica para os posts do CS2 Cortex.
   Descartados: cinema, boneco real gesticulando, papel e carvão. Vídeo do
-  post 1: `post-01/video-terminal.mp4`; molde em `molde/live.js`.
+  post 1: `post-01-o-que-o-lucas-me-ensinou/video-terminal.mp4`; molde em `molde/live.js`.
 - **Revisão da série (proposta de 29/11):** 29 posts, de início pensados de
   07/12/2026 a 03/03/2027. Saem os posts 12 e 15; o 13 funde com a unificação
   da Daisy e o 9 com outra história do Arka; entram 7 posts do CS2 Cortex (que
