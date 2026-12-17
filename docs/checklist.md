@@ -152,6 +152,8 @@ Atualizado em 24/11/2026.
 - [x] Texto de todos os 29 posts e página de revisão local (16/12)
 - [ ] Rodrigo revisar os textos na página e responder as dúvidas das notas
 - [ ] Decidir vídeo ou foto para cada post e gastar os créditos do Higgsfield
+- [x] Vídeos novos dos Posts 3, 4 e 5 (revista, planta técnica e replay), 17/12
+- [ ] Rodrigo assistir aos vídeos dos Posts 3, 4 e 5 e dar as instruções
 - [ ] Confirmar o calendário a partir do post 20 (proposta: sex 18/12)
 - [ ] Revisar os outros posts e gerar os vídeos, uma semana antes de cada data
 - [ ] Jogo no tema CS, com modelos próprios

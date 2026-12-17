@@ -1011,6 +1011,22 @@ azul-noite + ciano, papel + laranja) ficaram para trás.
   a miniatura dele foram refeitos (sem C# no CS2 Cortex). Post 23 nomeia o
   Arka (liberado por ele). Posts 25 e 26 não sugerem mais que a falha foi
   dele (regra dele: falha herdada aparece como herdada). ELOS autorizada.
+  **17/12, vídeos dos posts 3, 4 e 5:** jeito novo, pedido por ele. O vídeo
+  é um resumo do texto (cerca de 30 s) para quem não lê: sério e explicativo,
+  com algumas palavras técnicas, estilo diferente em cada post, o rosto dele
+  em foto tratada (nunca IA imitando ele falando ou gesticulando) e trilha
+  própria em cada vídeo, sem repetir. Os três saíram em 4:5 (1080x1350), com
+  a narração na voz clonada dele ("Rodrigo (narrador)") e trilhas novas do
+  Higgsfield (cerca de 22 créditos, mais 1 do recorte da foto). Post 3:
+  revista (capa com o retrato, páginas e virada de página). Post 4: planta
+  técnica (folhas azuis, trava do PostgreSQL num diagrama de sequência, retrato
+  em curvas de nível no carimbo). Post 5: replay de transmissão (quadros reais
+  do viewer 3D, cronômetro, o trabalho indo para os bastidores, aviso da
+  Valve). Molde novo em `linkedin-videos/molde/`: `base45.js`, `render45.mjs`
+  (HTML com `draw(t)` vira `sem-som.mp4` e `mix.json`) e `mix45.py` (pausas na
+  narração, trilha abaixando sob a voz, efeitos, -14 LUFS). O recorte da foto
+  fica em `molde/fotos/rodrigo-recorte.png`. O vídeo antigo do Post 3 foi para
+  `post-03-busca-de-vaga/rascunho-antigo/`. Esperando as instruções dele.
   **Decisão de 30/11 (vale para a série):** ele grava os vídeos falando, com o
   áudio; o agente faz as ilustrações (tela dividida: ele em cima, quadro creme
   com diagramas embaixo, `molde/split.js`) e a edição. Sem fala gerada por IA,
