@@ -991,6 +991,15 @@ azul-noite + ciano, papel + laranja) ficaram para trás.
   conversa compartilhada do claude.ai não é mais necessária. Datas propostas
   (não confirmadas): 20 em 18/12, 3 em 21/12, C4 em 23/12, 2 em 28/12, N1 em
   30/12; de 04/01 em diante, igual.
+  **17/12:** a página passou a numerar pela ordem de publicação, "Post 1" a
+  "Post 29", com os publicados incluídos; cada cartão mostra o código antigo
+  ("antes era o C4") e as notas trocam as referências ("post 17 (antigo 4)").
+  Com ele, falar pelo número novo. Equivalência: 1=1, 2=C1, 3=20, 4=3, 5=C4,
+  6=2, 7=N1, 8=C2, 9=8, 10=7, 11=C3, 12=N2, 13=16, 14=C5, 15=11, 16=N3, 17=4,
+  18=C8, 19=10, 20=C6, 21=17, 22=N5, 23=9, 24=14, 25=18, 26=N4, 27=6, 28=19,
+  29=5. As pastas e `docs/linkedin-posts.md` seguem com o código antigo. O
+  post 20 antigo perdeu "semana passada" e "Na sexta" (viraram "num post
+  anterior" e "No próximo post"), para não quebrar se a data mudar.
   **Decisão de 30/11 (vale para a série):** ele grava os vídeos falando, com o
   áudio; o agente faz as ilustrações (tela dividida: ele em cima, quadro creme
   com diagramas embaixo, `molde/split.js`) e a edição. Sem fala gerada por IA,
