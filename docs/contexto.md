@@ -1040,11 +1040,18 @@ azul-noite + ciano, papel + laranja) ficaram para trás.
   editorial plano, folha, 9 poses recortadas e 5 animações curtas sem fala
   em `loops/`). O vídeo de perfil no Katana (colagem pop-art com as fotos
   dele) foi recusado: ele quer clean e minimalista, com transições e ideias,
-  sem fotos dele paradas ou animadas. A versão nova é motion design em código,
-  `linkedin-videos/perfil/v2/um-ponto.html`: um ponto azul atravessa cursor,
-  banco, API, app, Pix, cubo 3D, stack e o nome; trilha de 120 BPM gerada no
-  tempo dos cortes e efeitos de `molde/sons/` nas batidas
-  (`molde/mix-trilha.py`).
+  sem fotos dele paradas ou animadas. A v2 (`perfil/v2/um-ponto.html`, fundo
+  claro e um ponto azul atravessando as cenas) também foi recusada: minimalista
+  genérico, "sem a minha marca". A v3 (`linkedin-videos/perfil/v3/producao.html`,
+  22,5 s) usa a identidade do site: fundo quase preto, vinho, o prompt
+  `❯ rodrigo-vieira`, o feixe de laser que cai e acende o nome fino gigante, e
+  o texto que se decodifica. O lema "Código que aguenta produção." vira um
+  teste de carga: cada pulso que desce pelo feixe mostra um resultado real dos
+  casos (90,7 ms para 3,5 ms; 7,9 MB para 811 KB; 3,5 s para menos de 0,5 s;
+  200 ms para 30 ms; 969.024 diferenças para 0). Fecha com o lema,
+  `❯ rodrigovsousa.dev` e "aberto a vagas e a projetos". Trilha de 120 BPM
+  gerada e cortada para o ataque cair no impacto do laser (3,0 s); efeitos de
+  `molde/sons/` nas batidas (`molde/mix-trilha.py`).
   As fotos dele ficam em `molde/fotos/`. Posts 17 e 23 esperam as gravações
   dele em `linkedin-videos/gravacoes/`.
   **Decisão de 30/11 (vale para a série):** ele grava os vídeos falando, com o
