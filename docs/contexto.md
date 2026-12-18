@@ -1027,6 +1027,20 @@ azul-noite + ciano, papel + laranja) ficaram para trás.
   narração, trilha abaixando sob a voz, efeitos, -14 LUFS). O recorte da foto
   fica em `molde/fotos/rodrigo-recorte.png`. O vídeo antigo do Post 3 foi para
   `post-03-busca-de-vaga/rascunho-antigo/`. Esperando as instruções dele.
+  **18/12, créditos do Higgsfield gastos antes do fim do plano:** ele pediu
+  para gerar tudo o que fosse útil. A maioria dos vídeos continua feita em
+  código; o Higgsfield fica para poucas peças de vitrine e para insumos.
+  Gerado: narrações na voz dele dos Posts 8, 12, 14, 17, 18, 22, 23 e 27
+  (`roteiro.txt`, `narracao.mp3`, `palavras.json` e `dados.js` em cada pasta),
+  versões em inglês das narrações dos Posts 3, 4 e 5 (`roteiro-en.txt`,
+  `narracao-en.mp3`), trilhas próprias dos Posts 8, 12, 14, 17, 18, 22, 23, 27
+  e 29 (`trilha.mp3`), 12 efeitos sonoros próprios em `molde/sons/` (Mirelo;
+  a Epidemic Sound não serve de biblioteca porque cada download vale para um
+  vídeo só), o personagem ilustrado dele em `molde/personagem/` (estilo
+  editorial plano, folha, 9 poses recortadas e 5 animações curtas sem fala
+  em `loops/`) e o vídeo de perfil no Katana em `linkedin-videos/perfil/`.
+  As fotos dele ficam em `molde/fotos/`. Posts 17 e 23 esperam as gravações
+  dele em `linkedin-videos/gravacoes/`.
   **Decisão de 30/11 (vale para a série):** ele grava os vídeos falando, com o
   áudio; o agente faz as ilustrações (tela dividida: ele em cima, quadro creme
   com diagramas embaixo, `molde/split.js`) e a edição. Sem fala gerada por IA,

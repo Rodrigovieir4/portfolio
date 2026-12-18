@@ -154,6 +154,10 @@ Atualizado em 24/11/2026.
 - [ ] Decidir vídeo ou foto para cada post e gastar os créditos do Higgsfield
 - [x] Vídeos novos dos Posts 3, 4 e 5 (revista, planta técnica e replay), 17/12
 - [ ] Rodrigo assistir aos vídeos dos Posts 3, 4 e 5 e dar as instruções
+- [x] Créditos do Higgsfield gastos em insumos: narrações, trilhas, efeitos,
+      personagem ilustrado e vídeo de perfil (18/12)
+- [ ] Rodrigo gravar a mão desenhando (Post 23) e a tela do Claude Code (Post 17)
+- [ ] Montar em código os vídeos dos Posts 8, 12, 14, 17, 18, 22, 23 e 27
 - [ ] Confirmar o calendário a partir do post 20 (proposta: sex 18/12)
 - [ ] Revisar os outros posts e gerar os vídeos, uma semana antes de cada data
 - [ ] Jogo no tema CS, com modelos próprios
