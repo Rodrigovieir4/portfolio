@@ -1054,6 +1054,32 @@ azul-noite + ciano, papel + laranja) ficaram para trás.
   `molde/sons/` nas batidas (`molde/mix-trilha.py`).
   As fotos dele ficam em `molde/fotos/`. Posts 17 e 23 esperam as gravações
   dele em `linkedin-videos/gravacoes/`.
+  **18/12, segunda rodada de créditos ("gaste antes que acabem, lembre dos
+  posts 1 e 2"):** li como gastar em coisas úteis depois, nos posts e no jogo,
+  sem esquecer os Posts 1 e 2. Posts: os 29 agora têm roteiro curto (formato
+  de 17/12), narração na voz dele em pt, en e es e `trilha.mp3` própria; os
+  Posts 1 (90 s) e 2 (45 s) ganharam trilha nova. Dúvidas de fato de cada
+  roteiro em `linkedin-videos/roteiros-novos.md`. As versões em es seguem o
+  texto do LinkedIn (o Post 4 diz "en el mismo minuto"); o vídeo do Post 4 em
+  pt e en ainda diz "segundo" e as frases de troca estão em
+  `post-04-duas-pessoas-um-numero/correcao-minuto/`. Pronúncias para ele
+  ouvir: em pt bcrypt (25), verdes (26), PostgreSQL (19), subi (28) e parser
+  (02 e 08); em en abort (17), Supabase (21), Pix (09) e gain (11); em es
+  NestJS (03), currículum (29), bcrypt (25) e Supabase (21). Lição: o Whisper
+  (faster-whisper small) inventa frase no silêncio do fim ("Subtítulos
+  realizados por la comunidad de Amara.org"); antes de regerar uma narração,
+  transcrever de novo com `vad_filter=True`. Jogo: kit em
+  `Claude outputs/jogo-cs/`, com `LEIA-ME.md` (modelos, parâmetros, ids de
+  animação e o que fazer antes de pôr na web). São 87 objetos e prédios em GLB
+  (Rodin, 4k ou 8k triângulos, textura 2048², ~1–2 MB cada, mesmo estilo
+  low-poly com acento vinho), 2 avatares com esqueleto e 14 animações cada,
+  contando andar (A camiseta, B moletom com o ❯ vinho; falta ele escolher),
+  3 NPCs (guia, visitante e dev) com andar, parado, falar e acenar (o dev
+  também sentado), 12 texturas contínuas, 3
+  panoramas de horizonte (dia, pôr do sol, noite), 10 músicas, 25 efeitos e
+  14 falas do narrador em pt, en e es, cortadas uma por arquivo. Nada disso é
+  da Valve. Os personagens pesam ~9–10 MB por arquivo e precisam ser
+  fundidos e comprimidos antes de entrar no site.
   **Decisão de 30/11 (vale para a série):** ele grava os vídeos falando, com o
   áudio; o agente faz as ilustrações (tela dividida: ele em cima, quadro creme
   com diagramas embaixo, `molde/split.js`) e a edição. Sem fala gerada por IA,

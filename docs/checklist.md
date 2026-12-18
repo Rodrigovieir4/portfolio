@@ -158,7 +158,15 @@ Atualizado em 24/11/2026.
       personagem ilustrado e vídeo de perfil (18/12)
 - [ ] Rodrigo gravar a mão desenhando (Post 23) e a tela do Claude Code (Post 17)
 - [ ] Montar em código os vídeos dos Posts 8, 12, 14, 17, 18, 22, 23 e 27
+- [x] Roteiro curto, narração em pt, en e es e trilha própria nos 29 posts
+      (18/12; dúvidas de fato em `linkedin-videos/roteiros-novos.md`)
+- [ ] Rodrigo ouvir as narrações marcadas (pronúncia) e as traduções em es
+- [ ] Post 4: trocar "segundo" por "minuto" no vídeo (frases prontas em
+      `post-04-.../correcao-minuto/`), para bater com o texto
 - [ ] Confirmar o calendário a partir do post 20 (proposta: sex 18/12)
 - [ ] Revisar os outros posts e gerar os vídeos, uma semana antes de cada data
+- [x] Kit do jogo gerado (18/12): objetos, prédios, avatares, NPCs, texturas,
+      fundos, músicas, efeitos e falas em `Claude outputs/jogo-cs/` (LEIA-ME)
+- [ ] Rodrigo escolher o avatar (A camiseta ou B moletom)
 - [ ] Jogo no tema CS, com modelos próprios
 - [ ] Admin no `apps/api`
