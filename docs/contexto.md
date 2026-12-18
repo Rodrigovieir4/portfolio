@@ -1038,7 +1038,13 @@ azul-noite + ciano, papel + laranja) ficaram para trás.
   a Epidemic Sound não serve de biblioteca porque cada download vale para um
   vídeo só), o personagem ilustrado dele em `molde/personagem/` (estilo
   editorial plano, folha, 9 poses recortadas e 5 animações curtas sem fala
-  em `loops/`) e o vídeo de perfil no Katana em `linkedin-videos/perfil/`.
+  em `loops/`). O vídeo de perfil no Katana (colagem pop-art com as fotos
+  dele) foi recusado: ele quer clean e minimalista, com transições e ideias,
+  sem fotos dele paradas ou animadas. A versão nova é motion design em código,
+  `linkedin-videos/perfil/v2/um-ponto.html`: um ponto azul atravessa cursor,
+  banco, API, app, Pix, cubo 3D, stack e o nome; trilha de 120 BPM gerada no
+  tempo dos cortes e efeitos de `molde/sons/` nas batidas
+  (`molde/mix-trilha.py`).
   As fotos dele ficam em `molde/fotos/`. Posts 17 e 23 esperam as gravações
   dele em `linkedin-videos/gravacoes/`.
   **Decisão de 30/11 (vale para a série):** ele grava os vídeos falando, com o
