@@ -32,6 +32,12 @@ chega a outra máquina com um `git clone`:
 `Claude outputs` fica em `D:/workspace/`. Sem essa pasta dá para mexer no
 site, mas não para montar vídeos nem começar o jogo.
 
+**Cópia no Google Drive (24/12/2026):** pasta "Portfolio - acervo", no Drive
+pessoal do Rodrigo, com tudo da tabela menos o `.env.local` (em outra máquina,
+gerar uma chave nova). São sete zips; dentro deles, `Claude outputs/` volta para
+`D:/workspace/` e `docs-do-portfolio/` volta para `docs/`. A pasta não pode ser
+compartilhada. É uma foto daquele dia: o que mudar depois precisa subir de novo.
+
 ## Como o Rodrigo quer trabalhar
 
 - Respostas em português, no chat, com um resumo completo no fim de cada
@@ -706,7 +712,7 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     até ter a própria, antes de publicar. Todos os seis casos aparecem.
   - Arka (29/11): saiu do site. O repositório é privado de terceiro e as notas
     dele mandam não publicar o nome sem autorização do dono.
-    Em 09/12 o Rodrigo disse que é um dos donos e liberou o nome: o Arka
+    Em 09/12 o nome foi liberado: o Arka
     aparece no currículo em PDF. Decisão dele no mesmo dia: por enquanto fica
     só no currículo, fora do site.
   - projetos (29/11, pedido dele): saíram do site o XADRAMA, a API de
@@ -740,8 +746,8 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     grade); a bolinha de disponível é verde em todo o site, inclusive no
     topo; o script `bun run limpar` ele achou que não precisa. Trajetória: a
     DB Store foi freela e foi o que o levou à DBC, que seguiu com ele nos
-    outros produtos; a DBC é prestação de serviço sem vínculo formal, com
-    pagamento mensal (no conteúdo, a DB Store tem `engagement: "freelance"`).
+    outros produtos; a DBC é prestação de serviço sem vínculo
+    formal (no conteúdo, a DB Store tem `engagement: "freelance"`).
   - troca de idioma do cabeçalho (28-29/11, pedido dele: um componente só
     no lugar dos três links soltos): entre oito opções ele escolheu o
     expansível (`IdiomasExpande` em `idiomas.tsx`): só o idioma atual à
@@ -1109,6 +1115,10 @@ azul-noite + ciano, papel + laranja) ficaram para trás.
   Não copiar o lz7code. Placar de partida fica para os posts do CS2 Cortex.
   Descartados: cinema, boneco real gesticulando, papel e carvão. Vídeo do
   post 1: `post-01-o-que-o-lucas-me-ensinou/video-terminal.mp4`; molde em `molde/live.js`.
+- **Calendário de 24/12 (vale este):** só os Posts 1 e 2 saíram. O Post 3
+  (busca de vaga) sai em 04/01/2027 e a série segue na mesma ordem, segunda,
+  quarta e sexta, com pausa de 08 a 12/02 e fim em 12/03/2027. As datas dos
+  casos e da ideia no site acompanham (`publishedAt`).
 - **Revisão da série (proposta de 29/11):** 29 posts, de início pensados de
   07/12/2026 a 03/03/2027. Saem os posts 12 e 15; o 13 funde com a unificação
   da Daisy e o 9 com outra história do Arka; entram 7 posts do CS2 Cortex (que
