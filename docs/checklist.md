@@ -3,7 +3,41 @@
 Ordem de trabalho do portfólio. Detalhes e decisões em
 [`contexto.md`](contexto.md). Marque a caixa ao concluir e atualize a data.
 
-Atualizado em 24/11/2026.
+Atualizado em 24/12/2026.
+
+## Ao retomar
+
+Reúne o que ficou aberto nas conversas do site e dos posts até 18/12. Os
+números dos posts são os novos (1 a 29); a equivalência com os códigos antigos
+está em `contexto.md`.
+
+Respostas do Rodrigo:
+
+- [ ] Quais posts já saíram e a data do próximo. As últimas datas propostas,
+      nunca confirmadas: Post 3 em 18/12, 4 em 21/12, 5 em 23/12, 6 em 28/12 e
+      7 em 30/12. No site, os casos seguem o calendário de 08/12
+      (`publishedAt`): acertar os dois juntos
+- [ ] Instruções sobre os vídeos dos Posts 3, 4 e 5
+- [ ] Vídeo de perfil v3 (`linkedin-videos/perfil/v3/`): aprovar ou não
+- [ ] Avatar do jogo: A (camiseta) ou B (moletom com o ❯; recomendado)
+- [ ] Post 4: "minuto" no lugar de "segundo" no vídeo (recomendado)
+- [ ] Dúvidas das notas dos Posts 3, 9, 10, 13, 16, 17, 22, 24 e 25, e as de
+      `linkedin-videos/roteiros-novos.md`
+- [ ] Autorização do Esplêndido para os Posts 6, 16, 26 e 28, e a conferência
+      da parte fiscal do Post 6
+- [ ] Dúvidas de autoria dos Posts 8, 11, 14, 18 e 20 (em `linkedin-posts.md`)
+- [ ] Post 27: situação da conta Apple Developer
+- [ ] Como guardar uma cópia do que não está no git (lista em `contexto.md`)
+
+Trabalho do agente:
+
+- [ ] Texto na tela em inglês nos vídeos dos Posts 3, 4 e 5
+- [ ] Testar a lente da galeria de casos no Safari e no Firefox (só foi
+      testada no Chrome)
+- [ ] Teste de ponta a ponta do "gol" no jogo: às vezes falha e passa na
+      segunda tentativa
+- [ ] Fotos próprias para os casos da DB Store
+- [ ] Religar os servidores quando precisar: site na 3400 e API na 3001
 
 ## Base do repositório
 
@@ -144,14 +178,14 @@ Atualizado em 24/11/2026.
 - [x] Calendário refeito em 08/12 (mesma ordem, fim em 01/03/2027); datas dos
       casos no site acompanham
 - [x] Post 20 com o link do site no texto e no vídeo (08/12)
-- [ ] Rodrigo publicar o post 20 na qua 09/12
+- [ ] Rodrigo publicar o post 20 (hoje Post 3; a data de 09/12 passou)
 - [x] Textos e roteiros dos posts 3, C4, 2 e N1 (até 18/12)
-- [ ] Rodrigo aprovar a narração dos vídeos de 3, C4, 2 e N1 (~16 créditos)
-- [ ] Vídeos de 3, C4, 2 e N1 prontos até sex 11/12
-- [ ] Textos, roteiros e vídeos de janeiro (C2 a N3) prontos até 01/01
+- [x] Narração de 3, C4, 2 e N1 (hoje Posts 4 a 7), gerada até 18/12
+- [ ] Vídeos dos Posts 6 e 7 (antigos 2 e N1); os dos Posts 4 e 5 estão prontos
+- [ ] Vídeos de janeiro (Posts 8 a 19); textos, roteiros e narrações prontos
 - [x] Texto de todos os 29 posts e página de revisão local (16/12)
 - [ ] Rodrigo revisar os textos na página e responder as dúvidas das notas
-- [ ] Decidir vídeo ou foto para cada post e gastar os créditos do Higgsfield
+- [ ] Decidir vídeo ou foto para cada post (créditos já gastos em 18/12)
 - [x] Vídeos novos dos Posts 3, 4 e 5 (revista, planta técnica e replay), 17/12
 - [ ] Rodrigo assistir aos vídeos dos Posts 3, 4 e 5 e dar as instruções
 - [x] Créditos do Higgsfield gastos em insumos: narrações, trilhas, efeitos,
@@ -163,7 +197,8 @@ Atualizado em 24/11/2026.
 - [ ] Rodrigo ouvir as narrações marcadas (pronúncia) e as traduções em es
 - [ ] Post 4: trocar "segundo" por "minuto" no vídeo (frases prontas em
       `post-04-.../correcao-minuto/`), para bater com o texto
-- [ ] Confirmar o calendário a partir do post 20 (proposta: sex 18/12)
+- [x] README do perfil do GitHub em pixel art, em pt e en, no ar (17/12)
+- [ ] Confirmar o calendário a partir do post 20 (ver "Ao retomar")
 - [ ] Revisar os outros posts e gerar os vídeos, uma semana antes de cada data
 - [x] Kit do jogo gerado (18/12): objetos, prédios, avatares, NPCs, texturas,
       fundos, músicas, efeitos e falas em `Claude outputs/jogo-cs/` (LEIA-ME)

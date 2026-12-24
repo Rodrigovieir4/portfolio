@@ -1,7 +1,7 @@
 # Contexto do projeto
 
 Documento para retomar o trabalho em qualquer conta ou máquina sem perder o
-fio. Atualizado em 24/11/2026. O passo a passo do que falta está em
+fio. Atualizado em 24/12/2026. O passo a passo do que falta está em
 [`checklist.md`](checklist.md).
 
 ## Como retomar
@@ -11,7 +11,26 @@ fio. Atualizado em 24/11/2026. O passo a passo do que falta está em
    `DESIGN-SYSTEM.md` (exceções ao padrão).
 3. Abrir `docs/estetica/esboco.html` no navegador para ver o esqueleto do site
    e `docs/estetica/LEIA-ME.md` para o índice das imagens.
-4. Continuar pela primeira caixa não marcada do checklist.
+4. Continuar pela seção "Ao retomar" do checklist.
+
+### O que não está no git
+
+O repositório é público. Código, site e estes documentos estão no GitHub; o
+que segue existe só no computador do Rodrigo (conferido em 24/12/2026) e não
+chega a outra máquina com um `git clone`:
+
+| O quê                                                 | Onde                                 | Tamanho |
+| ----------------------------------------------------- | ------------------------------------ | ------- |
+| Perfil dele, com dados de clientes                    | `docs/perfil.md`                     | 20 KB   |
+| Textos e calendário dos posts                         | `docs/linkedin-posts.md`             | 90 KB   |
+| Chave da API do Higgsfield                            | `.env.local`                         | -       |
+| Vídeos, narrações, trilhas, molde e página de revisão | `Claude outputs/linkedin-videos/`    | 2,0 GB  |
+| Artes, vídeos dos projetos, currículo e mocks         | `Claude outputs/portfolio-estetica/` | 728 MB  |
+| Kit do jogo                                           | `Claude outputs/jogo-cs/`            | 645 MB  |
+| Retratos do LinkedIn                                  | `Claude outputs/linkedin-perfil/`    | 23 MB   |
+
+`Claude outputs` fica em `D:/workspace/`. Sem essa pasta dá para mexer no
+site, mas não para montar vídeos nem começar o jogo.
 
 ## Como o Rodrigo quer trabalhar
 
@@ -58,8 +77,8 @@ fio. Atualizado em 24/11/2026. O passo a passo do que falta está em
   nova estão no `AGENTS.md`.
 - Chave da API REST em `HF_API_KEY` no `.env.local` (formato `ID:SEGREDO`,
   testada).
-- Saldo em 18/11/2026: cerca de 2960 créditos (gastos cerca de 50 em imagens
-  de referência).
+- Saldo em 18/12/2026: 269 créditos (eram cerca de 2960 em 18/11). Ele avisou
+  que a assinatura vencia em 17/12; conferir o plano antes de contar com eles.
 - Promoção de 3 dias ilimitados: só para quem ainda não assina. A conta dele
   não é elegível; pelo MCP tudo desconta créditos.
 - Custos de referência: imagem GPT Image 2.6 em 2K alta qualidade, 2,75;
@@ -1095,6 +1114,41 @@ azul-noite + ciano, papel + laranja) ficaram para trás.
   da Daisy e o 9 com outra história do Arka; entram 7 posts do CS2 Cortex (que
   ele considera o melhor projeto, feito junto com o Lucas) e 5 de outros
   projetos. Detalhes e evidências em `docs/linkedin-posts.md`.
+
+## Perfil do GitHub (README em pixel art)
+
+Feito numa conversa do claude.ai ("Perfil profissional e busca de emprego"),
+com as mensagens dele relidas em 24/12. **No ar desde 17/12** em `Rodrigovieir4/rodrigovieir4`
+(commit `607d0be`; cópia local em `D:/workspace/rodrigovieir4`, sem nada
+pendente). A última mensagem da conversa ainda pede o `git push`: já foi feito.
+
+- **Estrutura:** seletor PT/EN, título, banner animado, frases digitadas,
+  botões (LinkedIn, e-mail, portfólio e WhatsApp), Sobre mim, Stack, Projetos,
+  Como eu trabalho e fechamento. `README.md` em português, `README.en.md` em
+  inglês; cada imagem larga tem versão `-m` para o celular.
+- **Tom:** mais descontraído que o LinkedIn, colorido, tudo em pixel art e só
+  com coisas de tecnologia. Futebol e CS ficam de fora ou escondidos.
+- **Banner:** ele programando à noite num quarto, com a Ponte Estaiada na
+  janela, o elefante do PostgreSQL, a baleia do Docker, o foguete do deploy e o
+  logo do CS2 Cortex. O robô **T3ST** (os testes) caça e elimina os bugs.
+- **Personagem:** cabelo liso (não ondulado), energético e nunca café, corpo e
+  rosto iguais em todos os quadros.
+- **Stack:** inventário de jogo com 48 itens. O cursor desliza e trava em cada
+  um, e as mais usadas têm estrela.
+- **Projetos, nesta ordem:** CS2 Cortex, Memoreba, Esplêndido, DB Store, DBC
+  Software e ELOS. Só capa, nome, link e a lista de stacks num acordeão, sem
+  resumo. A DBC Software entrou no lugar da Daisy, e a ELOS, do DB Connect.
+- **Como eu trabalho:** cinco conquistas que se desbloqueiam (teste antes do
+  deploy, banco blindado, pagamento sem susto, página rápida, deploy
+  tranquilo), com texto técnico, porque as vagas pedem esses termos.
+- **Material que o portfólio pode aproveitar** (possibilidade, não decisão
+  dele): em `assets/` desse repositório, o avatar girando
+  (`about/avatar-pt.gif`), o T3ST (`closing/robot.gif`), as capas dos projetos
+  em pixel art (`projects/`) e o banner. A capa da DB Store troca o fuzil por
+  um baú, para não usar nada da Valve.
+- **Lição de processo:** animar cada elemento separado, sobre imagens geradas
+  umas a partir das outras, deu estilos misturados e perda de qualidade. Vale
+  fechar antes a ficha do personagem e partir sempre da imagem original.
 
 ## Depois do site
 
