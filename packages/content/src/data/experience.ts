@@ -37,9 +37,9 @@ const raw = [
     end: null,
     location: "Remoto",
     summary: {
-      pt: "Prestação de serviço, sem vínculo formal, com pagamento mensal; a parceria começou com a DB Store, um freela. Desenvolvimento ponta a ponta de produtos para o Brasil, Portugal e Irlanda: levantamento de requisito, arquitetura, implementação, segurança e deploy em produção.",
-      en: "Contract work with a monthly payment, not a formal employment; it started with DB Store, a freelance job. End-to-end development of products for Brazil, Portugal and Ireland: requirements, architecture, implementation, security and production deploys.",
-      es: "Prestación de servicio, sin vínculo formal, con pago mensual; la relación empezó con DB Store, un freelance. Desarrollo de punta a punta de productos para Brasil, Portugal e Irlanda: levantamiento de requisitos, arquitectura, implementación, seguridad y despliegue en producción.",
+      pt: "Prestação de serviço, sem vínculo formal; a parceria começou com a DB Store, um freela. Desenvolvimento ponta a ponta de produtos para o Brasil, Portugal e Irlanda: levantamento de requisito, arquitetura, implementação, segurança e deploy em produção.",
+      en: "Contract work, not formal employment; it started with DB Store, a freelance job. End-to-end development of products for Brazil, Portugal and Ireland: requirements, architecture, implementation, security and production deploys.",
+      es: "Prestación de servicio, sin vínculo formal; la relación empezó con DB Store, un freelance. Desarrollo de punta a punta de productos para Brasil, Portugal e Irlanda: levantamiento de requisitos, arquitectura, implementación, seguridad y despliegue en producción.",
     },
     highlights: {
       pt: [

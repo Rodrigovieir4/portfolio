@@ -97,9 +97,9 @@ const raw = [
       es: "Freelance con DBC Software",
     },
     text: {
-      pt: "Depois da DB Store, a DBC seguiu comigo nos outros produtos. Remoto, sem vínculo formal: presto o serviço e recebo por mês. Esplêndido (Portugal e Irlanda, apps nas lojas), Daisy e ELOS.",
-      en: "After DB Store, DBC kept me on for its other products. Remote, with no formal employment: I provide the service and get a monthly payment. Esplêndido (Portugal and Ireland, apps in the stores), Daisy and ELOS.",
-      es: "Después de DB Store, DBC siguió conmigo en los otros productos. Remoto, sin vínculo formal: presto el servicio y recibo un pago mensual. Esplêndido (Portugal e Irlanda, apps en las tiendas), Daisy y ELOS.",
+      pt: "Depois da DB Store, a DBC seguiu comigo nos outros produtos. Remoto, como prestação de serviço, sem vínculo formal. Esplêndido (Portugal e Irlanda, apps nas lojas), Daisy e ELOS.",
+      en: "After DB Store, DBC kept me on for its other products. Remote contract work, not formal employment. Esplêndido (Portugal and Ireland, apps in the stores), Daisy and ELOS.",
+      es: "Después de DB Store, DBC siguió conmigo en los otros productos. Remoto, como prestación de servicio, sin vínculo formal. Esplêndido (Portugal e Irlanda, apps en las tiendas), Daisy y ELOS.",
     },
   },
 ]
