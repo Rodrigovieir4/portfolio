@@ -16,8 +16,9 @@ Respostas do Rodrigo:
 - [x] Posts publicados: só o 1 e o 2. Calendário refeito em 24/12: Post 3 em
       04/01, fim em 12/03; datas dos casos no site acertadas junto
 - [ ] Publicar o Post 3 na seg 04/01
-- [ ] Revisar os textos na página `linkedin-videos/revisao-textos/`, de 5 em
-      5, antes de voltar aos vídeos (lote 1, Posts 1 a 5, aberto em 24/12)
+- [ ] Revisar os textos do LinkedIn na página
+      `linkedin-videos/revisao-textos/`, de 5 em 5, antes de voltar aos vídeos
+      (lote 1, Posts 3 a 7, aberto em 24/12); depois, os roteiros pt e es
 - [ ] Assistir aos vídeos dos Posts 3, 4 e 5 e dar as instruções (em 24/12
       ainda não tinha visto)
 - [ ] Vídeo de perfil v3 (`linkedin-videos/perfil/v3/`): aprovar ou não
