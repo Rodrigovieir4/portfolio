@@ -1119,6 +1119,14 @@ azul-noite + ciano, papel + laranja) ficaram para trás.
   (busca de vaga) sai em 04/01/2027 e a série segue na mesma ordem, segunda,
   quarta e sexta, com pausa de 08 a 12/02 e fim em 12/03/2027. As datas dos
   casos e da ideia no site acompanham (`publishedAt`).
+- **Revisão dos textos antes dos vídeos (24/12):** ele quer revisar e melhorar
+  todos os textos (texto do LinkedIn e roteiros pt, en, es) de 5 em 5, e só
+  depois voltar aos vídeos. Página local em `linkedin-videos/revisao-textos/`
+  (`python -I servidor.py`, porta 8766): ele edita no próprio texto, marca
+  "Aprovado" e deixa pedidos ao Claude. Tudo vai para `revisao.json`; o agente
+  responde os pedidos ali e só copia para os arquivos dos posts o que foi
+  aprovado. Roteiro alterado pede narração nova (e, nos Posts 1 a 5, vídeo
+  remontado). O passo a passo está no `LEIA-ME.txt` da pasta.
 - **Revisão da série (proposta de 29/11):** 29 posts, de início pensados de
   07/12/2026 a 03/03/2027. Saem os posts 12 e 15; o 13 funde com a unificação
   da Daisy e o 9 com outra história do Arka; entram 7 posts do CS2 Cortex (que
