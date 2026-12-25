@@ -1132,7 +1132,9 @@ azul-noite + ciano, papel + laranja) ficaram para trás.
   seguiu (estrutura, GitHub, arquitetura, design system, testes, fases com
   volta), conferidas no repositório real; decisão de negócio do cliente
   aparece como do cliente; restrição do cliente (como "sem API externa") entra
-  no texto.
+  no texto; tudo em português do Brasil (nomes oficiais de Portugal, como NIF e
+  IVA, ficam, explicados na primeira vez); nada que sirva de roteiro para
+  fraude ou ataque, mesmo quando o cliente autorizou o post.
 - **Revisão da série (proposta de 29/11):** 29 posts, de início pensados de
   07/12/2026 a 03/03/2027. Saem os posts 12 e 15; o 13 funde com a unificação
   da Daisy e o 9 com outra história do Arka; entram 7 posts do CS2 Cortex (que

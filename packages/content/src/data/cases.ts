@@ -102,9 +102,9 @@ const raw = [
       es: "Abrir el checkout no reserva nada. Quien confirma el pago primero se lo lleva: cada confirmación bloquea la fila del sorteo en PostgreSQL con SELECT ... FOR UPDATE, y quien pagó y perdió recibe el reembolso al instante en su cartera.",
     },
     outcome: {
-      pt: "Nenhum número fica preso por quem desistiu. Uma suíte dispara confirmações em paralelo contra um PostgreSQL de verdade, em Docker, a cada pull request.",
-      en: "No number stays locked by someone who gave up. A test suite fires confirmations in parallel against a real PostgreSQL, in Docker, on every pull request.",
-      es: "Ningún número queda bloqueado por quien desistió. Una suite lanza confirmaciones en paralelo contra un PostgreSQL real, en Docker, en cada pull request.",
+      pt: "Nenhum número fica preso por quem desistiu. Uma suíte dispara confirmações em paralelo contra um PostgreSQL de verdade, em Docker, a cada mudança no código.",
+      en: "No number stays locked by someone who gave up. A test suite fires confirmations in parallel against a real PostgreSQL, in Docker, on every code change.",
+      es: "Ningún número queda bloqueado por quien desistió. Una suite lanza confirmaciones en paralelo contra un PostgreSQL real, en Docker, en cada cambio en el código.",
     },
     lessons: {
       pt: [

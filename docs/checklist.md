@@ -19,7 +19,11 @@ Respostas do Rodrigo:
 - [ ] Revisar os textos do LinkedIn na página
       `linkedin-videos/revisao-textos/`, de 5 em 5, antes de voltar aos vídeos
       (lote 1, Posts 3 a 7, aberto em 24/12); depois, os roteiros pt e es.
-      Lote 1: sugestões entregues em 25/12, falta ele aceitar ou recusar
+      Lote 1 (25/12): Post 4 aprovado e aplicado; 5, 6 e 7 com sugestões
+      novas; Post 3 adiado para depois da viagem dele (decidir o calendário,
+      porque ele estava marcado para 04/01)
+- [ ] Daisy, antes do Post 7 (13/01): CI do GitHub vermelho desde 10/12
+      (`bun audit`) e código dos apps antigos ainda no repositório
 - [ ] Corrigir o recibo verde no app do Esplêndido antes do Post 6 (11/01):
       o texto revisado descreve a versão corrigida; lista em
       `linkedin-videos/post-06-o-codigo-que-le-o-recibo/correcoes-no-app.md`
@@ -33,8 +37,8 @@ Respostas do Rodrigo:
 - [ ] Post 4: "minuto" no lugar de "segundo" no vídeo (recomendado)
 - [ ] Dúvidas das notas dos Posts 3, 9, 10, 13, 16, 17, 22, 24 e 25, e as de
       `linkedin-videos/roteiros-novos.md`
-- [ ] Autorização do Esplêndido para os Posts 6, 16, 26 e 28, e a conferência
-      da parte fiscal do Post 6
+- [ ] Autorização do Esplêndido para os Posts 16, 26 e 28 (a do Post 6 veio
+      em 25/12), e a conferência da parte fiscal do Post 6
 - [ ] Dúvidas de autoria dos Posts 8, 11, 14, 18 e 20 (em `linkedin-posts.md`)
 - [ ] Post 27: situação da conta Apple Developer
 - [x] Cópia do que não está no git: Google Drive, 24/12 (ver `contexto.md`)
