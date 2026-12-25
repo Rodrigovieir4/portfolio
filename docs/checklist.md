@@ -18,7 +18,13 @@ Respostas do Rodrigo:
 - [ ] Publicar o Post 3 na seg 04/01
 - [ ] Revisar os textos do LinkedIn na página
       `linkedin-videos/revisao-textos/`, de 5 em 5, antes de voltar aos vídeos
-      (lote 1, Posts 3 a 7, aberto em 24/12); depois, os roteiros pt e es
+      (lote 1, Posts 3 a 7, aberto em 24/12); depois, os roteiros pt e es.
+      Lote 1: sugestões entregues em 25/12, falta ele aceitar ou recusar
+- [ ] Corrigir o recibo verde no app do Esplêndido antes do Post 6 (11/01):
+      o texto revisado descreve a versão corrigida; lista em
+      `linkedin-videos/post-06-o-codigo-que-le-o-recibo/correcoes-no-app.md`
+- [ ] A ideia "Programo com IA" no site diz "Pix e cartão" na DB Store, mas o
+      cartão está desligado lá desde 14/07: decidir se fica só "Pix"
 - [ ] Assistir aos vídeos dos Posts 3, 4 e 5 e dar as instruções (em 24/12
       ainda não tinha visto)
 - [ ] Vídeo de perfil v3 (`linkedin-videos/perfil/v3/`): aprovar ou não

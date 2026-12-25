@@ -1127,7 +1127,12 @@ azul-noite + ciano, papel + laranja) ficaram para trás.
   "Aprovado" e deixa pedidos ao Claude. Tudo vai para `revisao.json`; o agente
   responde os pedidos ali e só copia para os arquivos dos posts o que foi
   aprovado. Roteiro alterado pede narração nova (e, nos Posts 1 a 5, vídeo
-  remontado). O passo a passo está no `LEIA-ME.txt` da pasta.
+  remontado). O passo a passo está no `LEIA-ME.txt` da pasta. Pedidos dele no
+  lote 1 (25/12), que valem para a série: dar peso às boas práticas que ele
+  seguiu (estrutura, GitHub, arquitetura, design system, testes, fases com
+  volta), conferidas no repositório real; decisão de negócio do cliente
+  aparece como do cliente; restrição do cliente (como "sem API externa") entra
+  no texto.
 - **Revisão da série (proposta de 29/11):** 29 posts, de início pensados de
   07/12/2026 a 03/03/2027. Saem os posts 12 e 15; o 13 funde com a unificação
   da Daisy e o 9 com outra história do Arka; entram 7 posts do CS2 Cortex (que
