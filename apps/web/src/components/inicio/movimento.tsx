@@ -192,7 +192,10 @@ function entradaSimples() {
       yPercent: 110,
     })
   }
-  gsap.from(todos("abertura"), {
+  // No Sobre, a janela do README tem animação própria e solta estas marcas.
+  const blocos = todos("abertura")
+  if (blocos.length === 0) return
+  gsap.from(blocos, {
     delay: 0.55,
     duration: 1,
     ease: SAIDA,

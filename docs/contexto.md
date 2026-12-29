@@ -459,8 +459,15 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     mocks no painel de `/pt/sobre?mocks` (`cta-variantes.tsx`): 1 feixe de
     laser que desce com a rolagem e acende o título; 2 bento com luz que
     segue o mouse, hora de São Paulo e o e-mail que copia; 3 cartão de
-    visita que inclina com o mouse e vira para mostrar os canais. Sem
-    escolha, fica o contato da home.
+    visita que inclina com o mouse e vira para mostrar os canais. Ele
+    ficou entre os 3 e pediu mais dois (`cta-feixe.tsx`, peças comuns em
+    `cta-partes.tsx`): 4 o feixe descendo até um bento de canais com a
+    barra de disponível, hora e CV; 5 o feixe melhorado, com núcleo e
+    brilho, cone de luz sobre o título que acende do centro para fora, um
+    pulso que corre o raio de tempos em tempos e solta uma onda de luz
+    pelo chão, e pílulas de vidro magnéticas. O pulso não liga em máquina
+    fraca; com menos movimento, tudo parado. Sem escolha, fica o contato
+    da home.
 - **Bandeja do "Falar comigo"** (29/12, pedido dele): no hover ou no foco,
   desce embaixo do botão uma bandeja com WhatsApp, e-mail, LinkedIn, GitHub
   e o CV, um a um. Substitui o CV que deslizava ao lado (27/11). Só com
