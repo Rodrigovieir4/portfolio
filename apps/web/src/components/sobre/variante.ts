@@ -3,10 +3,10 @@ import { useSyncExternalStore } from "react"
 const PARAMETROS = ["mocks", "cta"]
 const TROCA = "mocks:troca"
 
-/** A variante pedida na URL (`?nome=1` a `?nome=5`), ou null. */
+/** A variante pedida na URL (`?nome=1` a `?nome=9`), ou null. */
 export function lerVariante(nome: string): null | number {
   const valor = Number(new URLSearchParams(location.search).get(nome))
-  return Number.isInteger(valor) && valor >= 1 && valor <= 5 ? valor : null
+  return Number.isInteger(valor) && valor >= 1 && valor <= 9 ? valor : null
 }
 
 /** A página foi aberta para comparar os mocks (`?mocks` ou `?cta`). */

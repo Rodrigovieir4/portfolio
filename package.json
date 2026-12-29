@@ -33,7 +33,9 @@
         "@react-three/fiber": "9.7.0",
         "@react-three/drei": "10.7.8",
         "@react-three/postprocessing": "3.1.1",
-        "postprocessing": "6.39.4"
+        "postprocessing": "6.39.4",
+        "@react-three/rapier": "2.2.0",
+        "meshline": "3.3.1"
       },
       "api": {
         "elysia": "1.4.32",

@@ -460,14 +460,25 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     laser que desce com a rolagem e acende o título; 2 bento com luz que
     segue o mouse, hora de São Paulo e o e-mail que copia; 3 cartão de
     visita que inclina com o mouse e vira para mostrar os canais. Ele
-    ficou entre os 3 e pediu mais dois (`cta-feixe.tsx`, peças comuns em
-    `cta-partes.tsx`): 4 o feixe descendo até um bento de canais com a
-    barra de disponível, hora e CV; 5 o feixe melhorado, com núcleo e
-    brilho, cone de luz sobre o título que acende do centro para fora, um
-    pulso que corre o raio de tempos em tempos e solta uma onda de luz
-    pelo chão, e pílulas de vidro magnéticas. O pulso não liga em máquina
-    fraca; com menos movimento, tudo parado. Sem escolha, fica o contato
-    da home.
+    ficou entre os 3 e pediu mais dois (feixe com bento e feixe
+    melhorado); não gostou de nenhum dos dois e pediu para refazer mais
+    premium, mais dois novos, podendo usar bibliotecas. Terceira rodada:
+    4 vidro (`cta-vidro.tsx`, `vidro-cena.tsx`): um ❯ de vidro em 3D
+    (react-three-fiber e drei, MeshTransmissionMaterial) refrata o título
+    e o laser, com uma luz vinho atrás; 5 crachá (`cta-cracha.tsx`,
+    `cracha-cena.tsx`): o crachá dele pendurado num cordão vinho, com
+    física (rapier e meshline), que se puxa e solta; 6 editorial
+    (`cta-editorial.tsx`): título enorme em contorno que a tinta preenche
+    com a rolagem e uma lente preenche sob o mouse, botão redondo
+    magnético que manda e-mail e os canais em colunas; 7 seda
+    (`cta-seda.tsx`, `seda-shader.ts`): shader próprio em WebGL 2 de um
+    tecido vinho e uma doca de vidro com ícones que crescem com o mouse.
+    Ele gostou do 7 e pediu a largura da janela do README e animação na
+    rolagem: o cartão abre a partir de um traço de laser no meio, o
+    título sobe palavra por palavra e a seda corre com a rolagem. O 3D e
+    o shader só carregam com placa de vídeo e sem menos movimento
+    (`cena.ts`); fora disso, cada um tem a versão parada em HTML. Sem
+    escolha, fica o contato da home.
 - **Bandeja do "Falar comigo"** (29/12, pedido dele): no hover ou no foco,
   desce embaixo do botão uma bandeja com WhatsApp, e-mail, LinkedIn, GitHub
   e o CV, um a um. Substitui o CV que deslizava ao lado (27/11). Só com

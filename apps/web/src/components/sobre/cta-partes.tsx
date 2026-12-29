@@ -1,6 +1,8 @@
 "use client"
 
 import { type Locale, profile, t as traduzir } from "@portfolio/content"
+import { StatusDot } from "@portfolio/ui"
+import { Button } from "@portfolio/ui/components/button"
 import { Download } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import {
@@ -23,7 +25,7 @@ export function useCurriculo() {
 }
 
 /** Copia um texto e lembra qual foi, por dois segundos. */
-function useCopiar() {
+export function useCopiar() {
   const [copiado, setCopiado] = useState<null | string>(null)
   const copiar = (texto: string) => {
     void navigator.clipboard.writeText(texto).then(() => {
@@ -161,5 +163,92 @@ export function BlocoCanal({
     >
       {conteudo}
     </a>
+  )
+}
+
+/**
+ * Texto que sobe no hover e dá lugar à cópia em vinho (o "rolar" dos sites
+ * de estúdio). Precisa de um `group` no link em volta.
+ */
+export function TextoRolante({ children }: { children: string }) {
+  const passo =
+    "block transition-transform duration-500 ease-out motion-reduce:transition-none"
+  return (
+    <span className="relative block overflow-hidden">
+      <span
+        className={cn(
+          passo,
+          "group-hover:-translate-y-full group-focus-visible:-translate-y-full",
+        )}
+      >
+        {children}
+      </span>
+      <span
+        aria-hidden
+        className={cn(
+          passo,
+          "absolute inset-0 translate-y-full text-vinho-claro group-hover:translate-y-0 group-focus-visible:translate-y-0",
+        )}
+      >
+        {children}
+      </span>
+    </span>
+  )
+}
+
+/** Disponível e a hora agora em São Paulo, numa linha só. */
+export function LinhaStatus({ className }: { className?: string }) {
+  const disponivel = useTranslations("inicio.abertura")("disponivel")
+  const horaLocal = useTranslations("sobrePagina.cta")("horaLocal")
+  const hora = useHoraSaoPaulo()
+  return (
+    <p
+      className={cn(
+        "flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-muted-foreground",
+        className,
+      )}
+    >
+      <span className="flex items-center gap-2">
+        <StatusDot />
+        {disponivel}
+      </span>
+      <span aria-hidden className="max-sm:hidden">
+        ·
+      </span>
+      <span>
+        {horaLocal} <span className="text-foreground tabular-nums">{hora}</span>
+      </span>
+    </p>
+  )
+}
+
+/** Os canais como links de texto que rolam, e o currículo em vinho. */
+export function LinhaCanais() {
+  const curriculo = useCurriculo()
+  const rotuloCv = useTranslations("inicio.contato")("curriculo")
+  return (
+    <div className="flex flex-col items-center gap-8">
+      <ul className="flex flex-wrap justify-center gap-x-8 gap-y-3">
+        {CANAIS.map((canal) => (
+          <li key={canal.platform}>
+            <a
+              data-marca={canal.platform}
+              href={canal.url}
+              {...alvo(canal)}
+              className="group flex items-center gap-2.5 text-lg font-medium"
+            >
+              <canal.Icone className="size-4 text-muted-foreground transition-colors group-hover:cor-marca" />
+              <TextoRolante>{canal.nome}</TextoRolante>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <Button asChild variant="vinho" size="cta">
+        <a href={curriculo} download>
+          <Download />
+          {rotuloCv}
+        </a>
+      </Button>
+    </div>
   )
 }

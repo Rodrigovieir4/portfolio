@@ -10,7 +10,9 @@ import { useState } from "react"
 import { cn } from "@/lib/utils"
 
 import { alvo, CANAIS } from "../inicio/canais"
-import { Feixe, FeixeBento, FeixeVivo } from "./cta-feixe"
+import { Cracha } from "./cta-cracha"
+import { Editorial } from "./cta-editorial"
+import { Feixe } from "./cta-feixe"
 import {
   BLOCO,
   BlocoCanal,
@@ -19,6 +21,8 @@ import {
   useHolofote,
   useHoraSaoPaulo,
 } from "./cta-partes"
+import { Seda } from "./cta-seda"
+import { Vidro } from "./cta-vidro"
 
 /*
  * Mocks do fim da página Sobre (29/12): o Rodrigo não quis nenhum dos cinco
@@ -210,4 +214,4 @@ function Cartao() {
   )
 }
 
-export const CTAS = [Feixe, Bento, Cartao, FeixeBento, FeixeVivo]
+export const CTAS = [Feixe, Bento, Cartao, Vidro, Cracha, Editorial, Seda]
