@@ -435,28 +435,33 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     não entram.
   - CS2 Cortex é do freela (out/2025 a mar/2026), mesmo com commits pela DBC
     em nov e dez/2026: ele confirmou em 29/12.
-- **Mocks do Sobre** (29/12, pedido dele, branch `feat/sobre-mocks`, em
-  cima de `fix/sobre-fatos`): o README ganha animação própria e o "Vamos
-  conversar" deixa de ser o mesmo da home. São 5 + 5 versões para ele
-  escolher, trocadas pela URL: `?anim=1..5` e `?cta=1..5` (dá para juntar).
-  Com `?mocks`, um painel fixo embaixo troca as dez versões sem recarregar
-  (pedido dele, para não abrir 10 links). Sem parâmetro, a página fica como
-  está e o painel não aparece.
-  - Animações (`components/sobre/readme-animacoes.ts`): 1 saída de terminal
-    (digita nome e títulos, texto sai palavra por palavra); 2 tela que liga
-    (risco de luz que abre, faixa vinho varre); 3 leitura guiada (texto
-    acende com a rolagem, barra de progresso na borda); 4 decodificação
-    (letras embaralhadas se acertam, texto sai do desfoque); 5 checklist e
-    linha do tempo ("[ ] → [x] → ✓", linha vinho com pontos, anos correm).
-  - CTAs (`components/sobre/cta-variantes.tsx`): 1 fim do arquivo (barra do
-    `less` com atalhos de teclado reais); 2 seção "## Contato" com comandos
-    para copiar; 3 `./contato.sh` com caixa para escrever a primeira linha e
-    mandar por e-mail ou WhatsApp; 4 e-mail gigante que copia ao clicar;
-    5 letreiro correndo com botão redondo magnético.
-  - As marcas `data-md` na página são o ponto de apoio dos mocks. A troca de
-    texto é desfeita na limpeza do efeito: sem isso, a segunda montagem do
-    React (no dev) lia o texto já apagado. Escolhidas as duas, o que sobrar
-    sai e a escolha vira padrão, sem parâmetro.
+- **Animação e CTA do Sobre** (29/12, pedido dele, branch
+  `feat/sobre-mocks`, em cima de `fix/sobre-fatos`):
+  - Animação escolhida, mistura dos mocks 1 e 5 (`readme-animacoes.ts`),
+    roda sempre, sem parâmetro: nome do arquivo, nome e cada "##" digitados
+    com cursor vinho; texto sai palavra por palavra; retrato sobe de baixo;
+    na rolagem, princípios marcados "[ ] → [x] → ✓", linha vinho da
+    trajetória do centro do primeiro ponto ao centro do último (cresce com
+    a rolagem e acende cada ponto quando chega nele), anos correndo, stack e
+    idiomas item por item.
+  - Bugs da versão 1 corrigidos: o nome quebrava linha e o cursor ia parar
+    ao lado do subtítulo (o h1 é text-balance e o texto mudava de tamanho
+    enquanto era digitado). Agora as letras já estão no lugar, invisíveis,
+    e o cursor é pseudo-elemento da letra da vez, sem ocupar espaço. A
+    borda do cargo e o sublinhado do link não aparecem mais sozinhos.
+  - A troca de texto é desfeita na limpeza do efeito: sem isso, a segunda
+    montagem do React (no dev) lia o texto já apagado.
+  - CTA: ele não quis nenhum dos 5 primeiros (fim do arquivo, seção no
+    README, `./contato.sh`, e-mail gigante, letreiro). Segunda rodada, 3
+    mocks no painel de `/pt/sobre?mocks` (`cta-variantes.tsx`): 1 feixe de
+    laser que desce com a rolagem e acende o título; 2 bento com luz que
+    segue o mouse, hora de São Paulo e o e-mail que copia; 3 cartão de
+    visita que inclina com o mouse e vira para mostrar os canais. Sem
+    escolha, fica o contato da home.
+- **Bandeja do "Falar comigo"** (29/12, pedido dele): no hover ou no foco,
+  desce embaixo do botão uma bandeja com WhatsApp, e-mail, LinkedIn, GitHub
+  e o CV, um a um. Substitui o CV que deslizava ao lado (27/11). Só com
+  mouse, a partir de 768 px.
 - **Página de cada projeto** (02/12, pedido dele): no lugar de "imagens em
   breve", o vídeo de apresentação com som (`presentation` no projeto,
   `public/projetos/<slug>/apresentacao-completa.mp4`, 1280 px, 2 a 5 MB,

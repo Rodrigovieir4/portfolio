@@ -1,10 +1,7 @@
 import { useSyncExternalStore } from "react"
 
-const PARAMETROS = ["mocks", "anim", "cta"]
+const PARAMETROS = ["mocks", "cta"]
 const TROCA = "mocks:troca"
-
-/** Quantas vezes cada variante foi escolhida no painel (para repetir). */
-const rodadas = new Map<string, number>()
 
 /** A variante pedida na URL (`?nome=1` a `?nome=5`), ou null. */
 export function lerVariante(nome: string): null | number {
@@ -12,8 +9,8 @@ export function lerVariante(nome: string): null | number {
   return Number.isInteger(valor) && valor >= 1 && valor <= 5 ? valor : null
 }
 
-/** A página foi aberta para comparar os mocks (`?mocks`, `?anim` ou `?cta`). */
-export function emModoMocks() {
+/** A página foi aberta para comparar os mocks (`?mocks` ou `?cta`). */
+function emModoMocks() {
   const busca = new URLSearchParams(location.search)
   return PARAMETROS.some((nome) => busca.has(nome))
 }
@@ -33,7 +30,6 @@ export function trocarVariante(nome: string, valor: null | number) {
   if (valor) url.searchParams.set(nome, String(valor))
   else url.searchParams.delete(nome)
   history.replaceState(history.state, "", url)
-  rodadas.set(nome, (rodadas.get(nome) ?? 0) + 1)
   dispatchEvent(new Event(TROCA))
 }
 
@@ -46,15 +42,6 @@ export function useVariante(nome: string) {
     assinar,
     () => lerVariante(nome),
     () => null,
-  )
-}
-
-/** Muda a cada escolha no painel, mesmo repetindo o número. */
-export function useRodada(nome: string) {
-  return useSyncExternalStore(
-    assinar,
-    () => rodadas.get(nome) ?? 0,
-    () => 0,
   )
 }
 

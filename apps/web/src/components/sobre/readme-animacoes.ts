@@ -2,20 +2,32 @@ import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { SplitText } from "gsap/SplitText"
 
-import { digitar } from "../inicio/digitar"
-import { decodificar } from "../inicio/embaralhar"
-
 gsap.registerPlugin(ScrollTrigger, SplitText)
 
 /*
- * Cinco jeitos de animar o README da página Sobre (mocks de 29/12, trocados
- * por ?anim=1..5 até o Rodrigo escolher). Cada um recebe a janela e acha as
- * partes pelas marcas `data-md` da página. Rodam só com movimento liberado
- * no sistema; sem isso a página fica parada e inteira.
+ * A animação do README da página Sobre (escolhida em 29/12, mistura dos
+ * mocks 1 e 5): a abertura sai como saída de terminal, o retrato sobe de
+ * baixo e, na rolagem, os princípios são marcados, a trajetória ganha uma
+ * linha de ponto a ponto e a stack entra item por item. Roda só com
+ * movimento liberado no sistema; sem isso, a página fica parada e inteira.
+ *
+ * Nada muda de tamanho durante a animação: letras e palavras já estão no
+ * lugar final, só invisíveis. Assim o nome (text-balance) não quebra linha
+ * no meio da digitação, e o cursor, que é um pseudo-elemento da letra da
+ * vez, não empurra nada.
  */
 
 const SAIDA = "expo.out"
 const VINHO = "var(--color-vinho-claro)"
+const POR_LETRA = 0.035
+const CURSOR = [
+  "relative",
+  "after:absolute",
+  "after:top-0",
+  "after:left-full",
+  "after:text-vinho-claro",
+  "after:content-['▍']",
+]
 
 type Janela = HTMLElement
 type Lote = { de: gsap.TweenVars; para: gsap.TweenVars }
@@ -89,335 +101,67 @@ function enfeite(pai: HTMLElement, estilo: Partial<CSSStyleDeclaration>) {
   return el
 }
 
-function palavras(alvo: HTMLElement) {
-  return SplitText.create(alvo, { tag: "span", type: "words" }).words
-}
-
-/** Digita o texto do elemento de novo, com um cursor vinho no fim. */
-function digitarCom(alvo: HTMLElement, atraso: number) {
-  const final = guardar(alvo)
-  const cursor = document.createElement("span")
-  cursor.setAttribute("aria-hidden", "true")
-  cursor.textContent = "▍"
-  cursor.style.color = VINHO
-  alvo.after(cursor)
-  desfazer.push(() => cursor.remove())
-  const piscar = gsap.to(cursor, {
-    duration: 0.5,
-    ease: "steps(1)",
-    opacity: 0,
-    repeat: -1,
-    yoyo: true,
-  })
-  digitar({
-    aoTerminar: () =>
-      gsap.delayedCall(1.4, () => {
-        piscar.kill()
-        cursor.remove()
-      }),
-    atraso,
-    escrever: (texto) => {
-      alvo.replaceChildren(texto)
-    },
-    final,
-    porLetra: 0.035,
-  })
-}
-
 /**
- * 1. Saída de terminal: o nome do arquivo, o título e cada "##" são
- * digitados com cursor; o texto sai palavra por palavra, como a resposta de
- * um comando; listas e retrato entram aos degraus, de cima para baixo.
+ * Digita o texto do elemento: as letras aparecem uma a uma, com o cursor
+ * vinho na letra da vez, que pisca um pouco no fim e some.
  */
-function terminal(janela: Janela) {
-  const arquivo = um(janela, "arquivo")
-  const nome = um(janela, "h1-texto")
-  if (arquivo) digitarCom(arquivo, 0.1)
-  if (nome) digitarCom(nome, 0.9)
-  for (const titulo of todos(janela, "h2-texto")) {
-    gsap.set(titulo, { visibility: "hidden" })
-    aoEntrar(titulo, () => {
-      gsap.set(titulo, { clearProps: "visibility" })
-      digitarCom(titulo, 0)
-    })
+function digitar(alvo: HTMLElement, atraso: number) {
+  const letras = SplitText.create(alvo, {
+    tag: "span",
+    type: "words,chars",
+  }).chars as HTMLElement[]
+  let comCursor: HTMLElement | undefined
+  const cursorEm = (letra?: HTMLElement) => {
+    comCursor?.classList.remove(...CURSOR, "after:animate-pulse")
+    letra?.classList.add(...CURSOR)
+    comCursor = letra
   }
-  const saida = gsap.timeline({ delay: 1.7 })
+  gsap.set(letras, { autoAlpha: 0 })
+  const linha = gsap.timeline({ delay: atraso })
+  letras.forEach((letra, i) => {
+    linha.set(letra, { autoAlpha: 1 }, i * POR_LETRA)
+    linha.call(cursorEm, [letra], i * POR_LETRA)
+  })
+  linha.call(() => comCursor?.classList.add("after:animate-pulse"))
+  linha.call(cursorEm, [undefined], "+=1.4")
+  return linha
+}
+
+/** O texto sai palavra por palavra, um bloco depois do outro. */
+function saidaDeTerminal(janela: Janela, atraso: number) {
+  const saida = gsap.timeline({ delay: atraso })
   for (const bloco of todos(janela, "texto")) {
-    const partes = palavras(bloco)
-    // O bloco some inteiro: o sublinhado do link aparecia nos espaços.
+    const partes = SplitText.create(bloco, { tag: "span", type: "words" }).words
+    // O bloco some inteiro: a borda do cargo e o sublinhado do link
+    // apareciam sozinhos antes do texto.
     gsap.set([bloco, ...partes], { autoAlpha: 0 })
     saida.set(bloco, { autoAlpha: 1 })
     saida.to(partes, { autoAlpha: 1, duration: 0.01, stagger: 0.008 })
   }
-  emLote([...todos(janela, "item"), ...todos(janela, "marco")], {
-    de: { clipPath: "inset(0% 100% 0% 0%)" },
-    para: {
+}
+
+/** Cada "##" é digitado quando chega na tela. */
+function titulosDigitados(janela: Janela) {
+  for (const titulo of todos(janela, "h2-texto")) {
+    const linha = digitar(titulo, 0).pause()
+    aoEntrar(titulo, () => linha.play())
+  }
+}
+
+/** O retrato sobe de baixo, como uma cortina que abre. */
+function retrato(janela: Janela) {
+  const foto = um(janela, "retrato")
+  if (!foto) return
+  gsap.set(foto, { clipPath: "inset(100% 0% 0% 0%)" })
+  aoEntrar(foto, () =>
+    gsap.to(foto, {
       clearProps: "clipPath",
       clipPath: "inset(0% 0% 0% 0%)",
-      duration: 0.5,
-      ease: "steps(10)",
-    },
-  })
-  const retrato = um(janela, "retrato")
-  if (!retrato) return
-  gsap.fromTo(
-    retrato,
-    { clipPath: "inset(0% 0% 100% 0%)" },
-    {
-      clearProps: "clipPath",
-      clipPath: "inset(0% 0% 0% 0%)",
-      delay: 0.4,
+      delay: 0.3,
       duration: 1.3,
-      ease: "steps(12)",
-    },
+      ease: "power3.out",
+    }),
   )
-}
-
-/** A faixa de luz que varre a janela quando ela liga. */
-function faixaDeLuz(janela: Janela) {
-  return enfeite(janela, {
-    background: `linear-gradient(to bottom, transparent, color-mix(in oklab, ${VINHO} 30%, transparent))`,
-    borderBottom: `1px solid ${VINHO}`,
-    boxShadow: `0 8px 28px ${VINHO}`,
-    height: "7rem",
-    left: "0",
-    right: "0",
-    top: "0",
-    transform: "translateY(-100%)",
-    zIndex: "10",
-  })
-}
-
-/**
- * 2. Janela que liga: nasce como um risco de luz, abre como tela de tubo,
- * os três pontos acendem e uma faixa vinho varre o conteúdo de cima a baixo.
- * Ao rolar, cada "##" acende do mesmo jeito.
- */
-function liga(janela: Janela) {
-  const corpo = janela.lastElementChild as HTMLElement | null
-  const faixa = faixaDeLuz(janela)
-  const linha = gsap.timeline({ defaults: { ease: SAIDA } })
-  linha.fromTo(
-    janela,
-    {
-      filter: "brightness(3)",
-      scaleX: 0.3,
-      scaleY: 0.004,
-      transformOrigin: "50% 180px",
-    },
-    { duration: 0.4, ease: "power3.out", scaleX: 1 },
-  )
-  linha.to(janela, { duration: 0.6, scaleY: 1 })
-  linha.to(
-    janela,
-    {
-      clearProps: "filter,transform,transformOrigin",
-      duration: 0.5,
-      filter: "brightness(1)",
-    },
-    "<",
-  )
-  linha.from(
-    todos(janela, "ponto"),
-    { duration: 0.4, ease: "back.out(3)", scale: 0, stagger: 0.08 },
-    "-=0.4",
-  )
-  if (corpo) {
-    const varrer = { duration: 1.8, ease: "power1.inOut" }
-    linha.fromTo(
-      corpo,
-      { clipPath: "inset(0% 0% 100% 0%)" },
-      { ...varrer, clearProps: "clipPath", clipPath: "inset(0% 0% 0% 0%)" },
-      "-=0.2",
-    )
-    linha.fromTo(faixa, { top: "0%" }, { ...varrer, top: "100%" }, "<")
-  }
-  linha.to(faixa, { autoAlpha: 0, duration: 0.3 })
-  const retrato = um(janela, "retrato")
-  if (retrato) {
-    linha.from(
-      retrato,
-      { clearProps: "filter", duration: 1.2, filter: "brightness(2.6)" },
-      1.1,
-    )
-  }
-  acenderTitulos(janela)
-}
-
-function acenderTitulos(janela: Janela) {
-  for (const titulo of todos(janela, "h2")) {
-    gsap.set(titulo, { opacity: 0 })
-    aoEntrar(titulo, () =>
-      gsap.fromTo(
-        titulo,
-        { filter: "brightness(3) blur(6px)", opacity: 0, scaleY: 0.2 },
-        {
-          clearProps: "filter,transform",
-          duration: 0.6,
-          ease: SAIDA,
-          filter: "brightness(1) blur(0px)",
-          opacity: 1,
-          scaleY: 1,
-        },
-      ),
-    )
-  }
-}
-
-/** Um efeito preso à rolagem, entre dois pontos do elemento. */
-function naRolagem(alvo: Element, [start, end]: [string, string]) {
-  return { end, scrub: true, start, trigger: alvo }
-}
-
-/**
- * 3. Leitura guiada: o texto começa apagado e acende palavra por palavra
- * conforme a rolagem; uma linha vinho na borda da janela mostra quanto já
- * foi lido, e cada "##" brilha quando passa pelo meio da tela.
- */
-function leitura(janela: Janela) {
-  const progresso = enfeite(janela, {
-    background: VINHO,
-    bottom: "0",
-    left: "0",
-    top: "0",
-    transformOrigin: "top",
-    width: "2px",
-    zIndex: "10",
-  })
-  gsap.fromTo(
-    progresso,
-    { scaleY: 0 },
-    {
-      ease: "none",
-      scaleY: 1,
-      scrollTrigger: naRolagem(janela, ["top 30%", "bottom bottom"]),
-    },
-  )
-  const nome = um(janela, "h1")
-  if (nome) gsap.from(nome, { duration: 1.2, ease: SAIDA, opacity: 0, y: 30 })
-  for (const bloco of todos(janela, "texto")) {
-    gsap.fromTo(
-      palavras(bloco),
-      { opacity: 0.14 },
-      {
-        ease: "none",
-        opacity: 1,
-        scrollTrigger: naRolagem(bloco, ["top 85%", "bottom 50%"]),
-        stagger: 0.1,
-      },
-    )
-  }
-  for (const item of [...todos(janela, "item"), ...todos(janela, "marco")]) {
-    gsap.fromTo(
-      item,
-      { opacity: 0.14 },
-      {
-        ease: "none",
-        opacity: 1,
-        scrollTrigger: naRolagem(item, ["top 90%", "top 55%"]),
-      },
-    )
-  }
-  brilhoNaRolagem(janela)
-}
-
-function brilhoNaRolagem(janela: Janela) {
-  for (const marca of todos(janela, "marca")) {
-    gsap.fromTo(
-      marca,
-      { filter: "brightness(0.5)" },
-      {
-        ease: "none",
-        filter: "brightness(1.8)",
-        scrollTrigger: naRolagem(marca, ["top 70%", "top 40%"]),
-      },
-    )
-  }
-  const retrato = um(janela, "retrato")
-  if (!retrato) return
-  gsap.fromTo(
-    retrato,
-    { objectPosition: "50% 0%" },
-    {
-      ease: "none",
-      objectPosition: "50% 35%",
-      scrollTrigger: naRolagem(retrato, ["top 60%", "bottom top"]),
-    },
-  )
-}
-
-/** Embaralha o texto do elemento e acerta da esquerda para a direita. */
-function embaralhar(alvo: HTMLElement, atraso: number) {
-  const final = guardar(alvo)
-  decodificar({
-    atraso,
-    escrever: (texto) => {
-      alvo.replaceChildren(texto)
-    },
-    final,
-  })
-}
-
-/**
- * 4. Decodificação: nome, títulos, datas e a stack chegam embaralhados e se
- * acertam da esquerda para a direita; o texto sai do desfoque palavra por
- * palavra e o retrato liga com um tremor de sinal.
- */
-function decodificacao(janela: Janela) {
-  const arquivo = um(janela, "arquivo")
-  const nome = um(janela, "h1-texto")
-  if (arquivo) embaralhar(arquivo, 0)
-  if (nome) embaralhar(nome, 0.15)
-  const aoRolar = ["h2-texto", "data", "skills"].flatMap((md) =>
-    todos(janela, md),
-  )
-  for (const alvo of aoRolar) {
-    gsap.set(alvo, { visibility: "hidden" })
-    aoEntrar(alvo, () => {
-      gsap.set(alvo, { clearProps: "visibility" })
-      embaralhar(alvo, 0)
-    })
-  }
-  for (const bloco of todos(janela, "texto")) {
-    const partes = palavras(bloco)
-    gsap.set(partes, { filter: "blur(8px)", opacity: 0 })
-    aoEntrar(bloco, () =>
-      gsap.to(partes, {
-        clearProps: "filter",
-        duration: 0.7,
-        ease: "power2.out",
-        filter: "blur(0px)",
-        opacity: 1,
-        stagger: 0.008,
-      }),
-    )
-  }
-  emLote([...todos(janela, "item"), ...todos(janela, "marco")], {
-    de: { opacity: 0 },
-    para: { duration: 0.5, ease: "steps(5)", opacity: 1 },
-  })
-  tremor(um(janela, "retrato"))
-}
-
-/** O retrato liga como sinal ruim: some, treme, troca de cor e assenta. */
-function tremor(retrato: HTMLElement | null) {
-  if (!retrato) return
-  const sinal = (
-    [opacity, x]: [number, number],
-    filter: string,
-  ): gsap.TweenVars => ({ duration: 0.07, filter, opacity, x })
-  gsap.set(retrato, { opacity: 0 })
-  gsap.to(retrato, {
-    clearProps: "filter,transform,opacity",
-    delay: 0.3,
-    keyframes: [
-      sinal([1, -10], "hue-rotate(70deg) saturate(2.4)"),
-      sinal([0.25, 8], "hue-rotate(0deg) saturate(1)"),
-      sinal([1, -4], "hue-rotate(-50deg) saturate(2)"),
-      sinal([0.6, 2], "hue-rotate(0deg) saturate(1)"),
-      { duration: 0.25, opacity: 1, x: 0 },
-    ],
-  })
 }
 
 /** Os anos do texto correm a partir de 2019 até o valor certo. */
@@ -486,32 +230,9 @@ function checar(janela: Janela) {
   })
 }
 
-/** A linha vinho que desce pela trajetória, com um ponto por marco. */
-function linhaDoTempo(janela: Janela) {
-  const lista = um(janela, "trajetoria")
-  if (!lista) return
-  const linha = enfeite(lista, {
-    background: VINHO,
-    bottom: "0",
-    left: "-14px",
-    top: "0",
-    transformOrigin: "top",
-    width: "1px",
-  })
-  gsap.fromTo(
-    linha,
-    { scaleY: 0 },
-    {
-      ease: "none",
-      scaleY: 1,
-      scrollTrigger: naRolagem(lista, ["top 70%", "bottom 70%"]),
-    },
-  )
-  for (const marco of todos(janela, "marco")) acenderMarco(marco)
-}
-
+/** O ponto do marco: acende quando a linha chega nele. */
 function acenderMarco(marco: HTMLElement) {
-  gsap.set(marco, { position: "relative" })
+  gsap.set(marco, { opacity: 0.25, position: "relative" })
   const ponto = enfeite(marco, {
     background: VINHO,
     borderRadius: "9999px",
@@ -521,9 +242,8 @@ function acenderMarco(marco: HTMLElement) {
     top: "1.6rem",
     width: "9px",
   })
-  const data = um(marco, "data")
   gsap.set(ponto, { scale: 0 })
-  gsap.set(marco, { opacity: 0.25 })
+  const data = um(marco, "data")
   ScrollTrigger.create({
     once: true,
     onEnter: () => {
@@ -531,9 +251,55 @@ function acenderMarco(marco: HTMLElement) {
       gsap.to(marco, { duration: 0.6, opacity: 1 })
       if (data) contarAnos(data)
     },
-    start: "top 70%",
-    trigger: marco,
+    start: "center 70%",
+    trigger: ponto,
   })
+  return ponto
+}
+
+/**
+ * A linha vinho da trajetória: vai do centro do primeiro ponto ao centro do
+ * último e cresce com a rolagem, chegando em cada ponto junto com ele.
+ */
+function linhaDoTempo(janela: Janela) {
+  const lista = um(janela, "trajetoria")
+  const pares = todos(janela, "marco").map((marco) => ({
+    marco,
+    ponto: acenderMarco(marco),
+  }))
+  const primeiro = pares[0]
+  const ultimo = pares.at(-1)
+  if (!lista || !primeiro || !ultimo) return
+  const linha = enfeite(lista, {
+    background: VINHO,
+    left: "-14px",
+    transformOrigin: "top",
+    width: "1px",
+  })
+  const centro = ({ marco, ponto }: typeof primeiro) =>
+    marco.offsetTop + ponto.offsetTop + ponto.offsetHeight / 2
+  // Mede de novo a cada refresh: a altura dos marcos muda com a largura.
+  const medir = () => {
+    const topo = centro(primeiro)
+    const fim = centro(ultimo)
+    Object.assign(linha.style, { height: `${fim - topo}px`, top: `${topo}px` })
+    return { fim, topo }
+  }
+  gsap.fromTo(
+    linha,
+    { scaleY: 0 },
+    {
+      ease: "none",
+      scaleY: 1,
+      scrollTrigger: {
+        end: () => `top+=${medir().fim} 70%`,
+        invalidateOnRefresh: true,
+        scrub: true,
+        start: () => `top+=${medir().topo} 70%`,
+        trigger: lista,
+      },
+    },
+  )
 }
 
 /** A stack vira itens soltos, para entrar um por um. */
@@ -554,39 +320,22 @@ function separarStack(janela: Janela) {
   })
 }
 
-/**
- * 5. Checklist e linha do tempo: cada princípio é marcado "[ ] → [x] → ✓";
- * uma linha vinho desce pela trajetória com a rolagem, cada marco acende um
- * ponto e os anos correm até a data certa; a stack entra item por item.
- */
-function checklist(janela: Janela) {
-  const abertura = [um(janela, "h1"), ...todos(janela, "texto")]
-  emLote(
-    abertura.filter((el): el is HTMLElement => el !== null),
-    {
-      de: { opacity: 0, y: 24 },
-      para: { opacity: 1, y: 0 },
-    },
-  )
-  const retrato = um(janela, "retrato")
-  if (retrato) {
-    gsap.fromTo(
-      retrato,
-      { clipPath: "inset(100% 0% 0% 0%)" },
-      {
-        clearProps: "clipPath",
-        clipPath: "inset(0% 0% 0% 0%)",
-        duration: 1.3,
-        ease: "power3.out",
-      },
-    )
-  }
+export function animarReadme(janela: Janela) {
+  const arquivo = um(janela, "arquivo")
+  const nome = um(janela, "h1-texto")
+  if (arquivo) digitar(arquivo, 0.1)
+  if (nome) digitar(nome, 0.5)
+  saidaDeTerminal(janela, 1.4)
+  retrato(janela)
+  titulosDigitados(janela)
   checar(janela)
   linhaDoTempo(janela)
-  emLote(separarStack(janela), {
+  // Idiomas entram como a stack; princípios e grupos da stack já animam.
+  const idiomas = todos(janela, "item").filter(
+    (item) => !item.querySelector('[data-md="check"], [data-md="skills"]'),
+  )
+  emLote([...separarStack(janela), ...idiomas], {
     de: { opacity: 0, y: 10 },
-    para: { opacity: 1, stagger: 0.04, y: 0 },
+    para: { opacity: 1, y: 0 },
   })
 }
-
-export const ANIMACOES = [terminal, liga, leitura, decodificacao, checklist]

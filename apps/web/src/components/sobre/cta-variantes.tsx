@@ -1,26 +1,33 @@
 "use client"
 
 import { type Locale, profile, t as traduzir } from "@portfolio/content"
-import { Magnetic, StatusDot } from "@portfolio/ui"
+import { StatusDot, TiltCard } from "@portfolio/ui"
+import { Button } from "@portfolio/ui/components/button"
 import gsap from "gsap"
-import { Download } from "lucide-react"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { Download, RotateCcw } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
-import { useEffect, useRef, useState } from "react"
+import {
+  type PointerEvent,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react"
+
+import { cn } from "@/lib/utils"
 
 import { type Canal, alvo, CANAIS } from "../inicio/canais"
 
+gsap.registerPlugin(ScrollTrigger)
+
 /*
- * Cinco CTAs para o fim da página Sobre (mocks de 29/12, trocados por
- * ?cta=1..5): o "Vamos conversar." da home fica só na home. Todos ficam no
- * desenho de terminal do README, sem repetir a lista grande de canais.
+ * Mocks do fim da página Sobre, segunda rodada (29/12): o Rodrigo não quis
+ * nenhum dos cinco primeiros. Trocados pelo painel de `?mocks`; sem
+ * escolha, fica o contato da home.
  */
 
 const SECAO = "mx-auto max-w-7xl px-4 py-24 lg:px-8 lg:py-32"
-const MARCA = "font-mono text-vinho-claro"
-
-function canal(platform: string) {
-  return CANAIS.find((item) => item.platform === platform)
-}
 
 function useCurriculo() {
   return traduzir(profile.resumeUrl, useLocale() as Locale)
@@ -38,241 +45,51 @@ function useCopiar() {
   return { copiado, copiar }
 }
 
-/** Abre o canal como o link abriria: e-mail na mesma aba, o resto em outra. */
-function abrir(url: string) {
-  if (url.startsWith("mailto:")) window.location.href = url
-  else window.open(url, "_blank", "noreferrer")
+function assinarRelogio(avisar: () => void) {
+  const id = setInterval(avisar, 15_000)
+  return () => clearInterval(id)
 }
 
-type Atalho = { nome: string; tecla: string; url: string }
-
-/** As teclas da barra do pager: e, w, l, g e c (currículo). */
-function useAtalhos(atalhos: Atalho[]) {
-  useEffect(() => {
-    const apertar = (evento: KeyboardEvent) => {
-      const foco = evento.target as HTMLElement
-      const digitando = foco.closest("input, textarea, [contenteditable]")
-      if (digitando || evento.ctrlKey || evento.metaKey || evento.altKey) return
-      const atalho = atalhos.find((item) => item.tecla === evento.key)
-      if (atalho) abrir(atalho.url)
-    }
-    window.addEventListener("keydown", apertar)
-    return () => window.removeEventListener("keydown", apertar)
-  }, [atalhos])
+/** A hora em São Paulo; no servidor, um marcador (a real só no cliente). */
+function useHoraSaoPaulo() {
+  const locale = useLocale()
+  return useSyncExternalStore(
+    assinarRelogio,
+    () =>
+      new Intl.DateTimeFormat(locale, {
+        hour: "2-digit",
+        minute: "2-digit",
+        timeZone: "America/Sao_Paulo",
+      }).format(new Date()),
+    () => "--:--",
+  )
 }
 
-/**
- * 1. Fim do arquivo: uma frase grande e a barra de status de um pager
- * (`less`), com "(FIM)" em vídeo invertido e um atalho de teclado por canal.
- */
-function FimDoArquivo() {
-  const t = useTranslations("sobrePagina.cta")
+/** Os canais em pílulas, com a cor de cada um no hover, e o currículo. */
+function Pilulas() {
   const curriculo = useCurriculo()
   const rotuloCv = useTranslations("inicio.contato")("curriculo")
-  const [atalhos] = useState<Atalho[]>(() => [
-    ...CANAIS.map((item) => ({
-      nome: item.nome,
-      tecla: item.platform === "whatsapp" ? "w" : (item.platform[0] ?? ""),
-      url: item.url,
-    })),
-    { nome: rotuloCv, tecla: "c", url: curriculo },
-  ])
-  useAtalhos(atalhos)
-
+  const pilula =
+    "group flex h-11 items-center gap-2 rounded-full border border-border px-5 font-mono text-sm transition-colors hover:border-foreground/40"
   return (
-    <section id="contato" className={SECAO}>
-      <p className="max-w-4xl text-4xl font-semibold tracking-tight text-balance md:text-6xl">
-        {t("fimFrase")}
-      </p>
-      <div className="mt-14 flex flex-wrap items-center gap-x-7 gap-y-3 border-y border-border py-3 font-mono text-sm">
-        <span className="bg-foreground px-1.5 text-background">{t("fim")}</span>
-        {atalhos.map((atalho) => (
-          <a
-            key={atalho.tecla}
-            href={atalho.url}
-            {...(atalho.url.startsWith("http")
-              ? { rel: "noreferrer", target: "_blank" }
-              : {})}
-            className="group flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <kbd className="rounded border border-border px-1.5 text-xs transition-colors group-hover:border-vinho-claro group-hover:text-vinho-claro">
-              {atalho.tecla}
-            </kbd>
-            {atalho.nome}
-          </a>
-        ))}
-        <span className="ml-auto text-xs text-muted-foreground max-md:hidden">
-          {t("teclas")}
-        </span>
-      </div>
-    </section>
-  )
-}
-
-/** Uma linha do bloco de código: `$ canal  contato  [ação]`. */
-function LinhaCodigo({
-  acao,
-  item,
-}: {
-  acao: { copiado: boolean; rotulo: string; usar: () => void }
-  item: { comando: string; valor: string }
-}) {
-  return (
-    <li className="flex flex-wrap items-center gap-x-4 gap-y-1 py-2">
-      <span className="w-24 shrink-0 text-muted-foreground">
-        <span className={MARCA}>$</span> {item.comando}
-      </span>
-      <span className="min-w-0 break-all">{item.valor}</span>
-      <button
-        type="button"
-        onClick={acao.usar}
-        className="ml-auto text-xs text-muted-foreground underline-offset-4 transition-colors hover:text-vinho-claro hover:underline"
-      >
-        [{acao.rotulo}
-        {acao.copiado ? " ✓" : ""}]
-      </button>
-    </li>
-  )
-}
-
-/**
- * 2. O README continua: uma seção "## Contato" na mesma janela, com um bloco
- * de código, uma linha por canal, e o botão de copiar ou abrir em cada uma.
- */
-function SecaoNoReadme() {
-  const t = useTranslations("sobrePagina.cta")
-  const disponivel = useTranslations("inicio.abertura")("disponivel")
-  const { copiado, copiar } = useCopiar()
-  const curriculo = useCurriculo()
-  const linhas = CANAIS.map((item) => ({ item, valor: item.handle }))
-
-  return (
-    <section id="contato" className={SECAO}>
-      <div className="overflow-hidden rounded-2xl border border-border bg-card">
-        <p className="border-b border-border px-5 py-3.5 font-mono text-xs text-muted-foreground">
-          ~/rodrigo-vieira/README.md
-        </p>
-        <div className="flex flex-col gap-6 p-6 md:p-10">
-          <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
-            <span aria-hidden className={MARCA}>
-              ##{" "}
-            </span>
-            {t("contatoTitulo")}
-          </h2>
-          <p className="flex items-center gap-2 text-lg text-muted-foreground">
-            <StatusDot />
-            {disponivel}. {t("contatoFrase")}
-          </p>
-          <ul className="divide-y divide-border rounded-xl border border-border bg-background/60 px-5 py-2 font-mono text-sm">
-            {linhas.map(({ item, valor }) => {
-              const copia = item.platform === "email"
-              return (
-                <LinhaCodigo
-                  key={item.platform}
-                  item={{ comando: item.platform, valor }}
-                  acao={{
-                    copiado: copiado === valor,
-                    rotulo: copia
-                      ? t(copiado === valor ? "copiado" : "copiar")
-                      : t("abrir"),
-                    usar: () => (copia ? copiar(valor) : abrir(item.url)),
-                  }}
-                />
-              )
-            })}
-            <LinhaCodigo
-              item={{
-                comando: "curl -O",
-                valor: curriculo.split("/").pop() ?? "",
-              }}
-              acao={{
-                copiado: false,
-                rotulo: t("baixar"),
-                usar: () => window.open(curriculo, "_blank", "noreferrer"),
-              }}
-            />
-          </ul>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-/**
- * 3. Prompt: a pessoa escreve a primeira linha da conversa ali mesmo, num
- * campo com cara de terminal, e manda por e-mail ou WhatsApp já preenchido.
- */
-function Prompt() {
-  const t = useTranslations("sobrePagina.cta")
-  const [texto, setTexto] = useState("")
-  const email = profile.socials.find((item) => item.platform === "email")
-  const whats = canal("whatsapp")
-  const mensagem = encodeURIComponent(texto || t("promptExemplo"))
-  const botao =
-    "rounded-full border border-border px-5 py-2.5 font-mono text-sm transition-colors hover:border-vinho-claro hover:text-vinho-claro"
-
-  return (
-    <section id="contato" className={SECAO}>
-      <div className="mx-auto max-w-3xl rounded-2xl border border-border bg-card p-6 md:p-10">
-        <p className="font-mono text-sm text-muted-foreground">
-          <span className={MARCA}>❯</span> ./contato.sh
-        </p>
-        <label
-          htmlFor="primeira-linha"
-          className="mt-8 block text-2xl font-semibold tracking-tight md:text-3xl"
+    <div className="flex flex-wrap justify-center gap-3">
+      {CANAIS.map((item) => (
+        <a
+          key={item.platform}
+          data-marca={item.platform}
+          href={item.url}
+          {...alvo(item)}
+          className={pilula}
         >
-          {t("promptRotulo")}
-        </label>
-        <div className="mt-6 flex items-start gap-3 font-mono text-lg">
-          <span aria-hidden className={MARCA}>
-            ❯
-          </span>
-          <textarea
-            id="primeira-linha"
-            rows={2}
-            value={texto}
-            onChange={(evento) => setTexto(evento.target.value)}
-            placeholder={t("promptExemplo")}
-            className="w-full resize-none bg-transparent caret-vinho-claro outline-none placeholder:text-muted-foreground/60"
-          />
-        </div>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <a
-            className={botao}
-            href={`${email?.url ?? ""}?subject=${encodeURIComponent(t("assunto"))}&body=${mensagem}`}
-          >
-            {t("porEmail")} →
-          </a>
-          {whats ? (
-            <a
-              className={botao}
-              href={`${whats.url}?text=${mensagem}`}
-              rel="noreferrer"
-              target="_blank"
-            >
-              {t("porWhatsapp")} →
-            </a>
-          ) : null}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-/** Os canais pequenos, em linha, embaixo do CTA principal. */
-function CanaisEmLinha({ curriculo }: { curriculo: string }) {
-  const rotuloCv = useTranslations("inicio.contato")("curriculo")
-  const link =
-    "flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
-  return (
-    <div className="flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-sm">
-      {CANAIS.filter((item) => item.platform !== "email").map((item: Canal) => (
-        <a key={item.platform} href={item.url} {...alvo(item)} className={link}>
-          <item.Icone className="size-4" />
+          <item.Icone className="size-4 text-muted-foreground transition-colors group-hover:cor-marca" />
           {item.nome}
         </a>
       ))}
-      <a href={curriculo} download className={link}>
+      <a
+        href={curriculo}
+        download
+        className="flex h-11 items-center gap-2 rounded-full bg-vinho px-5 font-mono text-sm transition-colors hover:bg-vinho-claro"
+      >
         <Download className="size-4" />
         {rotuloCv}
       </a>
@@ -280,97 +97,359 @@ function CanaisEmLinha({ curriculo }: { curriculo: string }) {
   )
 }
 
-/**
- * 4. O e-mail em letras enormes: clicar copia o endereço, e os outros
- * canais ficam pequenos, numa linha embaixo.
- */
-function EmailGrande() {
-  const t = useTranslations("sobrePagina.cta")
-  const disponivel = useTranslations("inicio.abertura")("disponivel")
-  const { copiado, copiar } = useCopiar()
-  const curriculo = useCurriculo()
-  const endereco = canal("email")?.handle ?? ""
-
-  return (
-    <section id="contato" className={SECAO}>
-      <p className="flex items-center gap-2 font-mono text-sm text-muted-foreground">
-        <StatusDot />
-        {disponivel}
-      </p>
-      <button
-        type="button"
-        onClick={() => copiar(endereco)}
-        className="group mt-8 block text-left text-4xl font-semibold tracking-tight break-all md:text-6xl lg:text-7xl"
-      >
-        <span className="decoration-vinho-claro decoration-2 underline-offset-8 group-hover:underline">
-          {endereco}
-        </span>
-      </button>
-      <p className="mt-4 font-mono text-sm text-muted-foreground">
-        <span className={MARCA}>❯</span>{" "}
-        {copiado ? `${t("copiado")} ✓` : t("emailFrase")}
-      </p>
-      <div className="mt-12 border-t border-border pt-6">
-        <CanaisEmLinha curriculo={curriculo} />
-      </div>
-    </section>
-  )
-}
-
-/** Faixa que corre sem parar; parada com menos movimento pedido. */
-function useLetreiro() {
-  const faixa = useRef<HTMLDivElement>(null)
+/** O feixe desce com a rolagem, bate na linha e acende o título. */
+function useFeixe() {
+  const secao = useRef<HTMLElement>(null)
   useEffect(() => {
+    const el = secao.current
+    if (!el) return
+    const parte = (nome: string) =>
+      el.querySelectorAll(`[data-feixe="${nome}"]`)
     const mm = gsap.matchMedia()
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.to(faixa.current, {
-        duration: 28,
-        ease: "none",
-        repeat: -1,
-        xPercent: -50,
-      })
+      gsap
+        .timeline({
+          scrollTrigger: {
+            end: "bottom bottom",
+            scrub: 0.6,
+            start: "top 90%",
+            trigger: el,
+          },
+        })
+        .from(parte("raio"), { ease: "none", scaleY: 0 })
+        .from(parte("impacto"), { duration: 0.3, scaleX: 0 })
+        .from(parte("brilho"), { duration: 0.3, opacity: 0 }, "<")
+        .from(
+          parte("titulo"),
+          { duration: 0.3, filter: "blur(10px)", opacity: 0.1 },
+          "<",
+        )
+        .from(parte("resto"), {
+          duration: 0.4,
+          opacity: 0,
+          stagger: 0.08,
+          y: 16,
+        })
     })
     return () => mm.revert()
   }, [])
-  return faixa
+  return secao
 }
 
 /**
- * 5. Letreiro: a disponibilidade corre em letras vazadas, de ponta a ponta,
- * e no meio um botão redondo e magnético abre o e-mail.
+ * 1. Feixe: um laser vinho desce do fim do README conforme a rolagem, bate
+ * numa linha de luz e acende "Vamos conversar."; os canais vêm em pílulas.
+ * Ecoa o feixe da abertura da home, em CSS (sem shader).
  */
-function Letreiro() {
-  const faixa = useLetreiro()
-  const curriculo = useCurriculo()
-  const abertura = useTranslations("inicio.abertura")
-  const frase = `${abertura("disponivel")} ❯ `
-  const email = canal("email")
-
+function Feixe() {
+  const t = useTranslations("inicio.contato")
+  const disponivel = useTranslations("inicio.abertura")("disponivel")
+  const secao = useFeixe()
   return (
-    <section id="contato" className="overflow-hidden py-24 lg:py-32">
-      <div ref={faixa} aria-hidden className="flex w-max whitespace-nowrap">
-        {Array.from({ length: 6 }, (_, i) => (
-          <span
-            key={i}
-            className="pr-8 text-6xl font-semibold tracking-tight text-transparent [-webkit-text-stroke:1px_var(--color-muted-foreground)] md:text-8xl"
-          >
-            {frase}
-          </span>
-        ))}
+    <section
+      ref={secao}
+      className="mx-auto flex max-w-7xl flex-col items-center px-4 pb-24 lg:px-8 lg:pb-32"
+    >
+      <div aria-hidden className="relative h-[45svh] w-px">
+        <span
+          data-feixe="raio"
+          className="absolute inset-0 origin-top bg-linear-to-b from-transparent via-vinho-claro/60 to-vinho-claro"
+        />
+        <span
+          data-feixe="raio"
+          className="absolute inset-y-0 -left-1 w-2.5 origin-top bg-linear-to-b from-transparent to-vinho-claro/50 blur-md"
+        />
       </div>
-      <div className="mx-auto mt-14 flex max-w-7xl flex-col items-center gap-10 px-4 lg:px-8">
-        <Magnetic>
-          <a
-            href={email?.url}
-            className="flex size-40 items-center justify-center rounded-full bg-vinho text-center font-mono text-sm text-foreground transition-colors hover:bg-vinho-claro md:size-48"
-          >
-            {abertura("falar")} →
-          </a>
-        </Magnetic>
-        <CanaisEmLinha curriculo={curriculo} />
+      <div aria-hidden className="relative h-px w-full max-w-3xl">
+        <span
+          data-feixe="brilho"
+          className="absolute top-1/2 left-1/2 h-56 w-[40rem] max-w-[90vw] -translate-1/2 rounded-full bg-vinho/35 blur-3xl"
+        />
+        <span
+          data-feixe="impacto"
+          className="absolute inset-0 bg-linear-to-r from-transparent via-vinho-claro to-transparent"
+        />
+      </div>
+      <div className="relative mt-14 flex flex-col items-center gap-7 text-center">
+        <h2
+          data-feixe="titulo"
+          className="text-6xl font-semibold tracking-tight [text-shadow:0_0_48px_color-mix(in_oklch,var(--color-vinho-claro)_40%,transparent)] md:text-8xl"
+        >
+          {t("titulo")}
+        </h2>
+        <p
+          data-feixe="resto"
+          className="max-w-lg text-xl text-pretty text-muted-foreground"
+        >
+          {t("texto")}
+        </p>
+        <p
+          data-feixe="resto"
+          className="flex items-center gap-2 font-mono text-sm text-muted-foreground"
+        >
+          <StatusDot />
+          {disponivel}
+        </p>
+        <div data-feixe="resto">
+          <Pilulas />
+        </div>
       </div>
     </section>
   )
 }
 
-export const CTAS = [FimDoArquivo, SecaoNoReadme, Prompt, EmailGrande, Letreiro]
+/** Cada bloco guarda onde está o mouse, para a luz segui-lo por dentro. */
+function useHolofote() {
+  const grade = useRef<HTMLDivElement>(null)
+  function mover(evento: PointerEvent<HTMLDivElement>) {
+    const blocos = grade.current?.querySelectorAll<HTMLElement>("[data-bloco]")
+    for (const bloco of blocos ?? []) {
+      const caixa = bloco.getBoundingClientRect()
+      bloco.style.setProperty("--x", `${evento.clientX - caixa.left}px`)
+      bloco.style.setProperty("--y", `${evento.clientY - caixa.top}px`)
+    }
+  }
+  return { grade, mover }
+}
+
+const BLOCO =
+  "relative overflow-hidden rounded-2xl border border-border bg-card p-6 transition-colors hover:border-foreground/25 before:pointer-events-none before:absolute before:inset-0 before:bg-[radial-gradient(22rem_circle_at_var(--x,50%)_var(--y,50%),color-mix(in_oklch,var(--color-vinho-claro)_16%,transparent),transparent_65%)] before:opacity-0 before:transition-opacity before:duration-300 group-hover/bento:before:opacity-100"
+
+function BlocoCanal({ canal }: { canal: Canal }) {
+  const t = useTranslations("sobrePagina.cta")
+  const { copiado, copiar } = useCopiar()
+  const classe = cn(BLOCO, "group flex min-h-36 flex-col text-left md:min-h-52")
+  const email = canal.platform === "email"
+  const acao = copiado ? t("copiado") : t("copiar")
+  const conteudo = (
+    <>
+      <canal.Icone className="size-8 text-muted-foreground transition-colors duration-300 group-hover:cor-marca" />
+      <span
+        aria-hidden
+        className="absolute top-6 right-6 font-mono text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+      >
+        {email ? "⧉" : "↗"}
+      </span>
+      <span className="mt-auto flex flex-col gap-1">
+        <span className="text-2xl font-semibold tracking-tight">
+          {canal.nome}
+        </span>
+        <span className="truncate font-mono text-xs text-muted-foreground">
+          {canal.handle}
+        </span>
+        {email ? (
+          <span className="font-mono text-xs text-vinho-claro">{acao}</span>
+        ) : null}
+      </span>
+    </>
+  )
+  if (email) {
+    return (
+      <button
+        type="button"
+        data-bloco
+        data-marca={canal.platform}
+        onClick={() => copiar(canal.handle)}
+        className={classe}
+      >
+        {conteudo}
+      </button>
+    )
+  }
+  return (
+    <a
+      data-bloco
+      data-marca={canal.platform}
+      href={canal.url}
+      {...alvo(canal)}
+      className={classe}
+    >
+      {conteudo}
+    </a>
+  )
+}
+
+/**
+ * 2. Bento: um bloco grande com o convite, a disponibilidade, a hora agora
+ * em São Paulo e o currículo; um bloco por canal. Uma luz vinho segue o
+ * mouse por dentro dos blocos. O e-mail copia ao clicar.
+ */
+function Bento() {
+  const t = useTranslations("inicio.contato")
+  const cta = useTranslations("sobrePagina.cta")
+  const disponivel = useTranslations("inicio.abertura")("disponivel")
+  const hora = useHoraSaoPaulo()
+  const curriculo = useCurriculo()
+  const { grade, mover } = useHolofote()
+  return (
+    <section className={SECAO}>
+      <div
+        ref={grade}
+        onPointerMove={mover}
+        className="group/bento grid gap-3 md:grid-cols-4"
+      >
+        <div
+          data-bloco
+          className={cn(
+            BLOCO,
+            "flex flex-col justify-between gap-12 md:col-span-2 md:row-span-2 md:p-10",
+          )}
+        >
+          <div className="flex flex-col gap-5">
+            <h2 className="text-5xl font-semibold tracking-tight md:text-7xl">
+              {t("titulo")}
+            </h2>
+            <p className="max-w-md text-lg text-pretty text-muted-foreground">
+              {t("texto")}
+            </p>
+          </div>
+          <div className="flex flex-col gap-4 font-mono text-sm text-muted-foreground">
+            <p className="flex items-center gap-2">
+              <StatusDot />
+              {disponivel}
+            </p>
+            <p>
+              {cta("horaLocal")} ·{" "}
+              <span className="text-foreground tabular-nums">{hora}</span>
+            </p>
+            <Button
+              asChild
+              variant="contorno"
+              size="cta"
+              className="self-start"
+            >
+              <a href={curriculo} download>
+                <Download />
+                {t("curriculo")}
+              </a>
+            </Button>
+          </div>
+        </div>
+        {CANAIS.map((item) => (
+          <BlocoCanal key={item.platform} canal={item} />
+        ))}
+      </div>
+    </section>
+  )
+}
+
+const FACE =
+  "absolute inset-0 flex flex-col justify-between rounded-2xl border border-border p-7 shadow-[0_30px_80px_-20px_color-mix(in_oklch,var(--color-vinho)_45%,transparent)] [backface-visibility:hidden]"
+
+function Frente({ virado, virar }: { virado: boolean; virar: () => void }) {
+  const locale = useLocale() as Locale
+  const t = useTranslations("sobrePagina.cta")
+  const disponivel = useTranslations("inicio.abertura")("disponivel")
+  return (
+    <div
+      inert={virado}
+      className={cn(FACE, "bg-linear-140 from-card from-35% to-vinho/60")}
+    >
+      <div className="flex items-center justify-between font-mono text-sm">
+        <span>
+          <span className="text-vinho-claro">❯</span> rodrigo-vieira
+        </span>
+        <StatusDot />
+      </div>
+      <div className="flex flex-col gap-2">
+        <p className="text-3xl font-semibold tracking-tight md:text-4xl">
+          {profile.name}
+        </p>
+        <p className="text-muted-foreground">
+          {traduzir(profile.headline, locale)}
+        </p>
+      </div>
+      <div className="flex items-end justify-between gap-4 font-mono text-xs text-muted-foreground">
+        <span>{disponivel}</span>
+        <span>São Paulo · BR</span>
+      </div>
+      <button
+        type="button"
+        onClick={virar}
+        aria-label={t("virar")}
+        className="absolute inset-0 rounded-2xl"
+      />
+    </div>
+  )
+}
+
+function Verso({ virado, voltar }: { virado: boolean; voltar: () => void }) {
+  const t = useTranslations("sobrePagina.cta")
+  const curriculo = useCurriculo()
+  const rotuloCv = useTranslations("inicio.contato")("curriculo")
+  return (
+    <div
+      inert={!virado}
+      className={cn(FACE, "[transform:rotateY(180deg)] bg-card")}
+    >
+      <ul className="flex flex-col">
+        {CANAIS.map((item) => (
+          <li key={item.platform} data-marca={item.platform}>
+            <a
+              href={item.url}
+              {...alvo(item)}
+              className="group flex items-center gap-3 border-b border-border py-2.5 text-sm"
+            >
+              <item.Icone className="size-4 text-muted-foreground transition-colors group-hover:cor-marca" />
+              <span className="font-medium">{item.nome}</span>
+              <span className="ml-auto truncate font-mono text-xs text-muted-foreground max-sm:hidden">
+                {item.handle}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div className="flex items-center justify-between font-mono text-sm">
+        <a
+          href={curriculo}
+          download
+          className="flex items-center gap-2 text-vinho-claro transition-colors hover:text-foreground"
+        >
+          <Download className="size-4" />
+          {rotuloCv}
+        </a>
+        <button
+          type="button"
+          onClick={voltar}
+          className="flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
+        >
+          <RotateCcw className="size-3.5" />
+          {t("voltar")}
+        </button>
+      </div>
+    </div>
+  )
+}
+
+/**
+ * 3. Cartão de visita: inclina seguindo o mouse e vira ao clicar; na frente,
+ * nome, cargo e disponibilidade; no verso, os canais e o currículo.
+ */
+function Cartao() {
+  const t = useTranslations("inicio.contato")
+  const cta = useTranslations("sobrePagina.cta")
+  const [virado, setVirado] = useState(false)
+  return (
+    <section className={cn(SECAO, "flex flex-col items-center gap-12")}>
+      <h2 className="text-center text-5xl font-semibold tracking-tight md:text-7xl">
+        {t("titulo")}
+      </h2>
+      <TiltCard className="w-full max-w-xl">
+        <div className="[perspective:1600px]">
+          <div
+            className={cn(
+              "relative aspect-[3/4] transition-transform duration-700 ease-out [transform-style:preserve-3d] sm:aspect-[1.75]",
+              virado && "[transform:rotateY(180deg)]",
+            )}
+          >
+            <Frente virado={virado} virar={() => setVirado(true)} />
+            <Verso virado={virado} voltar={() => setVirado(false)} />
+          </div>
+        </div>
+      </TiltCard>
+      <p className="font-mono text-xs text-muted-foreground">{cta("virar")}</p>
+    </section>
+  )
+}
+
+export const CTAS = [Feixe, Bento, Cartao]

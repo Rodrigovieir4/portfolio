@@ -324,7 +324,7 @@ export default async function SobrePage({
           </div>
         </div>
       </section>
-      {/* Mocks de 29/12, até o Rodrigo escolher: ?mocks abre o painel. */}
+      {/* README animado (escolhido em 29/12); o CTA ainda em mocks: ?mocks. */}
       <AnimacaoReadme />
       <PainelMocks />
       <CtaSobre>
