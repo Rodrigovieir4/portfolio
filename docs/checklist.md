@@ -61,7 +61,8 @@ Trabalho do agente:
 - [x] CTA do Sobre: escolhido o 7, a seda; os outros mocks, o painel e as
       bibliotecas 3D saíram (29/12). O deploy fica para o fim
 - [x] Ideias saiu do cabeçalho e do menu do celular e ficou no rodapé (29/12)
-- [ ] Seções do menu: decidir se entra outra no lugar de Ideias
+- [x] No lugar de Ideias, o botão Jogar no cabeçalho (29/12)
+- [x] Bandeja do "Falar comigo" com animação nova (29/12)
 
 ## Base do repositório
 

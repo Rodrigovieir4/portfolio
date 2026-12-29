@@ -10,10 +10,12 @@ import {
 import { useState } from "react"
 
 import { Link } from "@/i18n/navigation"
+import { cn } from "@/lib/utils"
 
 import { Idiomas } from "./idiomas"
+import { Mira } from "./jogar"
 
-type Rota = "/casos" | "/projetos" | "/sobre"
+type Rota = "/casos" | "/jogo" | "/projetos" | "/sobre"
 
 interface Props {
   fechar: string
@@ -55,8 +57,17 @@ export function MenuCelular({ fechar, menu, paginas }: Props) {
             {paginas.map(({ rota, rotulo }) => (
               <li key={rota}>
                 <SheetClose asChild>
-                  <Link href={rota} className={ITEM}>
+                  <Link
+                    href={rota}
+                    className={cn(
+                      ITEM,
+                      rota === "/jogo" && "flex items-center gap-4",
+                    )}
+                  >
                     {rotulo}
+                    {rota === "/jogo" ? (
+                      <Mira className="size-8 text-vinho-claro" />
+                    ) : null}
                   </Link>
                 </SheetClose>
               </li>

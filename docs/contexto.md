@@ -412,7 +412,14 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   com um texto só parece abandonada; ficou no rodapé, e as páginas seguem no
   ar (o Sobre e o Post 17 levam para a ideia). Volta ao cabeçalho com três
   textos: candidatos são os Posts 1 (já saiu), 23 (26/02) e 29 (12/03). Ele
-  sugeriu uma seção de métricas no lugar; ficou para decidir. Decisões do
+  sugeriu uma seção de métricas no lugar; a recomendação foi não fazer
+  (repetiria os números da home e dos casos) e pôr o jogo. Ele aceitou:
+  entrou o **Jogar** (`inicio/jogar.tsx`), último item do cabeçalho, como
+  pílula própria: um laser vinho dá a volta na borda (`borda-laser` no
+  globals.css), e no hover a mira de quatro hastes fecha e gira, o fundo
+  acende em vinho e o rótulo se decodifica; no clique, a pílula afunda. No
+  menu do celular, "Jogar" vem com a mira em vinho; no rodapé, é um link
+  como os outros. Leva ao jogo atual do quarto em `/jogo`. Decisões do
   mesmo dia: manter a digitação dos "##" no Sobre, deploy só no fim (por
   ora, só commits) e pente fino dos textos do Sobre feito por ele antes.
 - **Página Sobre** (03/12, pedido dele: estava fora do estilo e não podia
@@ -495,7 +502,9 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
 - **Bandeja do "Falar comigo"** (29/12, pedido dele): no hover ou no foco,
   desce embaixo do botão uma bandeja com WhatsApp, e-mail, LinkedIn, GitHub
   e o CV, um a um. Substitui o CV que deslizava ao lado (27/11). Só com
-  mouse, a partir de 768 px.
+  mouse, a partir de 768 px. A primeira animação (descer e aparecer) ele não gostou; agora a pílula
+  se abre da direita para a esquerda e cada item corre do canto do botão até
+  o seu lugar, saindo do desfoque com uma mola, do CV ao WhatsApp.
 - **Página de cada projeto** (02/12, pedido dele): no lugar de "imagens em
   breve", o vídeo de apresentação com som (`presentation` no projeto,
   `public/projetos/<slug>/apresentacao-completa.mp4`, 1280 px, 2 a 5 MB,

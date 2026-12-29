@@ -491,6 +491,41 @@
 }
 
 /*
+ * Botão "Jogar" do cabeçalho: um risco de laser vinho dá a volta na borda da
+ * pílula, devagar. A máscara recorta o miolo e só a borda de 1 px aparece.
+ * Com menos movimento, o risco fica parado no alto.
+ */
+@property --volta-laser {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes volta-laser {
+  to {
+    --volta-laser: 360deg;
+  }
+}
+
+@utility borda-laser {
+  padding: 1px;
+  background: conic-gradient(
+    from var(--volta-laser),
+    color-mix(in oklch, var(--color-foreground) 14%, transparent) 0 62%,
+    var(--color-vinho-claro) 86%,
+    color-mix(in oklch, var(--color-foreground) 14%, transparent) 100%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  animation: volta-laser 4s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/*
  * Cursor do prompt na marca: depois da digitação, pisca como num terminal
  * (aceso e apagado de uma vez), devagar e só quatro vezes; depois fica parado.
  */

@@ -57,23 +57,37 @@ export function FalarComigo({
   )
 }
 
-// Cada item da bandeja chega um pouco depois do anterior.
-const ATRASOS = [
-  "delay-0",
-  "delay-[40ms]",
-  "delay-[80ms]",
-  "delay-[120ms]",
-  "delay-[160ms]",
-]
+/*
+ * A bandeja sai de baixo do botão: a pílula se abre da direita para a
+ * esquerda e cada item corre do canto do botão até o seu lugar, com desfoque
+ * e uma mola no fim. O CV, mais perto, chega primeiro; o WhatsApp, por
+ * último (pedido do Rodrigo, 29/12: a descida de antes não agradou). Na
+ * volta, todos recolhem juntos, sem atraso.
+ */
+const ABRE =
+  "[clip-path:inset(0_0_0_100%_round_9999px)] group-focus-within/falar:[clip-path:inset(0_0_0_0_round_9999px)] group-hover/falar:[clip-path:inset(0_0_0_0_round_9999px)]"
 
 const ITEM =
-  "flex h-9 items-center justify-center rounded-full text-muted-foreground opacity-0 transition duration-300 hover:bg-muted group-focus-within/falar:translate-y-0 group-focus-within/falar:opacity-100 group-hover/falar:translate-y-0 group-hover/falar:opacity-100 -translate-y-1"
+  "flex h-9 translate-x-(--de) scale-75 items-center justify-center rounded-full text-muted-foreground opacity-0 blur-sm transition duration-500 ease-spring hover:bg-muted group-focus-within/falar:translate-x-0 group-focus-within/falar:scale-100 group-focus-within/falar:opacity-100 group-focus-within/falar:blur-none group-hover/falar:translate-x-0 group-hover/falar:scale-100 group-hover/falar:opacity-100 group-hover/falar:blur-none"
+
+// De onde cada canal sai (a distância até o CV) e quando, na ordem de CANAIS.
+const SAIDA = [
+  "[--de:12.5rem] group-focus-within/falar:delay-[120ms] group-hover/falar:delay-[120ms]",
+  "[--de:10rem] group-focus-within/falar:delay-[90ms] group-hover/falar:delay-[90ms]",
+  "[--de:7.5rem] group-focus-within/falar:delay-[60ms] group-hover/falar:delay-[60ms]",
+  "[--de:5rem] group-focus-within/falar:delay-[30ms] group-hover/falar:delay-[30ms]",
+]
 
 /** Os canais e o CV, embaixo do botão; o pt-3 é a ponte do hover. */
 function Bandeja({ cv }: { cv: { href: string; rotulo: string } }) {
   return (
-    <div className="pointer-events-none invisible absolute top-full right-0 pt-3 group-focus-within/falar:pointer-events-auto group-focus-within/falar:visible group-hover/falar:pointer-events-auto group-hover/falar:visible max-md:hidden">
-      <div className="flex items-center gap-1 rounded-full border border-border bg-background/85 p-1.5 shadow-2xl backdrop-blur-xl">
+    <div className="pointer-events-none invisible absolute top-full right-0 pt-3 transition-all duration-500 group-focus-within/falar:pointer-events-auto group-focus-within/falar:visible group-hover/falar:pointer-events-auto group-hover/falar:visible max-md:hidden">
+      <div
+        className={cn(
+          "flex items-center gap-1 rounded-full border border-border bg-background/85 p-1.5 shadow-2xl backdrop-blur-xl transition-[clip-path] duration-500 ease-out-expo",
+          ABRE,
+        )}
+      >
         {CANAIS.map((canal, i) => (
           <a
             key={canal.platform}
@@ -81,7 +95,7 @@ function Bandeja({ cv }: { cv: { href: string; rotulo: string } }) {
             {...alvo(canal)}
             aria-label={canal.nome}
             data-marca={canal.platform}
-            className={cn(ITEM, ATRASOS[i], "w-9 hover:cor-marca")}
+            className={cn(ITEM, SAIDA[i], "w-9 hover:cor-marca")}
           >
             <canal.Icone className="size-4" />
           </a>
@@ -93,8 +107,7 @@ function Bandeja({ cv }: { cv: { href: string; rotulo: string } }) {
           aria-label={cv.rotulo}
           className={cn(
             ITEM,
-            ATRASOS[CANAIS.length],
-            "gap-1.5 px-3.5 text-sm text-foreground",
+            "gap-1.5 px-3.5 text-sm text-foreground [--de:1.5rem]",
           )}
         >
           <Download className="size-3.5" />

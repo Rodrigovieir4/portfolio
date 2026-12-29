@@ -100,19 +100,21 @@ export async function Rodape() {
         <nav className="flex flex-col gap-3 md:col-span-3">
           <Rotulo>{t("navegar")}</Rotulo>
           <ul className="flex flex-col gap-2 text-sm">
-            {[...PAGINAS, ["ideias", "/ideias"] as const].map(
-              ([chave, rota]) => (
-                <li key={chave}>
-                  <Link
-                    href={rota}
-                    // Só a cor da letra muda, como no "Jogar o portfólio".
-                    className="text-muted-foreground transition-colors hover:text-vinho-claro focus-visible:text-vinho-claro"
-                  >
-                    {nav(chave)}
-                  </Link>
-                </li>
-              ),
-            )}
+            {[
+              ...PAGINAS,
+              ["ideias", "/ideias"] as const,
+              ["jogar", "/jogo"] as const,
+            ].map(([chave, rota]) => (
+              <li key={chave}>
+                <Link
+                  href={rota}
+                  // Só a cor da letra muda, como no "Jogar o portfólio".
+                  className="text-muted-foreground transition-colors hover:text-vinho-claro focus-visible:text-vinho-claro"
+                >
+                  {nav(chave)}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
         <Contatos rotulo={t("contato")} />
