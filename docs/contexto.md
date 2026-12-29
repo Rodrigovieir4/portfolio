@@ -420,8 +420,10 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   acende em vinho e o rótulo se decodifica; no clique, a pílula afunda. No
   menu do celular, "Jogar" vem com a mira em vinho; no rodapé, é um link
   como os outros. Leva ao jogo atual do quarto em `/jogo`. Decisões do
-  mesmo dia: manter a digitação dos "##" no Sobre, deploy só no fim (por
-  ora, só commits) e pente fino dos textos do Sobre feito por ele antes.
+  mesmo dia: manter a digitação dos "##" no Sobre e pente fino dos textos do
+  Sobre feito por ele com calma. Ainda em 29/12 ele pediu o deploy: a
+  `feat/sobre-mocks` (com a `fix/sobre-fatos` dentro) entrou na `main` por
+  avanço rápido, depois do check e do teste de ponta a ponta.
 - **Página Sobre** (03/12, pedido dele: estava fora do estilo e não podia
   repetir a home): virou um README aberto num terminal, escolhido entre 8
   mocks (`D:/workspace/Claude outputs/portfolio-estetica/sobre-mocks/`). A

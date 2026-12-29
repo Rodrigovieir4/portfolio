@@ -53,13 +53,14 @@ Trabalho do agente:
       segunda tentativa
 - [ ] Fotos próprias para os casos da DB Store
 - [ ] Religar os servidores quando precisar: site na 3400 e API na 3001
-- [ ] Página Sobre corrigida (29/12): aprovada por ele em texto. Ele vai
-      ler os textos com calma para um pente fino; o deploy fica para o fim
-      (por ora, só commits)
+- [x] Página Sobre corrigida, com animação do README, CTA da seda, Jogar
+      no cabeçalho e bandeja nova: no ar em 29/12, a pedido dele
+- [ ] Pente fino dos textos do Sobre: ele vai ler com calma (notas abertas
+      em `contexto.md`, "Página Sobre")
 - [x] Animação do README do Sobre: mistura da 1 com a 5, bugs corrigidos,
       cursor fino, princípios e trajetória refeitos (29/12)
 - [x] CTA do Sobre: escolhido o 7, a seda; os outros mocks, o painel e as
-      bibliotecas 3D saíram (29/12). O deploy fica para o fim
+      bibliotecas 3D saíram (29/12)
 - [x] Ideias saiu do cabeçalho e do menu do celular e ficou no rodapé (29/12)
 - [x] No lugar de Ideias, o botão Jogar no cabeçalho (29/12)
 - [x] Bandeja do "Falar comigo" com animação nova (29/12)
