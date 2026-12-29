@@ -56,10 +56,8 @@ Trabalho do agente:
       para subir
 - [x] Animação do README do Sobre: mistura da 1 com a 5, bugs corrigidos,
       cursor fino, princípios e trajetória refeitos (29/12)
-- [ ] CTA do Sobre (29/12): ele escolhe no painel de `/pt/sobre?mocks`
-      (1 feixe, 2 bento, 3 cartão, 4 vidro, 5 crachá, 6 editorial, 7 seda);
-      gostou do 7. Depois limpar os outros, o painel e as dependências 3D
-      que sobrarem, e subir
+- [x] CTA do Sobre: escolhido o 7, a seda; os outros mocks, o painel e as
+      bibliotecas 3D saíram (29/12). Falta o ok para subir
 - [ ] Seções do menu: decidir se Ideias sai e se entra outra (29/12)
 
 ## Base do repositório

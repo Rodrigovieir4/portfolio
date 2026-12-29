@@ -477,8 +477,14 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     rolagem: o cartão abre a partir de um traço de laser no meio, o
     título sobe palavra por palavra e a seda corre com a rolagem. O 3D e
     o shader só carregam com placa de vídeo e sem menos movimento
-    (`cena.ts`); fora disso, cada um tem a versão parada em HTML. Sem
-    escolha, fica o contato da home.
+    (`cena.ts`); fora disso, cada um tem a versão parada em HTML.
+  - CTA escolhido (29/12): o 7, a seda (`cta-sobre.tsx`, `seda-shader.ts`).
+    Ele perguntou se valia ter CTA no Sobre ou só o README; a recomendação
+    foi manter, porque é onde a pessoa termina de ler e decide falar com
+    ele. Saíram os outros seis, o painel `?mocks` e as bibliotecas 3D
+    (three, react-three-fiber, drei, rapier, meshline). O shader só liga
+    com placa de vídeo e sem menos movimento; sem isso, fica um brilho
+    vinho parado em CSS.
 - **Bandeja do "Falar comigo"** (29/12, pedido dele): no hover ou no foco,
   desce embaixo do botão uma bandeja com WhatsApp, e-mail, LinkedIn, GitHub
   e o CV, um a um. Substitui o CV que deslizava ao lado (27/11). Só com

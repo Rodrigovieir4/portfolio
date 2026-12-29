@@ -14,10 +14,8 @@ import {
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import Image from "next/image"
 
-import { Contato } from "@/components/inicio/contato"
 import { AnimacaoReadme } from "@/components/sobre/animacao-readme"
 import { CtaSobre } from "@/components/sobre/cta-sobre"
-import { PainelMocks } from "@/components/sobre/painel-mocks"
 import { alternativas } from "@/i18n/caminho"
 import { Link } from "@/i18n/navigation"
 import { routing } from "@/i18n/routing"
@@ -324,12 +322,9 @@ export default async function SobrePage({
           </div>
         </div>
       </section>
-      {/* README animado (escolhido em 29/12); o CTA ainda em mocks: ?mocks. */}
+      {/* README animado e o CTA da seda, escolhidos por ele em 29/12. */}
       <AnimacaoReadme />
-      <PainelMocks />
-      <CtaSobre>
-        <Contato />
-      </CtaSobre>
+      <CtaSobre />
     </>
   )
 }
