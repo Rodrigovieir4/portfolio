@@ -8,13 +8,13 @@ import { IdiomasExpande } from "./idiomas"
 import { Marca } from "./marca"
 import { MenuCelular } from "./menu-celular"
 
-// Na ordem em que as seções aparecem no início (sobre, casos, projetos);
-// ideias não tem seção lá e fica por último (pedido do Rodrigo, 02/12).
+// Na ordem em que as seções aparecem no início (sobre, casos, projetos).
+// Ideias saiu do cabeçalho até ter três textos e ficou só no rodapé
+// (pedido do Rodrigo, 29/12).
 export const PAGINAS = [
   ["sobre", "/sobre"],
   ["casos", "/casos"],
   ["projetos", "/projetos"],
-  ["ideias", "/ideias"],
 ] as const
 
 // No hover (e no foco do teclado), uma barra vermelha cresce do centro

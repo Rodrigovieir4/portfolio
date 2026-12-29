@@ -29,15 +29,15 @@ const raw = [
         text: {
           pt: [
             "A maioria dos meus commits deste ano tem um coautor. E ele não é humano: é o Claude, um agente de IA de programação. Não escondo isso.",
-            "A pergunta que importa não é se a IA escreve código. É outra: o que impede um agente de fazer besteira num sistema que mexe com dinheiro de verdade? Na plataforma de sorteios com Pix e cartão que mantenho, a resposta virou um conjunto de regras.",
+            "A pergunta que importa não é se a IA escreve código. É outra: o que impede um agente de fazer besteira num sistema que mexe com dinheiro de verdade? Na plataforma de sorteios com Pix que mantenho, a resposta virou um conjunto de regras.",
           ],
           en: [
             "Most of my commits this year have a co-author. And it is not human: it is Claude, an AI coding agent. I do not hide it.",
-            "The question that matters is not whether AI writes code. It is a different one: what stops an agent from breaking a system that moves real money? On the raffle platform with Pix and card payments that I maintain, the answer became a set of rules.",
+            "The question that matters is not whether AI writes code. It is a different one: what stops an agent from breaking a system that moves real money? On the raffle platform with Pix payments that I maintain, the answer became a set of rules.",
           ],
           es: [
             "La mayoría de mis commits de este año tienen un coautor. Y no es humano: es Claude, un agente de IA de programación. No lo escondo.",
-            "La pregunta que importa no es si la IA escribe código. Es otra: ¿qué impide que un agente haga un desastre en un sistema que mueve dinero de verdad? En la plataforma de sorteos con Pix y tarjeta que mantengo, la respuesta se convirtió en un conjunto de reglas.",
+            "La pregunta que importa no es si la IA escribe código. Es otra: ¿qué impide que un agente haga un desastre en un sistema que mueve dinero de verdad? En la plataforma de sorteos con Pix que mantengo, la respuesta se convirtió en un conjunto de reglas.",
           ],
         },
       },

@@ -408,6 +408,13 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   Casos, Projetos) e Ideias, que não tem seção lá, fica por último. Vale no
   cabeçalho, no menu do celular e no rodapé (`PAGINAS` em
   `inicio/cabecalho.tsx`).
+  **29/12:** Ideias saiu do cabeçalho e do menu do celular, porque uma seção
+  com um texto só parece abandonada; ficou no rodapé, e as páginas seguem no
+  ar (o Sobre e o Post 17 levam para a ideia). Volta ao cabeçalho com três
+  textos: candidatos são os Posts 1 (já saiu), 23 (26/02) e 29 (12/03). Ele
+  sugeriu uma seção de métricas no lugar; ficou para decidir. Decisões do
+  mesmo dia: manter a digitação dos "##" no Sobre, deploy só no fim (por
+  ora, só commits) e pente fino dos textos do Sobre feito por ele antes.
 - **Página Sobre** (03/12, pedido dele: estava fora do estilo e não podia
   repetir a home): virou um README aberto num terminal, escolhido entre 8
   mocks (`D:/workspace/Claude outputs/portfolio-estetica/sobre-mocks/`). A

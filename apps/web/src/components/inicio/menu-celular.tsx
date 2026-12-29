@@ -13,7 +13,7 @@ import { Link } from "@/i18n/navigation"
 
 import { Idiomas } from "./idiomas"
 
-type Rota = "/casos" | "/ideias" | "/projetos" | "/sobre"
+type Rota = "/casos" | "/projetos" | "/sobre"
 
 interface Props {
   fechar: string

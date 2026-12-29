@@ -27,8 +27,9 @@ Respostas do Rodrigo:
 - [ ] Corrigir o recibo verde no app do Esplêndido antes do Post 6 (11/01):
       o texto revisado descreve a versão corrigida; lista em
       `linkedin-videos/post-06-o-codigo-que-le-o-recibo/correcoes-no-app.md`
-- [ ] A ideia "Programo com IA" no site diz "Pix e cartão" na DB Store, mas o
-      cartão está desligado lá desde 14/07: decidir se fica só "Pix"
+- [x] A ideia "Programo com IA" dizia "Pix e cartão" na DB Store, mas o
+      cartão está desligado lá desde 14/07: virou só "Pix" no site e no texto
+      do Post 17 (29/12). O Post 3 ainda diz "Pix e cartão": decidir com ele
 - [ ] Assistir aos vídeos dos Posts 3, 4 e 5 e dar as instruções (em 24/12
       ainda não tinha visto)
 - [ ] Vídeo de perfil v3 (`linkedin-videos/perfil/v3/`): aprovar ou não
@@ -52,13 +53,15 @@ Trabalho do agente:
       segunda tentativa
 - [ ] Fotos próprias para os casos da DB Store
 - [ ] Religar os servidores quando precisar: site na 3400 e API na 3001
-- [ ] Página Sobre corrigida (29/12): aprovada por ele em texto; falta o ok
-      para subir
+- [ ] Página Sobre corrigida (29/12): aprovada por ele em texto. Ele vai
+      ler os textos com calma para um pente fino; o deploy fica para o fim
+      (por ora, só commits)
 - [x] Animação do README do Sobre: mistura da 1 com a 5, bugs corrigidos,
       cursor fino, princípios e trajetória refeitos (29/12)
 - [x] CTA do Sobre: escolhido o 7, a seda; os outros mocks, o painel e as
-      bibliotecas 3D saíram (29/12). Falta o ok para subir
-- [ ] Seções do menu: decidir se Ideias sai e se entra outra (29/12)
+      bibliotecas 3D saíram (29/12). O deploy fica para o fim
+- [x] Ideias saiu do cabeçalho e do menu do celular e ficou no rodapé (29/12)
+- [ ] Seções do menu: decidir se entra outra no lugar de Ideias
 
 ## Base do repositório
 
