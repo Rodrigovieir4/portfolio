@@ -471,7 +471,24 @@
       "intermediario": "intermedio",
       "basico": "básico"
     },
-    "lerIdeia": "Leer cómo uso IA"
+    "lerIdeia": "Leer cómo uso IA",
+    "cta": {
+      "fim": "(FIN)",
+      "fimFrase": "Llegaste al final del archivo. El próximo paso es tuyo.",
+      "teclas": "Pulsa la tecla o haz clic",
+      "contatoTitulo": "Contacto",
+      "contatoFrase": "¿Prefieres copiar y pegar? Está todo aquí.",
+      "copiar": "copiar",
+      "copiado": "copiado",
+      "abrir": "abrir",
+      "baixar": "descargar",
+      "promptRotulo": "Escribe la primera línea de la conversación",
+      "promptExemplo": "Hola, Rodrigo. Tengo un proyecto y quería conversar.",
+      "porEmail": "Enviar por e-mail",
+      "porWhatsapp": "Enviar por WhatsApp",
+      "assunto": "Contacto desde el portfolio",
+      "emailFrase": "Haz clic en la dirección para copiarla."
+    }
   },
   "ideiasPagina": {
     "titulo": "Ideas",

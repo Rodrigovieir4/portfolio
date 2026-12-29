@@ -15,6 +15,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import Image from "next/image"
 
 import { Contato } from "@/components/inicio/contato"
+import { AnimacaoReadme } from "@/components/sobre/animacao-readme"
+import { CtaSobre } from "@/components/sobre/cta-sobre"
 import { alternativas } from "@/i18n/caminho"
 import { Link } from "@/i18n/navigation"
 import { routing } from "@/i18n/routing"
@@ -66,11 +68,11 @@ export async function generateMetadata({
 /** Um título de seção com o "##" do markdown na frente. */
 function Titulo({ children }: { children: string }) {
   return (
-    <h2 data-mov="subir" className={H2}>
-      <span aria-hidden className={MARCA}>
+    <h2 data-mov="subir" data-md="h2" className={H2}>
+      <span aria-hidden data-md="marca" className={MARCA}>
         ##{" "}
       </span>
-      {children}
+      <span data-md="h2-texto">{children}</span>
     </h2>
   )
 }
@@ -78,11 +80,29 @@ function Titulo({ children }: { children: string }) {
 /** A barra da janela: três pontos e o nome do arquivo. */
 function Barra() {
   return (
-    <div className="flex items-center gap-2 border-b border-border px-5 py-3.5">
-      <span aria-hidden className="size-3 rounded-full bg-vinho-claro" />
-      <span aria-hidden className="size-3 rounded-full bg-muted-foreground" />
-      <span aria-hidden className="size-3 rounded-full bg-foreground/30" />
-      <span className="ml-3 font-mono text-xs text-muted-foreground">
+    <div
+      data-md="barra"
+      className="flex items-center gap-2 border-b border-border px-5 py-3.5"
+    >
+      <span
+        aria-hidden
+        data-md="ponto"
+        className="size-3 rounded-full bg-vinho-claro"
+      />
+      <span
+        aria-hidden
+        data-md="ponto"
+        className="size-3 rounded-full bg-muted-foreground"
+      />
+      <span
+        aria-hidden
+        data-md="ponto"
+        className="size-3 rounded-full bg-foreground/30"
+      />
+      <span
+        data-md="arquivo"
+        className="ml-3 font-mono text-xs text-muted-foreground"
+      >
         ~/rodrigo-vieira/README.md
       </span>
     </div>
@@ -98,25 +118,36 @@ async function Abertura({ locale }: Props) {
     <div className="flex flex-col gap-5">
       <h1
         data-mov="titulo"
+        data-md="h1"
         className="text-5xl font-semibold tracking-tight text-balance md:text-6xl"
       >
-        <span aria-hidden className={MARCA}>
+        <span aria-hidden data-md="marca" className={MARCA}>
           #{" "}
         </span>
-        {profile.name}
+        <span data-md="h1-texto">{profile.name}</span>
       </h1>
       <p
         data-mov="abertura"
+        data-md="texto"
         className="border-l-2 border-vinho-claro pl-4 text-lg text-muted-foreground"
       >
         {t("cargo")}
       </p>
       {traduzir(profile.bio, locale).map((paragrafo) => (
-        <p key={paragrafo} data-mov="subir" className="text-lg text-pretty">
+        <p
+          key={paragrafo}
+          data-mov="subir"
+          data-md="texto"
+          className="text-lg text-pretty"
+        >
           {paragrafo}
         </p>
       ))}
-      <p data-mov="subir" className="text-lg text-pretty text-vinho-claro">
+      <p
+        data-mov="subir"
+        data-md="texto"
+        className="text-lg text-pretty text-vinho-claro"
+      >
         {ia}{" "}
         <Link
           href={{
@@ -142,8 +173,13 @@ async function ComoTrabalho() {
       <Titulo>{t("comoTrabalho")}</Titulo>
       <ul className="flex flex-col gap-3">
         {principios.map(([titulo, texto]) => (
-          <li key={titulo} data-mov="subir" className="flex gap-3 text-pretty">
-            <span aria-hidden className={MARCA}>
+          <li
+            key={titulo}
+            data-mov="subir"
+            data-md="item"
+            className="flex gap-3 text-pretty"
+          >
+            <span aria-hidden data-md="check" className={MARCA}>
               ✓
             </span>
             <span>
@@ -176,15 +212,16 @@ async function Trajetoria({ locale }: Props) {
   return (
     <section>
       <Titulo>{t("trajetoria")}</Titulo>
-      <ol className="flex flex-col">
+      <ol data-md="trajetoria" className="relative flex flex-col">
         {lista.map((item) => (
           <li
             key={item.id}
             data-mov="subir"
+            data-md="marco"
             className="grid gap-1 border-t border-border py-5 md:grid-cols-[11rem_1fr] md:gap-6"
           >
             {/* Mês e ano, como na home e no currículo (pedido de 29/12). */}
-            <span className="font-mono text-sm text-vinho-claro">
+            <span data-md="data" className="font-mono text-sm text-vinho-claro">
               {periodo(item, {
                 emAndamento: t("emAndamento"),
                 hoje: t("hoje"),
@@ -222,16 +259,17 @@ async function Lateral({ locale }: Props) {
         priority
         sizes="(min-width: 1024px) 360px, 90vw"
         data-mov="retrato"
+        data-md="retrato"
         className="aspect-4/5 w-full rounded-xl object-cover object-top"
       />
       <Titulo>{t("stack")}</Titulo>
       <dl className="flex flex-col gap-4">
         {skillGroups.map((grupo) => (
-          <div key={grupo.id} data-mov="subir">
+          <div key={grupo.id} data-mov="subir" data-md="item">
             <dt className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
               {traduzir(grupo.label, locale)}
             </dt>
-            <dd className="mt-1 text-pretty">
+            <dd data-md="skills" className="mt-1 text-pretty">
               {grupo.skills.map((skill) => skillName(skill, locale)).join(", ")}
             </dd>
           </div>
@@ -240,7 +278,11 @@ async function Lateral({ locale }: Props) {
       <Titulo>{t("idiomas")}</Titulo>
       <ul className="flex flex-col gap-2">
         {languages.map((idioma) => (
-          <li key={idioma.code} className="flex justify-between gap-4">
+          <li
+            key={idioma.code}
+            data-md="item"
+            className="flex justify-between gap-4"
+          >
             <span>{traduzir(idioma.name, locale)}</span>
             <span className="font-mono text-sm text-muted-foreground">
               {t(`niveis.${idioma.level}`)}
@@ -267,7 +309,8 @@ export default async function SobrePage({
       <section className="mx-auto max-w-7xl px-4 pt-32 pb-20 lg:px-8 lg:pt-40">
         <div
           data-mov="abertura"
-          className="overflow-hidden rounded-2xl border border-border bg-card"
+          data-md="janela"
+          className="relative overflow-hidden rounded-2xl border border-border bg-card"
         >
           <Barra />
           <div className="grid gap-12 p-6 md:p-10 lg:grid-cols-[1fr_340px] lg:gap-16">
@@ -280,7 +323,11 @@ export default async function SobrePage({
           </div>
         </div>
       </section>
-      <Contato />
+      {/* Mocks de 29/12, até o Rodrigo escolher: ?anim=1..5 e ?cta=1..5. */}
+      <AnimacaoReadme />
+      <CtaSobre>
+        <Contato />
+      </CtaSobre>
     </>
   )
 }

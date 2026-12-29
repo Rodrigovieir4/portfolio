@@ -471,7 +471,24 @@
       "intermediario": "intermediate",
       "basico": "basic"
     },
-    "lerIdeia": "Read how I use AI"
+    "lerIdeia": "Read how I use AI",
+    "cta": {
+      "fim": "(END)",
+      "fimFrase": "You reached the end of the file. The next step is yours.",
+      "teclas": "Press the key or click",
+      "contatoTitulo": "Contact",
+      "contatoFrase": "Rather copy and paste? It is all here.",
+      "copiar": "copy",
+      "copiado": "copied",
+      "abrir": "open",
+      "baixar": "download",
+      "promptRotulo": "Write the first line of the conversation",
+      "promptExemplo": "Hi Rodrigo, I have a project and would like to talk.",
+      "porEmail": "Send by e-mail",
+      "porWhatsapp": "Send on WhatsApp",
+      "assunto": "Contact from the portfolio",
+      "emailFrase": "Click the address to copy it."
+    }
   },
   "ideiasPagina": {
     "titulo": "Ideas",

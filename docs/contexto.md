@@ -435,6 +435,26 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     não entram.
   - CS2 Cortex é do freela (out/2025 a mar/2026), mesmo com commits pela DBC
     em nov e dez/2026: ele confirmou em 29/12.
+- **Mocks do Sobre** (29/12, pedido dele, branch `feat/sobre-mocks`, em
+  cima de `fix/sobre-fatos`): o README ganha animação própria e o "Vamos
+  conversar" deixa de ser o mesmo da home. São 5 + 5 versões para ele
+  escolher, trocadas pela URL: `?anim=1..5` e `?cta=1..5` (dá para juntar).
+  Sem parâmetro, a página fica como está.
+  - Animações (`components/sobre/readme-animacoes.ts`): 1 saída de terminal
+    (digita nome e títulos, texto sai palavra por palavra); 2 tela que liga
+    (risco de luz que abre, faixa vinho varre); 3 leitura guiada (texto
+    acende com a rolagem, barra de progresso na borda); 4 decodificação
+    (letras embaralhadas se acertam, texto sai do desfoque); 5 checklist e
+    linha do tempo ("[ ] → [x] → ✓", linha vinho com pontos, anos correm).
+  - CTAs (`components/sobre/cta-variantes.tsx`): 1 fim do arquivo (barra do
+    `less` com atalhos de teclado reais); 2 seção "## Contato" com comandos
+    para copiar; 3 `./contato.sh` com caixa para escrever a primeira linha e
+    mandar por e-mail ou WhatsApp; 4 e-mail gigante que copia ao clicar;
+    5 letreiro correndo com botão redondo magnético.
+  - As marcas `data-md` na página são o ponto de apoio dos mocks. A troca de
+    texto é desfeita na limpeza do efeito: sem isso, a segunda montagem do
+    React (no dev) lia o texto já apagado. Escolhidas as duas, o que sobrar
+    sai e a escolha vira padrão, sem parâmetro.
 - **Página de cada projeto** (02/12, pedido dele): no lugar de "imagens em
   breve", o vídeo de apresentação com som (`presentation` no projeto,
   `public/projetos/<slug>/apresentacao-completa.mp4`, 1280 px, 2 a 5 MB,

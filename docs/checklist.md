@@ -54,6 +54,8 @@ Trabalho do agente:
 - [ ] Religar os servidores quando precisar: site na 3400 e API na 3001
 - [ ] Página Sobre corrigida (29/12): aprovada por ele em texto; falta o ok
       para subir
+- [ ] Mocks do Sobre (29/12): ele escolhe 1 de 5 animações do README
+      (`?anim=`) e 1 de 5 CTAs (`?cta=`); depois limpar os outros e subir
 
 ## Base do repositório
 
