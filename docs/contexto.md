@@ -439,7 +439,9 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   cima de `fix/sobre-fatos`): o README ganha animação própria e o "Vamos
   conversar" deixa de ser o mesmo da home. São 5 + 5 versões para ele
   escolher, trocadas pela URL: `?anim=1..5` e `?cta=1..5` (dá para juntar).
-  Sem parâmetro, a página fica como está.
+  Com `?mocks`, um painel fixo embaixo troca as dez versões sem recarregar
+  (pedido dele, para não abrir 10 links). Sem parâmetro, a página fica como
+  está e o painel não aparece.
   - Animações (`components/sobre/readme-animacoes.ts`): 1 saída de terminal
     (digita nome e títulos, texto sai palavra por palavra); 2 tela que liga
     (risco de luz que abre, faixa vinho varre); 3 leitura guiada (texto

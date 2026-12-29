@@ -17,6 +17,7 @@ import Image from "next/image"
 import { Contato } from "@/components/inicio/contato"
 import { AnimacaoReadme } from "@/components/sobre/animacao-readme"
 import { CtaSobre } from "@/components/sobre/cta-sobre"
+import { PainelMocks } from "@/components/sobre/painel-mocks"
 import { alternativas } from "@/i18n/caminho"
 import { Link } from "@/i18n/navigation"
 import { routing } from "@/i18n/routing"
@@ -323,8 +324,9 @@ export default async function SobrePage({
           </div>
         </div>
       </section>
-      {/* Mocks de 29/12, até o Rodrigo escolher: ?anim=1..5 e ?cta=1..5. */}
+      {/* Mocks de 29/12, até o Rodrigo escolher: ?mocks abre o painel. */}
       <AnimacaoReadme />
+      <PainelMocks />
       <CtaSobre>
         <Contato />
       </CtaSobre>
