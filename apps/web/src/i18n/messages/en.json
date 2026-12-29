@@ -281,7 +281,6 @@
       "texto": "Graduated in Systems Analysis and Development and pursuing a graduate degree in Software Engineering at USP. I take care of products in production",
       "destaque": "from end to end.",
       "mais": "More about me",
-      "ia": "I use AI every day to move faster. Architecture decisions, code review and what ships to production stay with me.",
       "itens": [
         [
           "Education",
@@ -439,29 +438,50 @@
   "sobrePagina": {
     "rotulo": "About",
     "descricao": "Who Rodrigo Vieira is, how he works and the road so far.",
-    "cargo": "Full Stack developer in São Paulo, working remotely for Brazil and Europe.",
+    "cargo": "Full Stack developer in São Paulo, with live products in Brazil and Portugal.",
     "retratoAlt": "Portrait of Rodrigo Vieira",
+    "procuro": {
+      "titulo": "What I'm looking for",
+      "texto": "A back-end or full stack role at a technology or financial company, with strong engineering and experienced people to learn alongside. Remote, hybrid or on-site in São Paulo."
+    },
     "comoTrabalho": "How I work",
     "principios": [
       [
         "From database to deploy",
-        "I take care of the system until it runs in production, and keep taking care of it once it is live."
-      ],
-      [
-        "AI with guardrails",
-        "What AI writes goes through the same guardrails as my own code: staging first, tests against a real PostgreSQL and a rehearsed deploy."
+        "I take on the whole system, including when it arrives already broken in production.",
+        "Inheriting a system in production"
       ],
       [
         "Passed is not works",
-        "Tests against a real database, deploys rehearsed on a copy and a check of what actually reached production."
+        "Staging first, tests against a real PostgreSQL, a deploy rehearsed on a copy and a check of what actually reached production.",
+        "The webhook that answered OK"
       ],
       [
         "Measure before guessing",
-        "I improve what can be measured: query time, performance score, page weight."
+        "I only optimize what I can measure: query time, performance score, page weight.",
+        "90 ms to 3.5 ms"
+      ],
+      [
+        "AI with guardrails",
+        "I use AI every day to move faster. Architecture, code review and what ships to production stay with me.",
+        "I code with AI: the rules"
       ]
     ],
-    "trajetoria": "Journey",
+    "experiencia": "Experience",
     "stack": "Stack",
+    "stackGrupos": [
+      ["Back-end", "TypeScript, Node.js, NestJS, REST APIs, OpenAPI"],
+      ["Data", "PostgreSQL, Supabase, TypeORM, Row Level Security"],
+      [
+        "Payments & security",
+        "Pix (EFI), Stripe Connect, idempotent webhooks, role-based access control, JWT"
+      ],
+      ["Cloud & delivery", "AWS, Docker, GitHub Actions"],
+      ["Testing", "Jest, Vitest, Playwright"],
+      ["Front-end & mobile", "React, Next.js, React Native, Flutter"],
+      ["Education & study", "Java, Spring Boot, Python, MySQL, MongoDB"]
+    ],
+    "formacao": "Education",
     "idiomas": "Languages",
     "hoje": "today",
     "emAndamento": "in progress",
@@ -472,7 +492,6 @@
       "intermediario": "intermediate",
       "basico": "basic"
     },
-    "lerIdeia": "Read how I use AI",
     "cta": {
       "horaLocal": "Now in São Paulo"
     }

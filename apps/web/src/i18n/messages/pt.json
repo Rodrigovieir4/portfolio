@@ -281,7 +281,6 @@
       "texto": "Formado em Análise e Desenvolvimento de Sistemas e pós-graduando em Engenharia de Software na USP. Cuido de produto em produção",
       "destaque": "de ponta a ponta.",
       "mais": "Mais sobre mim",
-      "ia": "Uso IA todos os dias para ir mais rápido. As decisões de arquitetura, a revisão do código e o que vai para produção continuam comigo.",
       "itens": [
         [
           "Formação",
@@ -439,29 +438,50 @@
   "sobrePagina": {
     "rotulo": "Sobre",
     "descricao": "Quem é Rodrigo Vieira, como trabalha e o caminho até aqui.",
-    "cargo": "Desenvolvedor Full Stack em São Paulo, trabalhando remoto para o Brasil e a Europa.",
+    "cargo": "Desenvolvedor Full Stack em São Paulo, com produtos no ar no Brasil e em Portugal.",
     "retratoAlt": "Retrato de Rodrigo Vieira",
+    "procuro": {
+      "titulo": "O que procuro",
+      "texto": "Uma vaga de back-end ou full stack em uma empresa de tecnologia ou do setor financeiro, com engenharia forte e gente experiente para aprender junto. Remoto, híbrido ou presencial em São Paulo."
+    },
     "comoTrabalho": "Como trabalho",
     "principios": [
       [
         "Do banco ao deploy",
-        "Cuido do sistema até ele rodar em produção, e continuo cuidando depois que ele está no ar."
-      ],
-      [
-        "IA com travas",
-        "O que a IA escreve passa pelas mesmas travas que o meu código: staging primeiro, testes contra PostgreSQL real e deploy ensaiado."
+        "Assumo o sistema inteiro, inclusive quando ele já chega quebrado em produção.",
+        "Herdar um sistema em produção"
       ],
       [
         "Passou não é funciona",
-        "Testes contra banco real, deploy ensaiado numa cópia e conferência do que chegou em produção."
+        "Staging primeiro, teste contra PostgreSQL real, deploy ensaiado numa cópia e conferência do que chegou em produção.",
+        "O webhook que respondia ok"
       ],
       [
         "Medir antes de achar",
-        "Melhoro o que dá para medir: tempo de consulta, nota de desempenho, peso de página."
+        "Só otimizo o que consigo medir: tempo de consulta, nota de desempenho, peso de página.",
+        "90 ms para 3,5 ms"
+      ],
+      [
+        "IA com travas",
+        "Uso IA todos os dias para ir mais rápido. Arquitetura, revisão do código e o que vai para produção continuam comigo.",
+        "Programo com IA: as regras"
       ]
     ],
-    "trajetoria": "Trajetória",
+    "experiencia": "Experiência",
     "stack": "Stack",
+    "stackGrupos": [
+      ["Back-end", "TypeScript, Node.js, NestJS, APIs REST, OpenAPI"],
+      ["Dados", "PostgreSQL, Supabase, TypeORM, Row Level Security"],
+      [
+        "Pagamentos e segurança",
+        "Pix (EFI), Stripe Connect, webhooks idempotentes, controle de acesso por papel, JWT"
+      ],
+      ["Cloud e entrega", "AWS, Docker, GitHub Actions"],
+      ["Testes", "Jest, Vitest, Playwright"],
+      ["Front-end e mobile", "React, Next.js, React Native, Flutter"],
+      ["Formação e estudo", "Java, Spring Boot, Python, MySQL, MongoDB"]
+    ],
+    "formacao": "Formação",
     "idiomas": "Idiomas",
     "hoje": "hoje",
     "emAndamento": "em andamento",
@@ -472,7 +492,6 @@
       "intermediario": "intermediário",
       "basico": "básico"
     },
-    "lerIdeia": "Ler como uso IA",
     "cta": {
       "horaLocal": "Agora em São Paulo"
     }

@@ -55,8 +55,9 @@ Trabalho do agente:
 - [ ] Religar os servidores quando precisar: site na 3400 e API na 3001
 - [x] Página Sobre corrigida, com animação do README, CTA da seda, Jogar
       no cabeçalho e bandeja nova: no ar em 29/12, a pedido dele
-- [ ] Pente fino dos textos do Sobre: ele vai ler com calma (notas abertas
-      em `contexto.md`, "Página Sobre")
+- [x] Sobre reestruturado com o texto dele: ordem nova, "O que procuro",
+      princípios com link, Experiência e Formação separadas (29/12)
+- [ ] Ele aprovar o Sobre novo antes do deploy (só no commit local)
 - [x] Animação do README do Sobre: mistura da 1 com a 5, bugs corrigidos,
       cursor fino, princípios e trajetória refeitos (29/12)
 - [x] CTA do Sobre: escolhido o 7, a seda; os outros mocks, o painel e as

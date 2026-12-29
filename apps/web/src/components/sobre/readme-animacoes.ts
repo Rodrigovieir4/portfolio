@@ -8,8 +8,8 @@ gsap.registerPlugin(ScrollTrigger, SplitText)
  * A animação do README da página Sobre (escolhida em 29/12, mistura dos
  * mocks 1 e 5, ajustada no mesmo dia): a abertura sai como saída de
  * terminal, o retrato sobe de baixo e, na rolagem, os princípios sobem um a
- * um, cada marco da trajetória entra como uma linha de log (risco, data
- * digitada, texto) e a stack entra item por item. A trajetória é diferente
+ * um, cada marco da experiência entra como uma linha de log (risco, data
+ * digitada, texto) e a stack entra item por item. A experiência é diferente
  * da home de propósito: lá é a linha com pontos. Roda só com movimento
  * liberado no sistema; sem isso, a página fica parada e inteira.
  *
@@ -272,11 +272,11 @@ export function animarReadme(janela: Janela) {
   titulosDigitados(janela)
   principios(janela)
   trajetoria(janela)
-  // Idiomas entram como a stack; princípios e grupos da stack já animam.
-  const idiomas = todos(janela, "item").filter(
+  // Formação e idiomas entram como a stack; princípios e grupos já animam.
+  const soltos = todos(janela, "item").filter(
     (item) => !item.querySelector('[data-md="check"], [data-md="skills"]'),
   )
-  emLote([...separarStack(janela), ...idiomas], {
+  emLote([...separarStack(janela), ...soltos], {
     de: { opacity: 0, y: 10 },
     para: { opacity: 1, y: 0 },
   })

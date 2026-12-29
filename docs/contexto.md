@@ -432,6 +432,28 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   normal, para quem não é da área ler sem esforço. Tudo cabe na janela:
   texto, nota sobre IA, princípios, trajetória com o resumo de cada item e,
   na coluna da direita, o retrato, a stack por área e os idiomas.
+- **Sobre reestruturado** (29/12, texto dele em pt, que substitui as
+  versões anteriores; en e es traduzidos no mesmo tom; o visual ficou):
+  - Computador: coluna principal com nome, cargo, bio, "O que procuro" e
+    "Como trabalho"; lateral com retrato, Stack, Formação e Idiomas;
+    Experiência na largura toda, embaixo das duas. Celular: nome, cargo,
+    retrato, bio, procuro, princípios, Experiência, Stack, Formação,
+    Idiomas. As colunas viram `contents` no celular e o `order` intercala.
+  - A bio nova (três parágrafos) fica em `profile.ts` e vale também para o
+    painel "Sobre" do jogo. A nota sobre IA saiu do Sobre (a frase agora é o
+    princípio "IA com travas") e a chave `inicio.sobre.ia` foi apagada.
+  - "O que procuro" é seção nova, na cor vinho que era da nota sobre IA.
+  - Cada princípio termina com um link: três casos e a ideia de IA, na rota
+    do idioma. O texto do link vem das mensagens, não do título do caso
+    ("90 ms para 3,5 ms" é mais curto que o título).
+  - Experiência substitui Trajetória: só trabalho e esporte, e o esporte sem
+    parágrafo. Os resumos da DBC e do freela em `experience.ts` são os
+    novos (o jogo também mostra). A formação foi para a lateral, com o
+    período "set/2025 – abr/2027, em andamento"; a USP aparece como "USP"
+    no site inteiro.
+  - A Stack do Sobre é uma lista própria (`sobrePagina.stackGrupos`), na
+    ordem dele. `skills.ts` não mudou: alimenta a home, o jogo, o filtro de
+    projetos e o contador "Tecnologias em uso".
 - **Fatos do Sobre corrigidos** (29/12, lista dele com 14 incoerências; vale
   para o site inteiro):
   - Irlanda era só plano: o Esplêndido roda só em Portugal. Saiu da bio, da

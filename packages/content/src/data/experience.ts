@@ -41,9 +41,9 @@ const raw = [
     end: null,
     location: "Remoto",
     summary: {
-      pt: "A parceria começou com a DB Store, um freela, e seguiu nos outros produtos: Esplêndido, Daisy, ELOS Imobiliária e a continuidade da DB Store. Desenvolvimento ponta a ponta para o Brasil e Portugal: levantamento de requisito, arquitetura, implementação, segurança e deploy em produção.",
-      en: "It started with DB Store, a freelance job, and carried on into the other products: Esplêndido, Daisy, ELOS Imobiliária and the ongoing work on DB Store. End-to-end development for Brazil and Portugal: requirements, architecture, implementation, security and production deploys.",
-      es: "Empezó con DB Store, un freelance, y siguió en los otros productos: Esplêndido, Daisy, ELOS Imobiliária y la continuidad de DB Store. Desarrollo de punta a punta para Brasil y Portugal: levantamiento de requisitos, arquitectura, implementación, seguridad y despliegue en producción.",
+      pt: "Esplêndido: assumi cinco repositórios de outra equipe, recuperei a produção na AWS e fiz os saldos da plataforma conferirem com a Stripe. DB Store: Pix que não credita duas vezes e consulta de 90 ms para 3,5 ms. Daisy: três produtos e três logins unidos numa conta só, depois de uma auditoria de segurança. ELOS Imobiliária: CRM e financeiro.",
+      en: "Esplêndido: I took over five repositories from another team, brought production on AWS back up and made the platform's balances match Stripe. DB Store: Pix that never credits twice and a query taken from 90 ms to 3.5 ms. Daisy: three products and three logins merged into a single account, after a security audit. ELOS Imobiliária: CRM and finance.",
+      es: "Esplêndido: asumí cinco repositorios de otro equipo, recuperé la producción en AWS e hice que los saldos de la plataforma cuadraran con Stripe. DB Store: Pix que no acredita dos veces y una consulta de 90 ms a 3,5 ms. Daisy: tres productos y tres logins unidos en una sola cuenta, después de una auditoría de seguridad. ELOS Imobiliária: CRM y finanzas.",
     },
     highlights: {
       pt: [
@@ -99,9 +99,9 @@ const raw = [
     end: "2026-07",
     location: "Remoto, Brasil e Portugal",
     summary: {
-      pt: "Atuação remota em equipes distribuídas, com daily, revisão de código e trabalho por pull request. No CS2 Cortex e no Memoreba, entrei em bases grandes escritas por outras pessoas e aprendi a entregar com segurança. No DB Connect, fui o principal contribuidor. A DB Store começou aqui, em mai/2026, e me levou à DBC.",
-      en: "Remote work in distributed teams, with stand-ups, code review and a pull-request workflow. On CS2 Cortex and Memoreba, I joined large codebases written by other people and learned to ship safely. On DB Connect, I was the lead contributor. DB Store started here, in May 2026, and brought me to DBC.",
-      es: "Trabajo remoto en equipos distribuidos, con daily, revisión de código y flujo de pull request. En CS2 Cortex y Memoreba, entré en bases grandes escritas por otras personas y aprendí a entregar con seguridad. En DB Connect, fui el principal contribuidor. DB Store empezó aquí, en mayo de 2026, y me llevó a DBC.",
+      pt: "DB Connect: principal contribuidor, com chat em tempo real e verificação de perfis. Memoreba: segurança de conta e 66 bugs corrigidos numa auditoria. CS2 Cortex: times, torneios e otimização do viewer 3D. A DB Store começou aqui, em maio de 2026, e me levou à DBC. Tudo remoto, com daily e revisão de código.",
+      en: "DB Connect: lead contributor, with real-time chat and profile verification. Memoreba: account security and 66 bugs fixed in an audit. CS2 Cortex: teams, tournaments and optimization of the 3D viewer. DB Store started here, in May 2026, and brought me to DBC. All remote, with stand-ups and code review.",
+      es: "DB Connect: principal contribuidor, con chat en tiempo real y verificación de perfiles. Memoreba: seguridad de cuenta y 66 bugs corregidos en una auditoría. CS2 Cortex: equipos, torneos y optimización del visor 3D. DB Store empezó aquí, en mayo de 2026, y me llevó a DBC. Todo remoto, con daily y revisión de código.",
     },
     highlights: {
       pt: [
@@ -141,11 +141,8 @@ const raw = [
       en: "MBA in Software Engineering",
       es: "MBA en Ingeniería de Software",
     },
-    organization: {
-      pt: "Universidade de São Paulo",
-      en: "Universidade de São Paulo",
-      es: "Universidade de São Paulo",
-    },
+    // "USP", como na página Sobre (pedido do Rodrigo, 29/12).
+    organization: { pt: "USP", en: "USP", es: "USP" },
     organizationUrl: "https://www5.usp.br",
     start: "2025-09",
     end: null,
