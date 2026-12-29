@@ -439,16 +439,19 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   `feat/sobre-mocks`, em cima de `fix/sobre-fatos`):
   - Animação escolhida, mistura dos mocks 1 e 5 (`readme-animacoes.ts`),
     roda sempre, sem parâmetro: nome do arquivo, nome e cada "##" digitados
-    com cursor vinho; texto sai palavra por palavra; retrato sobe de baixo;
-    na rolagem, princípios marcados "[ ] → [x] → ✓", linha vinho da
-    trajetória do centro do primeiro ponto ao centro do último (cresce com
-    a rolagem e acende cada ponto quando chega nele), anos correndo, stack e
-    idiomas item por item.
+    com um cursor vinho fino (traço de 2 px; o bloco "▍" ele achou grosso);
+    texto sai palavra por palavra; retrato sobe de baixo; na rolagem, os
+    princípios sobem um a um saindo do desfoque, com o ✓ estalando depois
+    (o "[ ] → [x] → ✓" ele achou ruim); stack e idiomas item por item.
+  - Trajetória do Sobre diferente da home de propósito (lá é a linha com
+    pontos que acendem): cada marco entra como linha de log, com um risco
+    vinho que corre o separador e apaga, a data digitada e o texto subindo.
+  - O cargo embaixo do nome perdeu a borda vinho à esquerda: parecia um
+    cursor (pedido dele, 29/12).
   - Bugs da versão 1 corrigidos: o nome quebrava linha e o cursor ia parar
     ao lado do subtítulo (o h1 é text-balance e o texto mudava de tamanho
     enquanto era digitado). Agora as letras já estão no lugar, invisíveis,
-    e o cursor é pseudo-elemento da letra da vez, sem ocupar espaço. A
-    borda do cargo e o sublinhado do link não aparecem mais sozinhos.
+    e o cursor é pseudo-elemento da letra da vez, sem ocupar espaço.
   - A troca de texto é desfeita na limpeza do efeito: sem isso, a segunda
     montagem do React (no dev) lia o texto já apagado.
   - CTA: ele não quis nenhum dos 5 primeiros (fim do arquivo, seção no

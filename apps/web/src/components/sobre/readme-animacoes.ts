@@ -6,10 +6,12 @@ gsap.registerPlugin(ScrollTrigger, SplitText)
 
 /*
  * A animação do README da página Sobre (escolhida em 29/12, mistura dos
- * mocks 1 e 5): a abertura sai como saída de terminal, o retrato sobe de
- * baixo e, na rolagem, os princípios são marcados, a trajetória ganha uma
- * linha de ponto a ponto e a stack entra item por item. Roda só com
- * movimento liberado no sistema; sem isso, a página fica parada e inteira.
+ * mocks 1 e 5, ajustada no mesmo dia): a abertura sai como saída de
+ * terminal, o retrato sobe de baixo e, na rolagem, os princípios sobem um a
+ * um, cada marco da trajetória entra como uma linha de log (risco, data
+ * digitada, texto) e a stack entra item por item. A trajetória é diferente
+ * da home de propósito: lá é a linha com pontos. Roda só com movimento
+ * liberado no sistema; sem isso, a página fica parada e inteira.
  *
  * Nada muda de tamanho durante a animação: letras e palavras já estão no
  * lugar final, só invisíveis. Assim o nome (text-balance) não quebra linha
@@ -20,13 +22,15 @@ gsap.registerPlugin(ScrollTrigger, SplitText)
 const SAIDA = "expo.out"
 const VINHO = "var(--color-vinho-claro)"
 const POR_LETRA = 0.035
+// Um traço fino, como o cursor de um editor (o bloco "▍" era grosso).
 const CURSOR = [
   "relative",
   "after:absolute",
-  "after:top-0",
+  "after:inset-y-0",
   "after:left-full",
-  "after:text-vinho-claro",
-  "after:content-['▍']",
+  "after:ml-0.5",
+  "after:w-0.5",
+  "after:bg-vinho-claro",
 ]
 
 type Janela = HTMLElement
@@ -132,8 +136,7 @@ function saidaDeTerminal(janela: Janela, atraso: number) {
   const saida = gsap.timeline({ delay: atraso })
   for (const bloco of todos(janela, "texto")) {
     const partes = SplitText.create(bloco, { tag: "span", type: "words" }).words
-    // O bloco some inteiro: a borda do cargo e o sublinhado do link
-    // apareciam sozinhos antes do texto.
+    // O bloco some inteiro: o sublinhado do link aparecia sozinho antes.
     gsap.set([bloco, ...partes], { autoAlpha: 0 })
     saida.set(bloco, { autoAlpha: 1 })
     saida.to(partes, { autoAlpha: 1, duration: 0.01, stagger: 0.008 })
@@ -164,142 +167,81 @@ function retrato(janela: Janela) {
   )
 }
 
-/** Os anos do texto correm a partir de 2019 até o valor certo. */
-function contarAnos(alvo: HTMLElement) {
-  const final = guardar(alvo)
-  const estado = { t: 0 }
-  gsap.to(estado, {
-    duration: 1.1,
-    ease: "power2.out",
-    onComplete: () => {
-      alvo.replaceChildren(final)
-    },
-    onUpdate: () => {
-      alvo.replaceChildren(
-        final.replaceAll(/\d{4}/g, (ano) =>
-          String(Math.round(2019 + (Number(ano) - 2019) * estado.t)),
-        ),
-      )
-    },
-    t: 1,
+/** Os princípios sobem um a um, saindo do desfoque; o ✓ estala depois. */
+function principios(janela: Janela) {
+  const itens = todos(janela, "check").flatMap((check) => {
+    const item = check.closest("li")
+    return item ? [{ check, item }] : []
   })
-}
-
-/** Marca a tarefa: "[ ]", depois "[x]", e o ✓ no fim, com um estalo. */
-function marcar(check: HTMLElement, atraso: number) {
-  gsap
-    .timeline({ delay: atraso })
-    .call(() => {
-      check.replaceChildren("[x]")
-    })
-    .call(
-      () => {
-        check.replaceChildren("✓")
+  if (itens.length === 0) return
+  gsap.set(
+    itens.map(({ item }) => item),
+    { filter: "blur(6px)", opacity: 0, y: 14 },
+  )
+  gsap.set(
+    itens.map(({ check }) => check),
+    { display: "inline-block", scale: 0 },
+  )
+  ScrollTrigger.batch(
+    itens.map(({ item }) => item),
+    {
+      once: true,
+      onEnter: (lote) => {
+        const linha = gsap.timeline()
+        linha.to(lote, {
+          clearProps: "filter",
+          duration: 0.8,
+          ease: SAIDA,
+          filter: "blur(0px)",
+          opacity: 1,
+          stagger: 0.12,
+          y: 0,
+        })
+        const marcas = lote.flatMap((item) => [
+          ...item.querySelectorAll('[data-md="check"]'),
+        ])
+        linha.to(
+          marcas,
+          { duration: 0.45, ease: "back.out(3)", scale: 1, stagger: 0.12 },
+          0.3,
+        )
       },
-      [],
-      0.3,
-    )
-    .fromTo(
-      check,
-      { scale: 1.9 },
-      { duration: 0.5, ease: "back.out(3)", scale: 1 },
-      0.3,
-    )
-}
-
-function checar(janela: Janela) {
-  const tarefas = todos(janela, "check")
-  for (const check of tarefas) {
-    guardar(check)
-    check.replaceChildren("[ ]")
-    gsap.set(check, {
-      display: "inline-block",
-      textAlign: "center",
-      width: "3ch",
-    })
-  }
-  const itens = tarefas.map((check) => check.closest("li") ?? check)
-  ScrollTrigger.batch(itens, {
-    once: true,
-    onEnter: (lote) =>
-      lote.forEach((item, i) => {
-        const check = item.querySelector<HTMLElement>('[data-md="check"]')
-        if (check) marcar(check, 0.3 + i * 0.35)
-      }),
-    start: "top 85%",
-  })
-}
-
-/** O ponto do marco: acende quando a linha chega nele. */
-function acenderMarco(marco: HTMLElement) {
-  gsap.set(marco, { opacity: 0.25, position: "relative" })
-  const ponto = enfeite(marco, {
-    background: VINHO,
-    borderRadius: "9999px",
-    boxShadow: `0 0 12px ${VINHO}`,
-    height: "9px",
-    left: "-18px",
-    top: "1.6rem",
-    width: "9px",
-  })
-  gsap.set(ponto, { scale: 0 })
-  const data = um(marco, "data")
-  ScrollTrigger.create({
-    once: true,
-    onEnter: () => {
-      gsap.to(ponto, { duration: 0.5, ease: "back.out(3)", scale: 1 })
-      gsap.to(marco, { duration: 0.6, opacity: 1 })
-      if (data) contarAnos(data)
+      start: "top 88%",
     },
-    start: "center 70%",
-    trigger: ponto,
-  })
-  return ponto
+  )
 }
 
 /**
- * A linha vinho da trajetória: vai do centro do primeiro ponto ao centro do
- * último e cresce com a rolagem, chegando em cada ponto junto com ele.
+ * Cada marco entra como uma linha de log: um risco vinho corre o separador
+ * da esquerda para a direita e apaga, a data é digitada e o texto sobe.
  */
-function linhaDoTempo(janela: Janela) {
-  const lista = um(janela, "trajetoria")
-  const pares = todos(janela, "marco").map((marco) => ({
-    marco,
-    ponto: acenderMarco(marco),
-  }))
-  const primeiro = pares[0]
-  const ultimo = pares.at(-1)
-  if (!lista || !primeiro || !ultimo) return
-  const linha = enfeite(lista, {
-    background: VINHO,
-    left: "-14px",
-    transformOrigin: "top",
-    width: "1px",
-  })
-  const centro = ({ marco, ponto }: typeof primeiro) =>
-    marco.offsetTop + ponto.offsetTop + ponto.offsetHeight / 2
-  // Mede de novo a cada refresh: a altura dos marcos muda com a largura.
-  const medir = () => {
-    const topo = centro(primeiro)
-    const fim = centro(ultimo)
-    Object.assign(linha.style, { height: `${fim - topo}px`, top: `${topo}px` })
-    return { fim, topo }
+function trajetoria(janela: Janela) {
+  for (const marco of todos(janela, "marco")) {
+    // Antes do risco, que vira o último filho do marco.
+    const texto = marco.lastElementChild
+    gsap.set(marco, { position: "relative" })
+    const risco = enfeite(marco, {
+      background: VINHO,
+      height: "1px",
+      left: "0",
+      right: "0",
+      top: "-1px",
+      transformOrigin: "left",
+    })
+    gsap.set(risco, { scaleX: 0 })
+    const data = um(marco, "data")
+    const digitacao = data ? digitar(data, 0.2).pause() : undefined
+    if (texto) gsap.set(texto, { opacity: 0, y: 12 })
+    aoEntrar(marco, () => {
+      digitacao?.play()
+      const linha = gsap.timeline()
+      linha.to(risco, { duration: 0.6, ease: "power3.inOut", scaleX: 1 })
+      linha.to(risco, { duration: 0.8, opacity: 0 }, "+=0.3")
+      if (texto) {
+        linha.to(texto, { duration: 0.8, ease: SAIDA, opacity: 1, y: 0 }, 0.3)
+      }
+    })
   }
-  gsap.fromTo(
-    linha,
-    { scaleY: 0 },
-    {
-      ease: "none",
-      scaleY: 1,
-      scrollTrigger: {
-        end: () => `top+=${medir().fim} 70%`,
-        invalidateOnRefresh: true,
-        scrub: true,
-        start: () => `top+=${medir().topo} 70%`,
-        trigger: lista,
-      },
-    },
-  )
 }
 
 /** A stack vira itens soltos, para entrar um por um. */
@@ -328,8 +270,8 @@ export function animarReadme(janela: Janela) {
   saidaDeTerminal(janela, 1.4)
   retrato(janela)
   titulosDigitados(janela)
-  checar(janela)
-  linhaDoTempo(janela)
+  principios(janela)
+  trajetoria(janela)
   // Idiomas entram como a stack; princípios e grupos da stack já animam.
   const idiomas = todos(janela, "item").filter(
     (item) => !item.querySelector('[data-md="check"], [data-md="skills"]'),

@@ -54,7 +54,8 @@ Trabalho do agente:
 - [ ] Religar os servidores quando precisar: site na 3400 e API na 3001
 - [ ] Página Sobre corrigida (29/12): aprovada por ele em texto; falta o ok
       para subir
-- [x] Animação do README do Sobre: mistura da 1 com a 5, bugs corrigidos
+- [x] Animação do README do Sobre: mistura da 1 com a 5, bugs corrigidos,
+      cursor fino, princípios e trajetória refeitos (29/12)
 - [ ] CTA do Sobre (29/12): ele escolhe 1 dos 3 novos no painel de
       `/pt/sobre?mocks`; depois limpar os outros e o painel, e subir
 - [ ] Seções do menu: decidir se Ideias sai e se entra outra (29/12)

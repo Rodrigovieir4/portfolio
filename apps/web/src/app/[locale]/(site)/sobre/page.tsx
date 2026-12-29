@@ -130,7 +130,7 @@ async function Abertura({ locale }: Props) {
       <p
         data-mov="abertura"
         data-md="texto"
-        className="border-l-2 border-vinho-claro pl-4 text-lg text-muted-foreground"
+        className="text-lg text-muted-foreground"
       >
         {t("cargo")}
       </p>
