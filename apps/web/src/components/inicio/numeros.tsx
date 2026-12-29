@@ -20,7 +20,7 @@ export async function Numeros() {
       <dl className="mt-10 grid border-t border-border sm:grid-cols-2 sm:border-l lg:grid-cols-4">
         {itens.map(([valor, legenda], indice) => (
           <div
-            key={valor}
+            key={legenda}
             className="flex flex-col-reverse justify-end gap-4 border-b border-border py-8 sm:border-r sm:px-6"
           >
             <dt className="font-mono text-sm text-pretty text-muted-foreground">
