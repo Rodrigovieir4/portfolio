@@ -63,10 +63,10 @@ export default async function IdeiasPage({
               className="group grid gap-4 border-b border-border py-10 md:grid-cols-12 md:items-baseline"
             >
               <time
-                dateTime={ideia.publishedAt}
+                dateTime={ideia.addedAt}
                 className="font-mono text-xs text-muted-foreground md:col-span-2"
               >
-                {formatarData(ideia.publishedAt, idioma)}
+                {formatarData(ideia.addedAt, idioma)}
               </time>
               <span className="text-4xl font-semibold tracking-tight text-balance transition-colors group-hover:text-vinho-claro md:col-span-6 md:text-5xl">
                 {traduzir(ideia.title, idioma)}

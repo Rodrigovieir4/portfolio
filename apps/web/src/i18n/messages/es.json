@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Rodrigo Vieira · Desarrollador Full Stack",
-    "description": "Construyo web, mobile y APIs que funcionan en Brasil, Portugal e Irlanda, con pagos, seguridad y rendimiento de verdad.",
+    "description": "Construyo web, mobile y APIs que funcionan en Brasil y Portugal, con pagos, seguridad y rendimiento de verdad.",
     "ogAlt": "Rodrigo Vieira, Desarrollador Full Stack"
   },
   "nav": {
@@ -165,7 +165,7 @@
       },
       "mapa": {
         "title": "Dónde trabajo",
-        "description": "Productos corriendo en tres países."
+        "description": "Productos corriendo en dos países."
       },
       "certificados": {
         "title": "Certificados",
@@ -269,7 +269,7 @@
       "rotulo": "Desarrollador Full Stack",
       "tituloA": "Código que aguanta",
       "tituloB": "en producción.",
-      "subtitulo": "Construyo web, mobile y APIs que funcionan en Brasil, Portugal e Irlanda, con pagos, seguridad y rendimiento de verdad.",
+      "subtitulo": "Construyo web, mobile y APIs que funcionan en Brasil y Portugal, con pagos, seguridad y rendimiento de verdad.",
       "disponivel": "Abierto a empleos y proyectos",
       "falar": "Hablemos",
       "casos": "Ver casos",
@@ -314,7 +314,7 @@
         ["328", "migrations de base de datos escritas por mí"],
         ["581", "archivos de pruebas automatizadas creados"],
         ["6", "sistemas míos en línea hoy"],
-        ["3", "países con un sistema mío en producción"],
+        ["2", "países con un sistema mío en producción"],
         ["2", "apps publicadas en la App Store y en Google Play"],
         ["12", "certificaciones"]
       ]
@@ -329,7 +329,7 @@
     "trajetoria": {
       "titulo": "Trayectoria",
       "hoje": "Hoy",
-      "hojeTexto": "productos en Brasil, Portugal e Irlanda"
+      "hojeTexto": "productos en Brasil y Portugal"
     },
     "certificados": {
       "titulo": "Certificados",
@@ -394,6 +394,7 @@
   },
   "projeto": {
     "voltar": "Todos los proyectos",
+    "hoje": "hoy",
     "papel": "Mi papel",
     "cliente": "Cliente",
     "stack": "Stack",
@@ -428,7 +429,7 @@
   },
   "projetosPagina": {
     "titulo": "Proyectos",
-    "descricao": "Productos en vivo en Brasil, Portugal e Irlanda, y los proyectos propios que vinieron antes.",
+    "descricao": "Productos en vivo en Brasil y Portugal, y los proyectos propios que vinieron antes.",
     "clientes": "Para clientes",
     "proprios": "Propios y de estudio",
     "casos": "{n, plural, =0 {casos pronto} one {# caso} other {# casos}}",
@@ -437,7 +438,7 @@
   "sobrePagina": {
     "rotulo": "Sobre mí",
     "descricao": "Quién es Rodrigo Vieira, cómo trabaja y el camino hasta aquí.",
-    "cargo": "Desarrollador full stack en São Paulo, trabajando en remoto para Brasil y Europa.",
+    "cargo": "Desarrollador Full Stack en São Paulo, trabajando en remoto para Brasil y Europa.",
     "retratoAlt": "Retrato de Rodrigo Vieira",
     "comoTrabalho": "Cómo trabajo",
     "principios": [
@@ -447,7 +448,7 @@
       ],
       [
         "IA con candados",
-        "Uso IA todos los días para ir más rápido. Yo decido qué entra, reviso, ensayo y me hago cargo del deploy."
+        "Lo que escribe la IA pasa por los mismos candados que mi código: staging primero, pruebas contra un PostgreSQL real y deploy ensayado."
       ],
       [
         "Pasó no es funciona",
@@ -462,6 +463,7 @@
     "stack": "Stack",
     "idiomas": "Idiomas",
     "hoje": "hoy",
+    "emAndamento": "en curso",
     "niveis": {
       "nativo": "nativo",
       "fluente": "fluido",

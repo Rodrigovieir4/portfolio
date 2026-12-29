@@ -35,14 +35,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       slug: p.slug,
     })),
     ...cases.map((c) => ({
-      data: c.publishedAt,
+      data: c.addedAt,
       frequencia: "yearly" as const,
       prioridade: 0.7,
       rota: "/casos/[slug]" as const,
       slug: c.slug,
     })),
     ...ideas.map((i) => ({
-      data: i.publishedAt,
+      data: i.addedAt,
       frequencia: "yearly" as const,
       prioridade: 0.6,
       rota: "/ideias/[slug]" as const,

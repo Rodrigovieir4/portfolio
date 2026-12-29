@@ -1,11 +1,14 @@
 import type { Metadata } from "next"
 
 import {
+  type Experience,
   type Locale,
   experiences,
   languages,
+  LOCALE_META,
   profile,
   skillGroups,
+  skillName,
   t as traduzir,
 } from "@portfolio/content"
 import { getTranslations, setRequestLocale } from "next-intl/server"
@@ -15,6 +18,7 @@ import { Contato } from "@/components/inicio/contato"
 import { alternativas } from "@/i18n/caminho"
 import { Link } from "@/i18n/navigation"
 import { routing } from "@/i18n/routing"
+import { formatarMes, formatarPeriodo } from "@/lib/data"
 
 /*
  * Página Sobre como um README aberto num terminal (escolha do Rodrigo entre
@@ -39,10 +43,23 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: "sobrePagina" })
+  const alternates = alternativas("/sobre", { locale: locale as Locale })
+  const description = t("descricao")
+  // Os do layout são os da home; o openGraph não se mistura, é trocado.
+  const title = `${t("rotulo")} · ${profile.shortName}`
   return {
-    alternates: alternativas("/sobre", { locale: locale as Locale }),
-    description: t("descricao"),
+    alternates,
+    description,
+    openGraph: {
+      description,
+      locale: LOCALE_META[locale as Locale].hreflang,
+      siteName: profile.name,
+      title,
+      type: "profile",
+      url: alternates.canonical,
+    },
     title: t("rotulo"),
+    twitter: { card: "summary_large_image", description, title },
   }
 }
 
@@ -140,6 +157,17 @@ async function ComoTrabalho() {
   )
 }
 
+type Rotulos = { emAndamento: string; hoje: string; locale: Locale }
+
+/** "set/2025 – abr/2027 (em andamento)", ou "jul/2026 – hoje". */
+function periodo(item: Experience, { emAndamento, hoje, locale }: Rotulos) {
+  if (!item.end && item.expectedEnd) {
+    const fim = formatarMes(item.expectedEnd, locale)
+    return `${formatarMes(item.start, locale)} – ${fim} (${emAndamento})`
+  }
+  return formatarPeriodo({ fim: item.end, hoje, inicio: item.start }, locale)
+}
+
 /** A trajetória, do mais recente ao mais antigo. */
 async function Trajetoria({ locale }: Props) {
   const t = await getTranslations("sobrePagina")
@@ -153,14 +181,21 @@ async function Trajetoria({ locale }: Props) {
           <li
             key={item.id}
             data-mov="subir"
-            className="grid gap-1 border-t border-border py-5 md:grid-cols-[9rem_1fr] md:gap-6"
+            className="grid gap-1 border-t border-border py-5 md:grid-cols-[11rem_1fr] md:gap-6"
           >
+            {/* Mês e ano, como na home e no currículo (pedido de 29/12). */}
             <span className="font-mono text-sm text-vinho-claro">
-              {item.start.slice(0, 4)} – {item.end?.slice(0, 4) ?? t("hoje")}
+              {periodo(item, {
+                emAndamento: t("emAndamento"),
+                hoje: t("hoje"),
+                locale,
+              })}
             </span>
             <span className="flex flex-col gap-1">
               <strong className="text-lg">{traduzir(item.role, locale)}</strong>
-              <span className="text-muted-foreground">{item.organization}</span>
+              <span className="text-muted-foreground">
+                {traduzir(item.organization, locale)}
+              </span>
               <span className="text-sm text-pretty text-muted-foreground">
                 {traduzir(item.summary, locale)}
               </span>
@@ -197,7 +232,7 @@ async function Lateral({ locale }: Props) {
               {traduzir(grupo.label, locale)}
             </dt>
             <dd className="mt-1 text-pretty">
-              {grupo.skills.map((skill) => skill.name).join(", ")}
+              {grupo.skills.map((skill) => skillName(skill, locale)).join(", ")}
             </dd>
           </div>
         ))}
@@ -209,6 +244,7 @@ async function Lateral({ locale }: Props) {
             <span>{traduzir(idioma.name, locale)}</span>
             <span className="font-mono text-sm text-muted-foreground">
               {t(`niveis.${idioma.level}`)}
+              {idioma.cefr ? ` (${idioma.cefr})` : ""}
             </span>
           </li>
         ))}

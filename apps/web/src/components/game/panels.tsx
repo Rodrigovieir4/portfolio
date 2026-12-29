@@ -8,6 +8,7 @@ import {
   profile,
   projects,
   skillGroups,
+  skillName,
   t as translate,
 } from "@portfolio/content"
 import {
@@ -139,7 +140,7 @@ function StackBody() {
                   tone={skill.level >= 4 ? group.accent : "neutral"}
                   className="normal-case"
                 >
-                  {skill.name}
+                  {skillName(skill, locale)}
                   <span className="opacity-60">
                     · {t(`levels.${skill.level}`)}
                   </span>
@@ -251,7 +252,9 @@ function Timeline({ kinds }: { kinds: readonly string[] }) {
             <h3 className="font-display text-base font-semibold text-ink">
               {translate(item.role, locale)}
             </h3>
-            <p className="text-xs text-muted-foreground">{item.organization}</p>
+            <p className="text-xs text-muted-foreground">
+              {translate(item.organization, locale)}
+            </p>
             <p className="mt-1 text-sm leading-relaxed text-ink-soft">
               {translate(item.summary, locale)}
             </p>

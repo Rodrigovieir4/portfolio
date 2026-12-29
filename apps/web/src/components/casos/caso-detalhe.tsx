@@ -41,8 +41,8 @@ async function Topo({ caso, locale }: Props) {
           </Link>
         ) : null}
         <span>{caso.stack.join(" · ")}</span>
-        <time dateTime={caso.publishedAt}>
-          {formatarData(caso.publishedAt, locale)}
+        <time dateTime={caso.addedAt}>
+          {formatarData(caso.addedAt, locale)}
         </time>
         {caso.linkedinUrl ? (
           <a href={caso.linkedinUrl} target="_blank" rel="noreferrer">

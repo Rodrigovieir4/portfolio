@@ -211,11 +211,13 @@ const CONTINENTS: [number, number][][] = [
   ],
 ]
 
-/** Onde os produtos rodam. Posições aproximadas na mesma projeção. */
+/**
+ * Onde os produtos rodam. Posições aproximadas na mesma projeção. A Irlanda
+ * saiu em 29/12: era só plano do Esplêndido, que roda em Portugal.
+ */
 const PINS: { label: string; x: number; y: number; home?: boolean }[] = [
   { label: "BR", x: 0.365, y: 0.64, home: true },
   { label: "PT", x: 0.463, y: 0.27 },
-  { label: "IE", x: 0.455, y: 0.2 },
 ]
 
 export function worldMap() {

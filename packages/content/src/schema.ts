@@ -74,6 +74,8 @@ export const profileSchema = z.object({
 
 export const skillSchema = z.object({
   name: z.string().min(1),
+  /** Nome em cada idioma, quando o nome tem palavra em português. */
+  label: localizedString.optional(),
   /** 1 estudando, 2 basico, 3 produtivo, 4 solido, 5 referencia. */
   level: z.number().int().min(1).max(5),
   icon: z.string().optional(),
@@ -162,9 +164,16 @@ export const projectSchema = z.object({
   accent: z.enum(["signal", "plasma", "ember", "cyan"]).default("signal"),
 })
 
+/** Data no formato AAAA-MM-DD. */
+const dia = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, "data no formato AAAA-MM-DD")
+
 /**
  * Um caso: uma história real de engenharia, contada num post do LinkedIn e
- * aprofundada no site. Pertence a um projeto e entra no ar na data do post.
+ * aprofundada no site. Pertence a um projeto. `publishedAt` é a data do post
+ * e só ordena; a data que aparece é `addedAt`, o dia em que entrou no site
+ * (decisão do Rodrigo, 29/12: nada de data futura na página).
  */
 export const caseSchema = z.object({
   slug: z
@@ -182,9 +191,8 @@ export const caseSchema = z.object({
   metrics: z.array(metricSchema).default([]),
   stack: z.array(z.string().min(1)).min(1),
   project: z.string().min(1),
-  publishedAt: z
-    .string()
-    .regex(/^\d{4}-\d{2}-\d{2}$/, "data no formato AAAA-MM-DD"),
+  publishedAt: dia,
+  addedAt: dia,
   linkedinUrl: z.string().url().optional(),
   video: z.string().optional(),
 })
@@ -211,9 +219,9 @@ export const ideaSchema = z.object({
       }),
     )
     .min(1),
-  publishedAt: z
-    .string()
-    .regex(/^\d{4}-\d{2}-\d{2}$/, "data no formato AAAA-MM-DD"),
+  /** Data do post; a que aparece é `addedAt`, como nos casos. */
+  publishedAt: dia,
+  addedAt: dia,
   linkedinUrl: z.string().url().optional(),
 })
 
@@ -234,7 +242,7 @@ export const experienceSchema = z
   .object({
     id: z.string().min(1),
     role: localizedString,
-    organization: z.string().min(1),
+    organization: localizedString,
     organizationUrl: z.string().url().optional(),
     kind: z.enum([
       "work",
@@ -258,6 +266,8 @@ export const experienceSchema = z
     start: yearMonth,
     /** null significa "até hoje". */
     end: yearMonth.nullable(),
+    /** Previsão de término, para o que está em andamento. */
+    expectedEnd: yearMonth.optional(),
     location: z.string().optional(),
     summary: localizedString,
     highlights: localizedList,
@@ -288,6 +298,8 @@ export const languageSchema = z.object({
   code: z.string().min(2),
   name: localizedString,
   level: z.enum(["nativo", "fluente", "avancado", "intermediario", "basico"]),
+  /** Nível no quadro europeu, quando há certificado (ex.: C1). */
+  cefr: z.string().optional(),
   /** Percentual usado apenas na barra visual. */
   proficiency: z.number().int().min(0).max(100),
 })

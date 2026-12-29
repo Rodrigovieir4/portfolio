@@ -13,9 +13,7 @@ import {
   siNestjs,
   siNextdotjs,
   siNodedotjs,
-  siOpenjdk,
   siPostgresql,
-  siPython,
   siReact,
   siShadcnui,
   siStripe,
@@ -42,7 +40,8 @@ type Marca = MarcaBusca
  * Cloudflare, GitHub Actions, Stripe, Firebase, GSAP, Playwright e Vitest).
  * Ficam de fora dependências que outras pessoas instalaram (Redis, Zod,
  * Jest...). Em cima linguagens, servidor, dados e entrega; embaixo interface,
- * mobile e testes.
+ * mobile e testes. Java e Python saíram em 29/12: só faculdade e estudo,
+ * nunca em trabalho (estão no grupo "Formação e estudo" do Sobre).
  */
 const LINHAS: Marca[][] = [
   [
@@ -61,8 +60,6 @@ const LINHAS: Marca[][] = [
     { caixa: 24, chave: "node", nome: "Node.js", path: siNodedotjs.path },
     { caixa: 24, chave: "nestjs", nome: "NestJS", path: siNestjs.path },
     { caixa: 24, chave: "bun", nome: "Bun", path: siBun.path },
-    { caixa: 24, chave: "java", nome: "Java", path: siOpenjdk.path },
-    { caixa: 24, chave: "python", nome: "Python", path: siPython.path },
     {
       caixa: 24,
       chave: "postgresql",

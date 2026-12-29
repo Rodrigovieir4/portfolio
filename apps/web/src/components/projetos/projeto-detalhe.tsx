@@ -12,6 +12,7 @@ import { getTranslations } from "next-intl/server"
 
 import { CartaoCaso } from "@/components/casos/cartao-caso"
 import { Link } from "@/i18n/navigation"
+import { formatarPeriodo } from "@/lib/data"
 
 import { MidiaProjeto } from "./midia-projeto"
 
@@ -67,7 +68,15 @@ async function Topo({ locale, projeto }: Props) {
         <span className={projeto.status === "live" ? "text-vinho-claro" : ""}>
           {t(`status.${projeto.status}`)}
         </span>
-        <span>{projeto.year}</span>
+        {/* Mês e ano: só o ano escondia onde o freela acaba e a DBC começa. */}
+        <span>
+          {projeto.start
+            ? formatarPeriodo(
+                { fim: projeto.end, hoje: t("hoje"), inicio: projeto.start },
+                locale,
+              )
+            : projeto.year}
+        </span>
         <span>{projeto.markets.join(" · ")}</span>
       </p>
       <h1

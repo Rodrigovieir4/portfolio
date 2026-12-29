@@ -8,6 +8,7 @@ import {
   profile,
   projects,
   skillGroups,
+  skillName,
   t as translate,
 } from "@portfolio/content"
 import { useGameStore } from "@portfolio/game/state"
@@ -610,7 +611,7 @@ function Terminal({ onOpen }: { onOpen: (spec: WindowKind) => void }) {
         for (const group of skillGroups) {
           out.push({
             kind: "out",
-            text: `${translate(group.label, locale).toLowerCase()}: ${group.skills.map((skill) => skill.name).join(", ")}`,
+            text: `${translate(group.label, locale).toLowerCase()}: ${group.skills.map((skill) => skillName(skill, locale)).join(", ")}`,
           })
         }
         break

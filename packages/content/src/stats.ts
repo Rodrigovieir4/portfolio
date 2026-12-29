@@ -63,7 +63,8 @@ export const stats: Stat[] = [
   },
   {
     id: "tecnologias",
-    value: allSkills.length,
+    // Só as de trabalho: o grupo de estudo não é "em uso".
+    value: allSkills.filter((skill) => skill.group !== "estudo").length,
     suffix: "",
     label: {
       pt: "Tecnologias em uso",

@@ -52,6 +52,8 @@ Trabalho do agente:
       segunda tentativa
 - [ ] Fotos próprias para os casos da DB Store
 - [ ] Religar os servidores quando precisar: site na 3400 e API na 3001
+- [ ] Página Sobre corrigida (29/12): aprovada por ele em texto; falta o ok
+      para subir
 
 ## Base do repositório
 

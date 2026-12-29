@@ -11,6 +11,8 @@ const raw = [
   {
     slug: "programo-com-ia-as-regras",
     publishedAt: "2027-02-05",
+    // No site desde 24/11/2026 (git); 05/02/2027 é a data do post.
+    addedAt: "2026-11-24",
     title: {
       pt: "Programo com IA: as regras",
       en: "I code with AI: the rules",

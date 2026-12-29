@@ -53,7 +53,7 @@ test("senta no PC, usa o terminal e abre um projeto", async ({ page }) => {
   await terminal.fill("whoami")
   await terminal.press("Enter")
   await expect(
-    os.getByText("Rodrigo Vieira de Sousa · Desenvolvedor Full-Stack"),
+    os.getByText("Rodrigo Vieira de Sousa · Desenvolvedor Full Stack"),
   ).toBeVisible()
 
   await terminal.fill("open esplendido")

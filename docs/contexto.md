@@ -416,6 +416,25 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   normal, para quem não é da área ler sem esforço. Tudo cabe na janela:
   texto, nota sobre IA, princípios, trajetória com o resumo de cada item e,
   na coluna da direita, o retrato, a stack por área e os idiomas.
+- **Fatos do Sobre corrigidos** (29/12, lista dele com 14 incoerências; vale
+  para o site inteiro):
+  - Irlanda era só plano: o Esplêndido roda só em Portugal. Saiu da bio, da
+    DBC, da home ("2 países"), de /projetos, dos metadados e do jogo.
+  - Java, Spring Boot, Python, MySQL e MongoDB vão para "Formação e estudo"
+    (nunca usados em trabalho; nenhum dos 12 repositórios de `D:\workspace`
+    usa MySQL ou MongoDB em código). Saíram da stack da home e das
+    palavras-chave. Nome de stack com palavra em português leva `label` nos
+    três idiomas.
+  - Datas em mês/ano na trajetória e no topo de cada projeto. DB Connect foi
+    freela de nov/2025 a jun/2026 (git); ELOS é pela DBC.
+  - Casos e a ideia mostram `addedAt`, o dia em que entraram no site (24/11 ou
+    01/12/2026, pelo git); `publishedAt` segue sendo a data do post e só
+    ordena. Nada de data futura na página nem no sitemap.
+  - "Sem vínculo formal" saiu (o título já diz freelance). "Full Stack" é a
+    única grafia. Certificados: ficam os dois da Rocketseat; Udemy e Hashtag
+    não entram.
+  - CS2 Cortex é do freela (out/2025 a mar/2026), mesmo com commits pela DBC
+    em nov e dez/2026: ele confirmou em 29/12.
 - **Página de cada projeto** (02/12, pedido dele): no lugar de "imagens em
   breve", o vídeo de apresentação com som (`presentation` no projeto,
   `public/projetos/<slug>/apresentacao-completa.mp4`, 1280 px, 2 a 5 MB,

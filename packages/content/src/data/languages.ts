@@ -11,6 +11,8 @@ const raw = [
     code: "en",
     name: { pt: "Inglês", en: "English", es: "Inglés" },
     level: "avancado",
+    // Certificado da Wizard.
+    cefr: "C1",
     proficiency: 75,
   },
   {

@@ -19,7 +19,8 @@ const raw = [
     cover: "/projetos/esplendido/arte-v4.webp",
     video: "/projetos/esplendido/apresentacao.mp4",
     presentation: "/projetos/esplendido/apresentacao-completa.mp4",
-    markets: ["PT", "IE"],
+    // Irlanda era só plano (o Rodrigo confirmou em 29/12).
+    markets: ["PT"],
     name: "Esplêndido",
     gallery: [
       "/projetos/esplendido/galeria/01.webp",
@@ -48,14 +49,14 @@ const raw = [
     featured: true,
     accent: "signal",
     role: {
-      pt: "Full-stack e infraestrutura",
-      en: "Full-stack and infrastructure",
-      es: "Full-stack e infraestructura",
+      pt: "Full Stack e infraestrutura",
+      en: "Full Stack and infrastructure",
+      es: "Full Stack e infraestructura",
     },
     summary: {
-      pt: "Marketplace de serviços de limpeza operando em Portugal e Irlanda, com backend NestJS, dois apps Flutter e infraestrutura própria na AWS.",
-      en: "A cleaning services marketplace operating in Portugal and Ireland, with a NestJS backend, two Flutter apps and its own AWS infrastructure.",
-      es: "Marketplace de servicios de limpieza operando en Portugal e Irlanda, con backend NestJS, dos apps Flutter e infraestructura propia en AWS.",
+      pt: "Marketplace de serviços de limpeza operando em Portugal, com backend NestJS, dois apps Flutter e infraestrutura própria na AWS.",
+      en: "A cleaning services marketplace operating in Portugal, with a NestJS backend, two Flutter apps and its own AWS infrastructure.",
+      es: "Marketplace de servicios de limpieza operando en Portugal, con backend NestJS, dos apps Flutter e infraestructura propia en AWS.",
     },
     description: {
       pt: [
@@ -165,9 +166,9 @@ const raw = [
     featured: true,
     accent: "plasma",
     role: {
-      pt: "Full-stack, pagamentos e segurança",
-      en: "Full-stack, payments and security",
-      es: "Full-stack, pagos y seguridad",
+      pt: "Full Stack, pagamentos e segurança",
+      en: "Full Stack, payments and security",
+      es: "Full Stack, pagos y seguridad",
     },
     summary: {
       pt: "Plataforma transacional de sorteios de skins, no ar com usuários reais, construída sobre um modelo de permissões dentro do próprio banco.",
@@ -268,10 +269,12 @@ const raw = [
     markets: ["EU"],
     name: "DB Connect",
     year: "2026",
+    // Freela, antes da DBC: commits de 18/11/2025 a 05/06/2026, com o e-mail
+    // pessoal (git do dbconnect, conferido em 29/12).
     start: "2025-11",
-    end: "2026-07",
+    end: "2026-06",
     client: "DBC Software",
-    engagement: "dbc",
+    engagement: "freelance",
     status: "live",
     codeVisibility: "private",
     featured: true,
@@ -368,9 +371,9 @@ const raw = [
     codeVisibility: "private",
     accent: "plasma",
     role: {
-      pt: "Desenvolvedor full stack, unificação e segurança",
-      en: "Full-stack developer, unification and security",
-      es: "Desarrollador full stack, unificación y seguridad",
+      pt: "Desenvolvedor Full Stack, unificação e segurança",
+      en: "Full Stack developer, unification and security",
+      es: "Desarrollador Full Stack, unificación y seguridad",
     },
     summary: {
       pt: "Assistente de IA para empreiteiros de construção civil em Portugal, que juntou três produtos num só app.",
@@ -465,9 +468,9 @@ const raw = [
     featured: false,
     accent: "cyan",
     role: {
-      pt: "Full-stack, painel e segurança de conta",
-      en: "Full-stack, admin panel and account security",
-      es: "Full-stack, panel y seguridad de cuenta",
+      pt: "Full Stack, painel e segurança de conta",
+      en: "Full Stack, admin panel and account security",
+      es: "Full Stack, panel y seguridad de cuenta",
     },
     summary: {
       pt: "Plataforma de aprendizado adaptativo para concurseiros, com repetição espaçada e geração de conteúdo por IA sobre Cloudflare Workers.",
@@ -656,14 +659,15 @@ const raw = [
     start: "2026-10",
     end: null,
     client: "ELOS Real Estate",
-    engagement: "freelance",
+    // Pela DBC, como na home (corrigido em 29/12).
+    engagement: "dbc",
     status: "wip",
     codeVisibility: "private",
     accent: "cyan",
     role: {
-      pt: "Desenvolvedor full stack, painel e infraestrutura",
-      en: "Full-stack developer, dashboard and infrastructure",
-      es: "Desarrollador full stack, panel e infraestructura",
+      pt: "Desenvolvedor Full Stack, painel e infraestrutura",
+      en: "Full Stack developer, dashboard and infrastructure",
+      es: "Desarrollador Full Stack, panel e infraestructura",
     },
     summary: {
       pt: "Site de imóveis e workspace interno de uma imobiliária em Portugal, com CRM, negócios, financeiro e comissões.",

@@ -106,8 +106,8 @@ export default async function IdeiaPage({
         data-mov="abertura"
         className="flex flex-wrap gap-x-6 font-mono text-xs text-muted-foreground"
       >
-        <time dateTime={ideia.publishedAt}>
-          {formatarData(ideia.publishedAt, idioma)}
+        <time dateTime={ideia.addedAt}>
+          {formatarData(ideia.addedAt, idioma)}
         </time>
         {ideia.linkedinUrl ? (
           <a href={ideia.linkedinUrl} target="_blank" rel="noreferrer">

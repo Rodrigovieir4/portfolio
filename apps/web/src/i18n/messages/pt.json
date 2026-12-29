@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Rodrigo Vieira · Desenvolvedor Full Stack",
-    "description": "Construo web, mobile e APIs que rodam no Brasil, em Portugal e na Irlanda, com pagamentos, segurança e desempenho de verdade.",
+    "description": "Construo web, mobile e APIs que rodam no Brasil e em Portugal, com pagamentos, segurança e desempenho de verdade.",
     "ogAlt": "Rodrigo Vieira, Desenvolvedor Full Stack"
   },
   "nav": {
@@ -165,7 +165,7 @@
       },
       "mapa": {
         "title": "Onde eu atuo",
-        "description": "Produtos rodando em três países."
+        "description": "Produtos rodando em dois países."
       },
       "certificados": {
         "title": "Certificados",
@@ -269,7 +269,7 @@
       "rotulo": "Desenvolvedor Full Stack",
       "tituloA": "Código que aguenta",
       "tituloB": "produção.",
-      "subtitulo": "Construo web, mobile e APIs que rodam no Brasil, em Portugal e na Irlanda, com pagamentos, segurança e desempenho de verdade.",
+      "subtitulo": "Construo web, mobile e APIs que rodam no Brasil e em Portugal, com pagamentos, segurança e desempenho de verdade.",
       "disponivel": "Aberto a vagas e a projetos",
       "falar": "Falar comigo",
       "casos": "Ver casos",
@@ -314,7 +314,7 @@
         ["328", "migrations de banco escritas por mim"],
         ["581", "arquivos de teste automatizado criados"],
         ["6", "sistemas meus no ar hoje"],
-        ["3", "países com sistema meu em produção"],
+        ["2", "países com sistema meu em produção"],
         ["2", "apps publicados na App Store e na Google Play"],
         ["12", "certificações"]
       ]
@@ -329,7 +329,7 @@
     "trajetoria": {
       "titulo": "Trajetória",
       "hoje": "Hoje",
-      "hojeTexto": "produtos no Brasil, em Portugal e na Irlanda"
+      "hojeTexto": "produtos no Brasil e em Portugal"
     },
     "certificados": {
       "titulo": "Certificados",
@@ -394,6 +394,7 @@
   },
   "projeto": {
     "voltar": "Todos os projetos",
+    "hoje": "hoje",
     "papel": "Meu papel",
     "cliente": "Cliente",
     "stack": "Stack",
@@ -428,7 +429,7 @@
   },
   "projetosPagina": {
     "titulo": "Projetos",
-    "descricao": "Produtos no ar no Brasil, em Portugal e na Irlanda, e os projetos próprios que vieram antes.",
+    "descricao": "Produtos no ar no Brasil e em Portugal, e os projetos próprios que vieram antes.",
     "clientes": "Para clientes",
     "proprios": "Próprios e de estudo",
     "casos": "{n, plural, =0 {casos em breve} one {# caso} other {# casos}}",
@@ -447,7 +448,7 @@
       ],
       [
         "IA com travas",
-        "Uso IA todos os dias para ir mais rápido. Eu decido o que entra, reviso, ensaio e assumo o deploy."
+        "O que a IA escreve passa pelas mesmas travas que o meu código: staging primeiro, testes contra PostgreSQL real e deploy ensaiado."
       ],
       [
         "Passou não é funciona",
@@ -462,6 +463,7 @@
     "stack": "Stack",
     "idiomas": "Idiomas",
     "hoje": "hoje",
+    "emAndamento": "em andamento",
     "niveis": {
       "nativo": "nativo",
       "fluente": "fluente",

@@ -52,9 +52,9 @@ const raw = [
       es: "Freelance para Portugal y Brasil",
     },
     text: {
-      pt: "CS2 Cortex, DB Connect e Memoreba: bases grandes de outras equipes, sempre com revisão de código.",
-      en: "CS2 Cortex, DB Connect and Memoreba: large codebases from other teams, always under code review.",
-      es: "CS2 Cortex, DB Connect y Memoreba: bases grandes de otros equipos, siempre con revisión de código.",
+      pt: "CS2 Cortex, DB Connect e Memoreba, sempre com revisão de código.",
+      en: "CS2 Cortex, DB Connect and Memoreba, always under code review.",
+      es: "CS2 Cortex, DB Connect y Memoreba, siempre con revisión de código.",
     },
   },
   {
@@ -97,9 +97,9 @@ const raw = [
       es: "Freelance con DBC Software",
     },
     text: {
-      pt: "Depois da DB Store, a DBC seguiu comigo nos outros produtos. Remoto, como prestação de serviço, sem vínculo formal. Esplêndido (Portugal e Irlanda, apps nas lojas), Daisy e ELOS.",
-      en: "After DB Store, DBC kept me on for its other products. Remote contract work, not formal employment. Esplêndido (Portugal and Ireland, apps in the stores), Daisy and ELOS.",
-      es: "Después de DB Store, DBC siguió conmigo en los otros productos. Remoto, como prestación de servicio, sin vínculo formal. Esplêndido (Portugal e Irlanda, apps en las tiendas), Daisy y ELOS.",
+      pt: "Depois da DB Store, a DBC seguiu comigo nos outros produtos, em trabalho remoto: Esplêndido (Portugal, apps nas lojas), Daisy e ELOS.",
+      en: "After DB Store, DBC kept me on for its other products, working remotely: Esplêndido (Portugal, apps in the stores), Daisy and ELOS.",
+      es: "Después de DB Store, DBC siguió conmigo en los otros productos, en trabajo remoto: Esplêndido (Portugal, apps en las tiendas), Daisy y ELOS.",
     },
   },
 ]

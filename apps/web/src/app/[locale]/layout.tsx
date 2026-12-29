@@ -35,14 +35,17 @@ export async function generateMetadata({
     applicationName: profile.name,
     authors: [{ name: profile.name, url: siteUrl }],
     creator: profile.name,
+    // A stack de trabalho; Java e Python ficaram só no estudo (29/12).
     keywords: [
-      "desenvolvedor full-stack",
-      "full-stack developer",
-      "Java",
-      "Spring Boot",
-      "Python",
-      "React",
+      "desenvolvedor full stack",
+      "full stack developer",
+      "TypeScript",
+      "Node.js",
+      "NestJS",
       "Next.js",
+      "React",
+      "PostgreSQL",
+      "Supabase",
       profile.name,
     ],
     alternates: {

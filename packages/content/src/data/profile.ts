@@ -11,32 +11,32 @@ const raw = {
   shortName: "Rodrigo Vieira",
 
   headline: {
-    pt: "Desenvolvedor Full-Stack",
-    en: "Full-Stack Developer",
-    es: "Desarrollador Full-Stack",
+    pt: "Desenvolvedor Full Stack",
+    en: "Full Stack Developer",
+    es: "Desarrollador Full Stack",
   },
 
   tagline: {
-    pt: "Construo e opero produtos no ar no Brasil, em Portugal e na Irlanda.",
-    en: "I build and operate live products in Brazil, Portugal and Ireland.",
-    es: "Construyo y opero productos en producción en Brasil, Portugal e Irlanda.",
+    pt: "Construo e opero produtos no ar no Brasil e em Portugal.",
+    en: "I build and operate live products in Brazil and Portugal.",
+    es: "Construyo y opero productos en producción en Brasil y Portugal.",
   },
 
   bio: {
     pt: [
-      "Trabalho em produtos que já estão no ar, com usuário e dinheiro de verdade do outro lado. Um marketplace atendendo Portugal e Irlanda, uma plataforma transacional no Brasil, um SaaS de estudo. O trabalho vai de levantar requisito até subir a infraestrutura de novo na noite em que o deploy trava.",
-      "Meu terreno é TypeScript: NestJS e Next.js na frente, PostgreSQL atrás e AWS embaixo. Gosto da parte que ninguém vê, que é justamente a que quebra caro: idempotência de pagamento, regra de acesso dentro do banco, migration que não pode falhar no meio.",
-      "Antes disso foram seis anos de alto rendimento, no futebol e no Counter-Strike. Competir ensina uma coisa que serve direto para software: constância vence talento solto, e você melhora medindo, não achando.",
+      "Trabalho em produtos que já estão no ar, com usuário e dinheiro de verdade do outro lado: o Esplêndido, marketplace de limpeza em Portugal; a DB Store, plataforma transacional no Brasil; e a Daisy, assistente de IA para a construção civil. O trabalho vai de levantar requisito até subir a infraestrutura de novo na noite em que o deploy trava.",
+      "Meu terreno é TypeScript: Next.js na frente, NestJS e Supabase atrás, PostgreSQL embaixo de tudo e AWS quando a infraestrutura fica comigo. Gosto da parte que ninguém vê, que é justamente a que quebra caro: idempotência de pagamento, regra de acesso dentro do banco, migration que não pode falhar no meio.",
+      "Antes disso foram seis anos de alto rendimento, no futebol e no Counter-Strike. Competir ensina uma coisa que serve direto para software: constância vence talento solto, e você melhora medindo, não achando. O Counter-Strike voltou depois como trabalho: no freela, trabalhei no CS2 Cortex, que transforma a gravação de uma partida em replay e análise.",
     ],
     en: [
-      "I work on products that are already live, with real users and real money on the other side. A marketplace serving Portugal and Ireland, a transactional platform in Brazil, a study SaaS. The job runs from gathering requirements to bringing the infrastructure back up on the night a deploy gets stuck.",
-      "My ground is TypeScript: NestJS and Next.js up front, PostgreSQL behind, AWS underneath. I like the part nobody sees, which is exactly the part that breaks expensively: payment idempotency, access rules inside the database, migrations that cannot fail halfway.",
-      "Before that came six years of high-performance sport, in football and in Counter-Strike. Competing teaches something that transfers straight to software: consistency beats raw talent, and you improve by measuring, not by guessing.",
+      "I work on products that are already live, with real users and real money on the other side: Esplêndido, a cleaning marketplace in Portugal; DB Store, a transactional platform in Brazil; and Daisy, an AI assistant for construction. The job runs from gathering requirements to bringing the infrastructure back up on the night a deploy gets stuck.",
+      "My ground is TypeScript: Next.js up front, NestJS and Supabase behind, PostgreSQL under everything and AWS when the infrastructure is on me. I like the part nobody sees, which is exactly the part that breaks expensively: payment idempotency, access rules inside the database, migrations that cannot fail halfway.",
+      "Before that came six years of high-performance sport, in football and in Counter-Strike. Competing teaches something that transfers straight to software: consistency beats raw talent, and you improve by measuring, not by guessing. Counter-Strike later came back as work: as a freelancer, I worked on CS2 Cortex, which turns a match recording into a replay and analysis.",
     ],
     es: [
-      "Trabajo en productos que ya están en producción, con usuarios y dinero real del otro lado. Un marketplace atendiendo a Portugal e Irlanda, una plataforma transaccional en Brasil, un SaaS de estudio. El trabajo va desde levantar requisitos hasta levantar la infraestructura de nuevo la noche en que el deploy se traba.",
-      "Mi terreno es TypeScript: NestJS y Next.js al frente, PostgreSQL detrás y AWS debajo. Me gusta la parte que nadie ve, que es justamente la que se rompe caro: idempotencia de pago, reglas de acceso dentro de la base de datos, migrations que no pueden fallar a medio camino.",
-      "Antes de eso fueron seis años de alto rendimiento, en fútbol y en Counter-Strike. Competir enseña algo que sirve directo para el software: la constancia vence al talento suelto, y se mejora midiendo, no suponiendo.",
+      "Trabajo en productos que ya están en producción, con usuarios y dinero real del otro lado: Esplêndido, un marketplace de limpieza en Portugal; DB Store, una plataforma transaccional en Brasil; y Daisy, un asistente de IA para la construcción. El trabajo va desde levantar requisitos hasta levantar la infraestructura de nuevo la noche en que el deploy se traba.",
+      "Mi terreno es TypeScript: Next.js al frente, NestJS y Supabase detrás, PostgreSQL debajo de todo y AWS cuando la infraestructura queda a mi cargo. Me gusta la parte que nadie ve, que es justamente la que se rompe caro: idempotencia de pago, reglas de acceso dentro de la base de datos, migrations que no pueden fallar a medio camino.",
+      "Antes de eso fueron seis años de alto rendimiento, en fútbol y en Counter-Strike. Competir enseña algo que sirve directo para el software: la constancia vence al talento suelto, y se mejora midiendo, no suponiendo. El Counter-Strike volvió después como trabajo: como freelance, trabajé en CS2 Cortex, que convierte la grabación de una partida en replay y análisis.",
     ],
   },
 

@@ -9,7 +9,7 @@ export * from "./locale"
 export * from "./schema"
 
 export { profile } from "./data/profile"
-export { allSkills, skillGroups } from "./data/skills"
+export { allSkills, skillGroups, skillName } from "./data/skills"
 export {
   clientProjects,
   featuredProjects,

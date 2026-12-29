@@ -23,12 +23,16 @@ const raw = [
     id: "dbc-software",
     kind: "work",
     role: {
-      pt: "Desenvolvedor Full-Stack, freelance",
-      en: "Full-Stack Developer, freelance",
-      es: "Desarrollador Full-Stack, freelance",
+      pt: "Desenvolvedor Full Stack, freelance",
+      en: "Full Stack Developer, freelance",
+      es: "Desarrollador Full Stack, freelance",
     },
-    organization: "DBC Software",
-    // Freela, sem vínculo contratual (o Rodrigo pediu em 27/11).
+    organization: {
+      pt: "DBC Software",
+      en: "DBC Software",
+      es: "DBC Software",
+    },
+    // Freela: o título já diz; "sem vínculo formal" saiu em 29/12.
     employment: "freelance",
     mode: "remoto",
     // Jul/2026 pelo git: primeiro commit com o e-mail da DBC em 20/07/2026,
@@ -37,25 +41,25 @@ const raw = [
     end: null,
     location: "Remoto",
     summary: {
-      pt: "Prestação de serviço, sem vínculo formal; a parceria começou com a DB Store, um freela. Desenvolvimento ponta a ponta de produtos para o Brasil, Portugal e Irlanda: levantamento de requisito, arquitetura, implementação, segurança e deploy em produção.",
-      en: "Contract work, not formal employment; it started with DB Store, a freelance job. End-to-end development of products for Brazil, Portugal and Ireland: requirements, architecture, implementation, security and production deploys.",
-      es: "Prestación de servicio, sin vínculo formal; la relación empezó con DB Store, un freelance. Desarrollo de punta a punta de productos para Brasil, Portugal e Irlanda: levantamiento de requisitos, arquitectura, implementación, seguridad y despliegue en producción.",
+      pt: "A parceria começou com a DB Store, um freela, e seguiu nos outros produtos: Esplêndido, Daisy, ELOS Imobiliária e a continuidade da DB Store. Desenvolvimento ponta a ponta para o Brasil e Portugal: levantamento de requisito, arquitetura, implementação, segurança e deploy em produção.",
+      en: "It started with DB Store, a freelance job, and carried on into the other products: Esplêndido, Daisy, ELOS Imobiliária and the ongoing work on DB Store. End-to-end development for Brazil and Portugal: requirements, architecture, implementation, security and production deploys.",
+      es: "Empezó con DB Store, un freelance, y siguió en los otros productos: Esplêndido, Daisy, ELOS Imobiliária y la continuidad de DB Store. Desarrollo de punta a punta para Brasil y Portugal: levantamiento de requisitos, arquitectura, implementación, seguridad y despliegue en producción.",
     },
     highlights: {
       pt: [
-        "Esplêndido, marketplace de serviços de limpeza atendendo Portugal e Irlanda, com infraestrutura própria na AWS",
+        "Esplêndido, marketplace de serviços de limpeza em Portugal, com infraestrutura própria na AWS",
         "DB Store, o freela que me trouxe para a DBC: plataforma transacional no ar com usuários reais e pagamento por Pix de ponta a ponta",
         "Daisy, assistente de IA para a construção civil, e ELOS, o sistema de uma imobiliária, os dois em Portugal",
         "Operação de produção de verdade: recuperação de deploy travado, rotação de segredo e correção de falha de permissão",
       ],
       en: [
-        "Esplêndido, a cleaning services marketplace serving Portugal and Ireland, on its own AWS infrastructure",
+        "Esplêndido, a cleaning services marketplace in Portugal, on its own AWS infrastructure",
         "DB Store, the freelance job that brought me to DBC: a live transactional platform with real users and end-to-end Pix payments",
         "Daisy, an AI assistant for construction, and ELOS, a real estate agency's system, both in Portugal",
         "Real production duty: recovering a stuck deploy, rotating secrets and fixing a permission flaw",
       ],
       es: [
-        "Esplêndido, marketplace de servicios de limpieza atendiendo a Portugal e Irlanda, con infraestructura propia en AWS",
+        "Esplêndido, marketplace de servicios de limpieza en Portugal, con infraestructura propia en AWS",
         "DB Store, el freelance que me trajo a DBC: plataforma transaccional en vivo con usuarios reales y pago por Pix de punta a punta",
         "Daisy, asistente de IA para la construcción, y ELOS, el sistema de una inmobiliaria, ambos en Portugal",
         "Operación de producción real: recuperación de deploy trabado, rotación de secretos y corrección de fallo de permiso",
@@ -79,20 +83,25 @@ const raw = [
     id: "freelance-internacional",
     kind: "work",
     role: {
-      pt: "Desenvolvedor Full-Stack, freelance",
-      en: "Full-Stack Developer, freelance",
-      es: "Desarrollador Full-Stack, freelance",
+      pt: "Desenvolvedor Full Stack, freelance",
+      en: "Full Stack Developer, freelance",
+      es: "Desarrollador Full Stack, freelance",
     },
-    organization: "Projetos internacionais",
+    // Memoreba e DB Store são brasileiros: "internacionais" saiu em 29/12.
+    organization: {
+      pt: "Projetos no Brasil e em Portugal",
+      en: "Projects in Brazil and Portugal",
+      es: "Proyectos en Brasil y Portugal",
+    },
     employment: "freelance",
     mode: "remoto",
     start: "2025-10",
     end: "2026-07",
     location: "Remoto, Brasil e Portugal",
     summary: {
-      pt: "Atuação remota em equipes distribuídas, com daily, revisão de código e trabalho por pull request. Foi aqui que aprendi a entrar em base grande escrita por outra pessoa e entregar sem quebrar nada.",
-      en: "Remote work in distributed teams, with stand-ups, code review and a pull-request workflow. This is where I learned to enter a large codebase written by someone else and ship without breaking anything.",
-      es: "Trabajo remoto en equipos distribuidos, con daily, revisión de código y flujo de pull request. Fue aquí donde aprendí a entrar en una base grande escrita por otra persona y entregar sin romper nada.",
+      pt: "Atuação remota em equipes distribuídas, com daily, revisão de código e trabalho por pull request. No CS2 Cortex e no Memoreba, entrei em bases grandes escritas por outras pessoas e aprendi a entregar com segurança. No DB Connect, fui o principal contribuidor. A DB Store começou aqui, em mai/2026, e me levou à DBC.",
+      en: "Remote work in distributed teams, with stand-ups, code review and a pull-request workflow. On CS2 Cortex and Memoreba, I joined large codebases written by other people and learned to ship safely. On DB Connect, I was the lead contributor. DB Store started here, in May 2026, and brought me to DBC.",
+      es: "Trabajo remoto en equipos distribuidos, con daily, revisión de código y flujo de pull request. En CS2 Cortex y Memoreba, entré en bases grandes escritas por otras personas y aprendí a entregar con seguridad. En DB Connect, fui el principal contribuidor. DB Store empezó aquí, en mayo de 2026, y me llevó a DBC.",
     },
     highlights: {
       pt: [
@@ -132,10 +141,15 @@ const raw = [
       en: "MBA in Software Engineering",
       es: "MBA en Ingeniería de Software",
     },
-    organization: "Universidade de São Paulo",
+    organization: {
+      pt: "Universidade de São Paulo",
+      en: "Universidade de São Paulo",
+      es: "Universidade de São Paulo",
+    },
     organizationUrl: "https://www5.usp.br",
     start: "2025-09",
     end: null,
+    expectedEnd: "2027-04",
     location: "São Paulo, SP",
     summary: {
       pt: "Em andamento, com conclusão prevista para abril de 2027. Ênfase em arquitetura de microsserviços, cloud, segurança da informação e DevOps.",
@@ -173,15 +187,19 @@ const raw = [
       en: "Systems Analysis and Development",
       es: "Análisis y Desarrollo de Sistemas",
     },
-    organization: "Universidade São Judas Tadeu",
+    organization: {
+      pt: "Universidade São Judas Tadeu",
+      en: "Universidade São Judas Tadeu",
+      es: "Universidade São Judas Tadeu",
+    },
     organizationUrl: "https://www.usjt.br",
     start: "2023-02",
     end: "2025-06",
     location: "São Paulo, SP",
     summary: {
-      pt: "Graduação concluída, com dez unidades curriculares certificadas. Base em desenvolvimento full-stack com Java, Python e JavaScript, modelagem de software e sistemas distribuídos.",
-      en: "Degree completed, with ten certified curricular units. Grounding in full-stack development with Java, Python and JavaScript, software modelling and distributed systems.",
-      es: "Carrera concluida, con diez unidades curriculares certificadas. Base en desarrollo full-stack con Java, Python y JavaScript, modelado de software y sistemas distribuidos.",
+      pt: "Graduação concluída, com nove unidades curriculares certificadas. Base em desenvolvimento Full Stack com Java, Python e JavaScript, modelagem de software e sistemas distribuídos.",
+      en: "Degree completed, with nine certified curricular units. Grounding in Full Stack development with Java, Python and JavaScript, software modelling and distributed systems.",
+      es: "Carrera concluida, con nueve unidades curriculares certificadas. Base en desarrollo Full Stack con Java, Python y JavaScript, modelado de software y sistemas distribuidos.",
     },
     highlights: {
       pt: [
@@ -222,7 +240,11 @@ const raw = [
       en: "Professional athlete",
       es: "Atleta profesional",
     },
-    organization: "Futebol e Counter-Strike",
+    organization: {
+      pt: "Futebol e Counter-Strike",
+      en: "Football and Counter-Strike",
+      es: "Fútbol y Counter-Strike",
+    },
     start: "2019-01",
     end: "2025-05",
     location: "São Paulo, SP",
@@ -262,7 +284,7 @@ const raw = [
    *   id: 'empresa-cargo',
    *   kind: 'work',
    *   role: { pt: 'Desenvolvedor Backend', en: '...', es: '...' },
-   *   organization: 'Nome da Empresa',
+   *   organization: { pt: 'Nome da Empresa', en: '...', es: '...' },
    *   organizationUrl: 'https://empresa.com',
    *   employment: 'clt',        // clt | pj | freelance | estagio | trainee
    *   mode: 'hibrido',          // remoto | hibrido | presencial
