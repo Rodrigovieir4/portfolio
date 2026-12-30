@@ -481,6 +481,29 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     as cópias dos quatro retratos saíram. A regra de 25/11 (nada por cima
     da foto) segue valendo na abertura; no Sobre, ele escolheu um efeito que
     muda a própria foto. Nada foi gerado no Higgsfield.
+- **Página de casos em 5 mocks** (29/12, pedido dele: "dar uma melhorada
+  na página de /casos, 5 mocks com os estilos das já feitas"). Em
+  `/pt/casos?mock=1` a `5`, com o painel embaixo para trocar; sem o
+  parâmetro, a página de sempre (cartões com foto, de 6 em 6). Código em
+  `components/casos/mocks/`; os dados já traduzidos saem do `page.tsx`.
+  O problema da página atual: os cartões usam capturas de tela cortadas e
+  repetidas (os casos da DB Store pegam a foto de outro projeto), e os 23
+  casos ficam em 4 páginas. Os 5 mostram todos numa página só e não usam
+  foto emprestada:
+  1. git log: histórico do repositório, trilho vinho com um ponto por caso,
+     laser embaixo da linha no hover, o primeiro número à direita e filtro
+     por projeto em forma de flag (`--esplendido`).
+  2. casos.md: a janela do README do Sobre, um "##" por projeto, índice
+     parado na rolagem e os números como trechos de código.
+  3. números: o primeiro número de cada caso como capa, na fonte da home,
+     em mosaico; um laser varre o cartão no hover. Filtro por projeto.
+  4. índice: a lista da página de projetos aplicada aos casos, com uma
+     prévia parada à direita (arte do projeto, números e resumo) que troca
+     com o mouse. No celular, o resumo desce para baixo do título.
+  5. editor: árvore `casos/` com uma pasta por projeto e o caso aberto em
+     markdown com números de linha; a barra de status leva ao caso.
+     Texto novo só um: `casosPagina.todos` (filtro), nos três idiomas. Quando
+     ele escolher, os outros, o painel e os dados extras do `page.tsx` saem.
 - **Fatos do Sobre corrigidos** (29/12, lista dele com 14 incoerências; vale
   para o site inteiro):
   - Irlanda era só plano: o Esplêndido roda só em Portugal. Saiu da bio, da

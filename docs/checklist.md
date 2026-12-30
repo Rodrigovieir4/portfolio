@@ -61,6 +61,9 @@ Trabalho do agente:
 - [x] Retrato do Sobre: scanner de laser com a foto do LinkedIn, mais
       nítido; os outros mocks saíram (29/12)
 - [ ] Ele confirmar que a foto do LinkedIn é a A2 (blazer, 3/4)
+- [x] Página de casos em 5 mocks (git log, casos.md, números, índice e
+      editor) em `/pt/casos?mock=1` a `5` (29/12)
+- [ ] Ele escolher um dos 5 mocks de casos; os outros saem
 - [x] Animação do README do Sobre: mistura da 1 com a 5, bugs corrigidos,
       cursor fino, princípios e trajetória refeitos (29/12)
 - [x] CTA do Sobre: escolhido o 7, a seda; os outros mocks, o painel e as
