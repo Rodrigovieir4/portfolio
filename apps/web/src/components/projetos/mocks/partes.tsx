@@ -103,31 +103,53 @@ export function Surgir({
   )
 }
 
-/** "← Todos os projetos" e a linha de status, período e mercados. */
+/** "← Todos os projetos". */
+export function Voltar({ rotulos }: Pick<PropsMock, "rotulos">) {
+  return (
+    <Link
+      href="/projetos"
+      className="font-mono text-sm text-muted-foreground transition-colors hover:text-foreground"
+    >
+      ← {rotulos.voltar}
+    </Link>
+  )
+}
+
+/** Status (ponto vinho pulsando quando está no ar), período e mercados. */
+export function Status({
+  className,
+  projeto,
+}: Pick<PropsMock, "projeto"> & { className?: string }) {
+  return (
+    <p
+      className={cn(
+        "flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-muted-foreground uppercase",
+        className,
+      )}
+    >
+      <span
+        className={cn(
+          "flex items-center gap-2",
+          projeto.aoVivo && "text-vinho-claro",
+        )}
+      >
+        {projeto.aoVivo ? (
+          <span className="size-1.5 animate-pulse rounded-full bg-vinho-claro" />
+        ) : null}
+        {projeto.status}
+      </span>
+      <span>{projeto.periodo}</span>
+      <span>{projeto.mercados.join(" · ")}</span>
+    </p>
+  )
+}
+
+/** "← Todos os projetos" e a linha de status embaixo. */
 export function Meta({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
   return (
     <div className="flex flex-col gap-6">
-      <Link
-        href="/projetos"
-        className="font-mono text-sm text-muted-foreground transition-colors hover:text-foreground"
-      >
-        ← {rotulos.voltar}
-      </Link>
-      <p className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-muted-foreground uppercase">
-        <span
-          className={cn(
-            "flex items-center gap-2",
-            projeto.aoVivo && "text-vinho-claro",
-          )}
-        >
-          {projeto.aoVivo ? (
-            <span className="size-1.5 animate-pulse rounded-full bg-vinho-claro" />
-          ) : null}
-          {projeto.status}
-        </span>
-        <span>{projeto.periodo}</span>
-        <span>{projeto.mercados.join(" · ")}</span>
-      </p>
+      <Voltar rotulos={rotulos} />
+      <Status projeto={projeto} />
     </div>
   )
 }
@@ -193,12 +215,30 @@ export function Numero({
   )
 }
 
-/** Os casos do projeto, com o cartão da página de casos. */
-export function Casos({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
+/**
+ * Os casos do projeto, com o cartão da página de casos. `discreto` troca o
+ * título grande pelo rótulo em mono sobre um fio, como no Próximo.
+ */
+export function Casos({
+  discreto = false,
+  projeto,
+  rotulos,
+}: Omit<PropsMock, "idioma"> & { discreto?: boolean }) {
   if (projeto.casos.length === 0) return null
   return (
-    <section className="flex flex-col gap-8">
-      <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
+    <section
+      className={cn(
+        "flex flex-col gap-8",
+        discreto && "border-t border-border pt-10",
+      )}
+    >
+      <h2
+        className={
+          discreto
+            ? ROTULO
+            : "text-4xl font-semibold tracking-tight md:text-5xl"
+        }
+      >
         {rotulos.casos}
       </h2>
       <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -261,7 +301,8 @@ export function Ficha({
   className,
   projeto,
   rotulos,
-}: Omit<PropsMock, "idioma"> & { className?: string }) {
+  stack = true,
+}: Omit<PropsMock, "idioma"> & { className?: string; stack?: boolean }) {
   const linhas = [
     [rotulos.papel, projeto.papel],
     [rotulos.cliente, projeto.cliente],
@@ -274,7 +315,7 @@ export function Ficha({
           <dd className="text-pretty text-foreground/85">{valor}</dd>
         </div>
       ))}
-      <div className="flex flex-col gap-2">
+      <div className={cn("flex flex-col gap-2", !stack && "hidden")}>
         <dt className={ROTULO}>{rotulos.stack}</dt>
         <dd className="flex flex-wrap gap-1.5">
           {projeto.stack.map((item) => (

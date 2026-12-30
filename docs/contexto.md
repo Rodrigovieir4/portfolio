@@ -557,6 +557,15 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
      (tilted-card, spotlight-card, count-up, stack, scroll-velocity), copiados
      do original, com a checagem de tipos desligada por arquivo. Quando ele
      escolher, saem os mocks, o painel e os componentes que sobrarem.
+  - Ele gostou mais do 1 (cinema), "mas ainda não é a versão final". Pediu
+    o status (no ar, período, mercados) à direita, na mesma linha do
+    `❯ cd projetos/…`, e a direção para tudo daqui em diante: "focar
+    bastante no minimalismo, mas deixando tudo bem trabalhado". O cinema
+    foi enxugado nessa linha: a stack numa faixa só e apagada, seções
+    separadas por um fio com o rótulo preso à esquerda (a ficha ao lado da
+    descrição), destaques em lista com fios, números soltos no espaço e os
+    casos com o mesmo rótulo mono, sem o título grande.
+    Os outros quatro mocks seguem no painel até ele fechar a página.
 - **Fatos do Sobre corrigidos** (29/12, lista dele com 14 incoerências; vale
   para o site inteiro):
   - Irlanda era só plano: o Esplêndido roda só em Portugal. Saiu da bio, da
@@ -977,6 +986,15 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     esquerda: o atual não sai do lugar e o globo fica sempre na ponta
     esquerda (pedido dele). O menu do celular continua
     com os três links (`Idiomas`), porque lá não há hover.
+    Ainda em 30/12 ele pediu uma animação "melhor e mais bonita, no estilo
+    do site", em mocks: `?idioma=1` a `5` em qualquer página abre um painel
+    embaixo (`inicio/idiomas-mocks.tsx`). 1 cascata (chegam da direita
+    saindo do desfoque, em mola, e o globo gira), 2 vidro (a pílula de
+    vidro do Jogar abre e uma bolinha vinho segue o mouse), 3 decodifica
+    (as letras trocam até assentar, como no Jogar, com cursor vinho), 4
+    laser (o traço vinho sob o atual corre até o globo e os outros sobem
+    dele) e 5 terminal (os outros se digitam da direita, separados por
+    barras vinho, com cursor de bloco). Todos mantêm o combinado de cima.
   - rodapé (27/11 e 28/11, pedidos dele: "com a cara do site", depois enxuto
     e por fim discreto): compacto, com o mesmo fundo do cabeçalho
     (`bg-background/60` com desfoque), sem borda e sem a névoa vinho, que
