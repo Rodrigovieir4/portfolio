@@ -75,7 +75,8 @@ Trabalho do agente:
 - [x] No lugar de Ideias, o botão Jogar no cabeçalho (29/12)
 - [x] Jogar como botão de controle saltado, que afunda no clique (30/12)
 - [x] 5 mocks do Jogar em `?jogar=1` a `5` (30/12)
-- [ ] Ele escolher um dos mocks do Jogar; os outros e o painel saem
+- [x] Ele escolheu o Jogar de vidro (mock 2); os outros e o painel saíram
+      (30/12)
 - [x] Bandeja do "Falar comigo" com animação nova (29/12)
 
 ## Base do repositório

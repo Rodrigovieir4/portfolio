@@ -429,8 +429,9 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   arcade (fliperama em vinho escuro, lateral fina); 4. botão (o botão
   redondo de controle só na mira, o rótulo solto do lado); 5. enche (o
   vinho sobe de baixo e enche a pílula). Todos com o laser na borda, a
-  mira que fecha e gira e o rótulo que se decodifica. Sem o parâmetro,
-  fica o botão de controle até ele escolher. No
+  mira que fecha e gira e o rótulo que se decodifica. Ele escolheu o 2,
+  vidro (`jogar-vidro` no globals.css); os outros, o painel e o
+  `botao-controle` saíram. No
   menu do celular, "Jogar" vem com a mira em vinho; no rodapé, é um link
   como os outros. Leva ao jogo atual do quarto em `/jogo`. Decisões do
   mesmo dia: manter a digitação dos "##" no Sobre e pente fino dos textos do

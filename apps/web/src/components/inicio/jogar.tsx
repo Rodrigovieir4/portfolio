@@ -6,7 +6,6 @@ import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
 import { decodificar } from "./embaralhar"
-import { type Estilo, ESTILOS, PainelJogar, useMockJogar } from "./jogar-mocks"
 
 /*
  * As quatro hastes da mira e para onde cada uma anda no hover: fecham no
@@ -66,43 +65,12 @@ export function Mira({ className }: { className?: string }) {
   )
 }
 
-/** O laser da borda, a mira e o vinho que enche, conforme o mock. */
-function Enfeites({ estilo }: { estilo?: Estilo }) {
-  const laser = (
-    <span
-      aria-hidden
-      className="pointer-events-none absolute inset-0 borda-laser rounded-full"
-    />
-  )
-  return (
-    <>
-      {estilo?.enche ? (
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 translate-y-full bg-linear-to-t from-vinho/70 to-vinho/25 transition-transform duration-500 ease-out-expo group-hover/jogar:translate-y-0 group-focus-visible/jogar:translate-y-0"
-        />
-      ) : null}
-      {estilo?.botao ? (
-        <span className={cn("relative grid place-items-center", estilo.botao)}>
-          {laser}
-          <Mira className="size-3.5" />
-        </span>
-      ) : (
-        <>
-          {laser}
-          <Mira className="relative size-3.5" />
-        </>
-      )}
-    </>
-  )
-}
-
 /**
  * "Jogar" no cabeçalho, no lugar de Ideias (pedido do Rodrigo, 29/12):
- * botão de controle saltado sobre uma lateral vinho (30/12), com um laser
- * que dá a volta na borda. No hover, o botão sobe, a mira fecha e gira e o
- * rótulo se decodifica como num terminal. No clique, afunda como um botão
- * de verdade e volta com mola.
+ * pílula de vidro saltada de leve (`jogar-vidro`, escolhida em 30/12 entre
+ * 5 mocks), com um laser que dá a volta na borda. No hover, sobe um pouco,
+ * o vinho acende embaixo, a mira fecha e gira e o rótulo se decodifica como
+ * num terminal. No clique, afunda até ficar rente e volta com mola.
  */
 export function Jogar({ rotulo }: { rotulo: string }) {
   const texto = useRef<HTMLSpanElement>(null)
@@ -121,31 +89,26 @@ export function Jogar({ rotulo }: { rotulo: string }) {
     })
   }
 
-  const mock = useMockJogar()
-  const estilo = ESTILOS[mock ?? 0]
-
   return (
-    <>
-      <Link
-        href="/jogo"
-        onFocus={embaralhar}
-        onPointerEnter={embaralhar}
-        className={cn(
-          "group/jogar relative flex items-center gap-2 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-vinho-claro",
-          estilo?.link,
-        )}
-      >
-        <Enfeites estilo={estilo} />
-        {/* O rótulo invisível segura a largura enquanto as letras trocam. */}
-        <span aria-hidden className="relative">
-          <span className="invisible">{rotulo}</span>
-          <span key={rotulo} ref={texto} className="absolute inset-0">
-            {rotulo}
-          </span>
+    <Link
+      href="/jogo"
+      onFocus={embaralhar}
+      onPointerEnter={embaralhar}
+      className="group/jogar relative flex jogar-vidro items-center gap-2 rounded-full px-3.5 py-1.5 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-vinho-claro"
+    >
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-0 borda-laser rounded-full"
+      />
+      <Mira className="size-3.5" />
+      {/* O rótulo invisível segura a largura enquanto as letras trocam. */}
+      <span aria-hidden className="relative">
+        <span className="invisible">{rotulo}</span>
+        <span key={rotulo} ref={texto} className="absolute inset-0">
+          {rotulo}
         </span>
-        <span className="sr-only">{rotulo}</span>
-      </Link>
-      {mock === null ? null : <PainelJogar atual={mock} />}
-    </>
+      </span>
+      <span className="sr-only">{rotulo}</span>
+    </Link>
   )
 }
