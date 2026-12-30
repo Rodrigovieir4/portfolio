@@ -1,7 +1,6 @@
 import {
   type Locale,
   type Project,
-  cases,
   projects,
   t as traduzir,
 } from "@portfolio/content"
@@ -11,6 +10,7 @@ import { Card } from "@portfolio/ui/components/card"
 import { getTranslations } from "next-intl/server"
 
 import { CartaoCaso } from "@/components/casos/cartao-caso"
+import { casosDoSite } from "@/components/casos/dados"
 import { Link } from "@/i18n/navigation"
 import { formatarPeriodo } from "@/lib/data"
 
@@ -201,7 +201,10 @@ async function Destaques({ locale, projeto }: Props) {
 
 async function CasosDoProjeto({ locale, projeto }: Props) {
   const t = await getTranslations("projeto")
-  const lista = cases.filter((caso) => caso.project === projeto.slug)
+  const ler = (await getTranslations("casosPagina"))("ler")
+  const lista = casosDoSite(locale).filter(
+    (caso) => caso.projetoSlug === projeto.slug,
+  )
   if (lista.length === 0) return null
 
   return (
@@ -212,7 +215,7 @@ async function CasosDoProjeto({ locale, projeto }: Props) {
       <ul className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {lista.map((caso) => (
           <li key={caso.slug} data-mov="subir">
-            <CartaoCaso caso={caso} locale={locale} />
+            <CartaoCaso caso={caso} className="aspect-4/5" ler={ler} />
           </li>
         ))}
       </ul>

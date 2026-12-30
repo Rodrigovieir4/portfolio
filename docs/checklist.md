@@ -64,7 +64,8 @@ Trabalho do agente:
 - [x] Página de casos em 5 mocks em `/pt/casos?mock=1` a `5`; a primeira
       leva (29/12) foi recusada e a segunda parte do cartão de hoje
       (revelar, paisagem, destaque, por projeto, mosaico) (30/12)
-- [ ] Ele escolher um dos 5 mocks de casos; os outros saem
+- [x] Ele escolheu o mosaico (mock 5), mais solto e com o sublinhado do
+      filtro só no nome; virou a página de casos e os outros saíram (30/12)
 - [x] Animação do README do Sobre: mistura da 1 com a 5, bugs corrigidos,
       cursor fino, princípios e trajetória refeitos (29/12)
 - [x] CTA do Sobre: escolhido o 7, a seda; os outros mocks, o painel e as

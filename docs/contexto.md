@@ -481,39 +481,34 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     as cópias dos quatro retratos saíram. A regra de 25/11 (nada por cima
     da foto) segue valendo na abertura; no Sobre, ele escolheu um efeito que
     muda a própria foto. Nada foi gerado no Higgsfield.
-- **Página de casos em 5 mocks** (29/12, pedido dele: "dar uma melhorada
-  na página de /casos, 5 mocks com os estilos das já feitas"). A primeira
-  leva (git log, casos.md, números, índice e editor) foi recusada em 30/12:
+- **Página de casos em mosaico** (30/12). Pedido dele em 29/12: "dar uma
+  melhorada na página de /casos, 5 mocks com os estilos das já feitas". A
+  primeira leva (git log, casos.md, números, índice e editor) foi recusada:
   "fez os mocks totalmente diferente dos que já tem hoje, queria que se
-  inspirasse no que já tem e fizesse por cima". A segunda leva parte do
-  cartão de hoje (o "revelar": foto, painel de vidro, vídeo no hover). Em
-  `/pt/casos?mock=1` a `5`, com o painel embaixo para trocar; sem o
-  parâmetro, a página de sempre. Código em `components/casos/mocks/`; os
-  dados já traduzidos saem do `page.tsx`.
-  O que a página de hoje tem de ruim: todo caso do mesmo projeto usa a
-  mesma foto (a primeira da galeria), a tela deitada é cortada no cartão em
-  pé (aparece "do CS2." sem o começo), o vidro fica cinza em foto clara, o
-  cartão não diz de que projeto é o caso e os 23 casos ficam em 4 páginas.
-  O cartão melhorado, comum aos 5: cada caso pega uma tela diferente da
-  galeria (como no início), a foto presa no canto de cima à esquerda (onde
-  fica o título das telas) ou inteira sobre um fundo dela borrado nos
-  cartões deitados, um degradê escuro embaixo do vidro, "❯ projeto · data"
-  em cima do título, o primeiro número num selo de vidro no canto e a borda
-  com o laser do site no hover. Todos numa página só.
-  1. revelar: a página de hoje (três colunas de cartões em pé) com o cartão
-     melhorado e filtro por projeto.
-  2. paisagem: o cartão deitado em duas colunas, foto inteira e resumo
-     sempre à mostra (não depende do hover, que o celular não tem).
-  3. destaque: o caso mais novo num cartão largo, com os números no painel;
-     os outros na grade de hoje.
-  4. por projeto: os cartões agrupados por projeto, com a arte, o nome e o
-     total do projeto presos ao lado enquanto se rola.
-  5. mosaico: os cartões em tamanhos diferentes (um grande, dois largos e
-     quatro pequenos a cada sete); os grandes mostram resumo e números.
-     Texto novo só um: `casosPagina.todos` (filtro), nos três idiomas. Quando
-     ele escolher, os outros, o painel e os dados extras do `page.tsx` saem,
-     e o cartão escolhido substitui o `CartaoRevelar` (que também aparece na
-     página de cada projeto).
+  inspirasse no que já tem e fizesse por cima". A segunda partiu do cartão
+  de então (o "revelar": foto, vidro, vídeo no hover) em 5 arranjos
+  (revelar, paisagem, destaque, por projeto, mosaico). Ele escolheu o
+  mosaico, "meio desorganizado assim mesmo, alguns cards um pouco maiores,
+  outros um pouco menores", e pediu o sublinhado do filtro só no nome, sem
+  o total. Os mocks, o painel `?mock`, a paginação e o `CartaoRevelar`
+  saíram.
+  - O que a página antiga tinha de ruim: todo caso do mesmo projeto usava a
+    mesma foto, a tela deitada saía cortada no cartão em pé, o vidro ficava
+    cinza em foto clara, o cartão não dizia de que projeto era o caso e os
+    23 casos ficavam em 4 páginas.
+  - O cartão (`components/casos/cartao-caso.tsx`, também na página de cada
+    projeto): cada caso pega uma tela diferente da galeria do projeto
+    (`casosDoSite` em `dados.ts`, a mesma foto nas duas páginas); a foto
+    fica presa no canto de cima à esquerda, ou inteira sobre um fundo dela
+    borrado nos cartões deitados, do tablet para cima; degradê escuro
+    embaixo do vidro; "❯ projeto · data" em cima do título; o primeiro
+    número num selo de vidro; a borda com o laser do site no hover.
+  - O mosaico (`casos-mosaico.tsx`): todos numa página, com filtro por
+    projeto. Faixas de formas em linhas de 5rem e 12 colunas no
+    computador; cada faixa fecha as 12 colunas sem buraco, e quando sobram
+    1 ou 2 casos (no filtro) entra uma faixa de sobra. Os cartões grandes
+    mostram resumo e números; os outros abrem no hover. No celular, uma
+    coluna com alturas diferentes.
 - **Fatos do Sobre corrigidos** (29/12, lista dele com 14 incoerências; vale
   para o site inteiro):
   - Irlanda era só plano: o Esplêndido roda só em Portugal. Saiu da bio, da

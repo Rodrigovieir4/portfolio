@@ -167,21 +167,20 @@ test("a página do projeto mostra a stack inteira", async ({ page }) => {
   await expect(stack.last()).toHaveText("Stripe Connect")
 })
 
-test("a página de casos mostra seis por página", async ({ page }) => {
+test("a página de casos mostra todos e filtra por projeto", async ({
+  page,
+}) => {
   await page.goto("/pt/casos")
   const grade = page.locator("main ul").first()
-  const paginas = page.getByRole("navigation", { name: "Páginas dos casos" })
-  await expect(grade.getByRole("listitem")).toHaveCount(6)
-  const ultima = paginas.getByRole("button", { name: /^Página \d+$/ }).last()
-  await ultima.click()
-  await expect(ultima).toHaveAttribute("aria-current", "page")
-  // A última página leva o que sobra: entre 1 e 6 casos.
-  const resto = await grade.getByRole("listitem").count()
-  expect(resto).toBeGreaterThan(0)
-  expect(resto).toBeLessThanOrEqual(6)
-  await expect(
-    paginas.getByRole("button", { name: "Próxima página" }),
-  ).toBeDisabled()
+  const filtro = (nome: RegExp) => page.getByRole("button", { name: nome })
+  // O total de cada botão é o número de cartões que ele deixa na grade.
+  const total = async (nome: RegExp) =>
+    Number((await filtro(nome).innerText()).match(/\d+$/)?.[0])
+  await expect(grade.getByRole("listitem")).toHaveCount(await total(/^Todos/))
+  await filtro(/^Daisy/).click()
+  await expect(filtro(/^Daisy/)).toHaveAttribute("aria-pressed", "true")
+  await expect(grade.getByRole("listitem")).toHaveCount(await total(/^Daisy/))
+  await expect(grade.getByRole("link").first()).toContainText("Daisy")
 })
 
 test("as páginas do site existem nos três idiomas", async ({ page }) => {
