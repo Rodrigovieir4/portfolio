@@ -25,10 +25,11 @@ import { formatarMes, formatarPeriodo } from "@/lib/data"
  * (#, ##, ✓); o texto é normal, para quem não é da área ler sem esforço.
  *
  * Ordem pedida por ele em 29/12. No computador: coluna principal (nome,
- * cargo, bio, O que procuro, Como trabalho), lateral (retrato, Stack,
- * Formação, Idiomas) e a Experiência na largura toda, embaixo. No celular as
- * colunas viram `contents` e o `order` intercala: retrato logo depois do
- * cargo, Experiência antes da Stack.
+ * cargo, bio, O que procuro, Como trabalho, Experiência) e lateral (retrato,
+ * Stack, Formação, Idiomas). A Experiência saiu da largura toda no mesmo
+ * dia: deixava um vão embaixo do Como trabalho. No celular as colunas viram
+ * `contents` e o `order` intercala: retrato logo depois do cargo,
+ * Experiência antes da Stack.
  */
 
 type Params = { locale: string }
@@ -241,7 +242,7 @@ async function Experiencia({ locale }: Props) {
   const rotulos = { emAndamento: t("emAndamento"), hoje: t("hoje"), locale }
 
   return (
-    <section className="order-6 lg:col-span-2">
+    <section className="order-6">
       <Titulo>{t("experiencia")}</Titulo>
       <ol className="relative flex flex-col">
         {experiences
@@ -388,9 +389,9 @@ export default async function SobrePage({
               <Bio locale={idioma} />
               <Procuro />
               <ComoTrabalho />
+              <Experiencia locale={idioma} />
             </div>
             <Lateral locale={idioma} />
-            <Experiencia locale={idioma} />
           </div>
         </div>
       </section>

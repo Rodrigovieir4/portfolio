@@ -434,9 +434,11 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   na coluna da direita, o retrato, a stack por área e os idiomas.
 - **Sobre reestruturado** (29/12, texto dele em pt, que substitui as
   versões anteriores; en e es traduzidos no mesmo tom; o visual ficou):
-  - Computador: coluna principal com nome, cargo, bio, "O que procuro" e
-    "Como trabalho"; lateral com retrato, Stack, Formação e Idiomas;
-    Experiência na largura toda, embaixo das duas. Celular: nome, cargo,
+  - Computador: coluna principal com nome, cargo, bio, "O que procuro",
+    "Como trabalho" e Experiência; lateral com retrato, Stack, Formação e
+    Idiomas. A Experiência começou na largura toda, embaixo das duas, mas
+    deixava um vão de uns 470 px embaixo do Como trabalho; no mesmo dia ele
+    pediu para ajustar e ela foi para a coluna principal. Celular: nome, cargo,
     retrato, bio, procuro, princípios, Experiência, Stack, Formação,
     Idiomas. As colunas viram `contents` no celular e o `order` intercala.
   - A bio nova (três parágrafos) fica em `profile.ts` e vale também para o
