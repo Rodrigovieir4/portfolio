@@ -10,10 +10,10 @@ import {
   t as traduzir,
 } from "@portfolio/content"
 import { getTranslations, setRequestLocale } from "next-intl/server"
-import Image from "next/image"
 
 import { AnimacaoReadme } from "@/components/sobre/animacao-readme"
 import { CtaSobre } from "@/components/sobre/cta-sobre"
+import { RetratoSobre } from "@/components/sobre/retrato-sobre"
 import { alternativas } from "@/i18n/caminho"
 import { Link } from "@/i18n/navigation"
 import { routing } from "@/i18n/routing"
@@ -315,18 +315,7 @@ async function Lateral({ locale }: Props) {
 
   return (
     <aside className="contents lg:flex lg:flex-col">
-      <Image
-        src="/images/retrato-sobre.webp"
-        alt={t("retratoAlt")}
-        width={1792}
-        height={2400}
-        quality={92}
-        priority
-        sizes="(min-width: 1024px) 360px, 90vw"
-        data-mov="retrato"
-        data-md="retrato"
-        className="order-2 mt-8 aspect-4/5 w-full rounded-xl object-cover object-top lg:mt-0"
-      />
+      <RetratoSobre alt={t("retratoAlt")} />
       <section className="order-7">
         <Titulo>{t("stack")}</Titulo>
         <dl className="flex flex-col gap-4">

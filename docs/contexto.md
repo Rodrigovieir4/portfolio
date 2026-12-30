@@ -456,6 +456,28 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   - A Stack do Sobre é uma lista própria (`sobrePagina.stackGrupos`), na
     ordem dele. `skills.ts` não mudou: alimenta a home, o jogo, o filtro de
     projetos e o contador "Tecnologias em uso".
+- **Mocks do retrato do Sobre** (29/12, pedido dele: "a foto pode ser muito
+  melhor, interativa"). Cinco mocks em `/pt/sobre?foto`, com painel embaixo
+  para trocar (`retrato-sobre.tsx`); sem o parâmetro fica a foto de sempre.
+  Todos têm piloto automático quando ninguém mexe, porque no celular não há
+  hover:
+  1. Relevo: cartão que inclina para o mouse, a figura recortada
+     (`retrato-nitido.webp`) flutua à frente e uma luz vinho segue o cursor
+     por trás dele; laser na borda, como no botão Jogar. É o único que
+     respeita à risca a regra do retrato de 25/11 (nada por cima da foto).
+  2. ASCII: o retrato em caracteres de terminal (Geist Mono), que se
+     decodificam ao entrar; uma lente mostra a foto de verdade.
+  3. Scanner: um laser vinho varre a foto; abaixo da linha, a foto em
+     pontilhado de 1 bit.
+  4. Lanterna: a foto no escuro e o cursor como uma luz vinho que a acende.
+  5. Folha: os quatro retratos de estúdio de 24/11 em fatias que abrem no
+     hover (cópias web em `public/images/retratos/`).
+     Os mocks 2, 3 e 4 mudam a própria foto, não colocam nada por cima, mas
+     vão contra o espírito da regra de 25/11: ele decide. O lint dos mocks tem
+     exceção por arquivo (canvas mexe no `ctx`); o escolhido volta ao padrão.
+     Higgsfield cotado, esperando o ok: versão reiluminada em vinho para a
+     lanterna (1,5 crédito) e quatro poses da cabeça para a foto "olhar" para
+     o cursor (6 créditos). Saldo em 29/12: 94 créditos.
 - **Fatos do Sobre corrigidos** (29/12, lista dele com 14 incoerências; vale
   para o site inteiro):
   - Irlanda era só plano: o Esplêndido roda só em Portugal. Saiu da bio, da
