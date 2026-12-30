@@ -32,7 +32,7 @@ const SETA =
   "flex items-center justify-center p-2 text-foreground/60 transition-[color,opacity,translate] duration-300 ease-out-expo hover:text-foreground disabled:pointer-events-none disabled:opacity-0"
 
 /** A imagem ampliada, com as setas para passar sem fechar. */
-function Ampliada({
+export function Ampliada({
   fotos,
   nome,
   rotulos,
@@ -102,7 +102,7 @@ interface Gesto {
  * Arrastar a fileira com o mouse (o toque já rola sozinho), com um resto
  * de inércia ao soltar. Passou de 5px, vira arrasto e o clique não amplia.
  */
-function useArrastar(trilho: RefObject<HTMLUListElement | null>) {
+export function useArrastar(trilho: RefObject<HTMLUListElement | null>) {
   const gesto = useRef<Gesto | null>(null)
   const arrastou = useRef(false)
   const [arrastando, setArrastando] = useState(false)

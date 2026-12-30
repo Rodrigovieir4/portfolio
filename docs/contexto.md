@@ -592,29 +592,34 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     baixo do `cd` (ele não gostou) e virou o fecho da ficha técnica: cadeado
     vinho e o texto em mono decifrando (repositório aberto mostra o link
     "Código ↗" ali). O topo subiu (menos espaço entre o cabeçalho e o
-    "Todos os projetos"). Em `?mock`, o painel tem uma linha por seção ainda
-    em aberto:
-    - Destaques 1 a 8: 1 lista do cinema, 2 os que acendem (cinema 4), 3
-      grade (cinema 5), 4 simples (cinema 6), 5 terminal (`cat
-destaques.md`, as linhas se decifrando), 6 um por vez (barras que
-      enchem e trocam sozinhas), 7 traço (o check se desenha e um brilho
-      corre no fio) e 8 índice, o preferido dele: a tela fica presa na
-      seção, o número enorme parado à esquerda (com o "/04" à direita, na
-      linha de base) e uma frase por vez sobe à direita, na altura dele.
-    - Casos 1 a 7 (ele não gostou de nenhum da primeira leva): 1 a grade de
-      hoje, 2 índice (a foto segue o cursor), 3 capa + lista, 4 sanfona e,
-      na segunda leva, por cima do que já existe no site: 5 mosaico (o do
-      /casos, com o `CartaoCaso`), 6 acordeão (as linhas do /projetos, que
-      abrem com capa, resumo e números) e 7 galeria arrastável (cartões em
-      pé como os da home, com as mesmas setas da mídia).
-    - Próximo projeto 1 a 7: 1 o de hoje, 2 a capa seguindo o mouse
-      (cinema 5), 3 anterior e próximo lado a lado (cinema 6), 4 terminal
-      (`❯ cd ../slug` e o nome se decifrando), 5 nome que acende (o vinho
-      enche as letras com a rolagem; nunca navega sozinho), 6 capa (faixa
-      larga e baixa, a capa à direita em preto e vinho, sumindo para a
-      esquerda; no hover a cor volta, a capa aproxima e acende o laser) e 7
-      faixa (`próximo projeto ❯ Nome` correndo com a rolagem, a capa
-      pequena seguindo o cursor e o link de verdade embaixo, à direita).
+    "Todos os projetos").
+  - Escolhas seguintes (30/12): destaques 8 (presos, um por vez) e próximo
+    4 (o `❯ cd ../slug` do terminal) entraram fixos na montagem; os outros
+    destaques e próximos saíram. O destaque 8 deixava um vão de meia tela
+    embaixo quando soltava (o palco preso tinha a altura da tela, com o
+    conteúdo no meio); agora o palco tem a altura do conteúdo, fica preso no
+    meio da área abaixo do cabeçalho e um espaçador dá o curso da rolagem
+    (70% de tela por frase depois da primeira), então "Em números" vem logo
+    embaixo, com o espaço normal entre seções. Casos: ele não gostou de
+    nenhum pela terceira vez (as levas 1 e 2 saíram); mídia: pediu mocks de
+    novo, além da 1. Em `?mock`, o painel tem as duas linhas em aberto:
+    - Mídia 1 a 7: 1 a de hoje (moldura, arrasto, vídeo mudo), 2 palco com
+      fita (palco 16:9 e uma fita de miniaturas que troca o palco), 3
+      rolagem horizontal presa (no desktop a rolagem anda a trilha de lado,
+      com linha laser e contador; no celular, carrossel nativo), 4 expandir
+      ao rolar (o vídeo cresce até a largura da janela; as telas em grade
+      com deriva de parallax), 5 mosaico (vídeo grande e telas em ladrilhos
+      de tamanhos variados sobre o pontilhado, "+N" no último), 6 projetor
+      (vídeo preso à esquerda, telas rolando à direita, a do meio acesa) e
+      7 baralho (vídeo e uma pilha de telas que se joga arrastando).
+    - Casos 1 a 5 (terceira leva, com tudo o que ele já recusou fora): 1 a
+      grade de hoje, 2 linha do tempo (fio que enche de vinho com a
+      rolagem, data, título, resumo e o número em Anton; prévia da foto no
+      hover), 3 cartas empilhadas (cartas largas presas sob o cabeçalho,
+      uma sobe na outra), 4 terminal (`❯ ls casos/slug` e um log mono, uma
+      linha por caso, se decifrando; casa com o `cd ../` do próximo 4) e 5
+      um em destaque (o primeiro caso grande, com o vídeo tocando mudo, e o
+      resto num índice só de texto).
 - **Fatos do Sobre corrigidos** (29/12, lista dele com 14 incoerências; vale
   para o site inteiro):
   - Irlanda era só plano: o Esplêndido roda só em Portugal. Saiu da bio, da

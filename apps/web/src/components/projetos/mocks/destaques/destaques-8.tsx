@@ -8,10 +8,11 @@ import { cn } from "@/lib/utils"
 import { type PropsMock, ROTULO } from "../partes"
 
 /*
- * Destaques 8, "índice" (30/12): a tela fica presa na seção enquanto a
- * rolagem passa os destaques, um por vez. À esquerda, parado, um número
- * enorme em Anton (com o total à direita) que gira como um odômetro; à
- * direita, na altura dele, a frase da vez, que sobe e dá lugar à próxima.
+ * Destaques 8, "índice" (30/12, escolhido): a seção fica presa no meio da
+ * tela enquanto a rolagem passa os destaques, um por vez. À esquerda,
+ * parado, um número enorme em Anton (com o total à direita) que gira como
+ * um odômetro; à direita, na altura dele, a frase da vez, que sobe e dá
+ * lugar à próxima.
  * Sem movimento, a frase e o número trocam sem animar.
  */
 
@@ -32,19 +33,23 @@ const SUBIR = [
 ]
 
 /**
- * Altura da seção pelo número de destaques: uma tela e mais 70% de tela de
- * rolagem para cada frase depois da primeira (literais, pelo Tailwind).
+ * Rolagem que a seção ganha por frase depois da primeira: 70% de tela cada
+ * (literais, pelo Tailwind). O palco preso tem a altura do conteúdo, então
+ * quando ele solta o próximo bloco vem logo embaixo, sem um vão de tela.
  */
-const ALTURA = [
-  "h-svh",
-  "h-[170svh]",
-  "h-[240svh]",
-  "h-[310svh]",
-  "h-[380svh]",
-  "h-[450svh]",
-  "h-[520svh]",
-  "h-[590svh]",
+const CURSO = [
+  "h-0",
+  "h-[70svh]",
+  "h-[140svh]",
+  "h-[210svh]",
+  "h-[280svh]",
+  "h-[350svh]",
+  "h-[420svh]",
+  "h-[490svh]",
 ]
+
+/** O cabeçalho fixo cobre o topo da área de rolagem. */
+const CABECALHO = 64
 
 /** Um algarismo do odômetro: a fita de 0 a 9 corre até o valor. */
 function Algarismo({ valor }: { valor: number }) {
@@ -91,21 +96,29 @@ function Indice({ ativo, total }: { ativo: number; total: number }) {
 }
 
 /**
- * Quanto da seção já rolou (de 0 a 1) diz a frase da vez: cada uma ganha
- * um trecho igual. O site rola na área do ScrollArea.
+ * O palco fica preso no meio da área abaixo do cabeçalho; quanto ele já
+ * andou presa (de 0 a 1) diz a frase da vez, cada uma com um trecho igual.
+ * O site rola na área do ScrollArea.
  */
 function useDaVez(total: number) {
   const secao = useRef<HTMLElement>(null)
+  const palco = useRef<HTMLDivElement>(null)
   const [ativo, setAtivo] = useState(0)
   useEffect(() => {
     const area = areaDeRolagem()
     const el = secao.current
-    if (!area || !el) return
+    const preso = palco.current
+    if (!area || !el || !preso) return
     const medir = () => {
+      const alto = preso.offsetHeight
+      const vao = area.clientHeight + CABECALHO - alto
+      const topo = Math.max(CABECALHO, vao / 2)
       const r = el.getBoundingClientRect()
-      const curso = r.height - innerHeight
-      const feito = curso > 0 ? Math.min(Math.max(-r.top / curso, 0), 1) : 0
-      setAtivo(Math.min(total - 1, Math.floor(feito * total)))
+      const curso = r.height - alto
+      const feito = curso > 0 ? (topo - r.top) / curso : 0
+      preso.style.top = `${topo}px`
+      const vez = Math.floor(Math.min(Math.max(feito, 0), 1) * total)
+      setAtivo(Math.min(total - 1, vez))
     }
     medir()
     area.addEventListener("scroll", medir, { passive: true })
@@ -115,7 +128,7 @@ function useDaVez(total: number) {
       removeEventListener("resize", medir)
     }
   }, [total])
-  return { ativo, secao }
+  return { ativo, palco, secao }
 }
 
 /** As frases empilhadas no mesmo lugar: a da vez aparece, as outras não. */
@@ -144,23 +157,25 @@ function Frases({ ativo, itens }: { ativo: number; itens: string[] }) {
 
 export function Destaques8({ projeto, rotulos }: PropsMock) {
   const itens = projeto.destaques
-  const { ativo, secao } = useDaVez(itens.length)
+  const { ativo, palco, secao } = useDaVez(itens.length)
   if (itens.length === 0) return null
-  const altura = ALTURA[Math.min(itens.length, ALTURA.length) - 1]
+  const curso = CURSO[Math.min(itens.length, CURSO.length) - 1]
   return (
-    <section ref={secao} className={cn("relative", altura)}>
-      {/* Presa sob o cabeçalho (64px) enquanto a seção passa. */}
-      <div className="sticky top-0 flex h-svh flex-col justify-center pt-16">
-        <div className="flex flex-col gap-10 border-t border-border pt-10">
-          <h2 className={ROTULO}>{rotulos.destaques}</h2>
-          <div className="flex flex-col gap-8 lg:grid lg:grid-cols-12 lg:items-center lg:gap-12">
-            <div className="lg:col-span-4">
-              <Indice ativo={ativo} total={itens.length} />
-            </div>
-            <Frases ativo={ativo} itens={itens} />
+    <section ref={secao}>
+      {/* O topo exato (meio da tela) vem do useDaVez. */}
+      <div
+        ref={palco}
+        className="sticky top-16 flex flex-col gap-10 border-t border-border pt-10"
+      >
+        <h2 className={ROTULO}>{rotulos.destaques}</h2>
+        <div className="flex flex-col gap-8 lg:grid lg:grid-cols-12 lg:items-center lg:gap-12">
+          <div className="lg:col-span-4">
+            <Indice ativo={ativo} total={itens.length} />
           </div>
+          <Frases ativo={ativo} itens={itens} />
         </div>
       </div>
+      <div aria-hidden className={curso} />
     </section>
   )
 }

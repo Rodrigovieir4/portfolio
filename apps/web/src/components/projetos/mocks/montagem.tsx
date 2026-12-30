@@ -5,29 +5,28 @@ import { useEffect, useRef } from "react"
 
 import { Comando } from "@/components/inicio/comando"
 import { decodificar } from "@/components/inicio/embaralhar"
-import { MidiaProjeto } from "@/components/projetos/midia-projeto"
 import { cn } from "@/lib/utils"
 
 import { CASOS } from "./casos"
-import { DESTAQUES } from "./destaques"
+import { Destaques8 } from "./destaques/destaques-8"
+import { MIDIAS } from "./midia"
 import { Numeros } from "./mock-cinema"
 import { FichaTecnica } from "./mock-cinema-3"
 import { Historia } from "./mock-cinema-4"
-import { type PropsMock, Surgir, Voltar } from "./partes"
-import { PROXIMOS } from "./proximo"
+import { type PropsMock, Voltar } from "./partes"
+import { Proximo4 } from "./proximo/proximo-4"
 
 /*
  * A página de projeto montada com as partes que o Rodrigo escolheu (30/12):
  * o topo do mock 3 (com o "código privado" decifrando no fecho da ficha),
- * a mídia do 1 (o componente da página atual, refeito), a história do 4 e
- * os números do 1. Destaques, casos e o próximo projeto ainda em aberto:
- * cada um troca pelo painel (`?destaques`, `?casos`, `?proximo`).
+ * a história do 4, os destaques 8 (presos, um por vez), os números do 1 e o
+ * próximo projeto 4 (o `cd ../` do terminal). Mídia e casos ainda em
+ * aberto: cada um troca pelo painel (`?midia`, `?casos`).
  */
 
 export interface Escolha {
   casos: number
-  destaques: number
-  proximo: number
+  midia: number
 }
 
 /** O texto chega embaralhado e assenta, como o Jogar do cabeçalho. */
@@ -137,33 +136,22 @@ export function Montagem({
   ...props
 }: PropsMock & { escolha: Escolha }) {
   const { projeto, rotulos } = props
-  const Destaques = DESTAQUES[escolha.destaques - 1] ?? DESTAQUES[0]
+  const Midia = MIDIAS[escolha.midia - 1] ?? MIDIAS[0]
   const Casos = CASOS[escolha.casos - 1] ?? CASOS[0]
-  const Proximo = PROXIMOS[escolha.proximo - 1] ?? PROXIMOS[0]
   return (
     <div className="flex flex-col gap-24 md:gap-32">
       <Topo projeto={projeto} rotulos={rotulos} />
-      <Surgir>
-        <MidiaProjeto
-          capa={projeto.capa}
-          fotos={projeto.fotos}
-          idioma={props.idioma}
-          nome={projeto.nome}
-          rotulos={rotulos.midia}
-          video={projeto.video}
-        />
-      </Surgir>
+      {Midia ? <Midia {...props} /> : null}
       <Historia ficha={false} projeto={projeto} rotulos={rotulos} />
-      {Destaques ? <Destaques {...props} /> : null}
+      <Destaques8 {...props} />
       <Numeros projeto={projeto} rotulos={rotulos} />
       {Casos ? <Casos {...props} /> : null}
-      {Proximo ? <Proximo projeto={projeto} rotulos={rotulos} /> : null}
+      <Proximo4 projeto={projeto} rotulos={rotulos} />
     </div>
   )
 }
 
 export const OPCOES = {
   casos: CASOS.length,
-  destaques: DESTAQUES.length,
-  proximo: PROXIMOS.length,
+  midia: MIDIAS.length,
 } as const

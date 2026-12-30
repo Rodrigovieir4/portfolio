@@ -1,269 +1,251 @@
 "use client"
 
-import {
-  useMotionTemplate,
-  useMotionValueEvent,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-  useVelocity,
-} from "motion/react"
 import Image from "next/image"
-import { type FocusEvent, type PointerEvent, useRef, useState } from "react"
+import { type RefObject, useEffect, useRef } from "react"
 
 import { type CasoCartao } from "@/components/casos/cartao-caso"
+import { maquinaLeve } from "@/components/inicio/capacidade"
+import { areaDeRolagem } from "@/components/inicio/rolagem"
 import { Link } from "@/i18n/navigation"
-import { cn } from "@/lib/utils"
 
-import { type PropsMock, ROTULO, Surgir } from "../partes"
+import { type PropsMock, ROTULO } from "../partes"
 
 /*
- * Casos 2, "índice" (30/12): os casos como o índice de uma revista, uma
- * linha por caso (número, título grande, o primeiro número do caso e a
- * data), separadas por fios. Com o mouse, a foto do caso aparece e segue o
- * cursor com mola e um giro leve; o título anda, o ❯ acende, o laser corre
- * embaixo da linha e as outras apagam. Pelo teclado (ou sem movimento) a
- * foto aparece parada na margem do rótulo. No toque, a linha só navega.
+ * Casos 2, "linha do tempo" (30/12): um fio fino à esquerda que se enche de
+ * vinho conforme a rolagem desce, com a ponta acesa como o laser da
+ * trajetória do início. Cada caso é um marco: o ponto, o ❯ e o número
+ * principal (em Anton) acendem quando o fio chega. No hover ou no foco, uma
+ * prévia pequena da foto (ou o vídeo, mudo) se abre ao lado, num corte da
+ * esquerda para a direita, sem mexer na altura da linha. Os casos já vêm em
+ * ordem de data do conteúdo. Sem movimento ou em máquina fraca, o fio
+ * aparece cheio e tudo aceso, parado.
  */
 
-const MOLA = { damping: 24, mass: 0.5, stiffness: 220 }
-/** Folga entre o cursor e a foto (e entre a foto parada e a lista). */
-const FOLGA = 40
+const PARADO = "(prefers-reduced-motion: reduce)"
 
-const doisDigitos = (n: number) => String(n).padStart(2, "0")
+/** Altura da tela (fração) em que o fio chega: a "agulha". */
+const AGULHA = 0.6
 
-type Ponteiro = PointerEvent<HTMLElement>
+interface Partes {
+  fio: HTMLElement
+  luz: HTMLElement
+  pontos: Element[]
+}
 
-/** Onde a foto fica e como chega lá: com mola ou de uma vez. */
-function usePosicao() {
-  const previa = useRef<HTMLSpanElement>(null)
-  const x = useSpring(0, MOLA)
-  const y = useSpring(0, MOLA)
-  const inclinar = useTransform(useVelocity(x), [-1600, 1600], [-9, 9])
-  const giro = useSpring(inclinar, MOLA)
-  const transform = useMotionTemplate`translate3d(${x}px, ${y}px, 0) rotate(${giro}deg)`
-  // A regra do projeto proíbe o atributo style: o transform vai pela ref.
-  useMotionValueEvent(transform, "change", (valor) => {
-    if (previa.current) previa.current.style.transform = valor
-  })
-  const ir = (alvo: { x: number; y: number }, pular: boolean) => {
-    x[pular ? "jump" : "set"](alvo.x)
-    y[pular ? "jump" : "set"](alvo.y)
-  }
-  return { ir, previa }
+const centro = (el: Element) => {
+  const r = el.getBoundingClientRect()
+  return r.top + r.height / 2
 }
 
 /**
- * A foto que acompanha o índice. Cada foto tem o tamanho natural dela
- * (deitada ou em pé), centrada no ponto; segue o cursor ao lado dele e vira
- * para a esquerda quando não cabe. Parada, vai para a margem do rótulo, ou
- * para a ponta direita da linha quando a margem não existe.
+ * O fio vai do centro do primeiro ponto ao do último; o CSS (36px do topo
+ * e do fim) é só o palpite de antes de medir.
  */
-function usePrevia() {
-  const parado = useReducedMotion()
-  const lista = useRef<HTMLDivElement>(null)
-  const atual = useRef<null | number>(null)
-  const [ativo, setAtivo] = useState<null | number>(null)
-  const { ir, previa } = usePosicao()
-  const tamanho = () => {
-    const foto = previa.current?.children[atual.current ?? -1]
-    const caixa = foto?.getBoundingClientRect()
-    return { a: caixa?.height ?? 0, l: caixa?.width ?? 0 }
-  }
-  const seguir = (e: Ponteiro, pular: boolean) => {
-    const caixa = lista.current?.getBoundingClientRect()
-    if (!caixa) return
-    const { l } = tamanho()
-    const cx = e.clientX - caixa.left
-    const cabe = cx + FOLGA + l <= caixa.width
-    const x = cabe ? cx + FOLGA + l / 2 : cx - FOLGA - l / 2
-    ir({ x, y: e.clientY - caixa.top }, pular)
-  }
-  const parar = (linha: HTMLElement) => {
-    const caixa = lista.current?.getBoundingClientRect()
-    if (!caixa) return
-    const { a, l } = tamanho()
-    const margem = caixa.left >= l + FOLGA * 1.5
-    const meio = linha.getBoundingClientRect().top - caixa.top
-    const y = Math.max(meio + linha.offsetHeight / 2, a / 2 + FOLGA)
-    ir({ x: margem ? -(FOLGA + l / 2) : caixa.width - l / 2, y }, true)
-  }
-  const acender = (i: null | number) => {
-    atual.current = i
-    setAtivo(i)
-  }
-  const entrar = (e: Ponteiro, i: number) => {
-    if (e.pointerType !== "mouse") return
-    const pular = atual.current === null
-    acender(i)
-    if (parado) parar(e.currentTarget)
-    else seguir(e, pular)
-  }
-  const mover = (e: Ponteiro) => {
-    if (e.pointerType === "mouse" && !parado && atual.current !== null)
-      seguir(e, false)
-  }
-  const focar = (e: FocusEvent<HTMLElement>, i: number) => {
-    if (!e.currentTarget.matches(":focus-visible")) return
-    acender(i)
-    parar(e.currentTarget)
-  }
-  return { acender, ativo, entrar, focar, lista, mover, previa }
+function ajustar(partes: Partes) {
+  const { fio, luz, pontos } = partes
+  const primeiro = pontos[0]
+  const ultimo = pontos.at(-1)
+  const raiz = fio.parentElement
+  if (!primeiro || !ultimo || !raiz) return
+  const topo = centro(primeiro) - raiz.getBoundingClientRect().top
+  fio.style.top = `${topo}px`
+  fio.style.height = `${centro(ultimo) - centro(primeiro)}px`
+  fio.style.bottom = "auto"
+  luz.style.top = `${topo}px`
 }
 
-/** As fotos, uma em cima da outra; só a do caso ativo aparece. */
+/**
+ * Enche o fio até a agulha e acende os marcos que ele já passou. Escreve
+ * direto no DOM (sem estado), uma vez por quadro, com a área do ScrollArea.
+ */
+function acompanhar(partes: Partes) {
+  const { fio, luz, pontos } = partes
+  const enchido = fio.firstElementChild as HTMLElement | null
+  const r = fio.getBoundingClientRect()
+  const feito = Math.min(Math.max(innerHeight * AGULHA - r.top, 0), r.height)
+  if (enchido) enchido.style.transform = `scaleY(${feito / (r.height || 1)})`
+  luz.style.transform = `translateY(${feito}px)`
+  luz.style.opacity = feito > 0 && feito < r.height ? "1" : "0"
+  for (const ponto of pontos) {
+    const marco = ponto.closest("a")
+    if (marco) marco.dataset.aceso = String(centro(ponto) - r.top <= feito + 1)
+  }
+}
+
+function useFio() {
+  const trilho = useRef<HTMLSpanElement>(null)
+  const ponta = useRef<HTMLSpanElement>(null)
+  useEffect(() => {
+    const area = areaDeRolagem()
+    const [fio, luz] = [trilho.current, ponta.current]
+    if (!area || !fio || !luz) return
+    const pontos = [
+      ...(fio.parentElement?.querySelectorAll("[data-ponto]") ?? []),
+    ]
+    const vivo = !matchMedia(PARADO).matches && !maquinaLeve()
+    let quadro = 0
+    const medir = () => {
+      quadro = 0
+      ajustar({ fio, luz, pontos })
+      if (vivo) acompanhar({ fio, luz, pontos })
+    }
+    const pedir = () => {
+      quadro ||= requestAnimationFrame(medir)
+    }
+    // A altura das linhas muda com a fonte e a largura: mede de novo.
+    const tamanho = new ResizeObserver(pedir)
+    if (fio.parentElement) tamanho.observe(fio.parentElement)
+    if (vivo) area.addEventListener("scroll", pedir, { passive: true })
+    return () => {
+      cancelAnimationFrame(quadro)
+      tamanho.disconnect()
+      area.removeEventListener("scroll", pedir)
+    }
+  }, [])
+  return { ponta, trilho }
+}
+
+/** A foto (ou o vídeo mudo) que se abre ao lado no hover e no foco. */
 function Previa({
-  ativo,
-  casos,
-  previa,
+  caso,
+  filme,
 }: {
-  ativo: null | number
-  casos: CasoCartao[]
-  previa: ReturnType<typeof usePrevia>["previa"]
+  caso: CasoCartao
+  filme: RefObject<HTMLVideoElement | null>
 }) {
+  if (!caso.foto && !caso.video)
+    return <span className="hidden w-48 lg:block" />
+  // A vaga segura a largura; a prévia flutua nela sem mexer na altura.
   return (
     <span
-      ref={previa}
       aria-hidden
-      className="pointer-events-none absolute top-0 left-0 z-10 hidden pointer-fine:block"
+      className="relative hidden w-48 shrink-0 self-stretch lg:block"
     >
-      {casos.map((caso, i) => (
-        <span
-          key={caso.slug}
-          className={cn(
-            "absolute -translate-1/2 transition-[opacity,scale] duration-500 ease-out-expo",
-            ativo === i ? "scale-100 opacity-100" : "scale-90 opacity-0",
-          )}
-        >
-          {caso.foto ? (
-            <Image
-              src={caso.foto}
-              alt=""
-              width={540}
-              height={1200}
-              sizes="320px"
-              className="block h-auto max-h-80 w-auto max-w-80 rounded-xl shadow-2xl shadow-background"
-            />
-          ) : null}
-          <span className="absolute inset-0 borda-laser rounded-xl" />
-        </span>
-      ))}
+      <span className="absolute inset-x-0 top-1/2 aspect-8/5 -translate-y-1/2 overflow-hidden rounded-lg bg-card transition-[clip-path] duration-700 ease-out-expo [clip-path:inset(0_100%_0_0_round_0.5rem)] group-hover:[clip-path:inset(0_0_0_0_round_0.5rem)] group-focus-visible:[clip-path:inset(0_0_0_0_round_0.5rem)] motion-reduce:transition-none">
+        {caso.foto ? (
+          <Image
+            src={caso.foto}
+            alt=""
+            fill
+            sizes="12rem"
+            className="scale-110 object-cover object-left-top transition-transform duration-1000 ease-out-expo group-hover:scale-100 group-focus-visible:scale-100 motion-reduce:transition-none"
+          />
+        ) : null}
+        {caso.video ? (
+          <video
+            ref={filme}
+            src={caso.video}
+            muted
+            loop
+            playsInline
+            preload="none"
+            className="absolute inset-0 size-full object-cover"
+          />
+        ) : null}
+      </span>
     </span>
   )
 }
 
-/** O primeiro número do caso: o valor em Anton e o rótulo em mono. */
+/** O número principal do caso, em Anton, que acende com o marco. */
 function Metrica({ metrica }: { metrica?: CasoCartao["metricas"][number] }) {
-  if (!metrica) return <span className="hidden md:block" />
+  if (!metrica) return <span className="hidden w-52 lg:block" />
   return (
-    <span className="col-start-2 flex items-baseline gap-2.5 md:col-start-auto md:flex-col md:gap-1.5">
-      <span className="shrink-0 font-numeros text-xl leading-none md:text-2xl">
+    <span className="flex shrink-0 items-baseline gap-3 lg:w-52 lg:flex-col lg:items-end lg:gap-1 lg:text-right">
+      <span className="font-numeros text-3xl leading-none whitespace-nowrap text-foreground transition-colors duration-700 group-data-[aceso=false]:text-muted-foreground/30 md:text-5xl">
         {metrica.valor}
       </span>
-      <span className="line-clamp-2 font-mono text-xs text-muted-foreground">
+      <span className="text-xs text-pretty text-muted-foreground">
         {metrica.rotulo}
       </span>
     </span>
   )
 }
 
-/** Uma linha do índice: um link para o caso. */
-function Linha({
-  caso,
-  eventos,
-  numero,
-}: {
-  caso: CasoCartao
-  eventos: {
-    onBlur: () => void
-    onFocus: (e: FocusEvent<HTMLElement>) => void
-    onPointerEnter: (e: Ponteiro) => void
-  }
-  numero: string
-}) {
+/** Data, título e uma linha de resumo; o ponto do fio mora aqui. */
+function Texto({ caso, ler }: { caso: CasoCartao; ler: string }) {
   return (
-    <Link
-      data-linha
-      href={{ params: { slug: caso.slug }, pathname: "/casos/[slug]" }}
-      {...eventos}
-      className="group/linha relative grid grid-cols-[2.25rem_1fr] items-baseline gap-x-3 gap-y-3 py-7 md:grid-cols-[3rem_1fr_11rem_9rem] md:gap-x-6 md:py-9"
-    >
-      <span className="font-mono text-xs text-muted-foreground tabular-nums transition-colors duration-500 group-hover/linha:text-vinho-claro group-focus-visible/linha:text-vinho-claro">
-        {numero}
-      </span>
-      <span className="relative text-2xl font-semibold tracking-tight text-balance md:text-3xl lg:text-2xl xl:text-4xl">
-        <span
-          aria-hidden
-          className="absolute top-0 left-0 -translate-x-4 text-vinho-claro opacity-0 transition duration-500 ease-out-expo group-hover/linha:translate-x-0 group-hover/linha:opacity-100 group-focus-visible/linha:translate-x-0 group-focus-visible/linha:opacity-100"
-        >
-          ❯
-        </span>
-        <span className="block pr-9 transition-transform duration-500 ease-out-expo group-hover/linha:translate-x-9 group-focus-visible/linha:translate-x-9 xl:pr-11 xl:group-hover/linha:translate-x-11 xl:group-focus-visible/linha:translate-x-11">
-          {caso.titulo}
-        </span>
-      </span>
-      <Metrica metrica={caso.metricas[0]} />
-      <span className="col-start-2 font-mono text-xs text-muted-foreground md:col-start-auto md:text-right">
-        {caso.data}
-      </span>
+    <span className="relative flex min-w-0 flex-1 flex-col gap-2">
+      {/* O ponto, centrado no fio (que fica a 6px da borda do marco). */}
       <span
+        data-ponto
         aria-hidden
-        className="absolute inset-x-0 -bottom-px h-px origin-left scale-x-0 bg-vinho-claro luz-vinho-fraca transition-transform duration-700 ease-out-expo group-hover/linha:scale-x-100 group-focus-visible/linha:scale-x-100"
+        className="absolute top-2 -left-8.5 size-2.5 -translate-1/2 rounded-full bg-vinho-claro transition-[background-color,box-shadow] duration-500 group-data-[aceso=false]:bg-muted-foreground/30 group-data-[aceso=true]:luz-vinho-fraca md:-left-12.5"
       />
-    </Link>
+      <span className="flex items-baseline justify-between gap-4 font-mono text-xs text-muted-foreground">
+        <span>
+          <span className="text-vinho-claro transition-colors duration-500 group-data-[aceso=false]:text-muted-foreground/40">
+            ❯
+          </span>{" "}
+          {caso.data}
+        </span>
+        <span className="hidden text-vinho-claro opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 md:inline">
+          {ler} →
+        </span>
+      </span>
+      <span className="text-xl font-semibold tracking-tight text-balance md:text-2xl">
+        {caso.titulo}
+      </span>
+      <span className="line-clamp-2 text-sm text-muted-foreground lg:truncate">
+        {caso.resumo}
+      </span>
+    </span>
   )
 }
 
-/** O índice: as linhas e a foto que anda por cima delas. */
-function Indice({ casos }: { casos: CasoCartao[] }) {
-  const { acender, ativo, entrar, focar, lista, mover, previa } = usePrevia()
+/** Um marco: o caso inteiro é o link. */
+function Marco({ caso, ler }: { caso: CasoCartao; ler: string }) {
+  const filme = useRef<HTMLVideoElement>(null)
+  const tocar = () => {
+    // O navegador pode recusar o play (economia de dados): fica a foto.
+    filme.current?.play().catch(() => {})
+  }
+  const parar = () => {
+    filme.current?.pause()
+  }
   return (
-    <div
-      ref={lista}
-      onPointerMove={mover}
-      onPointerLeave={() => acender(null)}
-      className="group/lista relative lg:col-span-9"
-    >
-      <ul className="-mt-7 border-b border-border md:-mt-9">
-        {casos.map((caso, i) => (
-          <li
-            key={caso.slug}
-            className="border-t border-border transition-opacity duration-500 group-has-focus-visible/lista:opacity-30 first:border-t-0 has-focus-visible:opacity-100 pointer-fine:group-hover/lista:opacity-30 pointer-fine:hover:opacity-100"
-          >
-            <Surgir>
-              <Linha
-                caso={caso}
-                numero={doisDigitos(i + 1)}
-                eventos={{
-                  onBlur: () => acender(null),
-                  onFocus: (e) => focar(e, i),
-                  onPointerEnter: (e) => entrar(e, i),
-                }}
-              />
-            </Surgir>
-          </li>
-        ))}
-      </ul>
-      <Previa ativo={ativo} casos={casos} previa={previa} />
-    </div>
+    <li>
+      <Link
+        href={{ params: { slug: caso.slug }, pathname: "/casos/[slug]" }}
+        onPointerEnter={tocar}
+        onPointerLeave={parar}
+        onFocus={tocar}
+        onBlur={parar}
+        className="group flex flex-col gap-4 rounded-lg py-7 pl-10 md:pl-14 lg:flex-row lg:items-center lg:gap-10"
+      >
+        <Texto caso={caso} ler={ler} />
+        <Previa caso={caso} filme={filme} />
+        <Metrica metrica={caso.metricas[0]} />
+      </Link>
+    </li>
   )
 }
 
 export function Casos2({ projeto, rotulos }: PropsMock) {
-  const { casos } = projeto
-  if (casos.length === 0) return null
+  const { ponta, trilho } = useFio()
+  if (projeto.casos.length === 0) return null
   return (
-    <section
-      data-mock-casos
-      className="grid gap-8 border-t border-border pt-10 lg:grid-cols-12 lg:gap-12"
-    >
-      <h2 className={cn(ROTULO, "flex items-baseline gap-3 lg:col-span-3")}>
-        {rotulos.casos}
-        <span aria-hidden className="text-vinho-claro">
-          {doisDigitos(casos.length)}
+    <section className="flex flex-col gap-6 border-t border-border pt-10">
+      <h2 className={ROTULO}>{rotulos.casos}</h2>
+      <div className="relative">
+        <span
+          ref={trilho}
+          aria-hidden
+          className="absolute inset-y-9 left-1.5 w-px bg-border"
+        >
+          <span className="absolute inset-0 origin-top bg-linear-to-b from-vinho to-vinho-claro" />
         </span>
-      </h2>
-      <Indice casos={casos} />
+        <span
+          ref={ponta}
+          aria-hidden
+          className="pointer-events-none absolute top-9 left-1.5 size-1.5 -translate-1/2 rounded-full bg-vinho-claro opacity-0 luz-vinho transition-opacity duration-300"
+        />
+        <ol className="flex flex-col">
+          {projeto.casos.map((caso) => (
+            <Marco key={caso.slug} caso={caso} ler={rotulos.ler} />
+          ))}
+        </ol>
+      </div>
     </section>
   )
 }

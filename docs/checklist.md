@@ -87,8 +87,10 @@ Trabalho do agente:
 - [x] Montagem da página de projeto: topo do 3, história do 4, números do
       1 e mídia do 1 refeita (moldura, arrastar, setas, vídeo sem som)
       (30/12)
-- [ ] Escolher destaques (1 a 8; o 8 é o preferido), casos (1 a 7) e
-      próximo projeto (1 a 7) no painel `?mock`
+- [x] Destaques 8 (sem o vão embaixo) e próximo 4 escolhidos e fixos na
+      montagem; os outros saíram (30/12)
+- [ ] Escolher mídia (1 a 7) e casos (1 a 5, terceira leva) no painel
+      `?mock`
 - [ ] Fechar a versão final da página de projeto (a montagem vira a
       página); os outros, o painel e os componentes que sobrarem saem
 - [x] 5 mocks da animação da troca de idioma em `?idioma=1` a `5` (30/12)

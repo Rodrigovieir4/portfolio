@@ -1,109 +1,130 @@
 "use client"
 
 import Image from "next/image"
-import { type RefObject, useRef } from "react"
+import { type FocusEvent, type RefObject, useEffect, useRef } from "react"
 
 import { type CasoCartao } from "@/components/casos/cartao-caso"
+import { maquinaLeve } from "@/components/inicio/capacidade"
+import { areaDeRolagem } from "@/components/inicio/rolagem"
 import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
-import { type PropsMock, ROTULO, Surgir } from "../partes"
+import { type PropsMock, ROTULO } from "../partes"
 
 /*
- * Casos 3, "capa + lista" (30/12): o primeiro caso como capa de revista (a
- * foto grande, a data, o título, o resumo, os números e o "ler") e os
- * outros numa lista estreita ao lado, cada um com uma miniatura em preto e
- * branco que ganha cor no hover, a data e o título. Com dois casos ou
- * menos, a capa deita (foto e texto lado a lado) e o que sobra vai embaixo.
+ * Casos 3, "cartas empilhadas" (30/12): cada caso é uma carta larga e
+ * baixa (a foto de um lado; data, título, resumo e números do outro) que
+ * fica presa sob o cabeçalho enquanto a próxima sobe por cima. A de baixo
+ * encolhe um pouco e escurece, e cada uma para 8px abaixo da anterior, para
+ * a pilha mostrar a beirada de todas. A rolagem é a de uma lista comum
+ * (carta de 288px e passo de 24px): oito casos dão umas três telas. No
+ * celular é uma lista simples, sem prender. Sem movimento ou em máquina
+ * fraca, a pilha fica, mas sem encolher nem escurecer.
  */
 
-type Metricas = CasoCartao["metricas"]
+const PARADO = "(prefers-reduced-motion: reduce)"
+const LARGO = "(min-width: 768px)"
 
-const linkCaso = (slug: string) =>
-  ({ params: { slug }, pathname: "/casos/[slug]" }) as const
+/** Onde cada carta para: 80px (cabeçalho + respiro) e mais 8px por carta. */
+const TOPO = [
+  "md:top-20",
+  "md:top-22",
+  "md:top-24",
+  "md:top-26",
+  "md:top-28",
+  "md:top-30",
+  "md:top-32",
+  "md:top-34",
+]
 
 const doisDigitos = (n: number) => String(n).padStart(2, "0")
 
-/** Toca o vídeo do caso (se houver) com o mouse ou o foco na capa. */
-function useFilme() {
-  const filme = useRef<HTMLVideoElement>(null)
-  const tocar = () => {
-    // O navegador pode recusar o play (economia de dados): fica a foto.
-    filme.current?.play().catch(() => {})
-  }
-  const parar = () => {
-    if (!filme.current) return
-    filme.current.pause()
-    filme.current.currentTime = 0
-  }
-  return { filme, parar, tocar }
+/**
+ * Quanto cada carta já chegou ao lugar onde para (0 longe, 1 presa), pela
+ * distância até o seu `top` medida na altura de uma carta.
+ */
+function chegadas(itens: HTMLElement[]) {
+  return itens.map((li) => {
+    const alvo = Number.parseFloat(getComputedStyle(li).top) || 0
+    const falta = li.getBoundingClientRect().top - alvo
+    return Math.min(Math.max(1 - falta / li.offsetHeight, 0), 1)
+  })
+}
+
+/** Encolhe e escurece cada carta pelo tanto de cartas que já subiram nela. */
+function empilhar(itens: HTMLElement[]) {
+  const largo = matchMedia(LARGO).matches
+  const chegou = largo ? chegadas(itens) : []
+  itens.forEach((li, i) => {
+    const carta = li.firstElementChild as HTMLElement | null
+    const sombra = carta?.querySelector<HTMLElement>("[data-sombra]")
+    if (!carta || !sombra) return
+    const cima = chegou.slice(i + 1).reduce((soma, p) => soma + p, 0)
+    carta.style.transform = cima ? `scale(${1 - 0.03 * Math.min(cima, 3)})` : ""
+    sombra.style.opacity = String(Math.min(cima, 1.5) * 0.4)
+  })
+}
+
+function usePilha() {
+  const pilha = useRef<HTMLUListElement>(null)
+  useEffect(() => {
+    const area = areaDeRolagem()
+    const ul = pilha.current
+    if (!area || !ul || matchMedia(PARADO).matches || maquinaLeve()) return
+    const itens = [...ul.children] as HTMLElement[]
+    let quadro = 0
+    const pedir = () => {
+      quadro ||= requestAnimationFrame(() => {
+        quadro = 0
+        empilhar(itens)
+      })
+    }
+    pedir()
+    area.addEventListener("scroll", pedir, { passive: true })
+    addEventListener("resize", pedir)
+    return () => {
+      cancelAnimationFrame(quadro)
+      area.removeEventListener("scroll", pedir)
+      removeEventListener("resize", pedir)
+    }
+  }, [])
+  return pilha
 }
 
 /**
- * A foto da capa inteira, sem corte, por cima de uma cópia borrada que
- * preenche o resto (tela de celular em pé fica no meio). Com vídeo, a
- * foto sai no hover e o vídeo aparece; o laser acende na borda.
+ * Pelo teclado (inclusive voltando com Shift+Tab), a carta em foco pode
+ * estar coberta pelas de cima: a rolagem volta até ela parar descoberta.
  */
-function Foto({
-  caso,
-  filme,
-}: {
-  caso: CasoCartao
-  filme: RefObject<HTMLVideoElement | null>
-}) {
-  const { foto, video } = caso
-  return (
-    <span className="relative block aspect-16/10 overflow-hidden rounded-2xl bg-card">
-      {foto ? (
-        <Image
-          src={foto}
-          alt=""
-          fill
-          sizes="96px"
-          className="scale-125 object-cover opacity-50 blur-2xl"
-        />
-      ) : null}
-      {video ? (
-        <video
-          ref={filme}
-          src={video}
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-hidden
-          className="absolute inset-0 size-full object-cover"
-        />
-      ) : null}
-      {foto ? (
-        <Image
-          src={foto}
-          alt=""
-          fill
-          sizes="(min-width: 1024px) 48rem, 100vw"
-          className={cn(
-            "object-contain troca-foto",
-            video ? "group-hover:opacity-0" : "group-hover:scale-103",
-          )}
-        />
-      ) : null}
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-0 borda-laser rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100"
-      />
-    </span>
-  )
+function mostrarEmFoco(evento: FocusEvent<HTMLUListElement>) {
+  const area = areaDeRolagem()
+  const li = evento.target.closest("li")
+  // Só pelo teclado: no clique, a carta já está à vista.
+  if (!evento.target.matches(":focus-visible")) return
+  if (!area || !li || !matchMedia(LARGO).matches) return
+  const itens = [...evento.currentTarget.children] as HTMLElement[]
+  const indice = itens.indexOf(li)
+  const inicio = evento.currentTarget.getBoundingClientRect().top
+  const passo = Number.parseFloat(getComputedStyle(evento.currentTarget).rowGap)
+  const natural = itens
+    .slice(0, indice)
+    .reduce((soma, item) => soma + item.offsetHeight + passo, inicio)
+  const alvo = Number.parseFloat(getComputedStyle(li).top) || 0
+  area.scrollTop += natural - alvo
 }
 
-/** Os dois primeiros números do caso, em Anton, como no "Em números". */
-function Numeros({ metricas }: { metricas: Metricas }) {
-  if (metricas.length === 0) return null
+/** Até três números do caso, em Anton, no pé da carta. */
+function Numeros({ metricas }: { metricas: CasoCartao["metricas"] }) {
   return (
-    <span className="grid grid-cols-2 gap-8">
-      {metricas.slice(0, 2).map((m) => (
-        <span key={m.rotulo} className="flex flex-col gap-2">
-          <span className="font-numeros text-5xl leading-none">{m.valor}</span>
-          <span className="font-mono text-xs text-pretty text-muted-foreground">
+    <span className="flex gap-8">
+      {metricas.slice(0, 3).map((m, i) => (
+        <span
+          key={m.rotulo}
+          className={cn("flex flex-col gap-1", i > 0 && "hidden lg:flex")}
+        >
+          <span className="font-numeros text-3xl leading-none text-foreground">
+            {m.valor}
+          </span>
+          <span className="line-clamp-2 max-w-44 text-xs text-muted-foreground">
             {m.rotulo}
           </span>
         </span>
@@ -112,157 +133,137 @@ function Numeros({ metricas }: { metricas: Metricas }) {
   )
 }
 
-/** "Ler o caso →", com o laser correndo embaixo no hover. */
-function Ler({ ler }: { ler: string }) {
+/** A foto do caso (ou o vídeo, que roda no hover) no lado da carta. */
+function Foto({
+  caso,
+  filme,
+}: {
+  caso: CasoCartao
+  filme: RefObject<HTMLVideoElement | null>
+}) {
   return (
-    <span className="relative flex w-fit items-center gap-2 pb-1.5 font-mono text-xs text-vinho-claro">
-      {ler}
-      <span
-        aria-hidden
-        className="transition-transform duration-500 ease-out-expo group-hover:translate-x-1.5"
-      >
-        →
-      </span>
-      <span
-        aria-hidden
-        className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-vinho-claro luz-vinho-fraca transition-transform duration-700 ease-out-expo group-hover:scale-x-100 group-focus-visible:scale-x-100"
-      />
+    <span className="relative m-2 aspect-5/2 shrink-0 overflow-hidden rounded-lg bg-background md:m-3 md:aspect-auto md:w-2/5">
+      {caso.video ? (
+        <video
+          ref={filme}
+          src={caso.video}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden
+          className="absolute inset-0 size-full object-cover"
+        />
+      ) : null}
+      {caso.foto ? (
+        <Image
+          src={caso.foto}
+          alt=""
+          fill
+          sizes="(min-width: 1280px) 30rem, (min-width: 768px) 40vw, 100vw"
+          className={cn(
+            "object-cover object-left-top transition-[opacity,scale] duration-700 ease-out-expo",
+            caso.video ? "group-hover:opacity-0" : "group-hover:scale-105",
+          )}
+        />
+      ) : null}
     </span>
   )
 }
 
-/** A capa: foto em cima (ou ao lado, deitada) e o texto do caso. */
-function Capa({
-  caso,
-  deitada,
-  ler,
-}: {
+interface PropsCarta {
   caso: CasoCartao
-  deitada: boolean
+  indice: number
   ler: string
-}) {
-  const { filme, parar, tocar } = useFilme()
+  total: number
+}
+
+/** Data e posição, título, uma linha de resumo e os números. */
+function Corpo({ caso, indice, ler, total }: PropsCarta) {
+  return (
+    <span className="flex min-w-0 flex-1 flex-col justify-between gap-5 p-6 md:p-8 md:pl-5">
+      <span className="flex items-baseline justify-between gap-4 font-mono text-xs text-muted-foreground">
+        <span>
+          <span className="text-vinho-claro">❯</span> {caso.data}
+        </span>
+        <span className="tabular-nums">
+          {doisDigitos(indice + 1)}/{doisDigitos(total)}
+        </span>
+      </span>
+      <span className="flex flex-col gap-2">
+        <span className="line-clamp-2 text-2xl font-semibold tracking-tight text-balance md:text-3xl">
+          {caso.titulo}
+        </span>
+        <span className="line-clamp-2 max-w-2xl text-sm text-pretty text-muted-foreground">
+          {caso.resumo}
+        </span>
+      </span>
+      <span className="flex items-end justify-between gap-6">
+        <Numeros metricas={caso.metricas} />
+        <span className="shrink-0 font-mono text-xs text-vinho-claro transition-transform duration-500 ease-out-expo group-hover:translate-x-1 group-focus-visible:translate-x-1">
+          {ler} →
+        </span>
+      </span>
+    </span>
+  )
+}
+
+function Carta(props: PropsCarta) {
+  const { caso } = props
+  const filme = useRef<HTMLVideoElement>(null)
+  const tocar = () => {
+    // O navegador pode recusar o play (economia de dados): fica a foto.
+    filme.current?.play().catch(() => {})
+  }
+  const parar = () => {
+    filme.current?.pause()
+  }
   return (
     <Link
-      data-linha
-      href={linkCaso(caso.slug)}
+      href={{ params: { slug: caso.slug }, pathname: "/casos/[slug]" }}
       onPointerEnter={tocar}
       onPointerLeave={parar}
       onFocus={tocar}
       onBlur={parar}
-      className={cn(
-        "group flex flex-col gap-8",
-        deitada && "lg:grid lg:grid-cols-12 lg:items-end lg:gap-12",
-      )}
+      className="group relative flex origin-top flex-col overflow-hidden rounded-2xl border border-border bg-card md:h-72 md:flex-row"
     >
-      <span className={cn(deitada && "lg:col-span-7")}>
-        <Foto caso={caso} filme={filme} />
-      </span>
-      <span className={cn("flex flex-col gap-5", deitada && "lg:col-span-5")}>
-        <span className="font-mono text-xs text-vinho-claro">
-          ❯ 01 · {caso.data}
-        </span>
-        <span className="text-4xl font-semibold tracking-tight text-balance md:text-5xl">
-          {caso.titulo}
-        </span>
-        <span className="max-w-xl text-lg leading-relaxed text-pretty text-muted-foreground">
-          {caso.resumo}
-        </span>
-        <span className="mt-2 flex flex-col gap-8">
-          <Numeros metricas={caso.metricas} />
-          <Ler ler={ler} />
-        </span>
-      </span>
-    </Link>
-  )
-}
-
-/** Um caso da lista: miniatura, número e data, título e a seta. */
-function Item({ caso, numero }: { caso: CasoCartao; numero: string }) {
-  return (
-    <Link
-      data-linha
-      href={linkCaso(caso.slug)}
-      className="group/item relative flex items-center gap-5 py-4"
-    >
-      <span className="relative h-20 w-16 shrink-0 overflow-hidden rounded-lg bg-card ring-1 ring-foreground/10">
-        {caso.foto ? (
-          <Image
-            src={caso.foto}
-            alt=""
-            fill
-            sizes="64px"
-            className="object-cover object-left-top transition duration-700 ease-out-expo group-hover/item:scale-110 group-hover/item:opacity-100 group-hover/item:grayscale-0 group-focus-visible/item:opacity-100 group-focus-visible/item:grayscale-0 pointer-fine:opacity-60 pointer-fine:grayscale"
-          />
-        ) : null}
-      </span>
-      <span className="flex min-w-0 flex-1 flex-col gap-1.5">
-        <span className="font-mono text-xs text-muted-foreground">
-          <span className="text-vinho-claro">{numero}</span> · {caso.data}
-        </span>
-        <span className="text-lg leading-snug font-medium tracking-tight text-balance">
-          {caso.titulo}
-        </span>
-      </span>
+      <Foto caso={caso} filme={filme} />
+      <Corpo {...props} />
+      <span
+        data-sombra
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-void opacity-0"
+      />
       <span
         aria-hidden
-        className="pr-1 text-muted-foreground transition duration-500 ease-out-expo group-hover/item:translate-x-1 group-hover/item:text-vinho-claro"
-      >
-        →
-      </span>
-      <span
-        aria-hidden
-        className="absolute inset-x-0 -bottom-px h-px origin-left scale-x-0 bg-vinho-claro luz-vinho-fraca transition-transform duration-700 ease-out-expo group-hover/item:scale-x-100 group-focus-visible/item:scale-x-100"
+        className="pointer-events-none absolute inset-0 borda-laser rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100"
       />
     </Link>
   )
 }
 
-/** Os outros casos, numa lista de fios (o número continua o da capa). */
-function Lista({
-  casos,
-  className,
-}: {
-  casos: CasoCartao[]
-  className?: string
-}) {
-  return (
-    <ul className={cn("border-b border-border", className)}>
-      {casos.map((caso, i) => (
-        <li key={caso.slug} className="border-t border-border">
-          <Surgir atraso={i * 0.05}>
-            <Item caso={caso} numero={doisDigitos(i + 2)} />
-          </Surgir>
-        </li>
-      ))}
-    </ul>
-  )
-}
-
 export function Casos3({ projeto, rotulos }: PropsMock) {
-  const [capa, ...resto] = projeto.casos
-  if (!capa) return null
-  // Com dois ou mais na lista, ela cabe ao lado da capa; senão, embaixo.
-  const lado = resto.length >= 2
+  const pilha = usePilha()
+  const { casos } = projeto
+  if (casos.length === 0) return null
   return (
-    <section
-      data-mock-casos
-      className="flex flex-col gap-10 border-t border-border pt-10"
-    >
-      <h2 className={cn(ROTULO, "flex items-baseline gap-3")}>
-        {rotulos.casos}
-        <span aria-hidden className="text-vinho-claro">
-          {doisDigitos(projeto.casos.length)}
-        </span>
-      </h2>
-      <div className={cn("grid gap-x-12 gap-y-12", lado && "lg:grid-cols-12")}>
-        <Surgir className={cn(lado && "lg:col-span-7")}>
-          <Capa caso={capa} deitada={!lado} ler={rotulos.ler} />
-        </Surgir>
-        {resto.length > 0 ? (
-          <Lista casos={resto} className={cn(lado && "lg:col-span-5")} />
-        ) : null}
-      </div>
+    <section className="flex flex-col gap-10 border-t border-border pt-10">
+      <h2 className={ROTULO}>{rotulos.casos}</h2>
+      <ul ref={pilha} onFocus={mostrarEmFoco} className="flex flex-col gap-6">
+        {casos.map((caso, i) => (
+          <li
+            key={caso.slug}
+            className={cn("md:sticky", TOPO[Math.min(i, TOPO.length - 1)])}
+          >
+            <Carta
+              caso={caso}
+              indice={i}
+              ler={rotulos.ler}
+              total={casos.length}
+            />
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }
