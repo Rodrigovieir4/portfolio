@@ -51,8 +51,10 @@ export function Idiomas() {
 
 /**
  * Troca de idioma do cabeçalho, escolhida pelo Rodrigo (29/11): só o idioma
- * atual à vista; com o mouse (ou o foco do teclado), os outros deslizam para
- * o lado, como o "CV" do "Falar comigo".
+ * atual à vista; com o mouse (ou o foco do teclado), os outros se abrem à
+ * esquerda dele. O atual não sai do lugar e o globo fica sempre na ponta
+ * esquerda (pedido de 30/12; antes os outros abriam à direita e empurravam
+ * o atual).
  */
 export function IdiomasExpande() {
   const { atual, itens } = useIdiomas()
@@ -63,10 +65,7 @@ export function IdiomasExpande() {
       aria-label={rotulo}
       className="group/idioma flex items-center font-mono text-xs uppercase"
     >
-      <span className="flex items-center gap-1.5 text-foreground">
-        <Globe className="size-3.5 text-muted-foreground" />
-        {atual}
-      </span>
+      <Globe className="mr-1.5 size-3.5 shrink-0 text-muted-foreground" />
       {itens
         .filter(({ locale }) => locale !== atual)
         .map(({ locale, url }) => (
@@ -74,11 +73,12 @@ export function IdiomasExpande() {
             key={locale}
             href={url}
             hrefLang={locale}
-            className="max-w-0 overflow-hidden text-muted-foreground opacity-0 transition-all duration-300 group-focus-within/idioma:ml-3 group-focus-within/idioma:max-w-8 group-focus-within/idioma:opacity-100 group-hover/idioma:ml-3 group-hover/idioma:max-w-8 group-hover/idioma:opacity-100 hover:text-vinho-claro"
+            className="max-w-0 overflow-hidden text-muted-foreground opacity-0 transition-all duration-300 group-focus-within/idioma:mr-3 group-focus-within/idioma:max-w-8 group-focus-within/idioma:opacity-100 group-hover/idioma:mr-3 group-hover/idioma:max-w-8 group-hover/idioma:opacity-100 hover:text-vinho-claro"
           >
             {locale}
           </a>
         ))}
+      <span className="text-foreground">{atual}</span>
     </div>
   )
 }

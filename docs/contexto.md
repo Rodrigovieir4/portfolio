@@ -600,7 +600,12 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   e o CV, um a um. Substitui o CV que deslizava ao lado (27/11). Só com
   mouse, a partir de 768 px. A primeira animação (descer e aparecer) ele não gostou; agora a pílula
   se abre da direita para a esquerda e cada item corre do canto do botão até
-  o seu lugar, saindo do desfoque com uma mola, do CV ao WhatsApp.
+  o seu lugar, saindo do desfoque com uma mola, do CV ao WhatsApp. Em
+  30/12 ele achou "meio bugadinho": a mola no deslize passava do lugar e o
+  WhatsApp saía cortado pela borda, e a bandeja ficava aberta depois do
+  clique (o link guardava o foco). Agora a mola fica só no tamanho, o
+  deslize para no lugar, o hover dos ícones muda na hora e o foco só abre a
+  bandeja quando é do teclado (`:focus-visible`).
 - **Página de cada projeto** (02/12, pedido dele): no lugar de "imagens em
   breve", o vídeo de apresentação com som (`presentation` no projeto,
   `public/projetos/<slug>/apresentacao-completa.mp4`, 1280 px, 2 a 5 MB,
@@ -937,7 +942,9 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     no lugar dos três links soltos): entre oito opções ele escolheu o
     expansível (`IdiomasExpande` em `idiomas.tsx`): só o idioma atual à
     vista, com um globo; com o mouse ou o foco do teclado, os outros deslizam
-    para o lado, como o "CV" do "Falar comigo". O menu do celular continua
+    para o lado, como o "CV" do "Falar comigo". Desde 30/12 abrem à
+    esquerda: o atual não sai do lugar e o globo fica sempre na ponta
+    esquerda (pedido dele). O menu do celular continua
     com os três links (`Idiomas`), porque lá não há hover.
   - rodapé (27/11 e 28/11, pedidos dele: "com a cara do site", depois enxuto
     e por fim discreto): compacto, com o mesmo fundo do cabeçalho

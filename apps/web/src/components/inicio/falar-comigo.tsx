@@ -21,7 +21,8 @@ const CABECALHO = 64
  * No hover (ou no foco do teclado), uma bandeja desce embaixo dele com os
  * canais e o currículo, um a um (pedido do Rodrigo, 29/12; antes só o CV
  * deslizava ao lado, de 27/11). Só com mouse: no toque, o botão já leva ao
- * contato.
+ * contato. O foco só abre a bandeja quando é do teclado (`:focus-visible`):
+ * com o foco comum, ela ficava aberta depois do clique no botão.
  */
 export function FalarComigo({
   cv,
@@ -65,23 +66,27 @@ export function FalarComigo({
  * volta, todos recolhem juntos, sem atraso.
  */
 const ABRE =
-  "[clip-path:inset(0_0_0_100%_round_9999px)] group-focus-within/falar:[clip-path:inset(0_0_0_0_round_9999px)] group-hover/falar:[clip-path:inset(0_0_0_0_round_9999px)]"
+  "[clip-path:inset(0_0_0_100%_round_9999px)] group-has-[:focus-visible]/falar:[clip-path:inset(0_0_0_0_round_9999px)] group-hover/falar:[clip-path:inset(0_0_0_0_round_9999px)]"
 
+// Só o tamanho tem mola. No deslize, a mola passava do lugar e o WhatsApp
+// saía cortado pela borda da bandeja (30/12); cor e fundo do hover mudam na
+// hora, sem a espera da entrada.
 const ITEM =
-  "flex h-9 translate-x-(--de) scale-75 items-center justify-center rounded-full text-muted-foreground opacity-0 blur-sm transition duration-500 ease-spring hover:bg-muted group-focus-within/falar:translate-x-0 group-focus-within/falar:scale-100 group-focus-within/falar:opacity-100 group-focus-within/falar:blur-none group-hover/falar:translate-x-0 group-hover/falar:scale-100 group-hover/falar:opacity-100 group-hover/falar:blur-none"
+  "flex h-9 translate-x-(--de) scale-75 items-center justify-center rounded-full text-muted-foreground opacity-0 blur-sm [transition-duration:500ms,500ms,400ms,400ms,150ms,150ms] [transition-property:translate,scale,opacity,filter,color,background-color] [transition-timing-function:var(--ease-out-expo),var(--ease-spring),ease,ease,ease,ease] hover:bg-muted group-hover/falar:translate-x-0 group-hover/falar:scale-100 group-hover/falar:opacity-100 group-hover/falar:blur-none group-has-[:focus-visible]/falar:translate-x-0 group-has-[:focus-visible]/falar:scale-100 group-has-[:focus-visible]/falar:opacity-100 group-has-[:focus-visible]/falar:blur-none"
 
 // De onde cada canal sai (a distância até o CV) e quando, na ordem de CANAIS.
+// O atraso vale só para a entrada, não para a cor e o fundo do hover.
 const SAIDA = [
-  "[--de:12.5rem] group-focus-within/falar:delay-[120ms] group-hover/falar:delay-[120ms]",
-  "[--de:10rem] group-focus-within/falar:delay-[90ms] group-hover/falar:delay-[90ms]",
-  "[--de:7.5rem] group-focus-within/falar:delay-[60ms] group-hover/falar:delay-[60ms]",
-  "[--de:5rem] group-focus-within/falar:delay-[30ms] group-hover/falar:delay-[30ms]",
+  "[--de:12.5rem] group-hover/falar:[transition-delay:120ms,120ms,120ms,120ms,0s,0s] group-has-[:focus-visible]/falar:[transition-delay:120ms,120ms,120ms,120ms,0s,0s]",
+  "[--de:10rem] group-hover/falar:[transition-delay:90ms,90ms,90ms,90ms,0s,0s] group-has-[:focus-visible]/falar:[transition-delay:90ms,90ms,90ms,90ms,0s,0s]",
+  "[--de:7.5rem] group-hover/falar:[transition-delay:60ms,60ms,60ms,60ms,0s,0s] group-has-[:focus-visible]/falar:[transition-delay:60ms,60ms,60ms,60ms,0s,0s]",
+  "[--de:5rem] group-hover/falar:[transition-delay:30ms,30ms,30ms,30ms,0s,0s] group-has-[:focus-visible]/falar:[transition-delay:30ms,30ms,30ms,30ms,0s,0s]",
 ]
 
 /** Os canais e o CV, embaixo do botão; o pt-3 é a ponte do hover. */
 function Bandeja({ cv }: { cv: { href: string; rotulo: string } }) {
   return (
-    <div className="pointer-events-none invisible absolute top-full right-0 pt-3 transition-all duration-500 group-focus-within/falar:pointer-events-auto group-focus-within/falar:visible group-hover/falar:pointer-events-auto group-hover/falar:visible max-md:hidden">
+    <div className="pointer-events-none invisible absolute top-full right-0 pt-3 transition-all duration-500 group-hover/falar:pointer-events-auto group-hover/falar:visible group-has-[:focus-visible]/falar:pointer-events-auto group-has-[:focus-visible]/falar:visible max-md:hidden">
       <div
         className={cn(
           "flex items-center gap-1 rounded-full border border-border bg-background/85 p-1.5 shadow-2xl backdrop-blur-xl transition-[clip-path] duration-500 ease-out-expo",
