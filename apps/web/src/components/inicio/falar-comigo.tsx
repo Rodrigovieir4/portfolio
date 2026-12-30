@@ -10,14 +10,17 @@ import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
 import { alvo, CANAIS } from "./canais"
+import { areaDeRolagem } from "./rolagem"
+import { rolarAte } from "./rolar-ate"
 
 /** Altura do cabeçalho fixo: o contato para logo abaixo dele (h-16). */
 const CABECALHO = 64
 
 /**
  * Botão "Falar comigo" do cabeçalho: leva ao contato, no fim do início.
- * De outra página, navega sem recarregar. Já no início, salta até lá direto,
- * mesmo que o endereço já termine em #contato (aí o Link não faria nada).
+ * De outra página, navega sem recarregar. Já no início, rola até lá (sem
+ * travar nas seções presas), mesmo que o endereço já termine em #contato
+ * (aí o Link não faria nada).
  * No hover (ou no foco do teclado), uma bandeja desce embaixo dele com os
  * canais e o currículo, um a um (pedido do Rodrigo, 29/12; antes só o CV
  * deslizava ao lado, de 27/11). Só com mouse: no toque, o botão já leva ao
@@ -38,12 +41,13 @@ export function FalarComigo({
     if (!contato) return
     evento.preventDefault()
     history.replaceState(history.state, "", "#contato")
-    const instancia = lenis()
-    // Salta direto: rolar suave atravessa as seções presas pelo GSAP, que
-    // engasgam no caminho (pedido do Rodrigo, 28/11).
-    if (instancia) {
-      instancia.scrollTo(contato, { immediate: true, offset: -CABECALHO })
-    } else contato.scrollIntoView({ behavior: "instant" })
+    // Rola até lá sem travar nas seções presas pelo GSAP (rolar-ate.ts).
+    rolarAte(lenis(), () => {
+      const area = areaDeRolagem()
+      const topo = area?.getBoundingClientRect().top ?? 0
+      const rolado = area?.scrollTop ?? scrollY
+      return contato.getBoundingClientRect().top - topo + rolado - CABECALHO
+    })
   }
 
   return (

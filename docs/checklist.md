@@ -87,6 +87,8 @@ Trabalho do agente:
       e os componentes que sobrarem saem
 - [x] 5 mocks da animação da troca de idioma em `?idioma=1` a `5` (30/12)
 - [ ] Ele escolhe a animação da troca de idioma; os outros e o painel saem
+- [x] Marca e "Falar comigo" rolam suave até o topo e o contato, sem travar
+      no sobre e nos casos (30/12)
 
 ## Base do repositório
 

@@ -930,6 +930,13 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     para o topo e para o contato, sem rolar suave, porque a rolagem
     atravessava as seções presas pelo GSAP e engasgava. As entradas que
     ficam para trás num salto aparecem na hora; só o que está na tela anima.
+    Em 30/12 ele pediu a tela rolando de novo, "só que sem travar nas
+    partes que travaria numa rolagem normal": agora os dois rolam com
+    aceleração e freio (`inicio/rolar-ate.ts`, 0,7 a 1,6 s), e cada trecho
+    preso (sobre e casos) passa num relance, com 6% da trava, porque a
+    seção presa fica no mesmo lugar da tela e o movimento segue contínuo.
+    Roda, toque ou tecla do visitante cancelam a viagem; com menos
+    movimento pedido, continua o salto direto.
   - página de casos (29/11, pedido dele: cartões mais premium, com o máximo
     de foto ou vídeo): entre nove mocks ele escolheu o "revelar"
     (`casos/cartao-revelar.tsx`, montado pelo `cartao-caso.tsx`, que também

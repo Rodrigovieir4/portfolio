@@ -361,6 +361,17 @@ test("navegar não recarrega nem repete a abertura; trocar de idioma sim", async
   await falar.click()
   await expect(page.locator("#contato")).toBeInViewport()
 
+  // A marca rola de volta até o topo, sem travar nas seções presas.
+  await cabecalho.getByRole("link", { name: "Rodrigo Vieira" }).click()
+  await expect
+    .poll(() =>
+      page
+        .locator('[data-rolagem] [data-slot="scroll-area-viewport"]')
+        .evaluate((area) => area.scrollTop),
+    )
+    .toBe(0)
+  expect(await mesmaPagina()).toBe(true)
+
   const idiomas = cabecalho.getByRole("group", { name: "Mudar idioma" })
   await idiomas.hover()
   await idiomas.getByRole("link", { exact: true, name: "en" }).click()

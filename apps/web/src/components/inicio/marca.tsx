@@ -6,26 +6,24 @@ import { useLenis } from "@portfolio/ui"
 
 import { Link, usePathname } from "@/i18n/navigation"
 
-import { areaDeRolagem } from "./rolagem"
+import { rolarAte } from "./rolar-ate"
 
 /**
  * Marca do cabeçalho como um prompt de terminal: a seta em vinho, o nome
  * como comando e um cursor em barra fina. O movimento.tsx digita o nome ao
  * aparecer; o cursor pisca devagar uns segundos e depois fica parado.
- * Leva ao início; já no início, salta para o topo.
+ * Leva ao início; já no início, rola até o topo.
  */
 export function Marca() {
   const pathname = usePathname()
   const lenis = useLenis()
 
-  // Já no início, o link não navega: salta direto para o topo, sem rolar
-  // pelas seções presas pelo GSAP, que engasgam no caminho.
+  // Já no início, o link não navega: rola até o topo sem travar nas seções
+  // presas pelo GSAP (rolar-ate.ts).
   function aoClicar(evento: MouseEvent<HTMLAnchorElement>) {
     if (pathname !== "/") return
     evento.preventDefault()
-    const instancia = lenis()
-    if (instancia) instancia.scrollTo(0, { immediate: true })
-    else (areaDeRolagem() ?? window).scrollTo({ behavior: "instant", top: 0 })
+    rolarAte(lenis(), () => 0)
   }
 
   return (
