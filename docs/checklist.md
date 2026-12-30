@@ -84,8 +84,13 @@ Trabalho do agente:
 - [x] Ele gostou mais do mock 1 (cinema); status ao lado do comando e
       cinema enxuto na linha "minimalista, mas bem trabalhado" (30/12)
 - [x] 5 variações do cinema (2 a 6) no lugar dos mocks antigos (30/12)
-- [ ] Fechar a versão final da página de projeto (um mock ou partes
-      misturadas); os outros, o painel e os componentes que sobrarem saem
+- [x] Montagem da página de projeto: topo do 3, história do 4, números do
+      1 e mídia do 1 refeita (moldura, arrastar, setas, vídeo sem som)
+      (30/12)
+- [ ] Escolher destaques (1 a 8; o 8 é o preferido), casos (1 a 7) e
+      próximo projeto (1 a 7) no painel `?mock`
+- [ ] Fechar a versão final da página de projeto (a montagem vira a
+      página); os outros, o painel e os componentes que sobrarem saem
 - [x] 5 mocks da animação da troca de idioma em `?idioma=1` a `5` (30/12)
 - [x] Ele escolheu a animação terminal (5) da troca de idioma; os outros e
       o painel saíram (30/12)

@@ -579,6 +579,42 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     livro-caixa e a capa do próximo projeto seguindo o mouse) e 6 silêncio
     (o mais enxuto: ficha numa linha só, sem faixa nem coluna de rótulos,
     casos em 2 colunas e anterior e próximo lado a lado).
+  - Ele misturou partes (30/12) e a página nova virou uma montagem
+    (`mocks/montagem.tsx`): o topo do 3, a história do 4 (sem a ficha, que
+    já está no topo) e os números do 1. Mídia fica no 1, mas refeita no
+    próprio `midia-projeto.tsx` (vale para a página atual também): vídeo e
+    telas numa moldura escura com fio fino, em vez do branco direto no
+    preto; a fileira de telas arrasta com o mouse (com um resto de inércia;
+    arrasto não amplia, clique sim); setas só no traço (chevron), sem fundo,
+    nas pontas e na altura das telas, sobre o desfoque da borda, somem no
+    fim; o vídeo começa sozinho e sem som ao abrir a página (movimento
+    reduzido ou máquina fraca esperam o play). O "código privado" saiu de
+    baixo do `cd` (ele não gostou) e virou o fecho da ficha técnica: cadeado
+    vinho e o texto em mono decifrando (repositório aberto mostra o link
+    "Código ↗" ali). O topo subiu (menos espaço entre o cabeçalho e o
+    "Todos os projetos"). Em `?mock`, o painel tem uma linha por seção ainda
+    em aberto:
+    - Destaques 1 a 8: 1 lista do cinema, 2 os que acendem (cinema 4), 3
+      grade (cinema 5), 4 simples (cinema 6), 5 terminal (`cat
+destaques.md`, as linhas se decifrando), 6 um por vez (barras que
+      enchem e trocam sozinhas), 7 traço (o check se desenha e um brilho
+      corre no fio) e 8 índice, o preferido dele: a tela fica presa na
+      seção, o número enorme parado à esquerda (com o "/04" à direita, na
+      linha de base) e uma frase por vez sobe à direita, na altura dele.
+    - Casos 1 a 7 (ele não gostou de nenhum da primeira leva): 1 a grade de
+      hoje, 2 índice (a foto segue o cursor), 3 capa + lista, 4 sanfona e,
+      na segunda leva, por cima do que já existe no site: 5 mosaico (o do
+      /casos, com o `CartaoCaso`), 6 acordeão (as linhas do /projetos, que
+      abrem com capa, resumo e números) e 7 galeria arrastável (cartões em
+      pé como os da home, com as mesmas setas da mídia).
+    - Próximo projeto 1 a 7: 1 o de hoje, 2 a capa seguindo o mouse
+      (cinema 5), 3 anterior e próximo lado a lado (cinema 6), 4 terminal
+      (`❯ cd ../slug` e o nome se decifrando), 5 nome que acende (o vinho
+      enche as letras com a rolagem; nunca navega sozinho), 6 capa (faixa
+      larga e baixa, a capa à direita em preto e vinho, sumindo para a
+      esquerda; no hover a cor volta, a capa aproxima e acende o laser) e 7
+      faixa (`próximo projeto ❯ Nome` correndo com a rolagem, a capa
+      pequena seguindo o cursor e o link de verdade embaixo, à direita).
 - **Fatos do Sobre corrigidos** (29/12, lista dele com 14 incoerências; vale
   para o site inteiro):
   - Irlanda era só plano: o Esplêndido roda só em Portugal. Saiu da bio, da

@@ -107,7 +107,7 @@ function Texto({ descricao }: { descricao: string[] }) {
 }
 
 /** Os destaques em lista simples, com o número fino em vinho. */
-function Destaques({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
+export function Destaques({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
   if (projeto.destaques.length === 0) return null
   return (
     <Surgir className="flex flex-col gap-8">
@@ -239,7 +239,7 @@ function Lado({
 }
 
 /** Anterior à esquerda, próximo à direita; no primeiro e no último, um só. */
-function Vizinhos({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
+export function Vizinhos({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
   const { anterior, proximo } = projeto.vizinhos
   if (!anterior && !proximo) return null
   return (

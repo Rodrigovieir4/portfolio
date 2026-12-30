@@ -78,11 +78,12 @@ function Linha({ children, rotulo }: { children: ReactNode; rotulo: string }) {
 }
 
 /** A ficha técnica do topo: linhas finas, valores sem enfeite. */
-function FichaTecnica({
+export function FichaTecnica({
+  children,
   className,
   projeto,
   rotulos,
-}: Props & { className?: string }) {
+}: Props & { children?: ReactNode; className?: string }) {
   return (
     <div className={cn("relative border-t border-border", className)}>
       <FioLaser />
@@ -98,6 +99,7 @@ function FichaTecnica({
           </ul>
         </Linha>
       </dl>
+      {children}
     </div>
   )
 }

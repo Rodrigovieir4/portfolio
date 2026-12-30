@@ -34,8 +34,16 @@ import { type PropsMock, Ficha, Proximo, ROTULO, Surgir } from "./partes"
 /** O meio da tela, onde o destaque acende. */
 const ZONA = "-45% 0px -45% 0px"
 
-/** Abertura grande na largura toda; ficha e o resto em colunas embaixo. */
-function Historia({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
+/**
+ * Abertura grande na largura toda; ficha e o resto em colunas embaixo. Sem
+ * a ficha (`ficha={false}`, quando ela já está no topo), as colunas ficam
+ * no lugar delas, alinhadas às outras seções.
+ */
+export function Historia({
+  ficha = true,
+  projeto,
+  rotulos,
+}: Omit<PropsMock, "idioma"> & { ficha?: boolean }) {
   const [abertura, ...resto] = projeto.descricao
   return (
     <section className="flex flex-col gap-12 border-t border-border pt-10 md:gap-16">
@@ -45,14 +53,16 @@ function Historia({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
         </p>
       </Surgir>
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-        <Ficha
-          className="grid grid-cols-2 gap-x-8 lg:col-span-3 lg:flex"
-          projeto={projeto}
-          rotulos={rotulos}
-          stack={false}
-        />
+        {ficha ? (
+          <Ficha
+            className="grid grid-cols-2 gap-x-8 lg:col-span-3 lg:flex"
+            projeto={projeto}
+            rotulos={rotulos}
+            stack={false}
+          />
+        ) : null}
         {resto.length > 0 ? (
-          <Surgir atraso={0.1} className="lg:col-span-9">
+          <Surgir atraso={0.1} className="lg:col-span-9 lg:col-start-4">
             {/* Um Surgir só: transformar um bloco partido em colunas falha. */}
             <div className="columns-1 space-y-6 gap-x-12 text-lg leading-relaxed text-muted-foreground md:columns-2">
               {resto.map((paragrafo) => (
@@ -116,7 +126,7 @@ function Destaque({
 }
 
 /** Os destaques em lista; só o do meio da tela fica aceso. */
-function Destaques({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
+export function Destaques({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
   const [ativo, setAtivo] = useState(0)
   const parado = useReducedMotion()
   return (
