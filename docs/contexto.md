@@ -476,10 +476,13 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     (`createImageBitmap`, `resizeQuality: "high"`), no tamanho exato da tela
     (até 3×), e copiada pixel a pixel a cada quadro. Antes, reduzir a imagem
     grande a cada quadro deixava a foto mole.
-  - Foto: `public/images/retrato-linkedin.webp`, recorte 4:5 da
-    `A2-blazer.png` de `Claude outputs/linkedin-perfil/` (1200 × 1500). Não
-    ficou registrado qual das quatro ele pôs no LinkedIn em 25/11; a A2 era
-    a recomendada. Se for outra, refazer o webp com o mesmo recorte.
+  - Foto: `public/images/retrato-social.webp` (1200 × 1500, 30/12). Ele
+    achou a do LinkedIn "muito diferente" da cara dele hoje e pediu uma
+    social a partir das fotos de novembro: quatro versões no Higgsfield
+    (nano_banana_pro, edição de foto real com blazer e fundo escuro, 8
+    créditos), em `Claude outputs/retrato-social/`. Ficou a versão 2, a mais
+    fiel ao rosto ("o sobre está bom do jeito que está"). A foto antiga,
+    `retrato-linkedin.webp`, saiu do repositório (fica no histórico do git).
   - A cortina que subia o retrato saiu da animação do README: o scanner tem
     a entrada própria. Os outros mocks, o painel, `retrato-sobre.webp` e
     as cópias dos quatro retratos saíram. A regra de 25/11 (nada por cima

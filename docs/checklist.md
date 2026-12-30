@@ -60,7 +60,8 @@ Trabalho do agente:
 - [ ] Ele aprovar o Sobre novo antes do deploy (só no commit local)
 - [x] Retrato do Sobre: scanner de laser com a foto do LinkedIn, mais
       nítido; os outros mocks saíram (29/12)
-- [ ] Ele confirmar que a foto do LinkedIn é a A2 (blazer, 3/4)
+- [x] Retrato do Sobre trocado pela versão social 2, com a cara de hoje
+      (30/12)
 - [x] Página de casos em 5 mocks em `/pt/casos?mock=1` a `5`; a primeira
       leva (29/12) foi recusada e a segunda parte do cartão de hoje
       (revelar, paisagem, destaque, por projeto, mosaico) (30/12)
