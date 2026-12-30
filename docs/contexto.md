@@ -421,7 +421,16 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   30/12 ele pediu que fosse "como um botão de controle, meio saltadinho":
   virou `botao-controle` no globals.css, a face saltada sobre uma lateral
   vinho, que sobe no hover, afunda no clique e volta com mola (o fundo
-  vinho do hover saiu). No
+  vinho do hover saiu). Ele não gostou; pediu mocks com os efeitos de
+  antes "ajeitados do melhor jeito": 5 em `?jogar=1` a `5` (qualquer
+  página), com o painel embaixo (`inicio/jogar-mocks.tsx`): 1. pílula
+  (a de 29/12, com brilho vinho no hover e o clique afundando 1 px em vez
+  de encolher); 2. vidro (saltada de leve, o vinho acende embaixo); 3.
+  arcade (fliperama em vinho escuro, lateral fina); 4. botão (o botão
+  redondo de controle só na mira, o rótulo solto do lado); 5. enche (o
+  vinho sobe de baixo e enche a pílula). Todos com o laser na borda, a
+  mira que fecha e gira e o rótulo que se decodifica. Sem o parâmetro,
+  fica o botão de controle até ele escolher. No
   menu do celular, "Jogar" vem com a mira em vinho; no rodapé, é um link
   como os outros. Leva ao jogo atual do quarto em `/jogo`. Decisões do
   mesmo dia: manter a digitação dos "##" no Sobre e pente fino dos textos do

@@ -74,6 +74,8 @@ Trabalho do agente:
 - [x] Ideias saiu do cabeçalho e do menu do celular e ficou no rodapé (29/12)
 - [x] No lugar de Ideias, o botão Jogar no cabeçalho (29/12)
 - [x] Jogar como botão de controle saltado, que afunda no clique (30/12)
+- [x] 5 mocks do Jogar em `?jogar=1` a `5` (30/12)
+- [ ] Ele escolher um dos mocks do Jogar; os outros e o painel saem
 - [x] Bandeja do "Falar comigo" com animação nova (29/12)
 
 ## Base do repositório
