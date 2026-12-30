@@ -39,25 +39,32 @@ export async function generateMetadata({
   }
 }
 
-/** Os casos já traduzidos, para os mocks de 29/12 (saem com a escolha). */
+/**
+ * Os casos já traduzidos, para os mocks de 30/12 (saem com a escolha). Cada
+ * caso pega uma tela diferente da galeria do projeto, como no início.
+ */
 function casosDosMocks(idioma: Locale): CasoMock[] {
-  return cases.map((caso) => ({
-    capa: projectBySlug(caso.project)?.cover,
-    data: formatarData(caso.addedAt, idioma),
-    decisao: traduzir(caso.decision, idioma),
-    metricas: caso.metrics.map((m) => ({
-      rotulo: traduzir(m.label, idioma),
-      valor: m.value,
-    })),
-    problema: traduzir(caso.problem, idioma),
-    projeto: projectBySlug(caso.project)?.name ?? caso.project,
-    projetoSlug: caso.project,
-    resultado: traduzir(caso.outcome, idioma),
-    resumo: traduzir(caso.summary, idioma),
-    slug: caso.slug,
-    stack: caso.stack,
-    titulo: traduzir(caso.title, idioma),
-  }))
+  const usados = new Map<string, number>()
+  return cases.map((caso) => {
+    const projeto = projectBySlug(caso.project)
+    const vez = usados.get(caso.project) ?? 0
+    usados.set(caso.project, vez + 1)
+    const galeria = projeto?.gallery ?? []
+    return {
+      data: formatarData(caso.addedAt, idioma),
+      foto: galeria[vez % Math.max(galeria.length, 1)] ?? projeto?.cover,
+      metricas: caso.metrics.map((m) => ({
+        rotulo: traduzir(m.label, idioma),
+        valor: m.value,
+      })),
+      projeto: projeto?.name ?? caso.project,
+      projetoSlug: caso.project,
+      resumo: traduzir(caso.summary, idioma),
+      slug: caso.slug,
+      titulo: traduzir(caso.title, idioma),
+      video: caso.video,
+    }
+  })
 }
 
 /** Projetos com casos, na ordem da página de projetos. */
@@ -66,6 +73,7 @@ function projetosDosMocks() {
     ORDEM.includes(slug) ? ORDEM.indexOf(slug) : ORDEM.length
   return projects
     .map((p) => ({
+      capa: p.cover,
       nome: p.name,
       slug: p.slug,
       total: cases.filter((caso) => caso.project === p.slug).length,
@@ -82,20 +90,14 @@ export default async function CasosPage({
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations("casosPagina")
-  const c = await getTranslations("caso")
 
   return (
     <CasosMocks
       casos={casosDosMocks(locale as Locale)}
       projetos={projetosDosMocks()}
       rotulos={{
-        decisao: c("decisao"),
         descricao: t("descricao"),
-        emBreve: c("emBreve"),
         ler: t("ler"),
-        numeros: c("numeros"),
-        problema: c("problema"),
-        resultado: c("resultado"),
         titulo: t("titulo"),
         todos: t("todos"),
       }}

@@ -7,7 +7,7 @@ import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
 /** Toca o vídeo com o mouse (ou o foco) no cartão; ao sair, volta ao início. */
-function useVideoNoHover() {
+export function useVideoNoHover() {
   const filme = useRef<HTMLVideoElement>(null)
   const tocar = () => {
     // O navegador pode recusar o play (economia de dados): fica a foto.

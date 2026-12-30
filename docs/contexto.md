@@ -482,28 +482,38 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     da foto) segue valendo na abertura; no Sobre, ele escolheu um efeito que
     muda a própria foto. Nada foi gerado no Higgsfield.
 - **Página de casos em 5 mocks** (29/12, pedido dele: "dar uma melhorada
-  na página de /casos, 5 mocks com os estilos das já feitas"). Em
+  na página de /casos, 5 mocks com os estilos das já feitas"). A primeira
+  leva (git log, casos.md, números, índice e editor) foi recusada em 30/12:
+  "fez os mocks totalmente diferente dos que já tem hoje, queria que se
+  inspirasse no que já tem e fizesse por cima". A segunda leva parte do
+  cartão de hoje (o "revelar": foto, painel de vidro, vídeo no hover). Em
   `/pt/casos?mock=1` a `5`, com o painel embaixo para trocar; sem o
-  parâmetro, a página de sempre (cartões com foto, de 6 em 6). Código em
-  `components/casos/mocks/`; os dados já traduzidos saem do `page.tsx`.
-  O problema da página atual: os cartões usam capturas de tela cortadas e
-  repetidas (os casos da DB Store pegam a foto de outro projeto), e os 23
-  casos ficam em 4 páginas. Os 5 mostram todos numa página só e não usam
-  foto emprestada:
-  1. git log: histórico do repositório, trilho vinho com um ponto por caso,
-     laser embaixo da linha no hover, o primeiro número à direita e filtro
-     por projeto em forma de flag (`--esplendido`).
-  2. casos.md: a janela do README do Sobre, um "##" por projeto, índice
-     parado na rolagem e os números como trechos de código.
-  3. números: o primeiro número de cada caso como capa, na fonte da home,
-     em mosaico; um laser varre o cartão no hover. Filtro por projeto.
-  4. índice: a lista da página de projetos aplicada aos casos, com uma
-     prévia parada à direita (arte do projeto, números e resumo) que troca
-     com o mouse. No celular, o resumo desce para baixo do título.
-  5. editor: árvore `casos/` com uma pasta por projeto e o caso aberto em
-     markdown com números de linha; a barra de status leva ao caso.
+  parâmetro, a página de sempre. Código em `components/casos/mocks/`; os
+  dados já traduzidos saem do `page.tsx`.
+  O que a página de hoje tem de ruim: todo caso do mesmo projeto usa a
+  mesma foto (a primeira da galeria), a tela deitada é cortada no cartão em
+  pé (aparece "do CS2." sem o começo), o vidro fica cinza em foto clara, o
+  cartão não diz de que projeto é o caso e os 23 casos ficam em 4 páginas.
+  O cartão melhorado, comum aos 5: cada caso pega uma tela diferente da
+  galeria (como no início), a foto presa no canto de cima à esquerda (onde
+  fica o título das telas) ou inteira sobre um fundo dela borrado nos
+  cartões deitados, um degradê escuro embaixo do vidro, "❯ projeto · data"
+  em cima do título, o primeiro número num selo de vidro no canto e a borda
+  com o laser do site no hover. Todos numa página só.
+  1. revelar: a página de hoje (três colunas de cartões em pé) com o cartão
+     melhorado e filtro por projeto.
+  2. paisagem: o cartão deitado em duas colunas, foto inteira e resumo
+     sempre à mostra (não depende do hover, que o celular não tem).
+  3. destaque: o caso mais novo num cartão largo, com os números no painel;
+     os outros na grade de hoje.
+  4. por projeto: os cartões agrupados por projeto, com a arte, o nome e o
+     total do projeto presos ao lado enquanto se rola.
+  5. mosaico: os cartões em tamanhos diferentes (um grande, dois largos e
+     quatro pequenos a cada sete); os grandes mostram resumo e números.
      Texto novo só um: `casosPagina.todos` (filtro), nos três idiomas. Quando
-     ele escolher, os outros, o painel e os dados extras do `page.tsx` saem.
+     ele escolher, os outros, o painel e os dados extras do `page.tsx` saem,
+     e o cartão escolhido substitui o `CartaoRevelar` (que também aparece na
+     página de cada projeto).
 - **Fatos do Sobre corrigidos** (29/12, lista dele com 14 incoerências; vale
   para o site inteiro):
   - Irlanda era só plano: o Esplêndido roda só em Portugal. Saiu da bio, da

@@ -4,22 +4,35 @@ import { type ReactNode, useSyncExternalStore } from "react"
 
 import { cn } from "@/lib/utils"
 
-import { MockIde } from "./mock-ide"
-import { MockIndice } from "./mock-indice"
-import { MockLog } from "./mock-log"
-import { MockNumeros } from "./mock-numeros"
-import { MockReadme } from "./mock-readme"
+import { MockDestaque } from "./mock-destaque"
+import { MockMosaico } from "./mock-mosaico"
+import { MockPaisagem } from "./mock-paisagem"
+import { MockProjetos } from "./mock-projetos"
+import { MockRevelar } from "./mock-revelar"
 import { type PropsMock } from "./partes"
 
 /*
- * Os 5 mocks da página de casos (29/12). Com `?mock` na URL aparece um
- * painel embaixo para trocar sem recarregar; sem o parâmetro, fica a página
- * de sempre. Sai quando o Rodrigo escolher.
+ * Os 5 mocks da página de casos (30/12), feitos em cima da de hoje. Com
+ * `?mock` na URL aparece um painel embaixo para trocar sem recarregar; sem
+ * o parâmetro, fica a página de sempre. Sai quando o Rodrigo escolher.
  */
 
 const TROCA = "casos:mock"
-const MOCKS = [MockLog, MockReadme, MockNumeros, MockIndice, MockIde] as const
-const NOMES = ["atual", "git log", "casos.md", "números", "índice", "editor"]
+const MOCKS = [
+  MockRevelar,
+  MockPaisagem,
+  MockDestaque,
+  MockProjetos,
+  MockMosaico,
+] as const
+const NOMES = [
+  "atual",
+  "revelar",
+  "paisagem",
+  "destaque",
+  "por projeto",
+  "mosaico",
+]
 
 function assinar(avisar: () => void) {
   addEventListener(TROCA, avisar)
