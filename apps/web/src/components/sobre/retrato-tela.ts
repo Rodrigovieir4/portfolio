@@ -1,33 +1,28 @@
-/* eslint-disable
-  @typescript-eslint/max-params,
-  max-lines-per-function
-  -- mock de 29/12: sai quando ele escolher; o escolhido volta ao padrão */
 import { type RefObject, useEffect } from "react"
 
 import { corDoToken } from "./cena"
 
 /*
- * O que os mocks de retrato em canvas dividem: tamanho com a densidade da
- * tela, ponteiro de 0 a 1, laço só com a foto visível e um piloto
- * automático para quando ninguém mexe (no celular não há hover).
+ * Motor do retrato do Sobre em canvas: tamanho na densidade da tela,
+ * ponteiro de 0 a 1, laço só com o retrato visível (o relógio começa na
+ * primeira vez que ele aparece) e piloto automático quando ninguém mexe,
+ * porque no celular não há hover.
  */
 
-export const FOTO = "/images/retrato-sobre.webp"
+export type Caixa = { h: number; w: number }
 
 export type Ponteiro = {
   /** Mexeram no retrato nos últimos 2 s (senão, vale o piloto). */
   ativo: boolean
-  /** Segundos desde a montagem. */
+  /** Segundos desde que o retrato apareceu. */
   t: number
-  x: number
   y: number
 }
 
 export type Quadro = (p: Ponteiro) => void
 export type Montar = (
-  ctx: CanvasRenderingContext2D,
-  w: number,
-  h: number,
+  canvas: HTMLCanvasElement,
+  caixa: Caixa,
 ) => Promise<Quadro>
 
 const fotos = new Map<string, Promise<HTMLImageElement>>()
@@ -46,25 +41,14 @@ export function carregar(src: string) {
   return foto
 }
 
-/** Desenha como `object-cover object-top`. */
-export function cobrir(
-  ctx: CanvasRenderingContext2D,
-  img: HTMLImageElement,
-  w: number,
-  h: number,
-) {
-  const sh = Math.min(img.height, (img.width * h) / w)
-  const sw = (sh * w) / h
-  ctx.drawImage(img, (img.width - sw) / 2, 0, sw, sh, 0, 0, w, h)
-}
-
-/** Um canvas solto do tamanho dado, para pré-desenhar camadas. */
-export function camada(w: number, h: number) {
+/** Um canvas solto, para pré-desenhar camadas. */
+export function camada({ h, w }: Caixa) {
   const tela = document.createElement("canvas")
   tela.width = Math.max(1, Math.round(w))
   tela.height = Math.max(1, Math.round(h))
   const ctx = tela.getContext("2d", { willReadFrequently: true })
   if (!ctx) throw new Error("canvas 2d indisponível")
+  ctx.imageSmoothingQuality = "high"
   return { ctx, tela }
 }
 
@@ -76,13 +60,20 @@ export function rgb(token: string): [number, number, number] {
   return [r, g, b]
 }
 
-/** Aproxima `atual` de `alvo` sem depender da taxa de quadros. */
-export function seguir(atual: number, alvo: number, dt: number, rapidez = 8) {
-  return atual + (alvo - atual) * (1 - Math.exp(-rapidez * dt))
-}
-
 export const movimentoReduzido = () =>
   matchMedia("(prefers-reduced-motion: reduce)").matches
+
+/** O canvas na densidade da tela (até 3×); devolve a caixa em px CSS. */
+function ajustar(canvas: HTMLCanvasElement): Caixa {
+  const dpr = Math.min(devicePixelRatio, 3)
+  const caixa = { h: canvas.clientHeight, w: canvas.clientWidth }
+  // eslint-disable-next-line no-param-reassign -- o canvas segue a caixa
+  canvas.width = Math.round(caixa.w * dpr)
+  // eslint-disable-next-line no-param-reassign -- o canvas segue a caixa
+  canvas.height = Math.round(caixa.h * dpr)
+  canvas.getContext("2d")?.setTransform(dpr, 0, 0, dpr, 0, 0)
+  return caixa
+}
 
 export function useTela(
   ref: RefObject<HTMLCanvasElement | null>,
@@ -90,26 +81,16 @@ export function useTela(
 ) {
   useEffect(() => {
     const canvas = ref.current
-    const ctx = canvas?.getContext("2d")
-    if (!canvas || !ctx) return
-    const inicio = performance.now()
-    const p: Ponteiro = { ativo: false, t: 0, x: 0.5, y: 0.35 }
+    if (!canvas) return
+    const p: Ponteiro = { ativo: false, t: 0, y: 1 }
+    const estado = { inicio: -1, toque: -Infinity, visivel: false, vivo: true }
     let quadro: Quadro | undefined
-    let ultimoToque = -Infinity
-    let visivel = true
     let pedido = 0
-    let vivo = true
 
     async function medir() {
-      if (!canvas || !ctx) return
-      const dpr = Math.min(devicePixelRatio, 2)
-      const w = canvas.clientWidth
-      const h = canvas.clientHeight
-      canvas.width = Math.round(w * dpr)
-      canvas.height = Math.round(h * dpr)
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      const novo = await montar(ctx, w, h)
-      if (!vivo) return
+      if (!canvas) return
+      const novo = await montar(canvas, ajustar(canvas))
+      if (!estado.vivo) return
       quadro = novo
       if (movimentoReduzido()) quadro(p)
     }
@@ -117,31 +98,31 @@ export function useTela(
     function mexer(evento: PointerEvent) {
       if (!canvas) return
       const caixa = canvas.getBoundingClientRect()
-      p.x = (evento.clientX - caixa.left) / caixa.width
       p.y = (evento.clientY - caixa.top) / caixa.height
-      ultimoToque = performance.now()
+      estado.toque = performance.now()
     }
 
     function laco(agora: number) {
       pedido = requestAnimationFrame(laco)
-      if (!quadro || !visivel) return
-      p.t = (agora - inicio) / 1000
-      p.ativo = agora - ultimoToque < 2000
+      if (!quadro || !estado.visivel) return
+      if (estado.inicio < 0) estado.inicio = agora
+      p.t = (agora - estado.inicio) / 1000
+      p.ativo = agora - estado.toque < 2000
       quadro(p)
     }
 
     const tamanho = new ResizeObserver(() => void medir())
-    tamanho.observe(canvas)
     const olho = new IntersectionObserver(([e]) => {
-      visivel = e?.isIntersecting ?? true
+      estado.visivel = e?.isIntersecting ?? true
     })
+    tamanho.observe(canvas)
     olho.observe(canvas)
     canvas.addEventListener("pointermove", mexer)
     canvas.addEventListener("pointerdown", mexer)
     if (!movimentoReduzido()) pedido = requestAnimationFrame(laco)
 
     return () => {
-      vivo = false
+      estado.vivo = false
       cancelAnimationFrame(pedido)
       tamanho.disconnect()
       olho.disconnect()

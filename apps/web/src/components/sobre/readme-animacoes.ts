@@ -7,11 +7,12 @@ gsap.registerPlugin(ScrollTrigger, SplitText)
 /*
  * A animação do README da página Sobre (escolhida em 29/12, mistura dos
  * mocks 1 e 5, ajustada no mesmo dia): a abertura sai como saída de
- * terminal, o retrato sobe de baixo e, na rolagem, os princípios sobem um a
- * um, cada marco da experiência entra como uma linha de log (risco, data
- * digitada, texto) e a stack entra item por item. A experiência é diferente
- * da home de propósito: lá é a linha com pontos. Roda só com movimento
- * liberado no sistema; sem isso, a página fica parada e inteira.
+ * terminal e, na rolagem, os princípios sobem um a um, cada marco da
+ * experiência entra como uma linha de log (risco, data digitada, texto) e a
+ * stack entra item por item. A experiência é diferente da home de
+ * propósito: lá é a linha com pontos. O retrato tem a entrada própria, a
+ * varredura do laser (retrato-scanner.tsx). Roda só com movimento liberado
+ * no sistema; sem isso, a página fica parada e inteira.
  *
  * Nada muda de tamanho durante a animação: letras e palavras já estão no
  * lugar final, só invisíveis. Assim o nome (text-balance) não quebra linha
@@ -151,22 +152,6 @@ function titulosDigitados(janela: Janela) {
   }
 }
 
-/** O retrato sobe de baixo, como uma cortina que abre. */
-function retrato(janela: Janela) {
-  const foto = um(janela, "retrato")
-  if (!foto) return
-  gsap.set(foto, { clipPath: "inset(100% 0% 0% 0%)" })
-  aoEntrar(foto, () =>
-    gsap.to(foto, {
-      clearProps: "clipPath",
-      clipPath: "inset(0% 0% 0% 0%)",
-      delay: 0.3,
-      duration: 1.3,
-      ease: "power3.out",
-    }),
-  )
-}
-
 /** Os princípios sobem um a um, saindo do desfoque; o ✓ estala depois. */
 function principios(janela: Janela) {
   const itens = todos(janela, "check").flatMap((check) => {
@@ -268,7 +253,6 @@ export function animarReadme(janela: Janela) {
   if (arquivo) digitar(arquivo, 0.1)
   if (nome) digitar(nome, 0.5)
   saidaDeTerminal(janela, 1.4)
-  retrato(janela)
   titulosDigitados(janela)
   principios(janela)
   trajetoria(janela)

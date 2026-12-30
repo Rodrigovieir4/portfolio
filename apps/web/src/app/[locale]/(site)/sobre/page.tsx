@@ -13,7 +13,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 
 import { AnimacaoReadme } from "@/components/sobre/animacao-readme"
 import { CtaSobre } from "@/components/sobre/cta-sobre"
-import { RetratoSobre } from "@/components/sobre/retrato-sobre"
+import { RetratoScanner } from "@/components/sobre/retrato-scanner"
 import { alternativas } from "@/i18n/caminho"
 import { Link } from "@/i18n/navigation"
 import { routing } from "@/i18n/routing"
@@ -315,7 +315,9 @@ async function Lateral({ locale }: Props) {
 
   return (
     <aside className="contents lg:flex lg:flex-col">
-      <RetratoSobre alt={t("retratoAlt")} />
+      <div className="relative order-2 mt-8 aspect-4/5 w-full overflow-hidden rounded-xl bg-card lg:mt-0">
+        <RetratoScanner alt={t("retratoAlt")} />
+      </div>
       <section className="order-7">
         <Titulo>{t("stack")}</Titulo>
         <dl className="flex flex-col gap-4">

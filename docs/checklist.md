@@ -58,10 +58,9 @@ Trabalho do agente:
 - [x] Sobre reestruturado com o texto dele: ordem nova, "O que procuro",
       princípios com link, Experiência e Formação separadas (29/12)
 - [ ] Ele aprovar o Sobre novo antes do deploy (só no commit local)
-- [ ] Ele escolher o retrato do Sobre entre os 5 mocks de `?foto` (29/12);
-      depois, apagar os outros e o painel
-- [ ] Higgsfield, só com o ok dele: luz vinho para a lanterna (1,5 crédito)
-      e poses da cabeça para o retrato que olha o cursor (6 créditos)
+- [x] Retrato do Sobre: scanner de laser com a foto do LinkedIn, mais
+      nítido; os outros mocks saíram (29/12)
+- [ ] Ele confirmar que a foto do LinkedIn é a A2 (blazer, 3/4)
 - [x] Animação do README do Sobre: mistura da 1 com a 5, bugs corrigidos,
       cursor fino, princípios e trajetória refeitos (29/12)
 - [x] CTA do Sobre: escolhido o 7, a seda; os outros mocks, o painel e as
