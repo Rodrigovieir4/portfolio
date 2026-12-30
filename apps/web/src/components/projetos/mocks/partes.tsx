@@ -24,6 +24,7 @@ import { cn } from "@/lib/utils"
  */
 
 export interface Vizinho {
+  capa?: string
   nome: string
   slug: string
 }

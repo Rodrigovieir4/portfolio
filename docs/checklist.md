@@ -83,12 +83,14 @@ Trabalho do agente:
       (30/12)
 - [x] Ele gostou mais do mock 1 (cinema); status ao lado do comando e
       cinema enxuto na linha "minimalista, mas bem trabalhado" (30/12)
-- [ ] Fechar a versão final da página de projeto; os outros mocks, o painel
-      e os componentes que sobrarem saem
+- [x] 5 variações do cinema (2 a 6) no lugar dos mocks antigos (30/12)
+- [ ] Fechar a versão final da página de projeto (um mock ou partes
+      misturadas); os outros, o painel e os componentes que sobrarem saem
 - [x] 5 mocks da animação da troca de idioma em `?idioma=1` a `5` (30/12)
-- [ ] Ele escolhe a animação da troca de idioma; os outros e o painel saem
+- [x] Ele escolheu a animação terminal (5) da troca de idioma; os outros e
+      o painel saíram (30/12)
 - [x] Marca e "Falar comigo" rolam suave até o topo e o contato, sem travar
-      no sobre e nos casos (30/12)
+      no sobre e nos casos, e mais rápido (30/12)
 
 ## Base do repositório
 

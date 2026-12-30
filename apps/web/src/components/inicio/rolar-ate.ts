@@ -85,10 +85,11 @@ export function rolarAte(lenis: Lenis | null, alvo: () => number) {
   for (const nome of INTERRUPCOES)
     addEventListener(nome, cancelar, { once: true, passive: true })
   viagem = gsap.to(estado, {
+    // Mais rápida a pedido dele (30/12): era de 0,7 a 1,6 s.
     duration: gsap.utils.clamp(
-      0.7,
-      1.6,
-      0.5 + Math.abs(destino - estado.v) / 5000,
+      0.45,
+      1,
+      0.35 + Math.abs(destino - estado.v) / 9000,
     ),
     ease: "power3.inOut",
     onComplete: () => {

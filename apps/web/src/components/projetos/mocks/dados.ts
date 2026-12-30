@@ -54,7 +54,7 @@ async function projetoDoMock(
   const t = await getTranslations("projeto")
   const indice = projects.findIndex((item) => item.slug === projeto.slug)
   const vizinho = (p?: Project) =>
-    p ? { nome: p.name, slug: p.slug } : undefined
+    p ? { capa: p.cover, nome: p.name, slug: p.slug } : undefined
   return {
     aoVivo: projeto.status === "live",
     capa: projeto.cover,

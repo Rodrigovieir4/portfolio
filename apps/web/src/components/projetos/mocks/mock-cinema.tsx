@@ -28,7 +28,7 @@ import {
  */
 
 /** A stack numa faixa só, apagada, no ritmo da rolagem (React Bits). */
-function FaixaStack({ stack }: { stack: string[] }) {
+export function FaixaStack({ stack }: { stack: string[] }) {
   const area = useAreaDeRolagem()
   // Mesma altura da faixa (linha 1 × fonte), para não pular ao montar.
   if (!area) return <div className="h-[clamp(1.75rem,3.5vw,3rem)]" />
@@ -56,7 +56,13 @@ function FaixaStack({ stack }: { stack: string[] }) {
 }
 
 /** Uma seção: fio em cima, rótulo preso à esquerda e o conteúdo ao lado. */
-function Secao({ children, lado }: { children: ReactNode; lado: ReactNode }) {
+export function Secao({
+  children,
+  lado,
+}: {
+  children: ReactNode
+  lado: ReactNode
+}) {
   return (
     <section className="grid gap-8 border-t border-border pt-10 lg:grid-cols-12 lg:gap-12">
       <div className="self-start lg:sticky lg:top-28 lg:col-span-3">{lado}</div>
@@ -66,7 +72,7 @@ function Secao({ children, lado }: { children: ReactNode; lado: ReactNode }) {
 }
 
 /** A descrição: o primeiro parágrafo como abertura, o resto mais baixo. */
-function Historia({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
+export function Historia({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
   return (
     <Secao lado={<Ficha projeto={projeto} rotulos={rotulos} stack={false} />}>
       <div className="flex max-w-3xl flex-col gap-6">
@@ -89,7 +95,7 @@ function Historia({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
 }
 
 /** Os destaques em lista, com fio entre eles e o número em mono vinho. */
-function Destaques({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
+export function Destaques({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
   return (
     <Secao lado={<h2 className={ROTULO}>{rotulos.destaques}</h2>}>
       <ol className="flex flex-col divide-y divide-border">
@@ -112,7 +118,7 @@ function Destaques({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
 }
 
 /** Os números soltos no espaço, contando quando aparecem (CountUp). */
-function Numeros({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
+export function Numeros({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
   if (projeto.metricas.length === 0) return null
   return (
     <Secao lado={<h2 className={ROTULO}>{rotulos.numeros}</h2>}>
@@ -135,7 +141,7 @@ function Numeros({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
 }
 
 /** Nome enorme; o comando e o status na mesma linha, em cima dele. */
-function Topo({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
+export function Topo({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
   return (
     <header className="flex flex-col gap-10">
       <Voltar rotulos={rotulos} />

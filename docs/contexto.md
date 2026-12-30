@@ -565,7 +565,20 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     separadas por um fio com o rótulo preso à esquerda (a ficha ao lado da
     descrição), destaques em lista com fios, números soltos no espaço e os
     casos com o mesmo rótulo mono, sem o título grande.
-    Os outros quatro mocks seguem no painel até ele fechar a página.
+    Depois ele pediu novos mocks derivados do 1, para escolher um ou
+    misturar partes. Os antigos 2 a 5 (README, bento, pilha, narrativa) e
+    os componentes do React Bits que só eles usavam saíram. O painel agora
+    tem o 1 (cinema) e cinco variações, cada uma trocando partes:
+    2 gigante (o nome ocupando a largura toda e o vídeo de ponta a ponta),
+    3 ficha (topo dividido com a ficha técnica à direita, sem a faixa da
+    stack, história numa coluna de leitura centrada e números numa faixa
+    suíça com fios), 4 leitura (abertura da história em letra grande e o
+    resto em duas colunas, destaques que acendem um por vez na rolagem e
+    casos num carrossel horizontal), 5 moldura (vídeo numa moldura com
+    cantos de visor, destaques em grade 2 por 2, números em linhas de
+    livro-caixa e a capa do próximo projeto seguindo o mouse) e 6 silêncio
+    (o mais enxuto: ficha numa linha só, sem faixa nem coluna de rótulos,
+    casos em 2 colunas e anterior e próximo lado a lado).
 - **Fatos do Sobre corrigidos** (29/12, lista dele com 14 incoerências; vale
   para o site inteiro):
   - Irlanda era só plano: o Esplêndido roda só em Portugal. Saiu da bio, da
@@ -936,7 +949,8 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     preso (sobre e casos) passa num relance, com 6% da trava, porque a
     seção presa fica no mesmo lugar da tela e o movimento segue contínuo.
     Roda, toque ou tecla do visitante cancelam a viagem; com menos
-    movimento pedido, continua o salto direto.
+    movimento pedido, continua o salto direto. Logo depois ele pediu mais
+    rápida: agora de 0,45 a 1 s.
   - página de casos (29/11, pedido dele: cartões mais premium, com o máximo
     de foto ou vídeo): entre nove mocks ele escolheu o "revelar"
     (`casos/cartao-revelar.tsx`, montado pelo `cartao-caso.tsx`, que também
@@ -1002,6 +1016,9 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     laser (o traço vinho sob o atual corre até o globo e os outros sobem
     dele) e 5 terminal (os outros se digitam da direita, separados por
     barras vinho, com cursor de bloco). Todos mantêm o combinado de cima.
+    Ele escolheu o 5, terminal (30/12): é o `IdiomasExpande` de agora, só
+    em CSS (abre no hover e no foco do teclado); os outros e o painel
+    saíram.
   - rodapé (27/11 e 28/11, pedidos dele: "com a cara do site", depois enxuto
     e por fim discreto): compacto, com o mesmo fundo do cabeçalho
     (`bg-background/60` com desfoque), sem borda e sem a névoa vinho, que

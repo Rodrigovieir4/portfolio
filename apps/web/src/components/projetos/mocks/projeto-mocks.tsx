@@ -7,21 +7,39 @@ import { cn } from "@/lib/utils"
 
 import type { PropsMock } from "./partes"
 
-import { MockBento } from "./mock-bento"
 import { MockCinema } from "./mock-cinema"
-import { MockNarrativa } from "./mock-narrativa"
-import { MockPilha } from "./mock-pilha"
-import { MockReadme } from "./mock-readme"
+import { MockCinema2 } from "./mock-cinema-2"
+import { MockCinema3 } from "./mock-cinema-3"
+import { MockCinema4 } from "./mock-cinema-4"
+import { MockCinema5 } from "./mock-cinema-5"
+import { MockCinema6 } from "./mock-cinema-6"
 
 /*
- * Os 5 mocks da página de cada projeto (30/12). Com `?mock` na URL aparece
- * um painel embaixo para trocar; sem o parâmetro, fica a página atual. Sai
- * quando o Rodrigo escolher.
+ * Mocks da página de cada projeto (30/12). Com `?mock` na URL aparece um
+ * painel embaixo para trocar; sem o parâmetro, fica a página atual. O 1 é o
+ * cinema, que o Rodrigo escolheu; do 2 ao 6, variações dele, cada uma
+ * trocando partes (topo, mídia, stack, história, destaques, números, casos,
+ * próximo) para ele escolher ou misturar. Sai quando ele fechar a página.
  */
 
 const TROCA = "projeto:mock"
-const NOMES = ["atual", "cinema", "readme", "bento", "pilha", "narrativa"]
-const MOCKS = [MockCinema, MockReadme, MockBento, MockPilha, MockNarrativa]
+const NOMES = [
+  "atual",
+  "cinema",
+  "gigante",
+  "ficha",
+  "leitura",
+  "moldura",
+  "silêncio",
+]
+const MOCKS = [
+  MockCinema,
+  MockCinema2,
+  MockCinema3,
+  MockCinema4,
+  MockCinema5,
+  MockCinema6,
+]
 
 function assinar(avisar: () => void) {
   addEventListener(TROCA, avisar)
@@ -32,7 +50,7 @@ function assinar(avisar: () => void) {
   }
 }
 
-/** `null` sem `?mock`; 0 (a atual) a 5 com ele. */
+/** `null` sem `?mock`; 0 (a atual) a 6 com ele. */
 function lerMock() {
   const busca = new URLSearchParams(location.search)
   if (!busca.has("mock")) return null
