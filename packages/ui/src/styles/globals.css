@@ -526,6 +526,44 @@
 }
 
 /*
+ * Botão de controle de videogame (o "Jogar" do cabeçalho, pedido do Rodrigo
+ * em 30/12: "meio saltadinho"). A face fica saltada por cima de uma lateral
+ * vinho, com um brilho fino na beirada de cima. No hover sobe um pouco; no
+ * clique afunda até quase encostar e, ao soltar, volta com mola.
+ */
+@utility botao-controle {
+  --lateral: 4px;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklch, var(--color-foreground) 12%, var(--color-card)),
+    var(--color-card)
+  );
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklch, var(--color-foreground) 22%, transparent),
+    0 var(--lateral) 0 var(--color-vinho),
+    0 calc(var(--lateral) + 4px) 14px
+      color-mix(in oklch, var(--color-vinho) 40%, transparent);
+  translate: 0 calc(var(--lateral) / -2);
+  transition:
+    translate 0.35s var(--ease-spring),
+    box-shadow 0.35s var(--ease-spring);
+
+  &:hover,
+  &:focus-visible {
+    --lateral: 5px;
+  }
+
+  &:active {
+    --lateral: 1px;
+    transition-duration: 0.06s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/*
  * Cursor do prompt na marca: depois da digitação, pisca como num terminal
  * (aceso e apagado de uma vez), devagar e só quatro vezes; depois fica parado.
  */

@@ -67,9 +67,10 @@ export function Mira({ className }: { className?: string }) {
 
 /**
  * "Jogar" no cabeçalho, no lugar de Ideias (pedido do Rodrigo, 29/12):
- * pílula com um laser que dá a volta na borda. No hover, a mira fecha e gira,
- * o fundo acende em vinho e o rótulo se decodifica como num terminal. No
- * clique, a pílula afunda, como um recuo.
+ * botão de controle saltado sobre uma lateral vinho (30/12), com um laser
+ * que dá a volta na borda. No hover, o botão sobe, a mira fecha e gira e o
+ * rótulo se decodifica como num terminal. No clique, afunda como um botão
+ * de verdade e volta com mola.
  */
 export function Jogar({ rotulo }: { rotulo: string }) {
   const texto = useRef<HTMLSpanElement>(null)
@@ -93,7 +94,7 @@ export function Jogar({ rotulo }: { rotulo: string }) {
       href="/jogo"
       onFocus={embaralhar}
       onPointerEnter={embaralhar}
-      className="group/jogar relative flex items-center gap-2 rounded-full px-3.5 py-1.5 text-foreground transition duration-300 ease-out-expo outline-none hover:bg-vinho/20 focus-visible:bg-vinho/20 focus-visible:ring-2 focus-visible:ring-vinho-claro active:scale-95"
+      className="group/jogar relative flex botao-controle items-center gap-2 rounded-full px-3.5 py-1.5 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-vinho-claro"
     >
       <span
         aria-hidden

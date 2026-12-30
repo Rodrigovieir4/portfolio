@@ -417,7 +417,11 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   entrou o **Jogar** (`inicio/jogar.tsx`), último item do cabeçalho, como
   pílula própria: um laser vinho dá a volta na borda (`borda-laser` no
   globals.css), e no hover a mira de quatro hastes fecha e gira, o fundo
-  acende em vinho e o rótulo se decodifica; no clique, a pílula afunda. No
+  acende em vinho e o rótulo se decodifica; no clique, a pílula afunda. Em
+  30/12 ele pediu que fosse "como um botão de controle, meio saltadinho":
+  virou `botao-controle` no globals.css, a face saltada sobre uma lateral
+  vinho, que sobe no hover, afunda no clique e volta com mola (o fundo
+  vinho do hover saiu). No
   menu do celular, "Jogar" vem com a mira em vinho; no rodapé, é um link
   como os outros. Leva ao jogo atual do quarto em `/jogo`. Decisões do
   mesmo dia: manter a digitação dos "##" no Sobre e pente fino dos textos do

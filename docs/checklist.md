@@ -72,6 +72,7 @@ Trabalho do agente:
       bibliotecas 3D saíram (29/12)
 - [x] Ideias saiu do cabeçalho e do menu do celular e ficou no rodapé (29/12)
 - [x] No lugar de Ideias, o botão Jogar no cabeçalho (29/12)
+- [x] Jogar como botão de controle saltado, que afunda no clique (30/12)
 - [x] Bandeja do "Falar comigo" com animação nova (29/12)
 
 ## Base do repositório
