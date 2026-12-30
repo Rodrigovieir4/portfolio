@@ -17,10 +17,13 @@ export default [
     files: ["src/components/ui/**", "src/components/reactbits/**"],
     rules: {
       "@stylistic/max-len": "off",
+      "@typescript-eslint/ban-ts-comment": "off",
       "@typescript-eslint/max-params": "off",
       "@typescript-eslint/no-explicit-any": "off",
       "@typescript-eslint/no-unused-vars": "off",
       "better-tailwindcss/no-restricted-classes": "off",
+      "better-tailwindcss/no-conflicting-classes": "off",
+      "better-tailwindcss/no-unknown-classes": "off",
       eqeqeq: "off",
       "jsx-a11y/anchor-has-content": "off",
       "jsx-a11y/anchor-is-valid": "off",

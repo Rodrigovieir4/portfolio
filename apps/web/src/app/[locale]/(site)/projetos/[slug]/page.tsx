@@ -9,6 +9,8 @@ import {
 import { setRequestLocale } from "next-intl/server"
 import { notFound } from "next/navigation"
 
+import { dadosDoMock } from "@/components/projetos/mocks/dados"
+import { ProjetoMocks } from "@/components/projetos/mocks/projeto-mocks"
 import { ProjetoDetalhe } from "@/components/projetos/projeto-detalhe"
 import { alternativas } from "@/i18n/caminho"
 import { routing } from "@/i18n/routing"
@@ -53,5 +55,11 @@ export default async function ProjectPage({
   const projeto = projectBySlug(slug)
   if (!projeto) notFound()
 
-  return <ProjetoDetalhe locale={locale as Locale} projeto={projeto} />
+  // Mocks da página (30/12): com `?mock` na URL, troca pela versão escolhida.
+  const dados = await dadosDoMock(locale as Locale, projeto)
+  return (
+    <ProjetoMocks idioma={locale as Locale} {...dados}>
+      <ProjetoDetalhe locale={locale as Locale} projeto={projeto} />
+    </ProjetoMocks>
+  )
 }

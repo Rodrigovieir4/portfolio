@@ -884,6 +884,8 @@
  * dois ovais presos nas bordas: forte na altura do meio da seção e sumindo
  * devagar para cima, para baixo e para dentro, sem cara de retângulo. Nas
  * pontas fica bem fraca, então a seção se emenda no sobre e nos números.
+ * Só tons de vinho: o plasma (violeta) puxava a luz para o azul no giro, e o
+ * Rodrigo quer a cor da página constante na rolagem (30/12).
  */
 @property --giro-borda {
   syntax: "<angle>";
@@ -895,10 +897,10 @@
   background: conic-gradient(
     from var(--giro-borda),
     var(--color-vinho),
-    var(--color-plasma-dim),
+    color-mix(in oklch, var(--color-vinho) 70%, black),
     var(--color-vinho-claro),
     var(--color-vinho),
-    var(--color-plasma),
+    color-mix(in oklch, var(--color-vinho-claro) 55%, var(--color-vinho)),
     var(--color-vinho)
   );
   opacity: 0.42;

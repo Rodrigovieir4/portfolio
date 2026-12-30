@@ -200,8 +200,10 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
   curva; o rótulo ("07 / 23 · PROJETO") vai em cima de cada cartão e
   acompanha a curva. Quem entra pela borda aparece em quadradinhos (grade
   5x7, 750 ms, `inicio/revelar-pixels.ts`, num canvas). Passar o mouse
-  clareia 10% e cresce 1,5%. Dos lados, uma luz vinho e roxa gira devagar
-  (utilitário `borda-luz`), no lugar da borda arco-íris de lá. No computador,
+  clareia 10% e cresce 1,5%. Dos lados, uma luz vinho gira devagar
+  (utilitário `borda-luz`), no lugar da borda arco-íris de lá. Até 30/12
+  ela tinha o roxo do plasma, que no giro puxava para o azul; ele pediu a
+  cor da página constante na rolagem, e ficaram só tons de vinho. No computador,
   a rolagem da página leva a faixa: a seção prende por 1,5 tela, que andam 4
   casos, e quando a rolagem para a faixa assenta no caso mais perto. Como na
   prévia, os de fora não ficam mais desfocados nem escuros (ele tinha pedido
@@ -526,6 +528,35 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     1 ou 2 casos (no filtro) entra uma faixa de sobra. Os cartões grandes
     mostram resumo e números; os outros abrem no hover. No celular, uma
     coluna com alturas diferentes.
+- **Página de cada projeto em 5 mocks** (30/12). Pedido dele: "mocks de
+  vários tipos das páginas de cada projeto, usando outras bibliotecas,
+  React Bits; bem bonita, autêntica, mas vendo os estilos das outras
+  páginas". Em qualquer projeto, `?mock` na URL abre um painel embaixo
+  (`/pt/projetos/esplendido?mock=1` a `5`; "–" é a página atual). Sem o
+  parâmetro, nada muda. Todos usam os mesmos dados da página atual
+  (`components/projetos/mocks/dados.ts`) e terminam nos casos do projeto
+  (o cartão dos casos) e no próximo projeto grande, com o laser embaixo.
+  1. Cinema: título enorme com o comando, o vídeo, a stack correndo em
+     duas faixas no ritmo da rolagem (ScrollVelocity), o texto com a ficha
+     presa ao lado e os números enormes contando (CountUp).
+  2. README: o projeto como o README do Sobre, numa janela de editor:
+     selos no jeito dos shields, o resumo em citação, seções "##", os
+     números em cartões com luz que segue o mouse (SpotlightCard) e um
+     `projeto.json` preso ao lado.
+  3. Bento: tudo em blocos, como o mosaico dos casos: o vídeo no maior, o
+     resumo e a ficha ao lado, números contando, a stack passando
+     (LogoLoop) e as telas inclinando com o mouse (TiltedCard).
+  4. Pilha: abre dividido, texto de um lado e as telas numa pilha de cartas
+     que passa sozinha, para no mouse e se arrasta (Stack); embaixo, o
+     vídeo, o texto e os números em grade.
+  5. Narrativa: a descrição e os destaques viram capítulos que acendem um
+     por vez na rolagem, com um trilho vinho enchendo do lado e a tela
+     presa à direita trocando em fade (motion); no celular, a tela vai
+     embaixo de cada capítulo.
+     Os componentes do React Bits novos ficam em `components/reactbits/`
+     (tilted-card, spotlight-card, count-up, stack, scroll-velocity), copiados
+     do original, com a checagem de tipos desligada por arquivo. Quando ele
+     escolher, saem os mocks, o painel e os componentes que sobrarem.
 - **Fatos do Sobre corrigidos** (29/12, lista dele com 14 incoerências; vale
   para o site inteiro):
   - Irlanda era só plano: o Esplêndido roda só em Portugal. Saiu da bio, da

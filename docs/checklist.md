@@ -78,6 +78,11 @@ Trabalho do agente:
 - [x] Ele escolheu o Jogar de vidro (mock 2); os outros e o painel saíram
       (30/12)
 - [x] Bandeja do "Falar comigo" com animação nova (29/12)
+- [x] Luz dos lados dos casos, na home, só em tons de vinho (30/12)
+- [x] Página de cada projeto em 5 mocks em `?mock=1` a `5`, com React Bits
+      (30/12)
+- [ ] Ele escolhe um mock da página de projeto; os outros, o painel e os
+      componentes que sobrarem saem
 
 ## Base do repositório
 
