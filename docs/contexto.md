@@ -640,8 +640,23 @@ telas`). Os quadros ficam no campo novo `frames` do projeto; a
       menu ao lado do rótulo com as setas em traço da mídia e um traço por
       caso (o da vez cresce e acende; clicar leva direto). As setas do
       teclado também passam, e o Tab leva ao caso focado. Os casos 1, 3, 4
-      e 5 saíram, e o painel `?mock` só troca entre a montagem e a página
-      atual. A montagem está completa.
+      e 5 saíram.
+  - Ajustes de 31/12 (terceira rodada):
+    - Mídia 7 sem moldura nem borda: só o vídeo e as fotos, de canto
+      arredondado, ocupando o lugar da moldura; o laser na borda da carta
+      de cima no hover continua.
+    - Destaques 8: o número ainda estava grande; ele quis "mais ou menos do
+      tamanho do texto". Virou um índice: uma linha por destaque, as quatro
+      repartindo a tela presa em partes iguais (sem vão), número em Anton
+      do tamanho da frase; a da vez acende (número vinho, frase clara, laser
+      no fio de cima) e as outras ficam apagadas. "Em números" voltou a ser
+      seção própria, logo depois. Os tokens `text-palco` saíram.
+    - Próximo 4: ele não gostou da seta desenhada. Cinco setas no painel
+      (`?seta=1` a `5`, em `proximo/setas.tsx`): 1 círculo (seta ↗ que
+      sai pelo canto e volta, fundo enche de vinho), 2 tecla Enter (afunda
+      e acende, rima com o `cd`), 3 cascata (três chevrons finos que
+      acendem em fila), 4 cheia (seta maciça ↗ que deita → no hover) e 5
+      laser (fio do nome até a borda, que acende inteiro).
 - **Fatos do Sobre corrigidos** (29/12, lista dele com 14 incoerências; vale
   para o site inteiro):
   - Irlanda era só plano: o Esplêndido roda só em Portugal. Saiu da bio, da

@@ -6,18 +6,17 @@ import { useEffect, useRef } from "react"
 
 import { decodificar } from "@/components/inicio/embaralhar"
 import { Link } from "@/i18n/navigation"
-import { cn } from "@/lib/utils"
 
 import { type PropsMock, linkProjeto, ROTULO } from "../partes"
+import { SETAS } from "./setas"
 
 /*
  * Próximo 4, "terminal": o fim da página é uma linha de terminal. Quando
  * entra na tela, `cd ../{slug}` se digita e o nome do projeto decifra, na
- * mesma rima do `cd projetos/{slug}` do topo. Ao lado do nome, uma seta
- * só em traço fino (a mesma linha das setas da mídia) se desenha depois
- * que o nome assenta (31/12). No hover, o cursor fino vira o cursor de
- * bloco da marca e pisca, a seta acende em vinho e avança, e o laser corre
- * sob o nome.
+ * mesma rima do `cd projetos/{slug}` do topo. Ao lado do nome, uma das
+ * cinco setas de `setas.tsx` (31/12, ainda em escolha), que entra depois
+ * que o nome assenta. No hover, o cursor fino vira o cursor de bloco da
+ * marca e pisca, a seta reage e o laser corre sob o nome.
  */
 
 const PARADO = "(prefers-reduced-motion: reduce)"
@@ -66,51 +65,17 @@ function useEntrada({ comando, nome }: { comando: string; nome: string }) {
   return { linha, raiz, titulo, visto }
 }
 
-/**
- * A seta: haste longa e ponta aberta, em traço fino (cresce com o nome),
- * desenhada da haste para a ponta ao aparecer. Sem `non-scaling-stroke`:
- * com ele o Chrome ignora o `pathLength` do tracejado e a seta sai pela
- * metade.
- */
-function Seta({ visto }: { visto: boolean }) {
-  const traco = cn(
-    "transition-[stroke-dashoffset] ease-out-expo motion-reduce:transition-none",
-    visto ? "[stroke-dashoffset:0]" : "[stroke-dashoffset:1]",
-  )
-  return (
-    <svg
-      aria-hidden
-      viewBox="0 0 64 24"
-      fill="none"
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-[0.42em] w-auto shrink-0 translate-y-[0.06em] text-foreground/45 transition-[color,translate,filter] duration-500 ease-out-expo group-hover:translate-x-[0.12em] group-hover:text-vinho-claro group-hover:drop-shadow-md group-hover:drop-shadow-vinho-claro/50 group-focus-visible:translate-x-[0.12em] group-focus-visible:text-vinho-claro"
-    >
-      <path
-        d="M2 12H61"
-        pathLength={1}
-        strokeDasharray={1}
-        strokeWidth={1.5}
-        className={cn(traco, "delay-700 duration-700")}
-      />
-      <path
-        d="M50 2l11 10-11 10"
-        pathLength={1}
-        strokeDasharray={1}
-        strokeWidth={1.5}
-        className={cn(traco, "delay-1300 duration-500")}
-      />
-    </svg>
-  )
-}
-
-export function Proximo4({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
+export function Proximo4({
+  projeto,
+  rotulos,
+  seta = 1,
+}: Omit<PropsMock, "idioma"> & { seta?: number }) {
   const { anterior, proximo } = projeto.vizinhos
   const alvo = proximo ?? anterior
   const comando = `cd ../${alvo?.slug ?? ""}`
   const nome = alvo?.nome ?? ""
   const { linha, raiz, titulo, visto } = useEntrada({ comando, nome })
+  const Seta = SETAS[seta - 1] ?? SETAS[0]
   if (!alvo) return null
   return (
     <Link
@@ -143,7 +108,7 @@ export function Proximo4({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
           </span>
           <span className="sr-only">{nome}</span>
         </span>
-        <Seta visto={visto} />
+        {Seta ? <Seta visto={visto} /> : null}
       </span>
       <span
         aria-hidden

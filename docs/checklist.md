@@ -95,6 +95,9 @@ Trabalho do agente:
 - [x] Casos 2 escolhido, sem prender a rolagem: menu com setas e um traço
       por caso; destaques 8 menor, com o "Em números" no pé do palco preso
       (computador); os outros casos e a linha do painel saíram (31/12)
+- [x] Mídia sem moldura; destaques 8 virou índice com número do tamanho da
+      frase; cinco setas do próximo projeto no painel (31/12)
+- [ ] Escolher a seta do próximo projeto (1 a 5) no painel `?mock`
 - [ ] Fechar a versão final da página de projeto (a montagem vira a
       página); os outros, o painel e os componentes que sobrarem saem
 - [x] 5 mocks da animação da troca de idioma em `?idioma=1` a `5` (30/12)

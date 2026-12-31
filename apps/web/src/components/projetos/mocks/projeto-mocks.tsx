@@ -7,17 +7,18 @@ import { cn } from "@/lib/utils"
 
 import type { PropsMock } from "./partes"
 
-import { Montagem } from "./montagem"
+import { type Escolha, Montagem, OPCOES } from "./montagem"
 
 /*
  * Mocks da página de cada projeto (30/12). Com `?mock` na URL aparece um
  * painel embaixo; sem o parâmetro, fica a página atual. A página nova é a
  * montagem com as partes que o Rodrigo escolheu (topo do 3, mídia 7,
- * história do 4, destaques 8 com os números do 1, casos 2, próximo 4); o
- * painel só troca entre ela e a atual. Sai quando ele fechar a página.
+ * história do 4, destaques 8, números do 1, casos 2, próximo 4); a seta do
+ * próximo projeto troca na linha do painel. Sai quando ele fechar a página.
  */
 
 const TROCA = "projeto:mock"
+const SECOES = [["seta", "seta"]] as const
 
 function assinar(avisar: () => void) {
   addEventListener(TROCA, avisar)
@@ -26,6 +27,14 @@ function assinar(avisar: () => void) {
     removeEventListener(TROCA, avisar)
     removeEventListener("popstate", avisar)
   }
+}
+
+/** Um número de 1 a `maximo` vindo da busca; 1 se faltar ou não servir. */
+function numero(busca: URLSearchParams, chave: keyof Escolha) {
+  const valor = Number(busca.get(chave))
+  return Number.isInteger(valor) && valor >= 1 && valor <= OPCOES[chave]
+    ? valor
+    : 1
 }
 
 function trocar(chave: string, valor: string) {
@@ -55,7 +64,7 @@ function Botao(props: {
   )
 }
 
-function Painel({ nova }: { nova: boolean }) {
+function Painel({ escolha, nova }: { escolha: Escolha; nova: boolean }) {
   return createPortal(
     <div
       role="group"
@@ -71,6 +80,22 @@ function Painel({ nova }: { nova: boolean }) {
           ✦
         </Botao>
       </div>
+      {nova
+        ? SECOES.map(([chave, nome]) => (
+            <div key={chave} className="flex items-center gap-1">
+              <span className="w-20 text-muted-foreground">{nome}</span>
+              {Array.from({ length: OPCOES[chave] }, (_, i) => (
+                <Botao
+                  key={i}
+                  ativo={escolha[chave] === i + 1}
+                  aoClicar={() => trocar(chave, String(i + 1))}
+                >
+                  {i + 1}
+                </Botao>
+              ))}
+            </div>
+          ))
+        : null}
     </div>,
     document.body,
   )
@@ -89,16 +114,19 @@ export function ProjetoMocks({
   const parametros = new URLSearchParams(busca)
   if (!parametros.has("mock")) return children
   const nova = parametros.get("mock") !== "0"
+  const escolha: Escolha = {
+    seta: numero(parametros, "seta"),
+  }
   return (
     <>
       {nova ? (
         <article className="mx-auto max-w-7xl px-4 pt-24 pb-24 lg:px-8 lg:pt-28">
-          <Montagem {...props} />
+          <Montagem escolha={escolha} {...props} />
         </article>
       ) : (
         children
       )}
-      <Painel nova={nova} />
+      <Painel escolha={escolha} nova={nova} />
     </>
   )
 }

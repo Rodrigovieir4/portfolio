@@ -10,19 +10,25 @@ import { cn } from "@/lib/utils"
 import { Casos2 } from "./casos/casos-2"
 import { Destaques8 } from "./destaques/destaques-8"
 import { Midia7 } from "./midia/midia-7"
+import { Numeros } from "./mock-cinema"
 import { FichaTecnica } from "./mock-cinema-3"
 import { Historia } from "./mock-cinema-4"
 import { type PropsMock, Voltar } from "./partes"
 import { Proximo4 } from "./proximo/proximo-4"
+import { SETAS } from "./proximo/setas"
 
 /*
  * A página de projeto montada com as partes que o Rodrigo escolheu (30/12):
  * o topo do mock 3 (com o "código privado" decifrando no fecho da ficha),
  * a mídia 7 (vídeo e o baralho de telas), a história do 4, os destaques 8
- * (presos, um por vez, com os números do 1 no pé do palco), os casos 2
+ * (presos, um índice que acende um por vez), os números do 1, os casos 2
  * (um por vez, com menu de setas) e o próximo projeto 4 (o `cd ../` do
- * terminal).
+ * terminal). A seta do próximo ainda troca pelo painel (`?seta`).
  */
+
+export interface Escolha {
+  seta: number
+}
 
 /** O texto chega embaralhado e assenta, como o Jogar do cabeçalho. */
 function Decifrar({ texto }: { texto: string }) {
@@ -126,7 +132,10 @@ function Topo({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
   )
 }
 
-export function Montagem(props: PropsMock) {
+export function Montagem({
+  escolha,
+  ...props
+}: PropsMock & { escolha: Escolha }) {
   const { projeto, rotulos } = props
   return (
     <div className="flex flex-col gap-24 md:gap-32">
@@ -134,8 +143,11 @@ export function Montagem(props: PropsMock) {
       <Midia7 {...props} />
       <Historia ficha={false} projeto={projeto} rotulos={rotulos} />
       <Destaques8 {...props} />
+      <Numeros projeto={projeto} rotulos={rotulos} />
       <Casos2 {...props} />
-      <Proximo4 projeto={projeto} rotulos={rotulos} />
+      <Proximo4 projeto={projeto} rotulos={rotulos} seta={escolha.seta} />
     </div>
   )
 }
+
+export const OPCOES = { seta: SETAS.length } as const

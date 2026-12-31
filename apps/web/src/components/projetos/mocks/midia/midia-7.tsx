@@ -25,8 +25,10 @@ import { type PropsMock } from "../partes"
  * volta por baixo, para o fundo; as setas em traço e as setas do teclado
  * fazem o mesmo (a da esquerda puxa a carta do fundo de volta para cima).
  * Contador em mono. No lg, o vídeo fica ao lado
- * (7 colunas e o baralho em 5), na moldura da mídia 1; no celular, em cima.
- * Clicar sem arrastar amplia a carta de cima.
+ * (7 colunas e o baralho em 5); no celular, em cima. Sem moldura nem borda
+ * (pedido, 31/12): só o vídeo e as fotos, de canto arredondado; o laser
+ * ainda corre na borda da carta de cima no hover. Clicar sem arrastar
+ * amplia a carta de cima.
  */
 
 /** As quatro cartas que aparecem; o resto fica escondido sob a última. */
@@ -143,7 +145,7 @@ function VideoMudo({
   )
 }
 
-/** A face da carta: a tela, o laser no hover; setas do teclado passam. */
+/** A face da carta: só a tela, o laser no hover; setas do teclado passam. */
 function Face({ carta, controle }: { carta: DadosCarta; controle: Controle }) {
   return (
     <button
@@ -159,9 +161,9 @@ function Face({ carta, controle }: { carta: DadosCarta; controle: Controle }) {
         e.preventDefault()
         controle.passar({ sentido })
       }}
-      className="group relative block size-full cursor-[inherit] rounded-2xl border border-border bg-card p-1 shadow-2xl shadow-void/60"
+      className="group relative block size-full cursor-[inherit] rounded-2xl shadow-2xl shadow-void/60"
     >
-      <span className="relative block size-full overflow-hidden rounded-xl bg-background">
+      <span className="relative block size-full overflow-hidden rounded-2xl bg-background">
         <Image
           src={carta.foto}
           alt=""
@@ -381,14 +383,13 @@ export function Midia7(props: PropsMock) {
       className="flex flex-col gap-8 lg:grid lg:grid-cols-12 lg:gap-10"
     >
       {projeto.video ? (
-        <div
+        <VideoMudo
+          {...props}
           className={cn(
-            "rounded-3xl border border-border bg-card p-1.5 md:p-2 lg:self-start",
+            "rounded-2xl lg:self-start",
             temFotos ? "lg:col-span-7" : "lg:col-span-12",
           )}
-        >
-          <VideoMudo {...props} className="rounded-2xl" />
-        </div>
+        />
       ) : null}
       {temFotos ? (
         <Baralho projeto={projeto} rotulos={rotulos} solto={!projeto.video} />
