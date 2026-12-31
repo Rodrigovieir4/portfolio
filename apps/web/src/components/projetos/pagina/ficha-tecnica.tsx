@@ -44,8 +44,8 @@ function Status({ projeto }: Pick<Props, "projeto">) {
 
 /**
  * Período e mercados à esquerda; o status à direita (pedido, 31/12: antes
- * era o contrário). No ar e com endereço, o status é um botão para o site
- * (pedido, 31/12): pílula vinho translúcida, a seta avança no hover.
+ * era o contrário). No ar e com endereço, o status é um link para o site,
+ * com o mesmo visual do texto (a pílula saiu a pedido dele, 31/12).
  */
 function LinhaEstado({ projeto, rotulos }: Props) {
   const site = projeto.aoVivo ? projeto.links.demo : undefined
@@ -62,15 +62,9 @@ function LinhaEstado({ projeto, rotulos }: Props) {
           target="_blank"
           rel="noreferrer"
           aria-label={`${rotulos.verNoAr} ↗`}
-          className="group/noar -my-1 flex items-center gap-2 rounded-full bg-vinho/15 px-2.5 py-1 text-vinho-claro transition-colors duration-300 hover:bg-vinho/35 hover:text-foreground focus-visible:bg-vinho/35"
+          className="flex items-center gap-2 text-vinho-claro transition-colors hover:text-foreground"
         >
           <Status projeto={projeto} />
-          <span
-            aria-hidden
-            className="transition-transform duration-300 ease-out-expo group-hover/noar:translate-x-0.5 group-hover/noar:-translate-y-0.5"
-          >
-            ↗
-          </span>
         </a>
       ) : (
         <span

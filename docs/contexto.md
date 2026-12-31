@@ -725,7 +725,9 @@ telas`). Os quadros ficam no campo novo `frames` do projeto; a
     `cs2cortex.com` (a página do produto; `/watch` pede login). O ELOS
     segue em construção, sem endereço. Com o endereço, o botão grande "Ver
     no ar" do topo também aparece nesses quatro (antes só DB Store e
-    Daisy); fica para ele decidir se sai.
+    Daisy). Ele mandou tirar esse botão e deixar o "No ar" como era antes:
+    sem a pílula nem a seta, só o ponto e o texto em vinho, mas ainda
+    levando ao site (no hover, o texto clareia).
     Subiu no deploy de 31/12, junto com tudo o que estava só no commit
     local desde 29/12 (Sobre reestruturado, retrato social, casos em
     mosaico, Jogar de vidro, troca de idioma terminal).

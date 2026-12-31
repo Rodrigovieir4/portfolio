@@ -113,11 +113,12 @@ function SetaVoltar({ rotulos }: Pick<PropsPagina, "rotulos">) {
 }
 
 /**
- * O topo, com o código no fecho da ficha e só o "ver no ar". Compacto
+ * O topo, com o código no fecho da ficha; o site abre pelo "No ar" da
+ * ficha (o botão "Ver no ar" saiu, 31/12). Compacto
  * (pedido, 31/12): o topo e a mídia cabem juntos na primeira tela, sem
  * rolar; o resumo desceu para xl, a stack da ficha corre em linha e a
  * mídia fica logo embaixo. Na abertura, tudo sobe e entra em foco em
- * cascata (31/12): comando, nome, resumo, botão e a ficha ao lado.
+ * cascata (31/12): comando, nome, resumo e a ficha ao lado.
  */
 function Topo({ projeto, rotulos }: Omit<PropsPagina, "idioma">) {
   return (
@@ -146,18 +147,6 @@ function Topo({ projeto, rotulos }: Omit<PropsPagina, "idioma">) {
             {projeto.resumo}
           </p>
         </Surgir>
-        {projeto.links.demo ? (
-          <Surgir atraso={0.26}>
-            <a
-              href={projeto.links.demo}
-              target="_blank"
-              rel="noreferrer"
-              className="w-fit rounded-full bg-vinho px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-vinho-claro"
-            >
-              {rotulos.verNoAr} ↗
-            </a>
-          </Surgir>
-        ) : null}
       </div>
       <Surgir atraso={0.3} className="lg:col-span-4 lg:self-end">
         <FichaTecnica projeto={projeto} rotulos={rotulos}>
