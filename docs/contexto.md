@@ -731,6 +731,17 @@ telas`). Os quadros ficam no campo novo `frames` do projeto; a
     Subiu no deploy de 31/12, junto com tudo o que estava só no commit
     local desde 29/12 (Sobre reestruturado, retrato social, casos em
     mosaico, Jogar de vidro, troca de idioma terminal).
+- **Página de cada caso em mocks por seção** (31/12). Pedido dele: "gere
+  vários mocks dessa página também, de cada seção, pra eu escolher as
+  melhores de cada seção e a gente montar uma página de casos bem legal".
+  Em qualquer caso, `?mock` abre um painel embaixo (`/pt/casos/<slug>?mock`):
+  "–" é a página de hoje, "✦" é a montagem, e cada seção tem uma linha com
+  as variantes (`?topo=2&midia=3…`): topo 5, mídia 5, história 5, números
+  4, lições 4 e próximo 5. Código em `components/casos/mocks/` (cada seção
+  numa pasta com `index.ts`; dados traduzidos em `dados.ts`, no formato de
+  `partes.tsx`). A mídia usa as telas reais do projeto (só um caso tem
+  vídeo; nenhum tem post do LinkedIn ainda). A página deve rimar com a de
+  projeto final. Sai tudo quando ele escolher.
 - **Fatos do Sobre corrigidos** (29/12, lista dele com 14 incoerências; vale
   para o site inteiro):
   - Irlanda era só plano: o Esplêndido roda só em Portugal. Saiu da bio, da
