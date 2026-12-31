@@ -646,17 +646,18 @@ telas`). Os quadros ficam no campo novo `frames` do projeto; a
       arredondado, ocupando o lugar da moldura; o laser na borda da carta
       de cima no hover continua.
     - Destaques 8: o número ainda estava grande; ele quis "mais ou menos do
-      tamanho do texto". Virou um índice: uma linha por destaque, as quatro
-      repartindo a tela presa em partes iguais (sem vão), número em Anton
-      do tamanho da frase; a da vez acende (número vinho, frase clara, laser
-      no fio de cima) e as outras ficam apagadas. "Em números" voltou a ser
-      seção própria, logo depois. Os tokens `text-palco` saíram.
-    - Próximo 4: ele não gostou da seta desenhada. Cinco setas no painel
-      (`?seta=1` a `5`, em `proximo/setas.tsx`): 1 círculo (seta ↗ que
-      sai pelo canto e volta, fundo enche de vinho), 2 tecla Enter (afunda
-      e acende, rima com o `cd`), 3 cascata (três chevrons finos que
-      acendem em fila), 4 cheia (seta maciça ↗ que deita → no hover) e 5
-      laser (fio do nome até a borda, que acende inteiro).
+      tamanho do texto". Um índice (as quatro frases à vista, a da vez
+      acesa) foi tentado e recusado: "eu queria do outro, como tava, só
+      diminuísse o número". Voltou o layout anterior (número e frase em
+      cima, "Em números" no pé do palco no computador), com o número em
+      `text-8xl`/`lg:text-9xl`, perto da altura da frase. Os tokens
+      `text-palco` saíram. Com o número pequeno, sobra folga no palco
+      entre a frase e os números.
+    - Próximo 4: ele não gostou da seta desenhada; das cinco geradas
+      (círculo, tecla Enter, cascata, cheia e laser), escolheu a 4: seta
+      maciça no peso do nome, apontando ↗, que deita para → e acende no
+      hover. O nome deixou de decifrar (ele quis algo mais simples): sobe
+      de leve e entra em foco logo depois do comando digitado.
 - **Fatos do Sobre corrigidos** (29/12, lista dele com 14 incoerências; vale
   para o site inteiro):
   - Irlanda era só plano: o Esplêndido roda só em Portugal. Saiu da bio, da
