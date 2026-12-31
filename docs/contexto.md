@@ -692,6 +692,11 @@ telas`). Os quadros ficam no campo novo `frames` do projeto; a
     - Abertura da página: tudo sobe e entra em foco em cascata (comando,
       nome, resumo, botão e ficha; depois o vídeo e o baralho), com o
       `Surgir` das partes. A cascata leva cerca de 1,4 s.
+    - "No ar" virou botão para o site do projeto (pílula vinho
+      translúcida, seta ↗ que avança no hover, rótulo acessível "Ver no
+      ar"). Só aparece como botão quando o projeto tem `links.demo`: hoje
+      DB Store e Daisy. Esplêndido, DB Connect, Memoreba e CS2 Cortex estão
+      no ar sem endereço no conteúdo, então o status fica só como texto.
     - Próximo 4: ele não gostou da seta desenhada; das cinco geradas
       (círculo, tecla Enter, cascata, cheia e laser), escolheu a 4: seta
       maciça no peso do nome, apontando ↗, que deita para → e acende no

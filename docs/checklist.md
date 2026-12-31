@@ -106,6 +106,9 @@ Trabalho do agente:
       só com foto, sem vídeo (31/12)
 - [x] "No ar" à direita com o laser em cima; laser do Jogar na borda da
       mídia no hover; abertura do topo em cascata (31/12)
+- [x] "No ar" vira botão para o site quando há `links.demo` (31/12)
+- [ ] Endereços dos sites no ar sem `links.demo` (Esplêndido, DB Connect,
+      Memoreba, CS2 Cortex), se forem públicos
 - [ ] Fechar a versão final da página de projeto (a montagem vira a
       página); os outros, o painel e os componentes que sobrarem saem
 - [x] 5 mocks da animação da troca de idioma em `?idioma=1` a `5` (30/12)
