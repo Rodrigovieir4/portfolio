@@ -108,8 +108,9 @@ Trabalho do agente:
 - [x] "No ar" à direita com o laser em cima; laser do Jogar na borda da
       mídia no hover; abertura do topo em cascata (31/12)
 - [x] "No ar" vira botão para o site quando há `links.demo` (31/12)
-- [ ] Endereços dos sites no ar sem `links.demo` (Esplêndido, DB Connect,
-      Memoreba, CS2 Cortex), se forem públicos
+- [x] Endereços dos sites no ar em `links.demo`: "No ar" vira botão em
+      todos os projetos no ar (31/12)
+- [ ] Decidir se o botão grande "Ver no ar" do topo sai (repete o "No ar")
 - [x] Dica do ❯ saiu: no hover, só a seta vira para trás (31/12)
 - [x] Versão final da página de projeto: a montagem virou a página de
       todos os projetos, sem `?mock`; a página antiga, o painel e os mocks

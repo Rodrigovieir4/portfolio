@@ -718,6 +718,14 @@ telas`). Os quadros ficam no campo novo `frames` do projeto; a
     e empurrava a mídia para fora da primeira tela; nome com mais de 12
     letras usa um tamanho abaixo no computador e cabe numa linha. Topo e
     mídia cabem na primeira tela nos sete, de 1280×720 a 1920×1080.
+    Depois do deploy, ele pediu o "No ar" como botão em todos os projetos
+    no ar. Os endereços entraram em `links.demo`, conferidos no ar em
+    31/12: `esplendidoapp.com`, `www.dbconnect.pt` (o app em Expo para web;
+    o `dbconstrucoes.pt` do perfil não responde), `memoreba.com.br` e
+    `cs2cortex.com` (a página do produto; `/watch` pede login). O ELOS
+    segue em construção, sem endereço. Com o endereço, o botão grande "Ver
+    no ar" do topo também aparece nesses quatro (antes só DB Store e
+    Daisy); fica para ele decidir se sai.
     Subiu no deploy de 31/12, junto com tudo o que estava só no commit
     local desde 29/12 (Sobre reestruturado, retrato social, casos em
     mosaico, Jogar de vidro, troca de idioma terminal).

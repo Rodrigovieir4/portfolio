@@ -147,7 +147,7 @@ const raw = [
       "Docker",
       "Stripe Connect",
     ],
-    links: {},
+    links: { demo: "https://esplendidoapp.com" },
   },
 
   {
@@ -365,7 +365,7 @@ const raw = [
       "Gluestack UI",
       "Turborepo",
     ],
-    links: {},
+    links: { demo: "https://www.dbconnect.pt" },
   },
 
   {
@@ -557,7 +557,7 @@ const raw = [
       "Trigger.dev",
       "Vitest",
     ],
-    links: {},
+    links: { demo: "https://memoreba.com.br" },
   },
 
   {
@@ -651,7 +651,7 @@ const raw = [
       },
     ],
     stack: ["TypeScript", "Next.js", "React", "Supabase", "Turborepo"],
-    links: {},
+    links: { demo: "https://cs2cortex.com" },
   },
 
   {
