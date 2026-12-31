@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react"
 import { areaDeRolagem } from "@/components/inicio/rolagem"
 import { cn } from "@/lib/utils"
 
+import { Numeros } from "../mock-cinema"
 import { type PropsMock, ROTULO } from "../partes"
 
 /*
@@ -13,8 +14,10 @@ import { type PropsMock, ROTULO } from "../partes"
  * um por vez: rótulo em cima; embaixo, à esquerda, um número enorme em
  * Anton (com o total à direita) que gira como um odômetro e, à direita, a
  * frase da vez, que sobe e dá lugar à próxima. Sem faixa vazia em momento
- * nenhum (pedido, 31/12): o número cresce com a tela para enchê-la.
- * Sem movimento, a frase e o número trocam sem animar.
+ * nenhum (pedido, 31/12): no computador, o "Em números" entra no palco,
+ * no pé da tela, e o número dos destaques fica menor (pedido, 31/12); no
+ * celular, sem espaço para os dois, o número cresce com a tela e os
+ * números vêm depois. Sem movimento, a frase e o número trocam sem animar.
  */
 
 const doisDigitos = (n: number) => String(n).padStart(2, "0")
@@ -135,7 +138,7 @@ function Frases({ ativo, itens }: { ativo: number; itens: string[] }) {
           key={item}
           aria-current={i === ativo || undefined}
           className={cn(
-            "col-start-1 row-start-1 self-end text-3xl leading-snug tracking-tight text-balance transition-[translate,opacity,filter] duration-700 ease-out-expo motion-reduce:transition-none md:text-4xl",
+            "col-start-1 row-start-1 self-end text-2xl leading-snug tracking-tight text-balance transition-[translate,opacity,filter] duration-700 ease-out-expo motion-reduce:transition-none md:text-3xl",
             i === ativo
               ? "opacity-100"
               : "pointer-events-none opacity-0 blur-sm",
@@ -153,25 +156,38 @@ function Frases({ ativo, itens }: { ativo: number; itens: string[] }) {
 export function Destaques8({ projeto, rotulos }: PropsMock) {
   const itens = projeto.destaques
   const { ativo, palco, secao } = useDaVez(itens.length)
-  if (itens.length === 0) return null
+  const numeros = <Numeros projeto={projeto} rotulos={rotulos} />
+  if (itens.length === 0) return numeros
+  const comNumeros = projeto.metricas.length > 0
   const curso = CURSO[Math.min(itens.length, CURSO.length) - 1]
   return (
-    <section ref={secao}>
-      {/* A tela inteira abaixo do cabeçalho: nada vazio embaixo, nem preso
-          nem soltando. */}
-      <div
-        ref={palco}
-        className="sticky top-16 flex h-[calc(100svh-4rem)] flex-col gap-10 border-t border-border pt-10 pb-8"
-      >
-        <h2 className={ROTULO}>{rotulos.destaques}</h2>
-        <div className="flex flex-1 flex-col justify-end gap-8 lg:grid lg:grid-cols-12 lg:items-end lg:gap-12">
-          <div className="lg:col-span-7">
-            <Indice ativo={ativo} total={itens.length} />
+    <>
+      <section ref={secao}>
+        {/* A tela inteira abaixo do cabeçalho: nada vazio embaixo, nem
+            preso nem soltando. */}
+        <div
+          ref={palco}
+          className="sticky top-16 flex h-[calc(100svh-4rem)] flex-col gap-10 border-t border-border pt-10 pb-8"
+        >
+          <h2 className={ROTULO}>{rotulos.destaques}</h2>
+          <div
+            className={cn(
+              "flex flex-1 flex-col justify-end gap-8 lg:grid lg:grid-cols-12 lg:items-end lg:gap-12",
+              comNumeros && "lg:flex-none",
+            )}
+          >
+            <div className="lg:col-span-7">
+              <Indice ativo={ativo} total={itens.length} />
+            </div>
+            <Frases ativo={ativo} itens={itens} />
           </div>
-          <Frases ativo={ativo} itens={itens} />
+          {comNumeros ? (
+            <div className="mt-auto hidden lg:block">{numeros}</div>
+          ) : null}
         </div>
-      </div>
-      <div aria-hidden className={curso} />
-    </section>
+        <div aria-hidden className={curso} />
+      </section>
+      <div className="lg:hidden">{numeros}</div>
+    </>
   )
 }

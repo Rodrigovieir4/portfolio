@@ -627,6 +627,21 @@ telas`). Os quadros ficam no campo novo `frames` do projeto; a
       quadro com segmentos em cima, avança sozinho a cada 6 s, pausa no
       hover) e 5 fundo que troca (lista grande; a foto do caso em hover
       vira o fundo da seção, escurecida e tingida de vinho).
+  - Ajustes de 31/12 (segunda rodada):
+    - Destaques 8: o número em tela cheia ficou grande demais; ele quis a
+      seção menor, ainda sem vão. No computador, o "Em números" entrou no
+      pé do palco preso (rótulo dos destaques, número e frase em cima;
+      números embaixo), e o número fica com o que sobra da altura, entre
+      10rem e 24rem (~372px numa tela de 900px; antes ~630px). No celular,
+      sem espaço para os dois, o palco segue em tela cheia com o número
+      grande e os números vêm depois, como seção própria.
+    - Casos 2 escolhido, mas sem prender a rolagem: um caso por vez (foto
+      à esquerda; odômetro, data, título, resumo e números à direita) e um
+      menu ao lado do rótulo com as setas em traço da mídia e um traço por
+      caso (o da vez cresce e acende; clicar leva direto). As setas do
+      teclado também passam, e o Tab leva ao caso focado. Os casos 1, 3, 4
+      e 5 saíram, e o painel `?mock` só troca entre a montagem e a página
+      atual. A montagem está completa.
 - **Fatos do Sobre corrigidos** (29/12, lista dele com 14 incoerências; vale
   para o site inteiro):
   - Irlanda era só plano: o Esplêndido roda só em Portugal. Saiu da bio, da

@@ -1,33 +1,29 @@
 "use client"
 
+import { ChevronLeft, ChevronRight } from "lucide-react"
 import Image from "next/image"
 import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 
 import { type CasoCartao } from "@/components/casos/cartao-caso"
 import { maquinaLeve } from "@/components/inicio/capacidade"
-import { areaDeRolagem } from "@/components/inicio/rolagem"
 import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
 import { type PropsMock, ROTULO } from "../partes"
 
 /*
- * Casos 2, "um por vez" (31/12), na rima dos destaques 8: a seção fica
- * presa e ocupa a tela inteira abaixo do cabeçalho, e a rolagem passa um
- * caso por vez. À esquerda, a foto do caso numa moldura que vai do título
- * ao pé da tela (com vídeo, ele roda mudo no lugar dela); à direita, o
- * número do caso em Anton girando como o odômetro, e embaixo data,
- * título, resumo e números, que sobem e dão lugar aos do próximo. Clicar
- * na foto ou no texto abre o caso; o foco do teclado rola até o caso
- * focado. No celular, a foto em cima e o texto embaixo, na mesma tela.
- * Com um caso, nada prende. Sem movimento, troca sem animar; em máquina
- * fraca, também sem desfoque e sem vídeo.
+ * Casos 2, "um por vez" (31/12, escolhido): na rima dos destaques 8, um
+ * caso por vez. À esquerda, a foto do caso numa moldura (com vídeo, ele
+ * roda mudo no lugar dela); à direita, o número do caso em Anton girando
+ * como o odômetro e, embaixo, data, título, resumo e números. Sem prender
+ * a rolagem (pedido, 31/12): quem passa é o menu ao lado do rótulo, com as
+ * setas em traço (as da mídia) e um traço por caso, que leva direto a ele;
+ * as setas do teclado também passam, e o foco do Tab mostra o caso focado.
+ * Clicar na foto ou no texto abre o caso. Sem movimento, troca sem animar;
+ * em máquina fraca, também sem desfoque e sem vídeo.
  */
 
 const PARADO = "(prefers-reduced-motion: reduce)"
-
-/** O cabeçalho fixo cobre o topo da área de rolagem. */
-const CABECALHO = 64
 
 const doisDigitos = (n: number) => String(n).padStart(2, "0")
 
@@ -48,26 +44,6 @@ const SUBIR = [
   "-translate-y-[9em]",
 ]
 
-/**
- * Rolagem que a seção ganha por caso depois do primeiro: 70% de tela cada
- * (literais, pelo Tailwind). O palco tem a altura da tela, então quando
- * ele solta o próximo bloco vem logo embaixo.
- */
-const CURSO = [
-  "h-0",
-  "h-[70svh]",
-  "h-[140svh]",
-  "h-[210svh]",
-  "h-[280svh]",
-  "h-[350svh]",
-  "h-[420svh]",
-  "h-[490svh]",
-  "h-[560svh]",
-  "h-[630svh]",
-  "h-[700svh]",
-  "h-[770svh]",
-]
-
 const nadaMuda = () => () => {}
 
 /** Sem movimento ou em máquina fraca: sem desfoque e sem vídeo. */
@@ -79,47 +55,9 @@ function useCalmo() {
   )
 }
 
-/** Quanto a seção rola presa (a altura dela menos a do palco). */
-function curso(secao: HTMLElement, area: HTMLElement) {
-  return secao.offsetHeight - (area.clientHeight - CABECALHO)
-}
-
-/**
- * O caso da vez sai de quanto o palco já andou preso (de 0 a 1), cada caso
- * com um trecho igual. `irPara` leva a rolagem ao meio do trecho de um
- * caso, para o foco do teclado mostrar o caso focado.
- */
-function useDaVez(total: number) {
-  const secao = useRef<HTMLElement>(null)
-  const [ativo, setAtivo] = useState(0)
-  useEffect(() => {
-    const area = areaDeRolagem()
-    const el = secao.current
-    if (!area || !el) return
-    const medir = () => {
-      const andado = CABECALHO - el.getBoundingClientRect().top
-      const trecho = curso(el, area)
-      const feito = trecho > 0 ? andado / trecho : 0
-      const vez = Math.floor(Math.min(Math.max(feito, 0), 1) * total)
-      setAtivo(Math.min(total - 1, vez))
-    }
-    medir()
-    area.addEventListener("scroll", medir, { passive: true })
-    addEventListener("resize", medir)
-    return () => {
-      area.removeEventListener("scroll", medir)
-      removeEventListener("resize", medir)
-    }
-  }, [total])
-  const irPara = (i: number) => {
-    const area = areaDeRolagem()
-    const el = secao.current
-    if (!area || !el || total < 2) return
-    const topo = area.scrollTop + el.getBoundingClientRect().top - CABECALHO
-    area.scrollTo({ top: topo + ((i + 0.5) / total) * curso(el, area) })
-  }
-  return { ativo, irPara, secao }
-}
+/** A seta em traço, como as da mídia; acende no hover. */
+const SETA =
+  "flex h-11 items-center justify-center px-2 text-foreground/60 transition-[color,translate] duration-300 ease-out-expo hover:text-foreground lg:h-9"
 
 /** Um algarismo do odômetro: a fita de 0 a 9 corre até o valor. */
 function Algarismo({ valor }: { valor: number }) {
@@ -150,14 +88,7 @@ function Contador(props: { ativo: number; grande?: boolean; total: number }) {
   const [dezena = 0, unidade = 0] = [...doisDigitos(ativo + 1)].map(Number)
   return (
     <p aria-hidden className="flex items-start gap-2 font-numeros leading-none">
-      <span
-        className={cn(
-          "flex",
-          grande
-            ? "text-9xl [@media(min-height:52rem)]:text-fluid-mega"
-            : "text-5xl",
-        )}
-      >
+      <span className={cn("flex", grande ? "text-9xl" : "text-5xl")}>
         <span className="text-muted-foreground/40">
           <Algarismo valor={dezena} />
         </span>
@@ -172,22 +103,55 @@ function Contador(props: { ativo: number; grande?: boolean; total: number }) {
   )
 }
 
-/** Um traço por caso; o da vez cresce e acende em vinho. */
-function Marcas({ ativo, total }: { ativo: number; total: number }) {
+/**
+ * O menu: seta, um traço por caso (o da vez cresce e acende; clicar leva
+ * direto a ele) e seta. As setas dão a volta nas pontas.
+ */
+function Menu(props: {
+  ativo: number
+  ir: (i: number) => void
+  rotulos: PropsMock["rotulos"]
+  total: number
+}) {
+  const { ativo, ir, rotulos, total } = props
   return (
-    <span aria-hidden className="flex items-center gap-1.5 pb-2">
+    <nav aria-label={rotulos.casos} className="flex items-center gap-1">
+      <button
+        type="button"
+        aria-label={rotulos.midia.anterior}
+        onClick={() => ir(ativo - 1)}
+        className={cn(SETA, "hover:-translate-x-0.5")}
+      >
+        <ChevronLeft aria-hidden strokeWidth={1.25} className="size-7" />
+      </button>
       {Array.from({ length: total }, (_, i) => (
-        <span
+        <button
           key={i}
-          className={cn(
-            "h-0.5 rounded-full transition-all duration-500 ease-out-expo motion-reduce:transition-none",
-            i === ativo
-              ? "w-10 bg-vinho-claro luz-vinho-fraca"
-              : "w-3 bg-border",
-          )}
-        />
+          type="button"
+          aria-label={`${rotulos.casos} ${i + 1}`}
+          aria-current={i === ativo || undefined}
+          onClick={() => ir(i)}
+          className="group/marca flex h-9 items-center px-0.5"
+        >
+          <span
+            className={cn(
+              "h-0.5 rounded-full transition-all duration-500 ease-out-expo motion-reduce:transition-none",
+              i === ativo
+                ? "w-10 bg-vinho-claro luz-vinho-fraca"
+                : "w-3 bg-border group-hover/marca:bg-muted-foreground",
+            )}
+          />
+        </button>
       ))}
-    </span>
+      <button
+        type="button"
+        aria-label={rotulos.midia.proxima}
+        onClick={() => ir(ativo + 1)}
+        className={cn(SETA, "hover:translate-x-0.5")}
+      >
+        <ChevronRight aria-hidden strokeWidth={1.25} className="size-7" />
+      </button>
+    </nav>
   )
 }
 
@@ -198,8 +162,6 @@ interface PropsCaso {
   ler: string
   /** Distância até o caso da vez: 0 é ele, negativo já passou. */
   posicao: number
-  /** Caso único: sem prender nem ocupar a tela, a foto segue o texto. */
-  sozinho: boolean
 }
 
 /**
@@ -215,10 +177,7 @@ function Foto(props: Omit<PropsCaso, "aoFocar" | "ler">) {
       href={linkCaso(caso.slug)}
       tabIndex={-1}
       aria-hidden
-      className={cn(
-        "relative block min-h-0 flex-1 rounded-3xl border border-border bg-card p-1.5 lg:col-span-5",
-        props.sozinho && "aspect-4/5 flex-none lg:aspect-auto lg:min-h-96",
-      )}
+      className="relative block min-h-64 flex-1 rounded-3xl border border-border bg-card p-1.5 lg:col-span-5 lg:h-full"
     >
       <span className="relative block size-full overflow-hidden rounded-2xl bg-background">
         {caso.foto ? (
@@ -274,18 +233,15 @@ function Texto(props: Omit<PropsCaso, "calmo" | "posicao">) {
     <Link
       href={linkCaso(caso.slug)}
       onFocus={aoFocar}
-      className={cn(
-        "group/texto flex flex-col gap-3 outline-none lg:col-span-7 lg:gap-5",
-        props.sozinho ? "lg:self-center" : "lg:self-end",
-      )}
+      className="group/texto flex flex-col gap-3 outline-none lg:col-span-7 lg:gap-5 lg:self-end"
     >
       <span className="font-mono text-xs text-vinho-claro uppercase">
         ❯ {caso.data}
       </span>
-      <span className="text-2xl font-semibold tracking-tight text-balance transition-colors group-hover/texto:text-vinho-claro group-focus-visible/texto:text-vinho-claro md:text-4xl lg:text-5xl lg:[@media(min-height:52rem)]:xl:text-6xl">
+      <span className="text-2xl font-semibold tracking-tight text-balance transition-colors group-hover/texto:text-vinho-claro group-focus-visible/texto:text-vinho-claro md:text-4xl lg:text-5xl">
         {caso.titulo}
       </span>
-      <span className="line-clamp-2 text-pretty text-muted-foreground lg:text-xl lg:[@media(min-height:52rem)]:line-clamp-3">
+      <span className="line-clamp-2 text-pretty text-muted-foreground lg:text-xl">
         {caso.resumo}
       </span>
       <span className="flex items-end justify-between gap-6 border-t border-border pt-4 lg:pt-6">
@@ -301,8 +257,8 @@ function Texto(props: Omit<PropsCaso, "calmo" | "posicao">) {
 /**
  * Um caso inteiro (foto e texto), empilhado com os outros no mesmo lugar:
  * o da vez aparece; os que passaram saem por cima, os próximos esperam
- * embaixo. Cada um com a sua foto, para a foto absorver a diferença de
- * altura dos textos no celular.
+ * embaixo. Cada um com a sua foto, que absorve a diferença de altura dos
+ * textos (a pilha tem a altura do maior).
  */
 function Caso(props: PropsCaso) {
   const { calmo, posicao } = props
@@ -327,30 +283,28 @@ function Pilha(props: {
   ativo: number
   calmo: boolean
   casos: CasoCartao[]
-  irPara: (i: number) => void
+  ir: (i: number) => void
   ler: string
 }) {
-  const { ativo, casos, irPara } = props
+  const { ativo, casos, ir } = props
   return (
-    <div className="grid min-h-0 flex-1">
+    <div className="grid lg:h-[min(34rem,68svh)]">
       {casos.map((caso, i) => (
         <Caso
           key={caso.slug}
           aoFocar={() => {
-            if (i !== ativo) irPara(i)
+            if (i !== ativo) ir(i)
           }}
           calmo={props.calmo}
           caso={caso}
           ler={props.ler}
           posicao={i - ativo}
-          sozinho={casos.length === 1}
         />
       ))}
       {casos.length > 1 ? (
         <div className="pointer-events-none col-start-1 row-start-1 hidden lg:grid lg:grid-cols-12 lg:gap-12">
-          <div className="col-span-7 col-start-6 flex items-end justify-between gap-6 self-start">
+          <div className="col-span-7 col-start-6 self-start">
             <Contador grande ativo={ativo} total={casos.length} />
-            <Marcas ativo={ativo} total={casos.length} />
           </div>
         </div>
       ) : null}
@@ -358,37 +312,60 @@ function Pilha(props: {
   )
 }
 
+/**
+ * O caso da vez e o passo (dá a volta nas pontas). As setas do teclado
+ * passam com o foco em qualquer lugar da seção.
+ */
+function useVez(total: number) {
+  const secao = useRef<HTMLElement>(null)
+  const [ativo, setAtivo] = useState(0)
+  const ir = (i: number) => setAtivo((i + total) % total)
+  useEffect(() => {
+    const el = secao.current
+    if (!el || total < 2) return
+    const tecla = (e: KeyboardEvent) => {
+      const passo = ({ ArrowLeft: -1, ArrowRight: 1 } as const)[
+        e.key as "ArrowLeft"
+      ]
+      if (!passo) return
+      e.preventDefault()
+      setAtivo((a) => (a + passo + total) % total)
+    }
+    el.addEventListener("keydown", tecla)
+    return () => el.removeEventListener("keydown", tecla)
+  }, [total])
+  return { ativo, ir, secao }
+}
+
 export function Casos2({ projeto, rotulos }: PropsMock) {
   const casos = projeto.casos
   const total = casos.length
-  const { ativo, irPara, secao } = useDaVez(total)
+  const { ativo, ir, secao } = useVez(total)
   const calmo = useCalmo()
   if (total === 0) return null
   return (
-    <section ref={secao}>
-      <div
-        className={cn(
-          "flex flex-col gap-5 border-t border-border pt-10 lg:gap-8",
-          total > 1 && "sticky top-16 h-[calc(100dvh-4rem)] pb-6 lg:pb-10",
-        )}
-      >
-        <div className="flex items-end justify-between gap-6">
-          <h2 className={ROTULO}>{rotulos.casos}</h2>
-          {total > 1 ? (
+    <section
+      ref={secao}
+      className="flex flex-col gap-5 border-t border-border pt-10 lg:gap-8"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+        <h2 className={ROTULO}>{rotulos.casos}</h2>
+        {total > 1 ? (
+          <div className="flex items-center gap-4">
             <span className="lg:hidden">
               <Contador ativo={ativo} total={total} />
             </span>
-          ) : null}
-        </div>
-        <Pilha
-          ativo={ativo}
-          calmo={calmo}
-          casos={casos}
-          irPara={irPara}
-          ler={rotulos.ler}
-        />
+            <Menu ativo={ativo} ir={ir} rotulos={rotulos} total={total} />
+          </div>
+        ) : null}
       </div>
-      <div aria-hidden className={CURSO[Math.min(total, CURSO.length) - 1]} />
+      <Pilha
+        ativo={ativo}
+        calmo={calmo}
+        casos={casos}
+        ir={ir}
+        ler={rotulos.ler}
+      />
     </section>
   )
 }

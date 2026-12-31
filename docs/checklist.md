@@ -92,7 +92,9 @@ Trabalho do agente:
 - [x] Mídia 7 escolhida e fixa, com os prints de celular juntos em quadros
       16:10 (`frames`); destaques 8 em tela cheia; história sem recuo;
       rótulo de "Em números" parado; seta no próximo projeto (31/12)
-- [ ] Escolher casos (1 a 5, quarta leva) no painel `?mock`
+- [x] Casos 2 escolhido, sem prender a rolagem: menu com setas e um traço
+      por caso; destaques 8 menor, com o "Em números" no pé do palco preso
+      (computador); os outros casos e a linha do painel saíram (31/12)
 - [ ] Fechar a versão final da página de projeto (a montagem vira a
       página); os outros, o painel e os componentes que sobrarem saem
 - [x] 5 mocks da animação da troca de idioma em `?idioma=1` a `5` (30/12)
