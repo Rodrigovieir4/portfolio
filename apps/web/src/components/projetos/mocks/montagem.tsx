@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react"
 
 import { Comando } from "@/components/inicio/comando"
 import { decodificar } from "@/components/inicio/embaralhar"
+import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
 import { Casos2 } from "./casos/casos-2"
@@ -13,7 +14,7 @@ import { Midia7 } from "./midia/midia-7"
 import { Numeros } from "./mock-cinema"
 import { FichaTecnica } from "./mock-cinema-3"
 import { Historia } from "./mock-cinema-4"
-import { type PropsMock, Voltar } from "./partes"
+import { type PropsMock } from "./partes"
 import { Proximo4 } from "./proximo/proximo-4"
 
 /*
@@ -90,14 +91,43 @@ function LinhaCodigo({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
   )
 }
 
+/**
+ * O ❯ do comando é o caminho de volta (pedido, 31/12, no lugar do "← Todos
+ * os projetos"): no hover ou no foco, ele vira para trás e aparece a dica.
+ */
+function SetaVoltar({ rotulos }: Pick<PropsMock, "rotulos">) {
+  return (
+    <Link
+      href="/projetos"
+      aria-label={rotulos.voltar}
+      className="group/voltar relative -m-2 rounded-md p-2 font-mono text-sm text-vinho-claro"
+    >
+      <span
+        aria-hidden
+        className="inline-block transition-transform duration-500 ease-spring group-hover/voltar:rotate-180 group-focus-visible/voltar:rotate-180 motion-reduce:transition-none"
+      >
+        ❯
+      </span>
+      <span
+        aria-hidden
+        className="pointer-events-none absolute bottom-full left-0 translate-y-1 rounded-md border border-border bg-card px-2.5 py-1.5 text-xs whitespace-nowrap text-foreground opacity-0 shadow-lg shadow-void/60 transition-[opacity,translate] duration-300 ease-out-expo group-hover/voltar:translate-y-0 group-hover/voltar:opacity-100 group-focus-visible/voltar:translate-y-0 group-focus-visible/voltar:opacity-100 motion-reduce:transition-none"
+      >
+        {rotulos.voltar}
+      </span>
+    </Link>
+  )
+}
+
 /** O topo do mock 3, com o código no fecho da ficha e só o "ver no ar". */
 function Topo({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
   return (
     <header className="grid gap-x-12 gap-y-14 lg:grid-cols-12">
       <div className="flex flex-col gap-8 lg:col-span-8">
-        <Voltar rotulos={rotulos} />
         <div className="flex flex-col gap-5">
-          <Comando texto={`cd projetos/${projeto.slug}`} />
+          <div className="flex items-baseline gap-2">
+            <SetaVoltar rotulos={rotulos} />
+            <Comando semSeta texto={`cd projetos/${projeto.slug}`} />
+          </div>
           <h1 className="text-6xl font-semibold tracking-tighter text-balance md:text-8xl lg:text-9xl">
             {projeto.nome}
           </h1>

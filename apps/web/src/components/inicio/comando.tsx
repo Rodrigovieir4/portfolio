@@ -7,15 +7,19 @@ import { cn } from "@/lib/utils"
  * ele já aparece inteiro. É enfeite: o título da seção é que tem o conteúdo.
  * Sobre fundo vinho (`sobreVinho`), seta e cursor ficam claros. Com
  * `manual`, quem digita é a coreografia da seção, não a entrada na tela.
+ * Com `semSeta`, a seta fica de fora (quem usa põe a sua, como o link de
+ * voltar da página de projeto).
  */
 export function Comando({
   className,
   manual = false,
+  semSeta = false,
   sobreVinho = false,
   texto,
 }: {
   className?: string
   manual?: boolean
+  semSeta?: boolean
   sobreVinho?: boolean
   texto: string
 }) {
@@ -25,9 +29,13 @@ export function Comando({
       data-mov={manual ? "comando-manual" : "comando"}
       className={cn("font-mono text-sm text-muted-foreground", className)}
     >
-      <span className={sobreVinho ? "text-foreground" : "text-vinho-claro"}>
-        ❯
-      </span>{" "}
+      {semSeta ? null : (
+        <>
+          <span className={sobreVinho ? "text-foreground" : "text-vinho-claro"}>
+            ❯
+          </span>{" "}
+        </>
+      )}
       <span data-texto={texto}>{texto}</span>
       <span
         data-cursor-comando

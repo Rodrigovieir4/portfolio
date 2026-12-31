@@ -1,21 +1,18 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
-
-import { areaDeRolagem } from "@/components/inicio/rolagem"
 import { cn } from "@/lib/utils"
 
 import { type PropsMock, ROTULO } from "../partes"
+import { useTrava } from "./use-trava"
 
 /*
  * Destaques 8, "índice" (30/12, escolhido): um destaque por vez, rótulo em
  * cima; embaixo, à esquerda, o número em Anton (com o total à direita) que
  * gira como um odômetro e, à direita, a frase da vez, que sobe e dá lugar
- * à próxima. O número fica perto da altura da frase (31/12). A seção não
- * prende mais a tela (pedido, 31/12): presa, ela tinha de ocupar a tela
- * inteira, e o widget pequeno deixava um vão embaixo. Agora ela tem a
- * altura do conteúdo e a rolagem passa as frases enquanto o bloco inteiro
- * atravessa a tela. Sem movimento, a frase e o número trocam sem animar.
+ * à próxima. O número fica perto da altura da frase (31/12). A seção tem
+ * a altura do conteúdo (sem `sticky`, que deixava um vão embaixo) e trava
+ * a página no meio da tela até passar todas as frases (`use-trava.ts`).
+ * Sem movimento, a frase e o número trocam sem animar.
  */
 
 const doisDigitos = (n: number) => String(n).padStart(2, "0")
@@ -33,9 +30,6 @@ const SUBIR = [
   "-translate-y-[8em]",
   "-translate-y-[9em]",
 ]
-
-/** O cabeçalho fixo cobre o topo da área de rolagem (o `top-16`). */
-const CABECALHO = 64
 
 /** Um algarismo do odômetro: a fita de 0 a 9 corre até o valor. */
 function Algarismo({ valor }: { valor: number }) {
@@ -81,36 +75,6 @@ function Indice({ ativo, total }: { ativo: number; total: number }) {
   )
 }
 
-/**
- * A frase da vez sai de onde o bloco está: do topo dele a 85% da tela até
- * o cabeçalho, cada frase com um trecho igual (uns 175px de rolagem numa
- * tela de 900px). O site rola na área do ScrollArea.
- */
-function useDaVez(total: number) {
-  const secao = useRef<HTMLElement>(null)
-  const [ativo, setAtivo] = useState(0)
-  useEffect(() => {
-    const area = areaDeRolagem()
-    const el = secao.current
-    if (!area || !el) return
-    const medir = () => {
-      const r = el.getBoundingClientRect()
-      const inicio = area.clientHeight * 0.85
-      const feito = (inicio - r.top) / Math.max(inicio - CABECALHO, 1)
-      const vez = Math.floor(Math.min(Math.max(feito, 0), 1) * total)
-      setAtivo(Math.min(total - 1, vez))
-    }
-    medir()
-    area.addEventListener("scroll", medir, { passive: true })
-    addEventListener("resize", medir)
-    return () => {
-      area.removeEventListener("scroll", medir)
-      removeEventListener("resize", medir)
-    }
-  }, [total])
-  return { ativo, secao }
-}
-
 /** As frases empilhadas no mesmo lugar: a da vez aparece, as outras não. */
 function Frases({ ativo, itens }: { ativo: number; itens: string[] }) {
   return (
@@ -137,7 +101,7 @@ function Frases({ ativo, itens }: { ativo: number; itens: string[] }) {
 
 export function Destaques8({ projeto, rotulos }: PropsMock) {
   const itens = projeto.destaques
-  const { ativo, secao } = useDaVez(itens.length)
+  const { ativo, secao } = useTrava(itens.length)
   if (itens.length === 0) return null
   return (
     <section

@@ -100,6 +100,8 @@ Trabalho do agente:
       decifrar (31/12)
 - [x] Destaques 8 sem tela presa e sem vão: altura do conteúdo, frases
       trocando com a rolagem (31/12)
+- [x] Destaques 8 trava a página no meio da tela até passar as frases;
+      foto parada nos casos; voltar no ❯ do `cd` com dica (31/12)
 - [ ] Fechar a versão final da página de projeto (a montagem vira a
       página); os outros, o painel e os componentes que sobrarem saem
 - [x] 5 mocks da animação da troca de idioma em `?idioma=1` a `5` (30/12)

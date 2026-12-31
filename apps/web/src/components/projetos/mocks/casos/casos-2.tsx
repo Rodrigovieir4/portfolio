@@ -13,8 +13,9 @@ import { type PropsMock, ROTULO } from "../partes"
 
 /*
  * Casos 2, "um por vez" (31/12, escolhido): na rima dos destaques 8, um
- * caso por vez. À esquerda, a foto do caso numa moldura (com vídeo, ele
- * roda mudo no lugar dela); à direita, o número do caso em Anton girando
+ * caso por vez. À esquerda, a foto do caso numa moldura parada, que só
+ * troca a imagem (com vídeo, ele roda mudo no lugar dela); à direita, o
+ * texto, que passa, e o número do caso em Anton girando
  * como o odômetro e, embaixo, data, título, resumo e números. Sem prender
  * a rolagem (pedido, 31/12): quem passa é o menu ao lado do rótulo, com as
  * setas em traço (as da mídia) e um traço por caso, que leva direto a ele;
@@ -155,46 +156,43 @@ function Menu(props: {
   )
 }
 
-interface PropsCaso {
-  aoFocar: () => void
-  calmo: boolean
-  caso: CasoCartao
-  ler: string
-  /** Distância até o caso da vez: 0 é ele, negativo já passou. */
-  posicao: number
-}
-
 /**
- * A foto do caso numa moldura que preenche a altura. Prints em pé ficam
- * presos no canto de cima, onde está o título da tela. Com vídeo, ele roda
- * mudo no lugar dela enquanto o caso é o da vez.
+ * A moldura da foto fica parada (pedido, 31/12: "a foto fixa, não rolando
+ * e passando"): só a imagem troca no lugar, num esmaecer. Prints em pé
+ * ficam presos no canto de cima, onde está o título da tela. Com vídeo, ele
+ * roda mudo no lugar da foto do caso da vez.
  */
-function Foto(props: Omit<PropsCaso, "aoFocar" | "ler">) {
-  const { calmo, caso, posicao } = props
-  const vez = posicao === 0
+function Foto(props: { ativo: number; calmo: boolean; casos: CasoCartao[] }) {
+  const { ativo, calmo, casos } = props
+  const vez = casos[ativo]
+  if (!vez) return null
   return (
     <Link
-      href={linkCaso(caso.slug)}
+      href={linkCaso(vez.slug)}
       tabIndex={-1}
       aria-hidden
-      className="relative block min-h-64 flex-1 rounded-3xl border border-border bg-card p-1.5 lg:col-span-5 lg:h-full"
+      className="relative block h-72 shrink-0 rounded-3xl border border-border bg-card p-1.5 sm:h-96 lg:col-span-5 lg:h-full"
     >
       <span className="relative block size-full overflow-hidden rounded-2xl bg-background">
-        {caso.foto ? (
-          <Image
-            src={caso.foto}
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 60rem, 150vw"
-            className={cn(
-              "object-cover object-left-top transition-[scale] duration-700 ease-out-expo motion-reduce:transition-none",
-              !vez && "scale-105",
-            )}
-          />
-        ) : null}
-        {caso.video && vez && !calmo ? (
+        {casos.map((caso, i) =>
+          caso.foto ? (
+            <Image
+              key={caso.slug}
+              src={caso.foto}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 60rem, 150vw"
+              className={cn(
+                "object-cover object-left-top transition-opacity duration-700 ease-out-expo motion-reduce:transition-none",
+                i === ativo ? "opacity-100" : "opacity-0",
+              )}
+            />
+          ) : null,
+        )}
+        {vez.video && !calmo ? (
           <video
-            src={caso.video}
+            key={vez.slug}
+            src={vez.video}
             autoPlay
             muted
             loop
@@ -227,13 +225,13 @@ function Numeros({ metricas }: { metricas: CasoCartao["metricas"] }) {
 }
 
 /** O texto de um caso: data, título, resumo, números e o "ler". */
-function Texto(props: Omit<PropsCaso, "calmo" | "posicao">) {
+function Texto(props: { aoFocar: () => void; caso: CasoCartao; ler: string }) {
   const { aoFocar, caso, ler } = props
   return (
     <Link
       href={linkCaso(caso.slug)}
       onFocus={aoFocar}
-      className="group/texto flex flex-col gap-3 outline-none lg:col-span-7 lg:gap-5 lg:self-end"
+      className="group/texto flex flex-col gap-3 outline-none lg:gap-5"
     >
       <span className="font-mono text-xs text-vinho-claro uppercase">
         ❯ {caso.data}
@@ -254,60 +252,57 @@ function Texto(props: Omit<PropsCaso, "calmo" | "posicao">) {
   )
 }
 
-/**
- * Um caso inteiro (foto e texto), empilhado com os outros no mesmo lugar:
- * o da vez aparece; os que passaram saem por cima, os próximos esperam
- * embaixo. Cada um com a sua foto, que absorve a diferença de altura dos
- * textos (a pilha tem a altura do maior).
- */
-function Caso(props: PropsCaso) {
-  const { calmo, posicao } = props
-  return (
-    <div
-      className={cn(
-        "group/caso col-start-1 row-start-1 flex min-h-0 flex-col gap-5 transition-[translate,opacity,filter] duration-700 ease-out-expo motion-reduce:transition-none lg:grid lg:grid-cols-12 lg:gap-12",
-        posicao === 0 ? "opacity-100" : "pointer-events-none opacity-0",
-        posicao !== 0 && !calmo && "blur-sm",
-        posicao < 0 && "-translate-y-6",
-        posicao > 0 && "translate-y-6",
-      )}
-    >
-      <Foto {...props} />
-      <Texto {...props} />
-    </div>
-  )
-}
-
-/** Os casos empilhados e, por cima da coluna do texto, o contador. */
-function Pilha(props: {
+interface PropsPilha {
   ativo: number
   calmo: boolean
   casos: CasoCartao[]
   ir: (i: number) => void
   ler: string
-}) {
-  const { ativo, casos, ir } = props
+}
+
+/**
+ * Os textos empilhados no mesmo lugar: o da vez aparece; os que passaram
+ * saem por cima, os próximos esperam embaixo. Por cima, no alto da coluna,
+ * o contador (computador).
+ */
+function Textos({ ativo, calmo, casos, ir, ler }: PropsPilha) {
   return (
-    <div className="grid lg:h-[min(34rem,68svh)]">
+    <div className="grid lg:col-span-7">
       {casos.map((caso, i) => (
-        <Caso
+        <div
           key={caso.slug}
-          aoFocar={() => {
-            if (i !== ativo) ir(i)
-          }}
-          calmo={props.calmo}
-          caso={caso}
-          ler={props.ler}
-          posicao={i - ativo}
-        />
+          className={cn(
+            "col-start-1 row-start-1 flex flex-col transition-[translate,opacity,filter] duration-700 ease-out-expo motion-reduce:transition-none lg:justify-end",
+            i === ativo ? "opacity-100" : "pointer-events-none opacity-0",
+            i !== ativo && !calmo && "blur-sm",
+            i < ativo && "-translate-y-6",
+            i > ativo && "translate-y-6",
+          )}
+        >
+          <Texto
+            aoFocar={() => {
+              if (i !== ativo) ir(i)
+            }}
+            caso={caso}
+            ler={ler}
+          />
+        </div>
       ))}
       {casos.length > 1 ? (
-        <div className="pointer-events-none col-start-1 row-start-1 hidden lg:grid lg:grid-cols-12 lg:gap-12">
-          <div className="col-span-7 col-start-6 self-start">
-            <Contador grande ativo={ativo} total={casos.length} />
-          </div>
+        <div className="pointer-events-none col-start-1 row-start-1 hidden self-start lg:block">
+          <Contador grande ativo={ativo} total={casos.length} />
         </div>
       ) : null}
+    </div>
+  )
+}
+
+/** A foto parada à esquerda e os textos que passam à direita. */
+function Pilha(props: PropsPilha) {
+  return (
+    <div className="group/caso flex flex-col gap-5 lg:grid lg:h-[min(34rem,68svh)] lg:grid-cols-12 lg:gap-12">
+      <Foto ativo={props.ativo} calmo={props.calmo} casos={props.casos} />
+      <Textos {...props} />
     </div>
   )
 }

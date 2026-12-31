@@ -659,6 +659,20 @@ telas`). Os quadros ficam no campo novo `frames` do projeto; a
       troca com a rolagem enquanto o bloco atravessa a tela (do topo a 85%
       da tela até o cabeçalho, uns 175px por frase numa tela de 900px).
       "Em números" voltou a ser seção própria, logo depois.
+    - Destaques 8 com trava de verdade (ele quis "quando chegar, travar e
+      rolar todos os destaques"): sem `sticky`, a página para com a seção
+      no meio da tela (fim da história em cima, números embaixo, sem vão);
+      roda, arrasto e teclas passam as frases (uma a cada 450 ms no
+      mínimo, para a inércia do trackpad não queimar todas) e depois da
+      última, ou antes da primeira subindo, a rolagem solta. Só trava com
+      a mão do visitante (viagem até âncora passa direto); Tab para fora
+      solta. Em `destaques/use-trava.ts`; usa `lenis.stop()`/`start()`.
+    - Casos 2: a moldura da foto fica parada e só a imagem troca no lugar,
+      num esmaecer ("a foto fixa, não rolando e passando"); o texto
+      continua passando.
+    - Topo: saiu o "← Todos os projetos". O ❯ do `cd projetos/{slug}`
+      virou o link de volta: no hover ou no foco ele vira para trás (❮) e
+      aparece a dica "Todos os projetos". `Comando` ganhou `semSeta`.
     - Próximo 4: ele não gostou da seta desenhada; das cinco geradas
       (círculo, tecla Enter, cascata, cheia e laser), escolheu a 4: seta
       maciça no peso do nome, apontando ↗, que deita para → e acende no
