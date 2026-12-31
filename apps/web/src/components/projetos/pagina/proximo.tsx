@@ -7,14 +7,14 @@ import { useEffect, useRef } from "react"
 import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
-import { type PropsMock, linkProjeto, ROTULO } from "../partes"
+import { type PropsPagina, linkProjeto, ROTULO } from "./partes"
 
 /*
- * Próximo 4, "terminal": o fim da página é uma linha de terminal. Quando
- * entra na tela, `cd ../{slug}` se digita, na mesma rima do
+ * O próximo projeto, "terminal": o fim da página é uma linha de terminal.
+ * Quando entra na tela, `cd ../{slug}` se digita, na mesma rima do
  * `cd projetos/{slug}` do topo, e o nome sobe de leve e entra em foco (o
  * decifrar saiu, 31/12: ele quis algo mais simples). Ao lado do nome, a
- * seta 4 (escolhida em 31/12): maciça, no peso do nome, apontando ↗; ela
+ * seta (escolhida em 31/12): maciça, no peso do nome, apontando ↗; ela
  * entra depois do nome. No hover, o cursor fino vira o cursor de bloco da
  * marca e pisca, a seta deita para → e acende, e o laser corre sob o nome.
  */
@@ -74,7 +74,7 @@ function Seta({ visto }: { visto: boolean }) {
   )
 }
 
-export function Proximo4({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
+export function Proximo({ projeto, rotulos }: Omit<PropsPagina, "idioma">) {
   const { anterior, proximo } = projeto.vizinhos
   const alvo = proximo ?? anterior
   const comando = `cd ../${alvo?.slug ?? ""}`

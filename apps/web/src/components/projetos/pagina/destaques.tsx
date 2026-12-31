@@ -2,11 +2,11 @@
 
 import { cn } from "@/lib/utils"
 
-import { type PropsMock, ROTULO } from "../partes"
+import { type PropsPagina, ROTULO } from "./partes"
 import { useTrava } from "./use-trava"
 
 /*
- * Destaques 8, "índice" (30/12, escolhido): um destaque por vez, rótulo em
+ * Os destaques, um por vez (escolhidos em 30/12): rótulo em
  * cima; embaixo, à esquerda, o número em Anton (com o total à direita) que
  * gira como um odômetro e, à direita, a frase da vez, que sobe e dá lugar
  * à próxima. O número fica perto da altura da frase (31/12). A seção tem
@@ -99,7 +99,7 @@ function Frases({ ativo, itens }: { ativo: number; itens: string[] }) {
   )
 }
 
-export function Destaques8({ projeto, rotulos }: PropsMock) {
+export function Destaques({ projeto, rotulos }: PropsPagina) {
   const itens = projeto.destaques
   const { ativo, secao } = useTrava(itens.length)
   if (itens.length === 0) return null

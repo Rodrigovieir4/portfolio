@@ -9,10 +9,10 @@ import { getTranslations } from "next-intl/server"
 import { casosDoSite } from "@/components/casos/dados"
 import { formatarPeriodo } from "@/lib/data"
 
-import type { ProjetoMock, RotulosProjetoMock } from "./partes"
+import type { ProjetoPagina, RotulosPagina } from "./partes"
 
-/** Os rótulos da página de projeto, já traduzidos, para os mocks. */
-async function rotulosDoMock(): Promise<RotulosProjetoMock> {
+/** Os rótulos da página de projeto, já traduzidos. */
+async function rotulosDaPagina(): Promise<RotulosPagina> {
   const t = await getTranslations("projeto")
   const c = await getTranslations("casosPagina")
   const chaves = [
@@ -27,7 +27,6 @@ async function rotulosDoMock(): Promise<RotulosProjetoMock> {
     "proximo",
     "stack",
     "verNoAr",
-    "voltar",
     "voltarCurto",
   ] as const
   return {
@@ -39,7 +38,6 @@ async function rotulosDoMock(): Promise<RotulosProjetoMock> {
     midia: {
       ampliar: t("midia.ampliar"),
       anterior: t("midia.anterior"),
-      emBreve: t("emBreve"),
       galeria: t("midia.galeria"),
       legenda: t("midia.legenda"),
       proxima: t("midia.proxima"),
@@ -47,11 +45,11 @@ async function rotulosDoMock(): Promise<RotulosProjetoMock> {
   }
 }
 
-/** O projeto traduzido para os mocks, com os mesmos dados da página atual. */
-async function projetoDoMock(
+/** O projeto traduzido, com o que as seções da página desenham. */
+async function projetoDaPagina(
   locale: Locale,
   projeto: Project,
-): Promise<ProjetoMock> {
+): Promise<ProjetoPagina> {
   const t = await getTranslations("projeto")
   const indice = projects.findIndex((item) => item.slug === projeto.slug)
   const vizinho = (p?: Project) =>
@@ -96,9 +94,10 @@ async function projetoDoMock(
   }
 }
 
-export async function dadosDoMock(locale: Locale, projeto: Project) {
+/** O projeto e os rótulos que a página de projeto recebe. */
+export async function dadosDaPagina(locale: Locale, projeto: Project) {
   return {
-    projeto: await projetoDoMock(locale, projeto),
-    rotulos: await rotulosDoMock(),
+    projeto: await projetoDaPagina(locale, projeto),
+    rotulos: await rotulosDaPagina(),
   }
 }

@@ -155,7 +155,10 @@ test("a página do projeto abre com o vídeo e as telas", async ({ page }) => {
     "src",
     /apresentacao-completa\.mp4$/,
   )
-  await page.getByRole("button", { name: "Ampliar a imagem 2" }).click()
+  // As telas são um baralho: só a carta de cima amplia; a seta passa.
+  const telas = page.getByRole("region", { name: "Telas do projeto" })
+  await telas.getByRole("button", { name: "Próxima imagem" }).click()
+  await telas.getByRole("button", { name: "Ampliar a imagem 2" }).click()
   await expect(page.getByRole("dialog")).toContainText("DB Store · 2/7")
 })
 

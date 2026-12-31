@@ -11,13 +11,13 @@ import Image from "next/image"
 import { type RefObject, useEffect, useRef, useState } from "react"
 
 import { maquinaLeve } from "@/components/inicio/capacidade"
-import { Ampliada } from "@/components/projetos/midia-projeto"
 import { cn } from "@/lib/utils"
 
-import { type PropsMock, Surgir } from "../partes"
+import { Ampliada } from "./ampliada"
+import { type PropsPagina, Surgir } from "./partes"
 
 /*
- * Mídia 7, "baralho" (30/12, escolhida em 31/12): as telas viram uma pilha
+ * A mídia, "baralho" (escolhida em 31/12): as telas viram uma pilha
  * de cartas 16:10, cada uma levemente deslocada e girada, com a foto
  * cobrindo a carta inteira (sem sobra). Os prints de celular entram já
  * juntos, três lado a lado, em quadros 16:10 (`scripts/compor-telas.mjs`).
@@ -117,7 +117,7 @@ function VideoMudo({
   idioma,
   projeto,
   rotulos,
-}: PropsMock & { className?: string }) {
+}: PropsPagina & { className?: string }) {
   const ref = useRef<HTMLVideoElement>(null)
   useEffect(() => {
     const el = ref.current
@@ -252,7 +252,7 @@ function Comandos({
   total,
 }: {
   passar: Passar
-  rotulos: PropsMock["rotulos"]["midia"]
+  rotulos: PropsPagina["rotulos"]["midia"]
   topo: number
   total: number
 }) {
@@ -330,7 +330,7 @@ function Baralho({
   projeto,
   rotulos,
   solto,
-}: Omit<PropsMock, "idioma"> & { solto: boolean }) {
+}: Omit<PropsPagina, "idioma"> & { solto: boolean }) {
   const { fotos } = projeto
   const { controle, ordem, palco, setVez, topo, vez } = useBaralho(fotos.length)
   return (
@@ -378,7 +378,7 @@ function Baralho({
   )
 }
 
-export function Midia7(props: PropsMock) {
+export function Midia(props: PropsPagina) {
   const { projeto, rotulos } = props
   const temFotos = projeto.fotos.length > 0
   if (!projeto.video && !temFotos) return null

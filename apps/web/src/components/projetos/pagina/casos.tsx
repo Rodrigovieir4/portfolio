@@ -9,10 +9,10 @@ import { maquinaLeve } from "@/components/inicio/capacidade"
 import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
-import { type PropsMock, ROTULO } from "../partes"
+import { type PropsPagina, ROTULO } from "./partes"
 
 /*
- * Casos 2, "um por vez" (31/12, escolhido): na rima dos destaques 8, um
+ * Os casos, um por vez (31/12): na rima dos destaques, um
  * caso por vez. À esquerda, a foto do caso numa moldura parada, que só
  * troca a imagem (só foto, sem vídeo); à direita, o texto, que passa, e o
  * número do caso em Anton girando
@@ -111,7 +111,7 @@ function Contador(props: { ativo: number; grande?: boolean; total: number }) {
 function Menu(props: {
   ativo: number
   ir: (i: number) => void
-  rotulos: PropsMock["rotulos"]
+  rotulos: PropsPagina["rotulos"]
   total: number
 }) {
   const { ativo, ir, rotulos, total } = props
@@ -321,7 +321,7 @@ function useVez(total: number) {
   return { ativo, ir, secao }
 }
 
-export function Casos2({ projeto, rotulos }: PropsMock) {
+export function Casos({ projeto, rotulos }: PropsPagina) {
   const casos = projeto.casos
   const total = casos.length
   const { ativo, ir, secao } = useVez(total)

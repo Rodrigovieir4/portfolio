@@ -57,7 +57,8 @@ Trabalho do agente:
       no cabeçalho e bandeja nova: no ar em 29/12, a pedido dele
 - [x] Sobre reestruturado com o texto dele: ordem nova, "O que procuro",
       princípios com link, Experiência e Formação separadas (29/12)
-- [ ] Ele aprovar o Sobre novo antes do deploy (só no commit local)
+- [x] Sobre novo no ar: subiu no deploy de 31/12, quando ele pediu
+      "o deploy de tudo"
 - [x] Retrato do Sobre: scanner de laser com a foto do LinkedIn, mais
       nítido; os outros mocks saíram (29/12)
 - [x] Retrato do Sobre trocado pela versão social 2, com a cara de hoje
@@ -109,8 +110,12 @@ Trabalho do agente:
 - [x] "No ar" vira botão para o site quando há `links.demo` (31/12)
 - [ ] Endereços dos sites no ar sem `links.demo` (Esplêndido, DB Connect,
       Memoreba, CS2 Cortex), se forem públicos
-- [ ] Fechar a versão final da página de projeto (a montagem vira a
-      página); os outros, o painel e os componentes que sobrarem saem
+- [x] Dica do ❯ saiu: no hover, só a seta vira para trás (31/12)
+- [x] Versão final da página de projeto: a montagem virou a página de
+      todos os projetos, sem `?mock`; a página antiga, o painel e os mocks
+      saíram; nome longo um tamanho abaixo para caber na primeira tela
+      (31/12)
+- [x] Deploy de tudo o que estava só no commit local (31/12, a pedido dele)
 - [x] 5 mocks da animação da troca de idioma em `?idioma=1` a `5` (30/12)
 - [x] Ele escolheu a animação terminal (5) da troca de idioma; os outros e
       o painel saíram (30/12)

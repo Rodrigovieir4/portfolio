@@ -8,22 +8,21 @@ import { decodificar } from "@/components/inicio/embaralhar"
 import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
-import { Casos2 } from "./casos/casos-2"
-import { Destaques8 } from "./destaques/destaques-8"
-import { Midia7 } from "./midia/midia-7"
-import { Numeros } from "./mock-cinema"
-import { FichaTecnica } from "./mock-cinema-3"
-import { Historia } from "./mock-cinema-4"
-import { type PropsMock, Surgir } from "./partes"
-import { Proximo4 } from "./proximo/proximo-4"
+import { Casos } from "./casos"
+import { Destaques } from "./destaques"
+import { FichaTecnica } from "./ficha-tecnica"
+import { Historia } from "./historia"
+import { Midia } from "./midia"
+import { Numeros } from "./numeros"
+import { type PropsPagina, Surgir } from "./partes"
+import { Proximo } from "./proximo"
 
 /*
- * A página de projeto montada com as partes que o Rodrigo escolheu (30/12):
- * o topo do mock 3 (com o "código privado" decifrando no fecho da ficha),
- * a mídia 7 (vídeo e o baralho de telas), a história do 4, os destaques 8
- * (um por vez, passando com a rolagem), os números do 1, os casos 2
- * (um por vez, com menu de setas) e o próximo projeto 4 (o `cd ../` do
- * terminal, com a seta 4: maciça, deita no hover).
+ * A página de cada projeto, fechada com o Rodrigo em 31/12: o topo (nome,
+ * resumo e a ficha técnica, com o "código privado" decifrando no fecho),
+ * a mídia (vídeo e o baralho de telas), a história, os destaques (um por
+ * vez, com a rolagem presa enquanto passam), os números, os casos (um por
+ * vez, com menu de setas) e o próximo projeto (o `cd ../` do terminal).
  */
 
 /** O texto chega embaralhado e assenta, como o Jogar do cabeçalho. */
@@ -67,7 +66,7 @@ function Decifrar({ texto }: { texto: string }) {
  * O fecho da ficha técnica, no mono do status: o cadeado e o "código
  * privado" decifrando, ou o link do repositório quando ele é aberto.
  */
-function LinhaCodigo({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
+function LinhaCodigo({ projeto, rotulos }: Omit<PropsPagina, "idioma">) {
   const { codigo, privado } = projeto.links
   const classe =
     "flex w-fit items-center gap-2 py-3 font-mono text-xs text-muted-foreground uppercase"
@@ -93,15 +92,15 @@ function LinhaCodigo({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
 
 /**
  * O ❯ do comando é o caminho de volta (pedido, 31/12, no lugar do "← Todos
- * os projetos"): no hover ou no foco, ele vira para trás e aparece a dica
- * "Voltar", pequena, em vidro fosco.
+ * os projetos"): no hover ou no foco, ele só vira para trás (a dica saiu,
+ * 31/12). O nome "Voltar" fica para o leitor de tela.
  */
-function SetaVoltar({ rotulos }: Pick<PropsMock, "rotulos">) {
+function SetaVoltar({ rotulos }: Pick<PropsPagina, "rotulos">) {
   return (
     <Link
       href="/projetos"
       aria-label={rotulos.voltarCurto}
-      className="group/voltar relative -m-2 rounded-md p-2 font-mono text-sm text-vinho-claro"
+      className="group/voltar -m-2 rounded-md p-2 font-mono text-sm text-vinho-claro"
     >
       <span
         aria-hidden
@@ -109,24 +108,18 @@ function SetaVoltar({ rotulos }: Pick<PropsMock, "rotulos">) {
       >
         ❯
       </span>
-      <span
-        aria-hidden
-        className="pointer-events-none absolute bottom-full left-0 translate-y-0.5 rounded-full border border-foreground/10 bg-foreground/5 px-2.5 py-0.5 text-xs whitespace-nowrap text-foreground/80 opacity-0 backdrop-blur-md transition-[opacity,translate] duration-300 ease-out-expo group-hover/voltar:translate-y-0 group-hover/voltar:opacity-100 group-focus-visible/voltar:translate-y-0 group-focus-visible/voltar:opacity-100 motion-reduce:transition-none"
-      >
-        {rotulos.voltarCurto}
-      </span>
     </Link>
   )
 }
 
 /**
- * O topo do mock 3, com o código no fecho da ficha e só o "ver no ar".
- * Compacto (pedido, 31/12): o topo e a mídia cabem juntos na primeira tela,
- * sem rolar: o resumo desceu para xl, a stack da ficha corre em linha e a
+ * O topo, com o código no fecho da ficha e só o "ver no ar". Compacto
+ * (pedido, 31/12): o topo e a mídia cabem juntos na primeira tela, sem
+ * rolar; o resumo desceu para xl, a stack da ficha corre em linha e a
  * mídia fica logo embaixo. Na abertura, tudo sobe e entra em foco em
  * cascata (31/12): comando, nome, resumo, botão e a ficha ao lado.
  */
-function Topo({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
+function Topo({ projeto, rotulos }: Omit<PropsPagina, "idioma">) {
   return (
     <header className="grid gap-x-12 gap-y-14 lg:grid-cols-12">
       <div className="flex flex-col gap-6 lg:col-span-8">
@@ -136,7 +129,14 @@ function Topo({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
             <Comando semSeta texto={`cd projetos/${projeto.slug}`} />
           </Surgir>
           <Surgir atraso={0.08}>
-            <h1 className="text-6xl font-semibold tracking-tighter text-balance md:text-8xl lg:text-9xl">
+            {/* Nome longo quebra em duas linhas: um tamanho abaixo, para o
+                topo e a mídia ainda caberem na primeira tela. */}
+            <h1
+              className={cn(
+                "text-6xl font-semibold tracking-tighter text-balance md:text-8xl",
+                projeto.nome.length > 12 ? "lg:text-8xl" : "lg:text-9xl",
+              )}
+            >
               {projeto.nome}
             </h1>
           </Surgir>
@@ -168,20 +168,20 @@ function Topo({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
   )
 }
 
-export function Montagem(props: PropsMock) {
+export function PaginaProjeto(props: PropsPagina) {
   const { projeto, rotulos } = props
   return (
     <div className="flex flex-col gap-24 md:gap-32">
       {/* O topo e a mídia juntos, mais perto: cabem na primeira tela. */}
       <div className="flex flex-col gap-10 lg:gap-12">
         <Topo projeto={projeto} rotulos={rotulos} />
-        <Midia7 {...props} />
+        <Midia {...props} />
       </div>
-      <Historia ficha={false} projeto={projeto} rotulos={rotulos} />
-      <Destaques8 {...props} />
+      <Historia projeto={projeto} />
+      <Destaques {...props} />
       <Numeros projeto={projeto} rotulos={rotulos} />
-      <Casos2 {...props} />
-      <Proximo4 projeto={projeto} rotulos={rotulos} />
+      <Casos {...props} />
+      <Proximo projeto={projeto} rotulos={rotulos} />
     </div>
   )
 }

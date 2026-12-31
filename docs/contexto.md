@@ -702,6 +702,25 @@ telas`). Os quadros ficam no campo novo `frames` do projeto; a
       maciça no peso do nome, apontando ↗, que deita para → e acende no
       hover. O nome deixou de decifrar (ele quis algo mais simples): sobe
       de leve e entra em foco logo depois do comando digitado.
+    - A dica "Voltar" do ❯ saiu: "não precisa da tooltip, só da
+      animaçãozinha". No hover ou no foco, só a seta vira para trás; o
+      nome "Voltar" fica para o leitor de tela.
+  - **Versão final (31/12).** "Isso já é a versão definitiva": a montagem
+    virou a página de todos os projetos, sem `?mock`. Mora em
+    `components/projetos/pagina/` (`pagina-projeto.tsx` monta as seções:
+    `ficha-tecnica`, `midia`, `historia`, `destaques` com `use-trava`,
+    `numeros`, `casos` e `proximo`; `dados.ts` traduz o projeto e os
+    rótulos; `ampliada.tsx` é a imagem ampliada). Saíram a página antiga
+    (`projeto-detalhe.tsx` e o `midia-projeto.tsx`), o painel, os mocks do
+    cinema, o ScrollVelocity e o texto `projeto.voltar`, que ficou sem
+    uso. Conferido nos sete projetos, no computador e no celular: sem erro
+    e sem rolagem de lado. O ELOS, de nome longo, quebrava em duas linhas
+    e empurrava a mídia para fora da primeira tela; nome com mais de 12
+    letras usa um tamanho abaixo no computador e cabe numa linha. Topo e
+    mídia cabem na primeira tela nos sete, de 1280×720 a 1920×1080.
+    Subiu no deploy de 31/12, junto com tudo o que estava só no commit
+    local desde 29/12 (Sobre reestruturado, retrato social, casos em
+    mosaico, Jogar de vidro, troca de idioma terminal).
 - **Fatos do Sobre corrigidos** (29/12, lista dele com 14 incoerências; vale
   para o site inteiro):
   - Irlanda era só plano: o Esplêndido roda só em Portugal. Saiu da bio, da
