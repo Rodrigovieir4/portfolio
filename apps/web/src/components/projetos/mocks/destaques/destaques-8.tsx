@@ -5,18 +5,17 @@ import { useEffect, useRef, useState } from "react"
 import { areaDeRolagem } from "@/components/inicio/rolagem"
 import { cn } from "@/lib/utils"
 
-import { Numeros } from "../mock-cinema"
 import { type PropsMock, ROTULO } from "../partes"
 
 /*
- * Destaques 8, "índice" (30/12, escolhido): a seção fica presa e ocupa a
- * tela inteira abaixo do cabeçalho enquanto a rolagem passa os destaques,
- * um por vez: rótulo em cima; embaixo, à esquerda, o número em Anton (com
- * o total à direita) que gira como um odômetro e, à direita, a frase da
- * vez, que sobe e dá lugar à próxima. No computador, o "Em números" entra
- * no palco, no pé da tela; no celular, os números vêm depois. O número
- * ficou mais ou menos da altura da frase (pedido, 31/12: o enorme pesava).
- * Sem movimento, a frase e o número trocam sem animar.
+ * Destaques 8, "índice" (30/12, escolhido): um destaque por vez, rótulo em
+ * cima; embaixo, à esquerda, o número em Anton (com o total à direita) que
+ * gira como um odômetro e, à direita, a frase da vez, que sobe e dá lugar
+ * à próxima. O número fica perto da altura da frase (31/12). A seção não
+ * prende mais a tela (pedido, 31/12): presa, ela tinha de ocupar a tela
+ * inteira, e o widget pequeno deixava um vão embaixo. Agora ela tem a
+ * altura do conteúdo e a rolagem passa as frases enquanto o bloco inteiro
+ * atravessa a tela. Sem movimento, a frase e o número trocam sem animar.
  */
 
 const doisDigitos = (n: number) => String(n).padStart(2, "0")
@@ -33,21 +32,6 @@ const SUBIR = [
   "-translate-y-[7em]",
   "-translate-y-[8em]",
   "-translate-y-[9em]",
-]
-
-/**
- * Rolagem que a seção ganha por frase depois da primeira: 70% de tela cada
- * (literais, pelo Tailwind).
- */
-const CURSO = [
-  "h-0",
-  "h-[70svh]",
-  "h-[140svh]",
-  "h-[210svh]",
-  "h-[280svh]",
-  "h-[350svh]",
-  "h-[420svh]",
-  "h-[490svh]",
 ]
 
 /** O cabeçalho fixo cobre o topo da área de rolagem (o `top-16`). */
@@ -98,22 +82,21 @@ function Indice({ ativo, total }: { ativo: number; total: number }) {
 }
 
 /**
- * Quanto o palco já andou preso sob o cabeçalho (de 0 a 1) diz a frase da
- * vez, cada uma com um trecho igual. O site rola na área do ScrollArea.
+ * A frase da vez sai de onde o bloco está: do topo dele a 85% da tela até
+ * o cabeçalho, cada frase com um trecho igual (uns 175px de rolagem numa
+ * tela de 900px). O site rola na área do ScrollArea.
  */
 function useDaVez(total: number) {
   const secao = useRef<HTMLElement>(null)
-  const palco = useRef<HTMLDivElement>(null)
   const [ativo, setAtivo] = useState(0)
   useEffect(() => {
     const area = areaDeRolagem()
     const el = secao.current
-    const preso = palco.current
-    if (!area || !el || !preso) return
+    if (!area || !el) return
     const medir = () => {
       const r = el.getBoundingClientRect()
-      const curso = r.height - preso.offsetHeight
-      const feito = curso > 0 ? (CABECALHO - r.top) / curso : 0
+      const inicio = area.clientHeight * 0.85
+      const feito = (inicio - r.top) / Math.max(inicio - CABECALHO, 1)
       const vez = Math.floor(Math.min(Math.max(feito, 0), 1) * total)
       setAtivo(Math.min(total - 1, vez))
     }
@@ -125,7 +108,7 @@ function useDaVez(total: number) {
       removeEventListener("resize", medir)
     }
   }, [total])
-  return { ativo, palco, secao }
+  return { ativo, secao }
 }
 
 /** As frases empilhadas no mesmo lugar: a da vez aparece, as outras não. */
@@ -154,39 +137,20 @@ function Frases({ ativo, itens }: { ativo: number; itens: string[] }) {
 
 export function Destaques8({ projeto, rotulos }: PropsMock) {
   const itens = projeto.destaques
-  const { ativo, palco, secao } = useDaVez(itens.length)
-  const numeros = <Numeros projeto={projeto} rotulos={rotulos} />
-  if (itens.length === 0) return numeros
-  const comNumeros = projeto.metricas.length > 0
-  const curso = CURSO[Math.min(itens.length, CURSO.length) - 1]
+  const { ativo, secao } = useDaVez(itens.length)
+  if (itens.length === 0) return null
   return (
-    <>
-      <section ref={secao}>
-        {/* A tela inteira abaixo do cabeçalho: nada vazio embaixo, nem
-            preso nem soltando. */}
-        <div
-          ref={palco}
-          className="sticky top-16 flex h-[calc(100svh-4rem)] flex-col gap-10 border-t border-border pt-10 pb-8"
-        >
-          <h2 className={ROTULO}>{rotulos.destaques}</h2>
-          <div
-            className={cn(
-              "flex flex-1 flex-col justify-end gap-8 lg:grid lg:grid-cols-12 lg:items-end lg:gap-12",
-              comNumeros && "lg:flex-none",
-            )}
-          >
-            <div className="lg:col-span-7">
-              <Indice ativo={ativo} total={itens.length} />
-            </div>
-            <Frases ativo={ativo} itens={itens} />
-          </div>
-          {comNumeros ? (
-            <div className="mt-auto hidden lg:block">{numeros}</div>
-          ) : null}
+    <section
+      ref={secao}
+      className="flex flex-col gap-10 border-t border-border pt-10"
+    >
+      <h2 className={ROTULO}>{rotulos.destaques}</h2>
+      <div className="flex flex-col gap-8 lg:grid lg:grid-cols-12 lg:items-end lg:gap-12">
+        <div className="lg:col-span-7">
+          <Indice ativo={ativo} total={itens.length} />
         </div>
-        <div aria-hidden className={curso} />
-      </section>
-      <div className="lg:hidden">{numeros}</div>
-    </>
+        <Frases ativo={ativo} itens={itens} />
+      </div>
+    </section>
   )
 }

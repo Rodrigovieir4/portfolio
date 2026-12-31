@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils"
 import { Casos2 } from "./casos/casos-2"
 import { Destaques8 } from "./destaques/destaques-8"
 import { Midia7 } from "./midia/midia-7"
+import { Numeros } from "./mock-cinema"
 import { FichaTecnica } from "./mock-cinema-3"
 import { Historia } from "./mock-cinema-4"
 import { type PropsMock, Voltar } from "./partes"
@@ -19,7 +20,7 @@ import { Proximo4 } from "./proximo/proximo-4"
  * A página de projeto montada com as partes que o Rodrigo escolheu (30/12):
  * o topo do mock 3 (com o "código privado" decifrando no fecho da ficha),
  * a mídia 7 (vídeo e o baralho de telas), a história do 4, os destaques 8
- * (presos, um por vez, com os números do 1 no pé do palco), os casos 2
+ * (um por vez, passando com a rolagem), os números do 1, os casos 2
  * (um por vez, com menu de setas) e o próximo projeto 4 (o `cd ../` do
  * terminal, com a seta 4: maciça, deita no hover).
  */
@@ -134,6 +135,7 @@ export function Montagem(props: PropsMock) {
       <Midia7 {...props} />
       <Historia ficha={false} projeto={projeto} rotulos={rotulos} />
       <Destaques8 {...props} />
+      <Numeros projeto={projeto} rotulos={rotulos} />
       <Casos2 {...props} />
       <Proximo4 projeto={projeto} rotulos={rotulos} />
     </div>

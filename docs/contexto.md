@@ -651,8 +651,14 @@ telas`). Os quadros ficam no campo novo `frames` do projeto; a
       diminuísse o número". Voltou o layout anterior (número e frase em
       cima, "Em números" no pé do palco no computador), com o número em
       `text-8xl`/`lg:text-9xl`, perto da altura da frase. Os tokens
-      `text-palco` saíram. Com o número pequeno, sobra folga no palco
-      entre a frase e os números.
+      `text-palco` saíram.
+    - Destaques 8 sem tela presa: com o número pequeno, a tela presa
+      (que precisa ocupar a tela inteira para não mostrar vazio embaixo
+      enquanto está presa) deixava um vão grande; ele quis o widget igual,
+      sem o vão. A seção passou a ter a altura do conteúdo e a frase da vez
+      troca com a rolagem enquanto o bloco atravessa a tela (do topo a 85%
+      da tela até o cabeçalho, uns 175px por frase numa tela de 900px).
+      "Em números" voltou a ser seção própria, logo depois.
     - Próximo 4: ele não gostou da seta desenhada; das cinco geradas
       (círculo, tecla Enter, cascata, cheia e laser), escolheu a 4: seta
       maciça no peso do nome, apontando ↗, que deita para → e acende no
