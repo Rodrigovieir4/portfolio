@@ -33,20 +33,34 @@ import {
 
 type Props = Omit<PropsMock, "idioma">
 
-/** O fio de cima de um bloco, com um trecho de laser vinho na ponta. */
-function FioLaser() {
+/**
+ * O fio de cima de um bloco, com um trecho de laser vinho na ponta. Na
+ * ficha ele fica à direita, em cima do status (31/12).
+ */
+function FioLaser({ direita = false }: { direita?: boolean }) {
   return (
     <span
       aria-hidden
-      className="absolute -top-px left-0 h-px w-10 bg-vinho-claro luz-vinho-fraca"
+      className={cn(
+        "absolute -top-px h-px w-10 bg-vinho-claro luz-vinho-fraca",
+        direita ? "right-0" : "left-0",
+      )}
     />
   )
 }
 
-/** Status (ponto pulsando se está no ar) à esquerda; período e mercados. */
+/**
+ * Período e mercados à esquerda; o status (ponto pulsando se está no ar) à
+ * direita (pedido, 31/12: antes era o contrário).
+ */
 function LinhaEstado({ projeto }: Pick<Props, "projeto">) {
   return (
     <p className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-border py-3 font-mono text-xs text-muted-foreground uppercase">
+      <span>
+        {projeto.periodo}
+        <span className="text-vinho-claro"> · </span>
+        {projeto.mercados.join(" · ")}
+      </span>
       <span
         className={cn(
           "flex items-center gap-2",
@@ -57,11 +71,6 @@ function LinhaEstado({ projeto }: Pick<Props, "projeto">) {
           <span className="size-1.5 animate-pulse rounded-full bg-vinho-claro" />
         ) : null}
         {projeto.status}
-      </span>
-      <span>
-        {projeto.periodo}
-        <span className="text-vinho-claro"> · </span>
-        {projeto.mercados.join(" · ")}
       </span>
     </p>
   )
@@ -90,7 +99,7 @@ export function FichaTecnica({
 }: Props & { children?: ReactNode; className?: string }) {
   return (
     <div className={cn("relative border-t border-border", className)}>
-      <FioLaser />
+      <FioLaser direita />
       <LinhaEstado projeto={projeto} />
       <dl>
         <Linha rotulo={rotulos.papel}>{projeto.papel}</Linha>

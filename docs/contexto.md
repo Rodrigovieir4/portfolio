@@ -684,6 +684,14 @@ telas`). Os quadros ficam no campo novo `frames` do projeto; a
       projetos e cinco telas (1280×720 a 1920×1080): cabe em todas.
     - Casos: o que ainda se mexia era o vídeo do caso rodando no lugar da
       foto. Agora é só foto, parada.
+    - Ficha técnica: período e mercados à esquerda, "No ar" à direita, e o
+      trecho de laser do fio de cima acompanha, em cima do "No ar".
+    - Mídia: no hover, o laser do Jogar dá a volta na borda do vídeo e da
+      carta de cima, com 2 px e brilho vinho para aparecer sobre telas
+      claras.
+    - Abertura da página: tudo sobe e entra em foco em cascata (comando,
+      nome, resumo, botão e ficha; depois o vídeo e o baralho), com o
+      `Surgir` das partes. A cascata leva cerca de 1,4 s.
     - Próximo 4: ele não gostou da seta desenhada; das cinco geradas
       (círculo, tecla Enter, cascata, cheia e laser), escolheu a 4: seta
       maciça no peso do nome, apontando ↗, que deita para → e acende no

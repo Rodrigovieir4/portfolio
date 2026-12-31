@@ -14,7 +14,7 @@ import { maquinaLeve } from "@/components/inicio/capacidade"
 import { Ampliada } from "@/components/projetos/midia-projeto"
 import { cn } from "@/lib/utils"
 
-import { type PropsMock } from "../partes"
+import { type PropsMock, Surgir } from "../partes"
 
 /*
  * Mídia 7, "baralho" (30/12, escolhida em 31/12): as telas viram uma pilha
@@ -29,8 +29,9 @@ import { type PropsMock } from "../partes"
  * mídia estreita para caber com o topo na primeira tela, sem rolar (31/12;
  * a conta supõe o topo com uns 31rem, folga incluída; sem vídeo, o
  * baralho sozinho também estreita pela altura). Sem moldura nem borda
- * (pedido, 31/12): só o vídeo e as fotos, de canto arredondado; o laser
- * ainda corre na borda da carta de cima no hover. Clicar sem arrastar
+ * (pedido, 31/12): só o vídeo e as fotos, de canto arredondado; no hover,
+ * o laser do Jogar dá a volta na borda do vídeo e da carta de cima. Na
+ * abertura, o vídeo e o baralho sobem depois do topo. Clicar sem arrastar
  * amplia a carta de cima.
  */
 
@@ -178,7 +179,7 @@ function Face({ carta, controle }: { carta: DadosCarta; controle: Controle }) {
       </span>
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-0 borda-laser rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100"
+        className="pointer-events-none absolute inset-0 borda-laser rounded-2xl p-0.5 opacity-0 drop-shadow-sm drop-shadow-vinho-claro/60 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100"
       />
     </button>
   )
@@ -335,9 +336,9 @@ function Baralho({
   return (
     <div
       className={cn(
-        "flex flex-col gap-4 lg:col-span-5 lg:self-center",
+        "flex flex-col gap-4",
         solto &&
-          "mx-auto w-full max-w-3xl lg:col-span-12 lg:max-w-[min(48rem,calc((100svh-38rem)*1.6))]",
+          "mx-auto w-full max-w-3xl lg:max-w-[min(48rem,calc((100svh-38rem)*1.6))]",
       )}
     >
       {/* A folga em volta deixa as cartas de baixo aparecerem giradas. */}
@@ -386,17 +387,33 @@ export function Midia7(props: PropsMock) {
       aria-label={rotulos.midia.galeria}
       className="flex flex-col gap-8 lg:mx-auto lg:grid lg:w-full lg:max-w-[calc((100svh-31rem)*3.05+4.3rem)] lg:grid-cols-12 lg:gap-10"
     >
+      {/* Entram depois do topo, um após o outro (31/12). */}
       {projeto.video ? (
-        <VideoMudo
-          {...props}
+        <Surgir
+          atraso={0.45}
           className={cn(
-            "rounded-2xl lg:self-start",
+            "group/video relative rounded-2xl lg:self-start",
             temFotos ? "lg:col-span-7" : "lg:col-span-12",
           )}
-        />
+        >
+          <VideoMudo {...props} className="rounded-2xl" />
+          {/* O laser do Jogar dá a volta na borda no hover (31/12), com 2 px
+              e brilho para aparecer sobre telas claras. */}
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-0 borda-laser rounded-2xl p-0.5 opacity-0 drop-shadow-sm drop-shadow-vinho-claro/60 transition-opacity duration-500 group-focus-within/video:opacity-100 group-hover/video:opacity-100"
+          />
+        </Surgir>
       ) : null}
       {temFotos ? (
-        <Baralho projeto={projeto} rotulos={rotulos} solto={!projeto.video} />
+        <Surgir
+          atraso={0.55}
+          className={
+            projeto.video ? "lg:col-span-5 lg:self-center" : "lg:col-span-12"
+          }
+        >
+          <Baralho projeto={projeto} rotulos={rotulos} solto={!projeto.video} />
+        </Surgir>
       ) : null}
     </section>
   )

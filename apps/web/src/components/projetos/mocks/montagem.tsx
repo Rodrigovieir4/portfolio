@@ -14,7 +14,7 @@ import { Midia7 } from "./midia/midia-7"
 import { Numeros } from "./mock-cinema"
 import { FichaTecnica } from "./mock-cinema-3"
 import { Historia } from "./mock-cinema-4"
-import { type PropsMock } from "./partes"
+import { type PropsMock, Surgir } from "./partes"
 import { Proximo4 } from "./proximo/proximo-4"
 
 /*
@@ -123,42 +123,47 @@ function SetaVoltar({ rotulos }: Pick<PropsMock, "rotulos">) {
  * O topo do mock 3, com o código no fecho da ficha e só o "ver no ar".
  * Compacto (pedido, 31/12): o topo e a mídia cabem juntos na primeira tela,
  * sem rolar: o resumo desceu para xl, a stack da ficha corre em linha e a
- * mídia fica logo embaixo.
+ * mídia fica logo embaixo. Na abertura, tudo sobe e entra em foco em
+ * cascata (31/12): comando, nome, resumo, botão e a ficha ao lado.
  */
 function Topo({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
   return (
     <header className="grid gap-x-12 gap-y-14 lg:grid-cols-12">
       <div className="flex flex-col gap-6 lg:col-span-8">
         <div className="flex flex-col gap-4">
-          <div className="flex items-baseline gap-2">
+          <Surgir className="flex items-baseline gap-2">
             <SetaVoltar rotulos={rotulos} />
             <Comando semSeta texto={`cd projetos/${projeto.slug}`} />
-          </div>
-          <h1 className="text-6xl font-semibold tracking-tighter text-balance md:text-8xl lg:text-9xl">
-            {projeto.nome}
-          </h1>
+          </Surgir>
+          <Surgir atraso={0.08}>
+            <h1 className="text-6xl font-semibold tracking-tighter text-balance md:text-8xl lg:text-9xl">
+              {projeto.nome}
+            </h1>
+          </Surgir>
         </div>
-        <p className="max-w-2xl text-lg leading-snug text-pretty text-muted-foreground md:text-xl">
-          {projeto.resumo}
-        </p>
+        <Surgir atraso={0.18}>
+          <p className="max-w-2xl text-lg leading-snug text-pretty text-muted-foreground md:text-xl">
+            {projeto.resumo}
+          </p>
+        </Surgir>
         {projeto.links.demo ? (
-          <a
-            href={projeto.links.demo}
-            target="_blank"
-            rel="noreferrer"
-            className="w-fit rounded-full bg-vinho px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-vinho-claro"
-          >
-            {rotulos.verNoAr} ↗
-          </a>
+          <Surgir atraso={0.26}>
+            <a
+              href={projeto.links.demo}
+              target="_blank"
+              rel="noreferrer"
+              className="w-fit rounded-full bg-vinho px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-vinho-claro"
+            >
+              {rotulos.verNoAr} ↗
+            </a>
+          </Surgir>
         ) : null}
       </div>
-      <FichaTecnica
-        className="lg:col-span-4 lg:self-end"
-        projeto={projeto}
-        rotulos={rotulos}
-      >
-        <LinhaCodigo projeto={projeto} rotulos={rotulos} />
-      </FichaTecnica>
+      <Surgir atraso={0.3} className="lg:col-span-4 lg:self-end">
+        <FichaTecnica projeto={projeto} rotulos={rotulos}>
+          <LinhaCodigo projeto={projeto} rotulos={rotulos} />
+        </FichaTecnica>
+      </Surgir>
     </header>
   )
 }

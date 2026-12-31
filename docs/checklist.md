@@ -104,6 +104,8 @@ Trabalho do agente:
       foto parada nos casos; voltar no ❯ do `cd` com dica (31/12)
 - [x] Dica "Voltar" em vidro fosco; topo e mídia na primeira tela; casos
       só com foto, sem vídeo (31/12)
+- [x] "No ar" à direita com o laser em cima; laser do Jogar na borda da
+      mídia no hover; abertura do topo em cascata (31/12)
 - [ ] Fechar a versão final da página de projeto (a montagem vira a
       página); os outros, o painel e os componentes que sobrarem saem
 - [x] 5 mocks da animação da troca de idioma em `?idioma=1` a `5` (30/12)
