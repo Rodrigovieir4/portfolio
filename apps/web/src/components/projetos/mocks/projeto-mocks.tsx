@@ -92,7 +92,7 @@ export function ProjetoMocks({
   return (
     <>
       {nova ? (
-        <article className="mx-auto max-w-7xl px-4 pt-24 pb-24 lg:px-8 lg:pt-28">
+        <article className="mx-auto max-w-7xl px-4 pt-24 pb-24 lg:px-8">
           <Montagem {...props} />
         </article>
       ) : (

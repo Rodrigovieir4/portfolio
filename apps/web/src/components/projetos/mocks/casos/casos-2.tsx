@@ -14,14 +14,14 @@ import { type PropsMock, ROTULO } from "../partes"
 /*
  * Casos 2, "um por vez" (31/12, escolhido): na rima dos destaques 8, um
  * caso por vez. À esquerda, a foto do caso numa moldura parada, que só
- * troca a imagem (com vídeo, ele roda mudo no lugar dela); à direita, o
- * texto, que passa, e o número do caso em Anton girando
+ * troca a imagem (só foto, sem vídeo); à direita, o texto, que passa, e o
+ * número do caso em Anton girando
  * como o odômetro e, embaixo, data, título, resumo e números. Sem prender
  * a rolagem (pedido, 31/12): quem passa é o menu ao lado do rótulo, com as
  * setas em traço (as da mídia) e um traço por caso, que leva direto a ele;
  * as setas do teclado também passam, e o foco do Tab mostra o caso focado.
  * Clicar na foto ou no texto abre o caso. Sem movimento, troca sem animar;
- * em máquina fraca, também sem desfoque e sem vídeo.
+ * em máquina fraca, também sem desfoque.
  */
 
 const PARADO = "(prefers-reduced-motion: reduce)"
@@ -47,7 +47,7 @@ const SUBIR = [
 
 const nadaMuda = () => () => {}
 
-/** Sem movimento ou em máquina fraca: sem desfoque e sem vídeo. */
+/** Sem movimento ou em máquina fraca: sem desfoque. */
 function useCalmo() {
   return useSyncExternalStore(
     nadaMuda,
@@ -158,12 +158,12 @@ function Menu(props: {
 
 /**
  * A moldura da foto fica parada (pedido, 31/12: "a foto fixa, não rolando
- * e passando"): só a imagem troca no lugar, num esmaecer. Prints em pé
- * ficam presos no canto de cima, onde está o título da tela. Com vídeo, ele
- * roda mudo no lugar da foto do caso da vez.
+ * e passando"): só a imagem troca no lugar, num esmaecer. Só foto: o vídeo
+ * do caso rodando no lugar dela era o que ainda se mexia (31/12). Prints em
+ * pé ficam presos no canto de cima, onde está o título da tela.
  */
-function Foto(props: { ativo: number; calmo: boolean; casos: CasoCartao[] }) {
-  const { ativo, calmo, casos } = props
+function Foto(props: { ativo: number; casos: CasoCartao[] }) {
+  const { ativo, casos } = props
   const vez = casos[ativo]
   if (!vez) return null
   return (
@@ -189,17 +189,6 @@ function Foto(props: { ativo: number; calmo: boolean; casos: CasoCartao[] }) {
             />
           ) : null,
         )}
-        {vez.video && !calmo ? (
-          <video
-            key={vez.slug}
-            src={vez.video}
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="absolute inset-0 size-full object-cover object-left-top"
-          />
-        ) : null}
       </span>
       <span className="pointer-events-none absolute inset-0 borda-laser rounded-3xl opacity-0 transition-opacity duration-500 group-has-[a:focus-visible]/caso:opacity-100 group-has-[a:hover]/caso:opacity-100" />
     </Link>
@@ -301,7 +290,7 @@ function Textos({ ativo, calmo, casos, ir, ler }: PropsPilha) {
 function Pilha(props: PropsPilha) {
   return (
     <div className="group/caso flex flex-col gap-5 lg:grid lg:h-[min(34rem,68svh)] lg:grid-cols-12 lg:gap-12">
-      <Foto ativo={props.ativo} calmo={props.calmo} casos={props.casos} />
+      <Foto ativo={props.ativo} casos={props.casos} />
       <Textos {...props} />
     </div>
   )

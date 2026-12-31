@@ -46,7 +46,7 @@ function FioLaser() {
 /** Status (ponto pulsando se está no ar) à esquerda; período e mercados. */
 function LinhaEstado({ projeto }: Pick<Props, "projeto">) {
   return (
-    <p className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-border py-4 font-mono text-xs text-muted-foreground uppercase">
+    <p className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-border py-3 font-mono text-xs text-muted-foreground uppercase">
       <span
         className={cn(
           "flex items-center gap-2",
@@ -70,14 +70,18 @@ function LinhaEstado({ projeto }: Pick<Props, "projeto">) {
 /** Uma linha da ficha: o rótulo em mono numa coluna fixa e o valor. */
 function Linha({ children, rotulo }: { children: ReactNode; rotulo: string }) {
   return (
-    <div className="grid grid-cols-[6.5rem_1fr] items-baseline gap-4 border-b border-border py-4">
+    <div className="grid grid-cols-[6.5rem_1fr] items-baseline gap-4 border-b border-border py-3">
       <dt className={ROTULO}>{rotulo}</dt>
       <dd className="text-sm text-pretty text-foreground/85">{children}</dd>
     </div>
   )
 }
 
-/** A ficha técnica do topo: linhas finas, valores sem enfeite. */
+/**
+ * A ficha técnica do topo: linhas finas, valores sem enfeite. A stack corre
+ * em linha, quebrando onde precisar (31/12: em duas colunas ela esticava a
+ * ficha e o topo não cabia com a mídia na primeira tela).
+ */
 export function FichaTecnica({
   children,
   className,
@@ -92,7 +96,7 @@ export function FichaTecnica({
         <Linha rotulo={rotulos.papel}>{projeto.papel}</Linha>
         <Linha rotulo={rotulos.cliente}>{projeto.cliente}</Linha>
         <Linha rotulo={rotulos.stack}>
-          <ul className="grid grid-cols-[auto_auto] justify-start gap-x-6 gap-y-1.5 font-mono text-xs text-muted-foreground">
+          <ul className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-muted-foreground">
             {projeto.stack.map((item) => (
               <li key={item}>{item}</li>
             ))}

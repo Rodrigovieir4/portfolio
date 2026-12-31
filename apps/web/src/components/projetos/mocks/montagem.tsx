@@ -70,7 +70,7 @@ function Decifrar({ texto }: { texto: string }) {
 function LinhaCodigo({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
   const { codigo, privado } = projeto.links
   const classe =
-    "flex w-fit items-center gap-2 py-4 font-mono text-xs text-muted-foreground uppercase"
+    "flex w-fit items-center gap-2 py-3 font-mono text-xs text-muted-foreground uppercase"
   if (privado)
     return (
       <p className={classe}>
@@ -93,13 +93,14 @@ function LinhaCodigo({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
 
 /**
  * O ❯ do comando é o caminho de volta (pedido, 31/12, no lugar do "← Todos
- * os projetos"): no hover ou no foco, ele vira para trás e aparece a dica.
+ * os projetos"): no hover ou no foco, ele vira para trás e aparece a dica
+ * "Voltar", pequena, em vidro fosco.
  */
 function SetaVoltar({ rotulos }: Pick<PropsMock, "rotulos">) {
   return (
     <Link
       href="/projetos"
-      aria-label={rotulos.voltar}
+      aria-label={rotulos.voltarCurto}
       className="group/voltar relative -m-2 rounded-md p-2 font-mono text-sm text-vinho-claro"
     >
       <span
@@ -110,20 +111,25 @@ function SetaVoltar({ rotulos }: Pick<PropsMock, "rotulos">) {
       </span>
       <span
         aria-hidden
-        className="pointer-events-none absolute bottom-full left-0 translate-y-1 rounded-md border border-border bg-card px-2.5 py-1.5 text-xs whitespace-nowrap text-foreground opacity-0 shadow-lg shadow-void/60 transition-[opacity,translate] duration-300 ease-out-expo group-hover/voltar:translate-y-0 group-hover/voltar:opacity-100 group-focus-visible/voltar:translate-y-0 group-focus-visible/voltar:opacity-100 motion-reduce:transition-none"
+        className="pointer-events-none absolute bottom-full left-0 translate-y-0.5 rounded-full border border-foreground/10 bg-foreground/5 px-2.5 py-0.5 text-xs whitespace-nowrap text-foreground/80 opacity-0 backdrop-blur-md transition-[opacity,translate] duration-300 ease-out-expo group-hover/voltar:translate-y-0 group-hover/voltar:opacity-100 group-focus-visible/voltar:translate-y-0 group-focus-visible/voltar:opacity-100 motion-reduce:transition-none"
       >
-        {rotulos.voltar}
+        {rotulos.voltarCurto}
       </span>
     </Link>
   )
 }
 
-/** O topo do mock 3, com o código no fecho da ficha e só o "ver no ar". */
+/**
+ * O topo do mock 3, com o código no fecho da ficha e só o "ver no ar".
+ * Compacto (pedido, 31/12): o topo e a mídia cabem juntos na primeira tela,
+ * sem rolar: o resumo desceu para xl, a stack da ficha corre em linha e a
+ * mídia fica logo embaixo.
+ */
 function Topo({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
   return (
     <header className="grid gap-x-12 gap-y-14 lg:grid-cols-12">
-      <div className="flex flex-col gap-8 lg:col-span-8">
-        <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-6 lg:col-span-8">
+        <div className="flex flex-col gap-4">
           <div className="flex items-baseline gap-2">
             <SetaVoltar rotulos={rotulos} />
             <Comando semSeta texto={`cd projetos/${projeto.slug}`} />
@@ -132,7 +138,7 @@ function Topo({ projeto, rotulos }: Omit<PropsMock, "idioma">) {
             {projeto.nome}
           </h1>
         </div>
-        <p className="max-w-2xl text-xl leading-snug text-pretty text-muted-foreground md:text-2xl">
+        <p className="max-w-2xl text-lg leading-snug text-pretty text-muted-foreground md:text-xl">
           {projeto.resumo}
         </p>
         {projeto.links.demo ? (
@@ -161,8 +167,11 @@ export function Montagem(props: PropsMock) {
   const { projeto, rotulos } = props
   return (
     <div className="flex flex-col gap-24 md:gap-32">
-      <Topo projeto={projeto} rotulos={rotulos} />
-      <Midia7 {...props} />
+      {/* O topo e a mídia juntos, mais perto: cabem na primeira tela. */}
+      <div className="flex flex-col gap-10 lg:gap-12">
+        <Topo projeto={projeto} rotulos={rotulos} />
+        <Midia7 {...props} />
+      </div>
       <Historia ficha={false} projeto={projeto} rotulos={rotulos} />
       <Destaques8 {...props} />
       <Numeros projeto={projeto} rotulos={rotulos} />

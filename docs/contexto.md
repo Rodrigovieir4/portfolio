@@ -673,6 +673,17 @@ telas`). Os quadros ficam no campo novo `frames` do projeto; a
     - Topo: saiu o "← Todos os projetos". O ❯ do `cd projetos/{slug}`
       virou o link de volta: no hover ou no foco ele vira para trás (❮) e
       aparece a dica "Todos os projetos". `Comando` ganhou `semSeta`.
+  - Ajustes de 31/12 (última rodada):
+    - Dica do ❯: só "Voltar" (texto novo `voltarCurto`: Voltar, Back,
+      Volver), pequena, em vidro fosco (pílula translúcida com desfoque).
+    - Topo e mídia cabem juntos na primeira tela, sem rolar: menos espaço
+      entre os dois (gap 12 em vez de 32), resumo em xl, linhas da ficha
+      mais baixas e a stack correndo em linha em vez de duas colunas. Em
+      tela baixa, a mídia estreita pela altura (a conta supõe o topo com
+      uns 31rem); sem vídeo, o baralho sozinho também. Medido em quatro
+      projetos e cinco telas (1280×720 a 1920×1080): cabe em todas.
+    - Casos: o que ainda se mexia era o vídeo do caso rodando no lugar da
+      foto. Agora é só foto, parada.
     - Próximo 4: ele não gostou da seta desenhada; das cinco geradas
       (círculo, tecla Enter, cascata, cheia e laser), escolheu a 4: seta
       maciça no peso do nome, apontando ↗, que deita para → e acende no

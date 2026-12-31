@@ -391,6 +391,7 @@
   },
   "projeto": {
     "voltar": "Todos os projetos",
+    "voltarCurto": "Voltar",
     "hoje": "hoje",
     "papel": "Meu papel",
     "cliente": "Cliente",

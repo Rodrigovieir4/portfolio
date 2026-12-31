@@ -67,6 +67,8 @@ export interface RotulosProjetoMock {
   stack: string
   verNoAr: string
   voltar: string
+  /** "Voltar", na dica do ❯ do topo da montagem. */
+  voltarCurto: string
 }
 
 export interface PropsMock {

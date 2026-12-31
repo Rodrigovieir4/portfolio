@@ -25,7 +25,10 @@ import { type PropsMock } from "../partes"
  * volta por baixo, para o fundo; as setas em traço e as setas do teclado
  * fazem o mesmo (a da esquerda puxa a carta do fundo de volta para cima).
  * Contador em mono. No lg, o vídeo fica ao lado
- * (7 colunas e o baralho em 5); no celular, em cima. Sem moldura nem borda
+ * (7 colunas e o baralho em 5); no celular, em cima. Em tela baixa, a
+ * mídia estreita para caber com o topo na primeira tela, sem rolar (31/12;
+ * a conta supõe o topo com uns 31rem, folga incluída; sem vídeo, o
+ * baralho sozinho também estreita pela altura). Sem moldura nem borda
  * (pedido, 31/12): só o vídeo e as fotos, de canto arredondado; o laser
  * ainda corre na borda da carta de cima no hover. Clicar sem arrastar
  * amplia a carta de cima.
@@ -333,7 +336,8 @@ function Baralho({
     <div
       className={cn(
         "flex flex-col gap-4 lg:col-span-5 lg:self-center",
-        solto && "mx-auto w-full max-w-3xl lg:col-span-12",
+        solto &&
+          "mx-auto w-full max-w-3xl lg:col-span-12 lg:max-w-[min(48rem,calc((100svh-38rem)*1.6))]",
       )}
     >
       {/* A folga em volta deixa as cartas de baixo aparecerem giradas. */}
@@ -380,7 +384,7 @@ export function Midia7(props: PropsMock) {
   return (
     <section
       aria-label={rotulos.midia.galeria}
-      className="flex flex-col gap-8 lg:grid lg:grid-cols-12 lg:gap-10"
+      className="flex flex-col gap-8 lg:mx-auto lg:grid lg:w-full lg:max-w-[calc((100svh-31rem)*3.05+4.3rem)] lg:grid-cols-12 lg:gap-10"
     >
       {projeto.video ? (
         <VideoMudo

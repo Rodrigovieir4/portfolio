@@ -391,6 +391,7 @@
   },
   "projeto": {
     "voltar": "All projects",
+    "voltarCurto": "Back",
     "hoje": "today",
     "papel": "My role",
     "cliente": "Client",

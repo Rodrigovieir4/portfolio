@@ -28,6 +28,7 @@ async function rotulosDoMock(): Promise<RotulosProjetoMock> {
     "stack",
     "verNoAr",
     "voltar",
+    "voltarCurto",
   ] as const
   return {
     ...(Object.fromEntries(chaves.map((k) => [k, t(k)])) as Record<
