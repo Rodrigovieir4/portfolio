@@ -8,11 +8,12 @@ import { cn } from "@/lib/utils"
 import { type PropsMock, ROTULO } from "../partes"
 
 /*
- * Destaques 8, "índice" (30/12, escolhido): a seção fica presa no meio da
- * tela enquanto a rolagem passa os destaques, um por vez. À esquerda,
- * parado, um número enorme em Anton (com o total à direita) que gira como
- * um odômetro; à direita, na altura dele, a frase da vez, que sobe e dá
- * lugar à próxima.
+ * Destaques 8, "índice" (30/12, escolhido): a seção fica presa e ocupa a
+ * tela inteira abaixo do cabeçalho enquanto a rolagem passa os destaques,
+ * um por vez: rótulo em cima; embaixo, à esquerda, um número enorme em
+ * Anton (com o total à direita) que gira como um odômetro e, à direita, a
+ * frase da vez, que sobe e dá lugar à próxima. Sem faixa vazia em momento
+ * nenhum (pedido, 31/12): o número cresce com a tela para enchê-la.
  * Sem movimento, a frase e o número trocam sem animar.
  */
 
@@ -34,8 +35,7 @@ const SUBIR = [
 
 /**
  * Rolagem que a seção ganha por frase depois da primeira: 70% de tela cada
- * (literais, pelo Tailwind). O palco preso tem a altura do conteúdo, então
- * quando ele solta o próximo bloco vem logo embaixo, sem um vão de tela.
+ * (literais, pelo Tailwind).
  */
 const CURSO = [
   "h-0",
@@ -48,7 +48,7 @@ const CURSO = [
   "h-[490svh]",
 ]
 
-/** O cabeçalho fixo cobre o topo da área de rolagem. */
+/** O cabeçalho fixo cobre o topo da área de rolagem (o `top-16`). */
 const CABECALHO = 64
 
 /** Um algarismo do odômetro: a fita de 0 a 9 corre até o valor. */
@@ -76,7 +76,7 @@ function Indice({ ativo, total }: { ativo: number; total: number }) {
   return (
     <p
       aria-hidden
-      className="flex items-start gap-3 font-numeros text-8xl leading-none lg:text-fluid-mega"
+      className="flex items-start gap-3 font-numeros text-palco leading-none lg:translate-y-[0.07em] lg:text-palco-lg"
     >
       <span className="flex">
         <span className="text-muted-foreground/40">
@@ -96,9 +96,8 @@ function Indice({ ativo, total }: { ativo: number; total: number }) {
 }
 
 /**
- * O palco fica preso no meio da área abaixo do cabeçalho; quanto ele já
- * andou presa (de 0 a 1) diz a frase da vez, cada uma com um trecho igual.
- * O site rola na área do ScrollArea.
+ * Quanto o palco já andou preso sob o cabeçalho (de 0 a 1) diz a frase da
+ * vez, cada uma com um trecho igual. O site rola na área do ScrollArea.
  */
 function useDaVez(total: number) {
   const secao = useRef<HTMLElement>(null)
@@ -110,13 +109,9 @@ function useDaVez(total: number) {
     const preso = palco.current
     if (!area || !el || !preso) return
     const medir = () => {
-      const alto = preso.offsetHeight
-      const vao = area.clientHeight + CABECALHO - alto
-      const topo = Math.max(CABECALHO, vao / 2)
       const r = el.getBoundingClientRect()
-      const curso = r.height - alto
-      const feito = curso > 0 ? (topo - r.top) / curso : 0
-      preso.style.top = `${topo}px`
+      const curso = r.height - preso.offsetHeight
+      const feito = curso > 0 ? (CABECALHO - r.top) / curso : 0
       const vez = Math.floor(Math.min(Math.max(feito, 0), 1) * total)
       setAtivo(Math.min(total - 1, vez))
     }
@@ -134,13 +129,13 @@ function useDaVez(total: number) {
 /** As frases empilhadas no mesmo lugar: a da vez aparece, as outras não. */
 function Frases({ ativo, itens }: { ativo: number; itens: string[] }) {
   return (
-    <ol className="grid max-w-3xl lg:col-span-8">
+    <ol className="grid max-w-3xl lg:col-span-5">
       {itens.map((item, i) => (
         <li
           key={item}
           aria-current={i === ativo || undefined}
           className={cn(
-            "col-start-1 row-start-1 self-center text-2xl leading-snug tracking-tight text-balance transition-[translate,opacity,filter] duration-700 ease-out-expo motion-reduce:transition-none md:text-4xl",
+            "col-start-1 row-start-1 self-end text-3xl leading-snug tracking-tight text-balance transition-[translate,opacity,filter] duration-700 ease-out-expo motion-reduce:transition-none md:text-4xl",
             i === ativo
               ? "opacity-100"
               : "pointer-events-none opacity-0 blur-sm",
@@ -162,14 +157,15 @@ export function Destaques8({ projeto, rotulos }: PropsMock) {
   const curso = CURSO[Math.min(itens.length, CURSO.length) - 1]
   return (
     <section ref={secao}>
-      {/* O topo exato (meio da tela) vem do useDaVez. */}
+      {/* A tela inteira abaixo do cabeçalho: nada vazio embaixo, nem preso
+          nem soltando. */}
       <div
         ref={palco}
-        className="sticky top-16 flex flex-col gap-10 border-t border-border pt-10"
+        className="sticky top-16 flex h-[calc(100svh-4rem)] flex-col gap-10 border-t border-border pt-10 pb-8"
       >
         <h2 className={ROTULO}>{rotulos.destaques}</h2>
-        <div className="flex flex-col gap-8 lg:grid lg:grid-cols-12 lg:items-center lg:gap-12">
-          <div className="lg:col-span-4">
+        <div className="flex flex-1 flex-col justify-end gap-8 lg:grid lg:grid-cols-12 lg:items-end lg:gap-12">
+          <div className="lg:col-span-7">
             <Indice ativo={ativo} total={itens.length} />
           </div>
           <Frases ativo={ativo} itens={itens} />

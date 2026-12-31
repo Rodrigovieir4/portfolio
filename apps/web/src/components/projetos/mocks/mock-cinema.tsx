@@ -55,7 +55,10 @@ export function FaixaStack({ stack }: { stack: string[] }) {
   )
 }
 
-/** Uma seção: fio em cima, rótulo preso à esquerda e o conteúdo ao lado. */
+/**
+ * Uma seção: fio em cima, rótulo parado à esquerda e o conteúdo ao lado. O
+ * rótulo não acompanha a rolagem (preso, ele parecia se arrastar; 31/12).
+ */
 export function Secao({
   children,
   lado,
@@ -65,7 +68,7 @@ export function Secao({
 }) {
   return (
     <section className="grid gap-8 border-t border-border pt-10 lg:grid-cols-12 lg:gap-12">
-      <div className="self-start lg:sticky lg:top-28 lg:col-span-3">{lado}</div>
+      <div className="lg:col-span-3">{lado}</div>
       <div className="lg:col-span-9">{children}</div>
     </section>
   )

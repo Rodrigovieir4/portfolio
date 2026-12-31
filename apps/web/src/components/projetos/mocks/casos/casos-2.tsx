@@ -1,251 +1,394 @@
 "use client"
 
 import Image from "next/image"
-import { type RefObject, useEffect, useRef } from "react"
+import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 
 import { type CasoCartao } from "@/components/casos/cartao-caso"
 import { maquinaLeve } from "@/components/inicio/capacidade"
 import { areaDeRolagem } from "@/components/inicio/rolagem"
 import { Link } from "@/i18n/navigation"
+import { cn } from "@/lib/utils"
 
 import { type PropsMock, ROTULO } from "../partes"
 
 /*
- * Casos 2, "linha do tempo" (30/12): um fio fino à esquerda que se enche de
- * vinho conforme a rolagem desce, com a ponta acesa como o laser da
- * trajetória do início. Cada caso é um marco: o ponto, o ❯ e o número
- * principal (em Anton) acendem quando o fio chega. No hover ou no foco, uma
- * prévia pequena da foto (ou o vídeo, mudo) se abre ao lado, num corte da
- * esquerda para a direita, sem mexer na altura da linha. Os casos já vêm em
- * ordem de data do conteúdo. Sem movimento ou em máquina fraca, o fio
- * aparece cheio e tudo aceso, parado.
+ * Casos 2, "um por vez" (31/12), na rima dos destaques 8: a seção fica
+ * presa e ocupa a tela inteira abaixo do cabeçalho, e a rolagem passa um
+ * caso por vez. À esquerda, a foto do caso numa moldura que vai do título
+ * ao pé da tela (com vídeo, ele roda mudo no lugar dela); à direita, o
+ * número do caso em Anton girando como o odômetro, e embaixo data,
+ * título, resumo e números, que sobem e dão lugar aos do próximo. Clicar
+ * na foto ou no texto abre o caso; o foco do teclado rola até o caso
+ * focado. No celular, a foto em cima e o texto embaixo, na mesma tela.
+ * Com um caso, nada prende. Sem movimento, troca sem animar; em máquina
+ * fraca, também sem desfoque e sem vídeo.
  */
 
 const PARADO = "(prefers-reduced-motion: reduce)"
 
-/** Altura da tela (fração) em que o fio chega: a "agulha". */
-const AGULHA = 0.6
+/** O cabeçalho fixo cobre o topo da área de rolagem. */
+const CABECALHO = 64
 
-interface Partes {
-  fio: HTMLElement
-  luz: HTMLElement
-  pontos: Element[]
+const doisDigitos = (n: number) => String(n).padStart(2, "0")
+
+const linkCaso = (slug: string) =>
+  ({ params: { slug }, pathname: "/casos/[slug]" }) as const
+
+/** Quanto a fita sobe para mostrar cada algarismo (literais, pelo Tailwind). */
+const SUBIR = [
+  "translate-y-0",
+  "-translate-y-[1em]",
+  "-translate-y-[2em]",
+  "-translate-y-[3em]",
+  "-translate-y-[4em]",
+  "-translate-y-[5em]",
+  "-translate-y-[6em]",
+  "-translate-y-[7em]",
+  "-translate-y-[8em]",
+  "-translate-y-[9em]",
+]
+
+/**
+ * Rolagem que a seção ganha por caso depois do primeiro: 70% de tela cada
+ * (literais, pelo Tailwind). O palco tem a altura da tela, então quando
+ * ele solta o próximo bloco vem logo embaixo.
+ */
+const CURSO = [
+  "h-0",
+  "h-[70svh]",
+  "h-[140svh]",
+  "h-[210svh]",
+  "h-[280svh]",
+  "h-[350svh]",
+  "h-[420svh]",
+  "h-[490svh]",
+  "h-[560svh]",
+  "h-[630svh]",
+  "h-[700svh]",
+  "h-[770svh]",
+]
+
+const nadaMuda = () => () => {}
+
+/** Sem movimento ou em máquina fraca: sem desfoque e sem vídeo. */
+function useCalmo() {
+  return useSyncExternalStore(
+    nadaMuda,
+    () => maquinaLeve() || matchMedia(PARADO).matches,
+    () => true,
+  )
 }
 
-const centro = (el: Element) => {
-  const r = el.getBoundingClientRect()
-  return r.top + r.height / 2
+/** Quanto a seção rola presa (a altura dela menos a do palco). */
+function curso(secao: HTMLElement, area: HTMLElement) {
+  return secao.offsetHeight - (area.clientHeight - CABECALHO)
 }
 
 /**
- * O fio vai do centro do primeiro ponto ao do último; o CSS (36px do topo
- * e do fim) é só o palpite de antes de medir.
+ * O caso da vez sai de quanto o palco já andou preso (de 0 a 1), cada caso
+ * com um trecho igual. `irPara` leva a rolagem ao meio do trecho de um
+ * caso, para o foco do teclado mostrar o caso focado.
  */
-function ajustar(partes: Partes) {
-  const { fio, luz, pontos } = partes
-  const primeiro = pontos[0]
-  const ultimo = pontos.at(-1)
-  const raiz = fio.parentElement
-  if (!primeiro || !ultimo || !raiz) return
-  const topo = centro(primeiro) - raiz.getBoundingClientRect().top
-  fio.style.top = `${topo}px`
-  fio.style.height = `${centro(ultimo) - centro(primeiro)}px`
-  fio.style.bottom = "auto"
-  luz.style.top = `${topo}px`
-}
-
-/**
- * Enche o fio até a agulha e acende os marcos que ele já passou. Escreve
- * direto no DOM (sem estado), uma vez por quadro, com a área do ScrollArea.
- */
-function acompanhar(partes: Partes) {
-  const { fio, luz, pontos } = partes
-  const enchido = fio.firstElementChild as HTMLElement | null
-  const r = fio.getBoundingClientRect()
-  const feito = Math.min(Math.max(innerHeight * AGULHA - r.top, 0), r.height)
-  if (enchido) enchido.style.transform = `scaleY(${feito / (r.height || 1)})`
-  luz.style.transform = `translateY(${feito}px)`
-  luz.style.opacity = feito > 0 && feito < r.height ? "1" : "0"
-  for (const ponto of pontos) {
-    const marco = ponto.closest("a")
-    if (marco) marco.dataset.aceso = String(centro(ponto) - r.top <= feito + 1)
-  }
-}
-
-function useFio() {
-  const trilho = useRef<HTMLSpanElement>(null)
-  const ponta = useRef<HTMLSpanElement>(null)
+function useDaVez(total: number) {
+  const secao = useRef<HTMLElement>(null)
+  const [ativo, setAtivo] = useState(0)
   useEffect(() => {
     const area = areaDeRolagem()
-    const [fio, luz] = [trilho.current, ponta.current]
-    if (!area || !fio || !luz) return
-    const pontos = [
-      ...(fio.parentElement?.querySelectorAll("[data-ponto]") ?? []),
-    ]
-    const vivo = !matchMedia(PARADO).matches && !maquinaLeve()
-    let quadro = 0
+    const el = secao.current
+    if (!area || !el) return
     const medir = () => {
-      quadro = 0
-      ajustar({ fio, luz, pontos })
-      if (vivo) acompanhar({ fio, luz, pontos })
+      const andado = CABECALHO - el.getBoundingClientRect().top
+      const trecho = curso(el, area)
+      const feito = trecho > 0 ? andado / trecho : 0
+      const vez = Math.floor(Math.min(Math.max(feito, 0), 1) * total)
+      setAtivo(Math.min(total - 1, vez))
     }
-    const pedir = () => {
-      quadro ||= requestAnimationFrame(medir)
-    }
-    // A altura das linhas muda com a fonte e a largura: mede de novo.
-    const tamanho = new ResizeObserver(pedir)
-    if (fio.parentElement) tamanho.observe(fio.parentElement)
-    if (vivo) area.addEventListener("scroll", pedir, { passive: true })
+    medir()
+    area.addEventListener("scroll", medir, { passive: true })
+    addEventListener("resize", medir)
     return () => {
-      cancelAnimationFrame(quadro)
-      tamanho.disconnect()
-      area.removeEventListener("scroll", pedir)
+      area.removeEventListener("scroll", medir)
+      removeEventListener("resize", medir)
     }
-  }, [])
-  return { ponta, trilho }
+  }, [total])
+  const irPara = (i: number) => {
+    const area = areaDeRolagem()
+    const el = secao.current
+    if (!area || !el || total < 2) return
+    const topo = area.scrollTop + el.getBoundingClientRect().top - CABECALHO
+    area.scrollTo({ top: topo + ((i + 0.5) / total) * curso(el, area) })
+  }
+  return { ativo, irPara, secao }
 }
 
-/** A foto (ou o vídeo mudo) que se abre ao lado no hover e no foco. */
-function Previa({
-  caso,
-  filme,
-}: {
-  caso: CasoCartao
-  filme: RefObject<HTMLVideoElement | null>
-}) {
-  if (!caso.foto && !caso.video)
-    return <span className="hidden w-48 lg:block" />
-  // A vaga segura a largura; a prévia flutua nela sem mexer na altura.
+/** Um algarismo do odômetro: a fita de 0 a 9 corre até o valor. */
+function Algarismo({ valor }: { valor: number }) {
   return (
-    <span
+    <span className="inline-block h-[1em] overflow-hidden">
+      <span
+        className={cn(
+          "flex flex-col transition-transform duration-700 ease-out-expo motion-reduce:transition-none",
+          SUBIR[valor],
+        )}
+      >
+        {SUBIR.map((_, d) => (
+          <span key={d} className="h-[1em]">
+            {d}
+          </span>
+        ))}
+      </span>
+    </span>
+  )
+}
+
+/**
+ * `01/08` em Anton: o caso da vez gira; o total, pequeno, no alto. Enorme
+ * na coluna do texto (computador), menor ao lado do título (celular).
+ */
+function Contador(props: { ativo: number; grande?: boolean; total: number }) {
+  const { ativo, grande, total } = props
+  const [dezena = 0, unidade = 0] = [...doisDigitos(ativo + 1)].map(Number)
+  return (
+    <p aria-hidden className="flex items-start gap-2 font-numeros leading-none">
+      <span
+        className={cn(
+          "flex",
+          grande
+            ? "text-9xl [@media(min-height:52rem)]:text-fluid-mega"
+            : "text-5xl",
+        )}
+      >
+        <span className="text-muted-foreground/40">
+          <Algarismo valor={dezena} />
+        </span>
+        <Algarismo valor={unidade} />
+      </span>
+      <span
+        className={cn("text-muted-foreground", grande ? "text-4xl" : "text-lg")}
+      >
+        /{doisDigitos(total)}
+      </span>
+    </p>
+  )
+}
+
+/** Um traço por caso; o da vez cresce e acende em vinho. */
+function Marcas({ ativo, total }: { ativo: number; total: number }) {
+  return (
+    <span aria-hidden className="flex items-center gap-1.5 pb-2">
+      {Array.from({ length: total }, (_, i) => (
+        <span
+          key={i}
+          className={cn(
+            "h-0.5 rounded-full transition-all duration-500 ease-out-expo motion-reduce:transition-none",
+            i === ativo
+              ? "w-10 bg-vinho-claro luz-vinho-fraca"
+              : "w-3 bg-border",
+          )}
+        />
+      ))}
+    </span>
+  )
+}
+
+interface PropsCaso {
+  aoFocar: () => void
+  calmo: boolean
+  caso: CasoCartao
+  ler: string
+  /** Distância até o caso da vez: 0 é ele, negativo já passou. */
+  posicao: number
+  /** Caso único: sem prender nem ocupar a tela, a foto segue o texto. */
+  sozinho: boolean
+}
+
+/**
+ * A foto do caso numa moldura que preenche a altura. Prints em pé ficam
+ * presos no canto de cima, onde está o título da tela. Com vídeo, ele roda
+ * mudo no lugar dela enquanto o caso é o da vez.
+ */
+function Foto(props: Omit<PropsCaso, "aoFocar" | "ler">) {
+  const { calmo, caso, posicao } = props
+  const vez = posicao === 0
+  return (
+    <Link
+      href={linkCaso(caso.slug)}
+      tabIndex={-1}
       aria-hidden
-      className="relative hidden w-48 shrink-0 self-stretch lg:block"
+      className={cn(
+        "relative block min-h-0 flex-1 rounded-3xl border border-border bg-card p-1.5 lg:col-span-5",
+        props.sozinho && "aspect-4/5 flex-none lg:aspect-auto lg:min-h-96",
+      )}
     >
-      <span className="absolute inset-x-0 top-1/2 aspect-8/5 -translate-y-1/2 overflow-hidden rounded-lg bg-card transition-[clip-path] duration-700 ease-out-expo [clip-path:inset(0_100%_0_0_round_0.5rem)] group-hover:[clip-path:inset(0_0_0_0_round_0.5rem)] group-focus-visible:[clip-path:inset(0_0_0_0_round_0.5rem)] motion-reduce:transition-none">
+      <span className="relative block size-full overflow-hidden rounded-2xl bg-background">
         {caso.foto ? (
           <Image
             src={caso.foto}
             alt=""
             fill
-            sizes="12rem"
-            className="scale-110 object-cover object-left-top transition-transform duration-1000 ease-out-expo group-hover:scale-100 group-focus-visible:scale-100 motion-reduce:transition-none"
+            sizes="(min-width: 1024px) 60rem, 150vw"
+            className={cn(
+              "object-cover object-left-top transition-[scale] duration-700 ease-out-expo motion-reduce:transition-none",
+              !vez && "scale-105",
+            )}
           />
         ) : null}
-        {caso.video ? (
+        {caso.video && vez && !calmo ? (
           <video
-            ref={filme}
             src={caso.video}
+            autoPlay
             muted
             loop
             playsInline
-            preload="none"
-            className="absolute inset-0 size-full object-cover"
+            className="absolute inset-0 size-full object-cover object-left-top"
           />
         ) : null}
       </span>
-    </span>
+      <span className="pointer-events-none absolute inset-0 borda-laser rounded-3xl opacity-0 transition-opacity duration-500 group-has-[a:focus-visible]/caso:opacity-100 group-has-[a:hover]/caso:opacity-100" />
+    </Link>
   )
 }
 
-/** O número principal do caso, em Anton, que acende com o marco. */
-function Metrica({ metrica }: { metrica?: CasoCartao["metricas"][number] }) {
-  if (!metrica) return <span className="hidden w-52 lg:block" />
+/** Os dois primeiros números do caso, em Anton, com o rótulo embaixo. */
+function Numeros({ metricas }: { metricas: CasoCartao["metricas"] }) {
   return (
-    <span className="flex shrink-0 items-baseline gap-3 lg:w-52 lg:flex-col lg:items-end lg:gap-1 lg:text-right">
-      <span className="font-numeros text-3xl leading-none whitespace-nowrap text-foreground transition-colors duration-700 group-data-[aceso=false]:text-muted-foreground/30 md:text-5xl">
-        {metrica.valor}
-      </span>
-      <span className="text-xs text-pretty text-muted-foreground">
-        {metrica.rotulo}
-      </span>
-    </span>
-  )
-}
-
-/** Data, título e uma linha de resumo; o ponto do fio mora aqui. */
-function Texto({ caso, ler }: { caso: CasoCartao; ler: string }) {
-  return (
-    <span className="relative flex min-w-0 flex-1 flex-col gap-2">
-      {/* O ponto, centrado no fio (que fica a 6px da borda do marco). */}
-      <span
-        data-ponto
-        aria-hidden
-        className="absolute top-2 -left-8.5 size-2.5 -translate-1/2 rounded-full bg-vinho-claro transition-[background-color,box-shadow] duration-500 group-data-[aceso=false]:bg-muted-foreground/30 group-data-[aceso=true]:luz-vinho-fraca md:-left-12.5"
-      />
-      <span className="flex items-baseline justify-between gap-4 font-mono text-xs text-muted-foreground">
-        <span>
-          <span className="text-vinho-claro transition-colors duration-500 group-data-[aceso=false]:text-muted-foreground/40">
-            ❯
-          </span>{" "}
-          {caso.data}
+    <span className="flex gap-8">
+      {metricas.slice(0, 2).map((m) => (
+        <span key={m.rotulo} className="flex max-w-44 flex-col gap-1">
+          <span className="font-numeros text-3xl leading-none lg:text-5xl">
+            {m.valor}
+          </span>
+          <span className="line-clamp-2 text-xs text-muted-foreground">
+            {m.rotulo}
+          </span>
         </span>
-        <span className="hidden text-vinho-claro opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 md:inline">
+      ))}
+    </span>
+  )
+}
+
+/** O texto de um caso: data, título, resumo, números e o "ler". */
+function Texto(props: Omit<PropsCaso, "calmo" | "posicao">) {
+  const { aoFocar, caso, ler } = props
+  return (
+    <Link
+      href={linkCaso(caso.slug)}
+      onFocus={aoFocar}
+      className={cn(
+        "group/texto flex flex-col gap-3 outline-none lg:col-span-7 lg:gap-5",
+        props.sozinho ? "lg:self-center" : "lg:self-end",
+      )}
+    >
+      <span className="font-mono text-xs text-vinho-claro uppercase">
+        ❯ {caso.data}
+      </span>
+      <span className="text-2xl font-semibold tracking-tight text-balance transition-colors group-hover/texto:text-vinho-claro group-focus-visible/texto:text-vinho-claro md:text-4xl lg:text-5xl lg:[@media(min-height:52rem)]:xl:text-6xl">
+        {caso.titulo}
+      </span>
+      <span className="line-clamp-2 text-pretty text-muted-foreground lg:text-xl lg:[@media(min-height:52rem)]:line-clamp-3">
+        {caso.resumo}
+      </span>
+      <span className="flex items-end justify-between gap-6 border-t border-border pt-4 lg:pt-6">
+        <Numeros metricas={caso.metricas} />
+        <span className="shrink-0 font-mono text-xs text-muted-foreground transition-colors group-hover/texto:text-foreground">
           {ler} →
         </span>
       </span>
-      <span className="text-xl font-semibold tracking-tight text-balance md:text-2xl">
-        {caso.titulo}
-      </span>
-      <span className="line-clamp-2 text-sm text-muted-foreground lg:truncate">
-        {caso.resumo}
-      </span>
-    </span>
+    </Link>
   )
 }
 
-/** Um marco: o caso inteiro é o link. */
-function Marco({ caso, ler }: { caso: CasoCartao; ler: string }) {
-  const filme = useRef<HTMLVideoElement>(null)
-  const tocar = () => {
-    // O navegador pode recusar o play (economia de dados): fica a foto.
-    filme.current?.play().catch(() => {})
-  }
-  const parar = () => {
-    filme.current?.pause()
-  }
+/**
+ * Um caso inteiro (foto e texto), empilhado com os outros no mesmo lugar:
+ * o da vez aparece; os que passaram saem por cima, os próximos esperam
+ * embaixo. Cada um com a sua foto, para a foto absorver a diferença de
+ * altura dos textos no celular.
+ */
+function Caso(props: PropsCaso) {
+  const { calmo, posicao } = props
   return (
-    <li>
-      <Link
-        href={{ params: { slug: caso.slug }, pathname: "/casos/[slug]" }}
-        onPointerEnter={tocar}
-        onPointerLeave={parar}
-        onFocus={tocar}
-        onBlur={parar}
-        className="group flex flex-col gap-4 rounded-lg py-7 pl-10 md:pl-14 lg:flex-row lg:items-center lg:gap-10"
-      >
-        <Texto caso={caso} ler={ler} />
-        <Previa caso={caso} filme={filme} />
-        <Metrica metrica={caso.metricas[0]} />
-      </Link>
-    </li>
+    <div
+      className={cn(
+        "group/caso col-start-1 row-start-1 flex min-h-0 flex-col gap-5 transition-[translate,opacity,filter] duration-700 ease-out-expo motion-reduce:transition-none lg:grid lg:grid-cols-12 lg:gap-12",
+        posicao === 0 ? "opacity-100" : "pointer-events-none opacity-0",
+        posicao !== 0 && !calmo && "blur-sm",
+        posicao < 0 && "-translate-y-6",
+        posicao > 0 && "translate-y-6",
+      )}
+    >
+      <Foto {...props} />
+      <Texto {...props} />
+    </div>
+  )
+}
+
+/** Os casos empilhados e, por cima da coluna do texto, o contador. */
+function Pilha(props: {
+  ativo: number
+  calmo: boolean
+  casos: CasoCartao[]
+  irPara: (i: number) => void
+  ler: string
+}) {
+  const { ativo, casos, irPara } = props
+  return (
+    <div className="grid min-h-0 flex-1">
+      {casos.map((caso, i) => (
+        <Caso
+          key={caso.slug}
+          aoFocar={() => {
+            if (i !== ativo) irPara(i)
+          }}
+          calmo={props.calmo}
+          caso={caso}
+          ler={props.ler}
+          posicao={i - ativo}
+          sozinho={casos.length === 1}
+        />
+      ))}
+      {casos.length > 1 ? (
+        <div className="pointer-events-none col-start-1 row-start-1 hidden lg:grid lg:grid-cols-12 lg:gap-12">
+          <div className="col-span-7 col-start-6 flex items-end justify-between gap-6 self-start">
+            <Contador grande ativo={ativo} total={casos.length} />
+            <Marcas ativo={ativo} total={casos.length} />
+          </div>
+        </div>
+      ) : null}
+    </div>
   )
 }
 
 export function Casos2({ projeto, rotulos }: PropsMock) {
-  const { ponta, trilho } = useFio()
-  if (projeto.casos.length === 0) return null
+  const casos = projeto.casos
+  const total = casos.length
+  const { ativo, irPara, secao } = useDaVez(total)
+  const calmo = useCalmo()
+  if (total === 0) return null
   return (
-    <section className="flex flex-col gap-6 border-t border-border pt-10">
-      <h2 className={ROTULO}>{rotulos.casos}</h2>
-      <div className="relative">
-        <span
-          ref={trilho}
-          aria-hidden
-          className="absolute inset-y-9 left-1.5 w-px bg-border"
-        >
-          <span className="absolute inset-0 origin-top bg-linear-to-b from-vinho to-vinho-claro" />
-        </span>
-        <span
-          ref={ponta}
-          aria-hidden
-          className="pointer-events-none absolute top-9 left-1.5 size-1.5 -translate-1/2 rounded-full bg-vinho-claro opacity-0 luz-vinho transition-opacity duration-300"
+    <section ref={secao}>
+      <div
+        className={cn(
+          "flex flex-col gap-5 border-t border-border pt-10 lg:gap-8",
+          total > 1 && "sticky top-16 h-[calc(100dvh-4rem)] pb-6 lg:pb-10",
+        )}
+      >
+        <div className="flex items-end justify-between gap-6">
+          <h2 className={ROTULO}>{rotulos.casos}</h2>
+          {total > 1 ? (
+            <span className="lg:hidden">
+              <Contador ativo={ativo} total={total} />
+            </span>
+          ) : null}
+        </div>
+        <Pilha
+          ativo={ativo}
+          calmo={calmo}
+          casos={casos}
+          irPara={irPara}
+          ler={rotulos.ler}
         />
-        <ol className="flex flex-col">
-          {projeto.casos.map((caso) => (
-            <Marco key={caso.slug} caso={caso} ler={rotulos.ler} />
-          ))}
-        </ol>
       </div>
+      <div aria-hidden className={CURSO[Math.min(total, CURSO.length) - 1]} />
     </section>
   )
 }

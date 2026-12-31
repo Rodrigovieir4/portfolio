@@ -595,31 +595,38 @@ O navegador embutido do Orca abre as abas deste repositório no perfil isolado
     "Todos os projetos").
   - Escolhas seguintes (30/12): destaques 8 (presos, um por vez) e próximo
     4 (o `❯ cd ../slug` do terminal) entraram fixos na montagem; os outros
-    destaques e próximos saíram. O destaque 8 deixava um vão de meia tela
-    embaixo quando soltava (o palco preso tinha a altura da tela, com o
-    conteúdo no meio); agora o palco tem a altura do conteúdo, fica preso no
-    meio da área abaixo do cabeçalho e um espaçador dá o curso da rolagem
-    (70% de tela por frase depois da primeira), então "Em números" vem logo
-    embaixo, com o espaço normal entre seções. Casos: ele não gostou de
-    nenhum pela terceira vez (as levas 1 e 2 saíram); mídia: pediu mocks de
-    novo, além da 1. Em `?mock`, o painel tem as duas linhas em aberto:
-    - Mídia 1 a 7: 1 a de hoje (moldura, arrasto, vídeo mudo), 2 palco com
-      fita (palco 16:9 e uma fita de miniaturas que troca o palco), 3
-      rolagem horizontal presa (no desktop a rolagem anda a trilha de lado,
-      com linha laser e contador; no celular, carrossel nativo), 4 expandir
-      ao rolar (o vídeo cresce até a largura da janela; as telas em grade
-      com deriva de parallax), 5 mosaico (vídeo grande e telas em ladrilhos
-      de tamanhos variados sobre o pontilhado, "+N" no último), 6 projetor
-      (vídeo preso à esquerda, telas rolando à direita, a do meio acesa) e
-      7 baralho (vídeo e uma pilha de telas que se joga arrastando).
-    - Casos 1 a 5 (terceira leva, com tudo o que ele já recusou fora): 1 a
-      grade de hoje, 2 linha do tempo (fio que enche de vinho com a
-      rolagem, data, título, resumo e o número em Anton; prévia da foto no
-      hover), 3 cartas empilhadas (cartas largas presas sob o cabeçalho,
-      uma sobe na outra), 4 terminal (`❯ ls casos/slug` e um log mono, uma
-      linha por caso, se decifrando; casa com o `cd ../` do próximo 4) e 5
-      um em destaque (o primeiro caso grande, com o vídeo tocando mudo, e o
-      resto num índice só de texto).
+    destaques e próximos saíram.
+  - Ajustes de 31/12:
+    - Mídia 7 (baralho) escolhida e fixa: vídeo em 7 colunas e o baralho
+      em 5, cartas 16:10 com a foto cobrindo a carta inteira. Ele achou
+      estranho o vazio em volta dos prints de celular; eles entram juntos,
+      três por quadro 16:10 (dois nos mapas da navegação), gerados por
+      `apps/web/scripts/compor-telas.mjs` (`bun run --filter @portfolio/web
+telas`). Os quadros ficam no campo novo `frames` do projeto; a
+      `gallery` continua igual, porque é dela que saem as fotos dos casos
+      (em /casos e no início). Esplêndido: 15 imagens viram 8 cartas; DB
+      Connect: 2 quadros (o print "Meus trabalhos" repetia a home e saiu).
+      As outras mídias saíram.
+    - Destaques 8: "não é para ter espaço vazio da seção em nenhum
+      momento". O palco preso ocupa a tela inteira abaixo do cabeçalho:
+      rótulo em cima; embaixo, o número em Anton crescendo com a tela
+      (tokens `text-palco` e `text-palco-lg`) e a frase ao lado, na linha
+      de base dele. Um espaçador dá o curso (70% de tela por frase).
+    - História: sem a ficha, os parágrafos de baixo ocupam a largura toda
+      (antes começavam na coluna 4 e deixavam um vão à esquerda).
+    - Em números: o rótulo deixou de ser `sticky` (ele parecia se arrastar
+      com a rolagem); fica parado.
+    - Próximo 4: uma seta só em traço fino (haste longa e ponta aberta, a
+      mesma linha das setas da mídia) ao lado do nome; ela se desenha
+      depois que o nome assenta e, no hover, acende em vinho e avança.
+    - Casos: ele recusou também a terceira leva. Quarta leva no painel
+      (`?casos`): 1 a grade de hoje, 2 um por vez (preso, tela cheia, foto
+      à esquerda e odômetro, título e números à direita, como o destaques
+      8), 3 manchetes (os títulos correm como um parágrafo; o da vez acende
+      com o laser e a linha de baixo mostra data e número), 4 stories (um
+      quadro com segmentos em cima, avança sozinho a cada 6 s, pausa no
+      hover) e 5 fundo que troca (lista grande; a foto do caso em hover
+      vira o fundo da seção, escurecida e tingida de vinho).
 - **Fatos do Sobre corrigidos** (29/12, lista dele com 14 incoerências; vale
   para o site inteiro):
   - Irlanda era só plano: o Esplêndido roda só em Portugal. Saiu da bio, da

@@ -7,21 +7,25 @@ import {
   motion,
   useReducedMotion,
 } from "motion/react"
+import Image from "next/image"
 import { type RefObject, useEffect, useRef, useState } from "react"
 
+import { maquinaLeve } from "@/components/inicio/capacidade"
 import { Ampliada } from "@/components/projetos/midia-projeto"
 import { cn } from "@/lib/utils"
 
 import { type PropsMock } from "../partes"
-import { TelaSolta, VideoMudo } from "./midia-5"
 
 /*
- * Mídia 7, "baralho" (30/12): as telas viram uma pilha de cartas, cada uma
- * levemente deslocada e girada. Arrastar a de cima e soltar com força joga
- * a carta para o lado e ela volta por baixo, para o fundo; as setas em
- * traço e as setas do teclado fazem o mesmo (a da esquerda puxa a carta do
- * fundo de volta para cima). Contador em mono. No lg, o vídeo fica ao lado
- * (8 colunas e o baralho em 4), na moldura da mídia 1; no celular, em cima.
+ * Mídia 7, "baralho" (30/12, escolhida em 31/12): as telas viram uma pilha
+ * de cartas 16:10, cada uma levemente deslocada e girada, com a foto
+ * cobrindo a carta inteira (sem sobra). Os prints de celular entram já
+ * juntos, três lado a lado, em quadros 16:10 (`scripts/compor-telas.mjs`).
+ * Arrastar a de cima e soltar com força joga a carta para o lado e ela
+ * volta por baixo, para o fundo; as setas em traço e as setas do teclado
+ * fazem o mesmo (a da esquerda puxa a carta do fundo de volta para cima).
+ * Contador em mono. No lg, o vídeo fica ao lado
+ * (7 colunas e o baralho em 5), na moldura da mídia 1; no celular, em cima.
  * Clicar sem arrastar amplia a carta de cima.
  */
 
@@ -97,6 +101,48 @@ function animacao({ carta, jogada }: { carta: number; jogada: Jogada | null }) {
   }
 }
 
+/**
+ * O vídeo de apresentação, como na mídia 1: começa sozinho e sem som (o
+ * som fica nos controles); com movimento reduzido ou em máquina fraca,
+ * espera o play.
+ */
+function VideoMudo({
+  className,
+  idioma,
+  projeto,
+  rotulos,
+}: PropsMock & { className?: string }) {
+  const ref = useRef<HTMLVideoElement>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    if (maquinaLeve()) return
+    el.muted = true
+    el.play().catch(() => undefined)
+  }, [])
+  return (
+    <video
+      ref={ref}
+      src={projeto.video}
+      poster={projeto.capa}
+      controls
+      muted
+      loop
+      playsInline
+      preload="none"
+      className={cn("block aspect-video w-full bg-background", className)}
+    >
+      {/* Sem fala: o texto já está na tela; a legenda avisa a trilha. */}
+      <track
+        kind="captions"
+        src={`/projetos/legenda-${idioma}.vtt`}
+        srcLang={idioma}
+        label={rotulos.midia.legenda}
+      />
+    </video>
+  )
+}
+
 /** A face da carta: a tela, o laser no hover; setas do teclado passam. */
 function Face({ carta, controle }: { carta: DadosCarta; controle: Controle }) {
   return (
@@ -116,7 +162,14 @@ function Face({ carta, controle }: { carta: DadosCarta; controle: Controle }) {
       className="group relative block size-full cursor-[inherit] rounded-2xl border border-border bg-card p-1 shadow-2xl shadow-void/60"
     >
       <span className="relative block size-full overflow-hidden rounded-xl bg-background">
-        <TelaSolta foto={carta.foto} sizes={carta.sizes} />
+        <Image
+          src={carta.foto}
+          alt=""
+          fill
+          draggable={false}
+          sizes={carta.sizes}
+          className="object-cover"
+        />
       </span>
       <span
         aria-hidden
@@ -277,18 +330,13 @@ function Baralho({
   return (
     <div
       className={cn(
-        "flex flex-col gap-4 lg:col-span-4",
+        "flex flex-col gap-4 lg:col-span-5 lg:self-center",
         solto && "mx-auto w-full max-w-3xl lg:col-span-12",
       )}
     >
-      <div
-        ref={palco}
-        className={cn(
-          "relative aspect-4/3 lg:min-h-80 lg:flex-1",
-          solto ? "md:aspect-16/10" : "lg:aspect-auto",
-        )}
-      >
-        <div className="absolute inset-x-4 top-2 bottom-7">
+      {/* A folga em volta deixa as cartas de baixo aparecerem giradas. */}
+      <div ref={palco} className="px-4 pt-2 pb-7">
+        <div className="relative aspect-16/10">
           {fotos.map((foto, indice) => (
             <Carta
               key={foto}
@@ -299,7 +347,7 @@ function Baralho({
                 rotulo: rotulos.midia.ampliar,
                 sizes: solto
                   ? "(min-width: 768px) 60vw, 90vw"
-                  : "(min-width: 1024px) 30vw, 90vw",
+                  : "(min-width: 1024px) 38vw, 90vw",
               }}
               controle={controle}
             />
@@ -336,7 +384,7 @@ export function Midia7(props: PropsMock) {
         <div
           className={cn(
             "rounded-3xl border border-border bg-card p-1.5 md:p-2 lg:self-start",
-            temFotos ? "lg:col-span-8" : "lg:col-span-12",
+            temFotos ? "lg:col-span-7" : "lg:col-span-12",
           )}
         >
           <VideoMudo {...props} className="rounded-2xl" />

@@ -39,6 +39,17 @@ const raw = [
       "/projetos/esplendido/galeria/14.webp",
       "/projetos/esplendido/galeria/15.webp",
     ],
+    // Os prints de celular (02 a 12) juntos, três por quadro 16:10.
+    frames: [
+      "/projetos/esplendido/galeria/01.webp",
+      "/projetos/esplendido/galeria/quadro-1.webp",
+      "/projetos/esplendido/galeria/quadro-2.webp",
+      "/projetos/esplendido/galeria/quadro-3.webp",
+      "/projetos/esplendido/galeria/quadro-4.webp",
+      "/projetos/esplendido/galeria/13.webp",
+      "/projetos/esplendido/galeria/14.webp",
+      "/projetos/esplendido/galeria/15.webp",
+    ],
     year: "2026",
     start: "2026-07",
     end: null,
@@ -265,6 +276,11 @@ const raw = [
       "/projetos/db-connect/galeria/05.webp",
       "/projetos/db-connect/galeria/06.webp",
       "/projetos/db-connect/galeria/07.webp",
+    ],
+    // Três prints por quadro; o 07 ("Meus trabalhos") repetia a home.
+    frames: [
+      "/projetos/db-connect/galeria/quadro-1.webp",
+      "/projetos/db-connect/galeria/quadro-2.webp",
     ],
     markets: ["EU"],
     name: "DB Connect",

@@ -64,7 +64,7 @@ async function projetoDoMock(
       .join(" · "),
     descricao: traduzir(projeto.description, locale),
     destaques: traduzir(projeto.highlights, locale),
-    fotos: projeto.gallery ?? [],
+    fotos: projeto.frames ?? projeto.gallery,
     links: {
       codigo: projeto.links.repo,
       demo: projeto.links.demo,

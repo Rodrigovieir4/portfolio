@@ -160,6 +160,13 @@ export const projectSchema = z.object({
    * slide). Caminhos em apps/web/public. Só capturas sem dado de cliente.
    */
   gallery: z.array(z.string()).default([]),
+  /**
+   * As cartas 16:10 da mídia na página do projeto (o baralho), quando a
+   * galeria tem prints em pé: eles entram juntos, três por quadro
+   * (apps/web/scripts/compor-telas.mjs). Sem isto, vale a `gallery`. A
+   * galeria continua sendo a das fotos dos casos e do início.
+   */
+  frames: z.array(z.string()).optional(),
   /** Cor de acento usada no brilho do card. */
   accent: z.enum(["signal", "plasma", "ember", "cyan"]).default("signal"),
 })

@@ -11,7 +11,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "clean": "rimraf .next .turbo node_modules",
     "test:e2e": "playwright test",
-    "poster": "node scripts/gerar-poster.mjs"
+    "poster": "node scripts/gerar-poster.mjs",
+    "telas": "node scripts/compor-telas.mjs"
   },
   "dependencies": {
     "@portfolio/content": "workspace:*",

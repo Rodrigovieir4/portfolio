@@ -36,8 +36,8 @@ const ZONA = "-45% 0px -45% 0px"
 
 /**
  * Abertura grande na largura toda; ficha e o resto em colunas embaixo. Sem
- * a ficha (`ficha={false}`, quando ela já está no topo), as colunas ficam
- * no lugar delas, alinhadas às outras seções.
+ * a ficha (`ficha={false}`, quando ela já está no topo), o resto ocupa a
+ * largura toda, alinhado à abertura, sem recuo à esquerda (31/12).
  */
 export function Historia({
   ficha = true,
@@ -62,7 +62,12 @@ export function Historia({
           />
         ) : null}
         {resto.length > 0 ? (
-          <Surgir atraso={0.1} className="lg:col-span-9 lg:col-start-4">
+          <Surgir
+            atraso={0.1}
+            className={
+              ficha ? "lg:col-span-9 lg:col-start-4" : "lg:col-span-12"
+            }
+          >
             {/* Um Surgir só: transformar um bloco partido em colunas falha. */}
             <div className="columns-1 space-y-6 gap-x-12 text-lg leading-relaxed text-muted-foreground md:columns-2">
               {resto.map((paragrafo) => (

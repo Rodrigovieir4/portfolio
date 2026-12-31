@@ -1,198 +1,262 @@
 "use client"
 
-import { useInView } from "motion/react"
 import Image from "next/image"
-import { useEffect, useRef } from "react"
+import { useState, useSyncExternalStore } from "react"
 
 import { type CasoCartao } from "@/components/casos/cartao-caso"
 import { maquinaLeve } from "@/components/inicio/capacidade"
 import { Link } from "@/i18n/navigation"
+import { cn } from "@/lib/utils"
 
-import { type PropsMock, Numero, ROTULO } from "../partes"
+import { type PropsMock, ROTULO } from "../partes"
 
 /*
- * Casos 5, "um em destaque" (30/12): o primeiro caso do projeto vem grande,
- * na mesma moldura da mídia, com o vídeo tocando mudo enquanto está na tela
- * (ou a foto), o título grande, o resumo e dois números em Anton. Os outros
- * viram um índice numerado só de texto, compacto (número, título e data),
- * com o laser correndo sob a linha no hover. Com um caso, fica só o
- * destaque. Sem movimento ou em máquina fraca, o vídeo não toca: fica a foto.
+ * Casos 5, "fundo que troca" (31/12): os títulos dos casos em lista grande,
+ * um por linha, com fios finos entre eles. A foto do caso em hover ou foco
+ * vira o ambiente da seção inteira, de borda a borda da janela: em preto e
+ * branco multiplicada sobre o vinho (duotone) e bem escurecida, trocando em
+ * crossfade. Em repouso fica a foto do primeiro caso, quase apagada. O
+ * título aceso ganha o ❯ na frente, os números em Anton à direita (no lugar
+ * da data) e o laser no fio; os outros apagam. A foto não segue o mouse:
+ * ela é o fundo. Sem mouse (celular, tablet), nada de fundo: cada título
+ * leva embaixo uma faixa fina da foto, com a data e o primeiro número.
  */
 
-const PARADO = "(prefers-reduced-motion: reduce)"
-
-const doisDigitos = (n: number) => String(n).padStart(2, "0")
+const MOUSE = "(pointer: fine)"
 
 const linkCaso = (slug: string) =>
   ({ params: { slug }, pathname: "/casos/[slug]" }) as const
 
-/** O laser vinho que corre sob a linha no hover ou no foco. */
-function Fio() {
-  return (
-    <span
-      aria-hidden
-      className="absolute inset-x-0 -bottom-px h-px origin-left scale-x-0 bg-vinho-claro luz-vinho-fraca transition-transform duration-700 ease-out-expo group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none"
-    />
+/** Se há mouse (e a máquina aguenta as fotos de fundo). No servidor, não. */
+function useComMouse() {
+  return useSyncExternalStore(
+    (avisar) => {
+      const consulta = matchMedia(MOUSE)
+      consulta.addEventListener("change", avisar)
+      return () => consulta.removeEventListener("change", avisar)
+    },
+    () => matchMedia(MOUSE).matches && !maquinaLeve(),
+    () => false,
   )
-}
-
-/** Toca o vídeo mudo enquanto ele está na tela; fora dela, pausa. */
-function useVideoNaTela() {
-  const filme = useRef<HTMLVideoElement>(null)
-  const naTela = useInView(filme, { amount: 0.4 })
-  useEffect(() => {
-    const el = filme.current
-    if (!el) return
-    if (!naTela || matchMedia(PARADO).matches || maquinaLeve()) {
-      el.pause()
-      return
-    }
-    // O navegador pode recusar o play (economia de dados): fica a foto.
-    el.play().catch(() => {})
-  }, [naTela])
-  return filme
 }
 
 /**
- * A moldura da mídia com a foto do caso; o vídeo fica por cima e, enquanto
- * não carrega, é transparente: a foto aparece até o primeiro quadro.
+ * A foto em duotone vinho: em preto e branco, com o contraste achatado (as
+ * telas claras escurecem, as escuras clareiam um pouco, então os dois tipos
+ * de print dão o mesmo tom) e a cor do vinho por cima, que guarda só a luz
+ * da foto. Quem chama isola a mistura (`isolate`).
  */
-function Moldura({ caso, capa }: { capa?: string; caso: CasoCartao }) {
-  const filme = useVideoNaTela()
-  const foto = caso.foto ?? capa
-  return (
-    <span className="relative block rounded-3xl border border-border bg-card p-1.5 md:p-2 lg:col-span-5">
-      <span className="relative block aspect-4/5 overflow-hidden rounded-2xl bg-background">
-        {foto ? (
-          <Image
-            src={foto}
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 40vw, 100vw"
-            className="object-cover object-left-top transition-[scale] duration-1000 ease-out-expo group-hover:scale-105 motion-reduce:transition-none"
-          />
-        ) : null}
-        {caso.video ? (
-          <video
-            ref={filme}
-            src={caso.video}
-            muted
-            loop
-            playsInline
-            preload="none"
-            aria-hidden
-            className="absolute inset-0 size-full object-cover transition-[scale] duration-1000 ease-out-expo group-hover:scale-105 motion-reduce:transition-none"
-          />
-        ) : null}
-      </span>
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-0 borda-laser rounded-3xl opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100"
-      />
-    </span>
-  )
-}
-
-/** Até dois números do caso, grandes, em Anton. */
-function Metricas({ metricas }: { metricas: CasoCartao["metricas"] }) {
-  if (metricas.length === 0) return null
-  return (
-    <span className="grid grid-cols-2 gap-x-8 md:flex md:gap-x-12">
-      {metricas.slice(0, 2).map((m) => (
-        <span key={m.rotulo} className="flex max-w-48 flex-col gap-2">
-          <Numero
-            valor={m.valor}
-            className="font-numeros text-5xl leading-none md:text-6xl"
-          />
-          <span className="text-xs text-pretty text-muted-foreground">
-            {m.rotulo}
-          </span>
-        </span>
-      ))}
-    </span>
-  )
-}
-
-function Destaque({
-  capa,
-  caso,
-  ler,
+function FotoTingida({
+  className,
+  foto,
 }: {
-  capa?: string
-  caso: CasoCartao
-  ler: string
+  className?: string
+  foto: string
 }) {
   return (
-    <Link
-      href={linkCaso(caso.slug)}
-      className="group grid gap-8 lg:col-span-full lg:grid-cols-subgrid lg:items-center"
-    >
-      <Moldura caso={caso} capa={capa} />
-      <span className="flex flex-col gap-6 lg:col-span-7">
-        <span className="font-mono text-xs text-muted-foreground">
-          <span className="text-vinho-claro">01</span> · {caso.data}
-        </span>
-        <span className="text-4xl font-semibold tracking-tight text-balance md:text-5xl lg:text-6xl">
-          {caso.titulo}
-        </span>
-        <span className="max-w-xl text-lg leading-relaxed text-pretty text-muted-foreground">
-          {caso.resumo}
-        </span>
-        <Metricas metricas={caso.metricas} />
-        <span className="font-mono text-xs text-vinho-claro">
-          {ler}{" "}
-          <span
-            aria-hidden
-            className="inline-block transition-transform duration-500 ease-out-expo group-hover:translate-x-1.5 group-focus-visible:translate-x-1.5"
-          >
-            →
-          </span>
-        </span>
-      </span>
-    </Link>
+    <>
+      <Image
+        src={foto}
+        alt=""
+        fill
+        sizes="100vw"
+        className={cn(
+          "object-cover object-top contrast-50 grayscale",
+          className,
+        )}
+      />
+      <span className="absolute inset-0 bg-vinho-claro mix-blend-color" />
+    </>
   )
 }
 
-/** Os outros casos: número, título e data, uma linha cada. */
-function Indice({ casos }: { casos: CasoCartao[] }) {
-  if (casos.length === 0) return null
+/** Uma foto do fundo; a opacidade fica nela, que faz o crossfade. */
+function CamadaFundo({
+  caso,
+  opacidade,
+}: {
+  caso: CasoCartao
+  opacidade: string
+}) {
+  if (!caso.foto) return null
   return (
-    <ol className="border-t border-border lg:col-span-7 lg:col-start-6">
+    <div
+      className={cn(
+        "absolute inset-0 isolate transition-opacity duration-1000 ease-out-expo motion-reduce:transition-none",
+        opacidade,
+      )}
+    >
+      <FotoTingida className="blur-sm brightness-50" foto={caso.foto} />
+    </div>
+  )
+}
+
+/**
+ * O fundo da seção, da largura da janela, saindo um pouco acima e abaixo e
+ * sumindo nas pontas, para não virar uma faixa com borda.
+ */
+function Fundo({
+  ativo,
+  casos,
+}: {
+  ativo: null | number
+  casos: CasoCartao[]
+}) {
+  const vez = ativo ?? 0
+  const opacidade = (i: number) => {
+    if (i !== vez) return "opacity-0"
+    return ativo === null ? "opacity-30" : "opacity-100"
+  }
+  return (
+    <div
+      aria-hidden
+      className="pointer-events-none absolute -inset-y-24 left-1/2 -z-10 w-screen -translate-x-1/2 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_22%,black_78%,transparent)]"
+    >
       {casos.map((caso, i) => (
-        <li key={caso.slug} className="border-b border-border">
-          <Link
-            href={linkCaso(caso.slug)}
-            className="group relative flex items-baseline gap-5 py-4"
-          >
-            <span className="font-mono text-xs text-muted-foreground tabular-nums transition-colors duration-300 group-hover:text-vinho-claro group-focus-visible:text-vinho-claro">
-              {doisDigitos(i + 2)}
-            </span>
-            <span className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-              <span className="text-base text-foreground/80 transition-colors duration-300 group-hover:text-foreground group-focus-visible:text-foreground md:text-lg">
-                {caso.titulo}
-              </span>
-              <span className="shrink-0 font-mono text-xs text-muted-foreground">
-                {caso.data}
-              </span>
-            </span>
-            <Fio />
-          </Link>
-        </li>
+        <CamadaFundo key={caso.slug} caso={caso} opacidade={opacidade(i)} />
       ))}
-    </ol>
+      <div className="absolute inset-0 bg-linear-to-r from-background/75 via-background/45 to-background/25" />
+      <div className="absolute inset-0 bg-radial from-transparent to-background/80" />
+    </div>
+  )
+}
+
+/** À direita: a data em repouso; aceso, o primeiro número em Anton. */
+function Lado({ aceso, caso }: { aceso: boolean; caso: CasoCartao }) {
+  const sobe =
+    "col-start-1 row-start-1 transition-[opacity,translate] duration-500 ease-out-expo motion-reduce:transition-none"
+  const numero = caso.metricas[0]
+  return (
+    <span className="hidden shrink-0 items-center justify-items-end pointer-fine:grid">
+      <span
+        className={cn(
+          sobe,
+          "font-mono text-xs text-muted-foreground",
+          aceso && numero && "-translate-y-3 opacity-0",
+        )}
+      >
+        {caso.data}
+      </span>
+      {numero ? (
+        <span
+          className={cn(
+            sobe,
+            "flex items-end gap-3",
+            !aceso && "translate-y-3 opacity-0",
+          )}
+        >
+          <span className="font-numeros text-5xl leading-none whitespace-nowrap lg:text-6xl">
+            {numero.valor}
+          </span>
+          <span className="line-clamp-2 max-w-44 font-mono text-xs/tight text-muted-foreground">
+            {numero.rotulo}
+          </span>
+        </span>
+      ) : null}
+    </span>
+  )
+}
+
+/** Sem mouse: a faixa fina da foto embaixo do título, com data e número. */
+function Faixa({ caso }: { caso: CasoCartao }) {
+  const numero = caso.metricas[0]
+  return (
+    <span className="relative isolate flex h-14 items-center justify-between gap-4 overflow-hidden rounded-lg bg-void px-4 pointer-fine:hidden">
+      {caso.foto ? (
+        <span className="absolute inset-0 isolate -z-10">
+          <FotoTingida className="brightness-75" foto={caso.foto} />
+        </span>
+      ) : null}
+      <span className="absolute inset-0 -z-10 bg-linear-to-r from-background/80 to-background/10" />
+      <span className="font-mono text-xs text-foreground/80">{caso.data}</span>
+      {numero ? (
+        <span className="font-numeros text-3xl leading-none">
+          {numero.valor}
+        </span>
+      ) : null}
+    </span>
+  )
+}
+
+interface PropsLinha {
+  apagado: boolean
+  aceso: boolean
+  caso: CasoCartao
+  mudar: (ativo: null | number) => void
+  posicao: number
+}
+
+function Linha({ apagado, aceso, caso, mudar, posicao }: PropsLinha) {
+  const acender = () => mudar(posicao)
+  const apagar = () => mudar(null)
+  return (
+    <li className="relative">
+      <Link
+        href={linkCaso(caso.slug)}
+        onPointerEnter={acender}
+        onPointerLeave={apagar}
+        onFocus={acender}
+        onBlur={apagar}
+        className={cn(
+          "flex flex-col gap-4 py-6 transition-opacity duration-500 outline-none md:py-8 pointer-fine:flex-row pointer-fine:items-center pointer-fine:justify-between pointer-fine:gap-10",
+          apagado && "opacity-30",
+        )}
+      >
+        <span className="relative min-w-0">
+          <span
+            aria-hidden
+            className={cn(
+              "absolute top-0 left-0 font-mono text-3xl text-vinho-claro transition-[opacity,translate] duration-500 ease-out-expo motion-reduce:transition-none md:text-4xl lg:text-5xl",
+              !aceso && "-translate-x-4 opacity-0",
+            )}
+          >
+            ❯
+          </span>
+          <span
+            className={cn(
+              "block pr-10 text-3xl font-semibold tracking-tight text-balance transition-[translate] duration-500 ease-out-expo motion-reduce:transition-none md:pr-12 md:text-4xl lg:pr-16 lg:text-5xl",
+              aceso && "translate-x-10 md:translate-x-12 lg:translate-x-16",
+            )}
+          >
+            {caso.titulo}
+          </span>
+        </span>
+        <Lado aceso={aceso} caso={caso} />
+        <Faixa caso={caso} />
+      </Link>
+      {/* O laser acende no fio de baixo da linha acesa. */}
+      <span
+        aria-hidden
+        className={cn(
+          "absolute inset-x-0 -bottom-px h-px origin-left bg-vinho-claro luz-vinho-fraca transition-[scale] duration-700 ease-out-expo motion-reduce:transition-none",
+          !aceso && "scale-x-0",
+        )}
+      />
+    </li>
   )
 }
 
 export function Casos5({ projeto, rotulos }: PropsMock) {
-  const [primeiro, ...resto] = projeto.casos
-  if (!primeiro) return null
+  const casos = projeto.casos
+  const [ativo, setAtivo] = useState<null | number>(null)
+  const comMouse = useComMouse()
+  if (casos.length === 0) return null
   return (
-    <section className="flex flex-col gap-10 border-t border-border pt-10">
+    <section className="relative isolate flex flex-col gap-6 border-t border-border pt-10">
+      {comMouse ? <Fundo ativo={ativo} casos={casos} /> : null}
       <h2 className={ROTULO}>{rotulos.casos}</h2>
-      <div className="flex flex-col gap-16 lg:grid lg:grid-cols-12 lg:gap-x-12">
-        <Destaque capa={projeto.capa} caso={primeiro} ler={rotulos.ler} />
-        <Indice casos={resto} />
-      </div>
+      <ul className="flex flex-col divide-y divide-border">
+        {casos.map((caso, i) => (
+          <Linha
+            key={caso.slug}
+            aceso={ativo === i}
+            apagado={ativo !== null && ativo !== i}
+            caso={caso}
+            mudar={setAtivo}
+            posicao={i}
+          />
+        ))}
+      </ul>
     </section>
   )
 }

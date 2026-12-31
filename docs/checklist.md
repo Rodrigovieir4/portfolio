@@ -89,8 +89,10 @@ Trabalho do agente:
       (30/12)
 - [x] Destaques 8 (sem o vão embaixo) e próximo 4 escolhidos e fixos na
       montagem; os outros saíram (30/12)
-- [ ] Escolher mídia (1 a 7) e casos (1 a 5, terceira leva) no painel
-      `?mock`
+- [x] Mídia 7 escolhida e fixa, com os prints de celular juntos em quadros
+      16:10 (`frames`); destaques 8 em tela cheia; história sem recuo;
+      rótulo de "Em números" parado; seta no próximo projeto (31/12)
+- [ ] Escolher casos (1 a 5, quarta leva) no painel `?mock`
 - [ ] Fechar a versão final da página de projeto (a montagem vira a
       página); os outros, o painel e os componentes que sobrarem saem
 - [x] 5 mocks da animação da troca de idioma em `?idioma=1` a `5` (30/12)

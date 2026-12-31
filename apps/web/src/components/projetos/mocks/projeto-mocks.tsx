@@ -12,16 +12,13 @@ import { type Escolha, Montagem, OPCOES } from "./montagem"
 /*
  * Mocks da página de cada projeto (30/12). Com `?mock` na URL aparece um
  * painel embaixo; sem o parâmetro, fica a página atual. A página nova é a
- * montagem com as partes que o Rodrigo escolheu (topo do 3, história do 4,
- * destaques 8, números do 1, próximo 4); mídia e casos trocam cada um na
- * sua linha do painel. Sai quando ele fechar a página.
+ * montagem com as partes que o Rodrigo escolheu (topo do 3, mídia 7,
+ * história do 4, destaques 8, números do 1, próximo 4); os casos trocam na
+ * linha do painel. Sai quando ele fechar a página.
  */
 
 const TROCA = "projeto:mock"
-const SECOES = [
-  ["midia", "mídia"],
-  ["casos", "casos"],
-] as const
+const SECOES = [["casos", "casos"]] as const
 
 function assinar(avisar: () => void) {
   addEventListener(TROCA, avisar)
@@ -119,7 +116,6 @@ export function ProjetoMocks({
   const nova = parametros.get("mock") !== "0"
   const escolha: Escolha = {
     casos: numero(parametros, "casos"),
-    midia: numero(parametros, "midia"),
   }
   return (
     <>
