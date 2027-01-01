@@ -757,6 +757,17 @@ telas`). Os quadros ficam no campo novo `frames` do projeto; a
     celular fica sempre à vista. O painel `?mock` ficou
     só com "–" (página de hoje) e "✦" (montagem); as outras variantes
     saíram.
+  - **Versão final (01/01).** "Acabou a página de casos": a montagem virou
+    a página de todos os casos, sem `?mock`. Mora em
+    `components/casos/pagina/` (`pagina-caso.tsx` monta as seções: `topo`,
+    `midia`, `historia`, `numeros`, `licoes` e `proximo`; as peças de cada
+    uma ficam em `*-partes.tsx`; `dados.ts` traduz o caso e os rótulos;
+    `calmo.ts` é o modo calmo, usado pela história e pelo fim). Saíram a
+    página antiga (`caso-detalhe.tsx`), o painel e os textos `caso.voltar`,
+    `caso.projeto` e `caso.emBreve`, que ficaram sem uso. Conferido no
+    computador e no celular: sem erro e sem rolagem de lado. Subiu no
+    deploy de 01/01, junto com o "No ar" como link para o site de cada
+    projeto no ar.
 - **Fatos do Sobre corrigidos** (29/12, lista dele com 14 incoerências; vale
   para o site inteiro):
   - Irlanda era só plano: o Esplêndido roda só em Portugal. Saiu da bio, da
@@ -1621,6 +1632,11 @@ pendente). A última mensagem da conversa ainda pede o `git push`: já foi feito
 
 ## Depois do site
 
+- Jogo mais complicado (01/01). Com o site fechado, ele pediu para começar
+  o jogo: "quero que seja um jogo um pouco mais complicado do que esse que
+  a gente tem agora". Hoje é um quarto isométrico de 10×10 m com oito
+  objetos para visitar, doze commits, bola e gol e sete conquistas; sem
+  desafio de verdade. A proposta foi para o chat; falta a direção dele.
 - Jogo no tema CS: modelos próprios em low-poly. Os do `D:/workspace/cs2cortex`
   são da Valve e pesam cerca de 612 MB por visita; não servem para o site.
 - Admin no `apps/api` com banco e armazenamento de mídia.

@@ -371,15 +371,12 @@
     }
   },
   "caso": {
-    "voltar": "Todos los casos",
     "problema": "Problema",
     "decisao": "Decisión",
     "resultado": "Resultado",
     "licoes": "Lo que quedó",
     "numeros": "Números",
-    "projeto": "Proyecto",
     "verPost": "Ver el post en LinkedIn",
-    "emBreve": "video próximamente",
     "anterior": "Caso anterior",
     "proximo": "Siguiente caso"
   },

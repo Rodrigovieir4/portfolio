@@ -8,18 +8,15 @@ import { getTranslations } from "next-intl/server"
 
 import { casosDoSite } from "@/components/casos/dados"
 
-import type { CasoMock, RotulosCasoMock } from "./partes"
+import type { CasoDaPagina, RotulosCaso } from "./partes"
 
-/** Os rótulos da página de caso, já traduzidos, para os mocks. */
-async function rotulosDoMock(): Promise<RotulosCasoMock> {
+/** Os rótulos da página de caso, já traduzidos. */
+async function rotulosDoCaso(): Promise<RotulosCaso> {
   const t = await getTranslations("caso")
   const p = await getTranslations("projeto")
-  const c = await getTranslations("casosPagina")
   return {
     anterior: t("anterior"),
-    casosDoProjeto: p("casos"),
     decisao: t("decisao"),
-    ler: c("ler"),
     licoes: t("licoes"),
     midia: {
       ampliar: p("midia.ampliar"),
@@ -30,20 +27,15 @@ async function rotulosDoMock(): Promise<RotulosCasoMock> {
     },
     numeros: t("numeros"),
     problema: t("problema"),
-    projeto: t("projeto"),
     proximo: t("proximo"),
     resultado: t("resultado"),
-    stack: p("stack"),
-    verNoAr: p("verNoAr"),
     verPost: t("verPost"),
-    voltar: t("voltar"),
     voltarCurto: p("voltarCurto"),
   }
 }
 
-/** O caso traduzido para os mocks, com os vizinhos e os irmãos. */
-async function casoDoMock(locale: Locale, caso: Case): Promise<CasoMock> {
-  const p = await getTranslations("projeto")
+/** O caso traduzido, com o projeto e os vizinhos. */
+async function casoDaPagina(locale: Locale, caso: Case): Promise<CasoDaPagina> {
   const todos = casosDoSite(locale)
   const indice = todos.findIndex((item) => item.slug === caso.slug)
   const cartao = todos[indice]
@@ -54,9 +46,6 @@ async function casoDoMock(locale: Locale, caso: Case): Promise<CasoMock> {
     decisao: traduzir(caso.decision, locale),
     foto: cartao?.foto,
     indice: indice + 1,
-    irmaos: todos.filter(
-      (item) => item.projetoSlug === caso.project && item.slug !== caso.slug,
-    ),
     licoes: traduzir(caso.lessons, locale),
     linkedin: caso.linkedinUrl,
     metricas: caso.metrics.map((m) => ({
@@ -65,13 +54,9 @@ async function casoDoMock(locale: Locale, caso: Case): Promise<CasoMock> {
     })),
     problema: traduzir(caso.problem, locale),
     projeto: {
-      aoVivo: projeto?.status === "live",
-      capa: projeto?.cover,
       fotos: projeto?.frames ?? projeto?.gallery ?? [],
       nome: projeto?.name ?? caso.project,
-      site: projeto?.links.demo,
       slug: caso.project,
-      status: projeto ? p(`status.${projeto.status}`) : "",
     },
     resultado: traduzir(caso.outcome, locale),
     resumo: traduzir(caso.summary, locale),
@@ -84,9 +69,10 @@ async function casoDoMock(locale: Locale, caso: Case): Promise<CasoMock> {
   }
 }
 
-export async function dadosDoMock(locale: Locale, caso: Case) {
+/** O caso e os rótulos que a página de caso recebe. */
+export async function dadosDoCaso(locale: Locale, caso: Case) {
   return {
-    caso: await casoDoMock(locale, caso),
-    rotulos: await rotulosDoMock(),
+    caso: await casoDaPagina(locale, caso),
+    rotulos: await rotulosDoCaso(),
   }
 }

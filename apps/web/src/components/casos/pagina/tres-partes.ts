@@ -1,4 +1,4 @@
-import type { PropsMock } from "../partes"
+import type { PropsCaso } from "./partes"
 
 export type Chave = "decisao" | "problema" | "resultado"
 
@@ -12,7 +12,7 @@ export interface Parte {
 export function tresPartes({
   caso,
   rotulos,
-}: Pick<PropsMock, "caso" | "rotulos">): Parte[] {
+}: Pick<PropsCaso, "caso" | "rotulos">): Parte[] {
   return (["problema", "decisao", "resultado"] as const).map((chave) => ({
     chave,
     rotulo: rotulos[chave],

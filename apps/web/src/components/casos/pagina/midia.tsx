@@ -8,16 +8,16 @@ import { useState } from "react"
 import { Ampliada } from "@/components/projetos/pagina/ampliada"
 import { cn } from "@/lib/utils"
 
-import { type CasoMock, type PropsMock, Surgir } from "../partes"
-import { ALTURA, Laser, telasDoCaso, useLivre, VideoCaso } from "./comum"
+import { ALTURA, Laser, telasDoCaso, useLivre, VideoCaso } from "./midia-partes"
+import { type CasoDaPagina, type PropsCaso, Surgir } from "./partes"
 
 /*
- * Mídia 5, "carrossel em perspectiva": as telas em fila, a do meio de
- * frente e as vizinhas viradas em 3D, menores e apagadas, sumindo nas
- * pontas. A fila é circular: sempre há telas dos dois lados. Clicar numa
- * vizinha traz ela para o meio; clicar na do meio amplia. Setas embaixo,
- * as setas do teclado e o arrasto no celular também passam. O vídeo do
- * caso, quando há, é a vizinha da esquerda.
+ * A mídia, "carrossel em perspectiva" (escolhida em 01/01): as telas em fila, a
+ * do meio de frente e as vizinhas viradas em 3D, menores e apagadas, sumindo
+ * nas pontas. A fila é circular: sempre há telas dos dois lados. Clicar numa
+ * vizinha traz ela para o meio; clicar na do meio amplia. Setas embaixo, as
+ * setas do teclado e o arrasto no celular também passam. O vídeo do caso,
+ * quando há, é a vizinha da esquerda.
  */
 
 type Item = { foto: string; tipo: "foto" } | { tipo: "video"; video: string }
@@ -29,7 +29,7 @@ const SETA =
 
 const doisDigitos = (n: number) => String(n).padStart(2, "0")
 
-function itensDaMidia(caso: CasoMock): Item[] {
+function itensDaMidia(caso: CasoDaPagina): Item[] {
   const fotos = telasDoCaso(caso).map((foto) => ({
     foto,
     tipo: "foto" as const,
@@ -142,7 +142,7 @@ function Comandos({
 }: {
   meio: number
   passar: (sentido: -1 | 1) => void
-  rotulos: PropsMock["rotulos"]["midia"]
+  rotulos: PropsCaso["rotulos"]["midia"]
   total: number
 }) {
   return (
@@ -186,7 +186,7 @@ function Fila({
   itens: Item[]
   meio: number
   passar: (sentido: -1 | 1) => void
-  rotulos: PropsMock["rotulos"]
+  rotulos: PropsCaso["rotulos"]
   setMeio: (i: number) => void
 }) {
   const soltar = (_: unknown, { offset }: PanInfo) => {
@@ -219,7 +219,7 @@ function Fila({
   )
 }
 
-export function Midia5({ caso, rotulos }: PropsMock) {
+export function Midia({ caso, rotulos }: PropsCaso) {
   const livre = useLivre<HTMLElement>()
   const itens = itensDaMidia(caso)
   const telas = telasDoCaso(caso)

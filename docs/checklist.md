@@ -124,7 +124,12 @@ Trabalho do agente:
       história 3, números 3, lições 2 passando pela rolagem e próximo 5
       com anterior e próximo lado a lado, sem "Todos os casos"; as outras
       variantes saíram
-- [ ] Fechar a versão final da página de caso (a montagem vira a página)
+- [x] Versão final da página de caso: a montagem virou a página de todos
+      os casos, sem `?mock`; a página antiga, o painel e os mocks saíram
+      (01/01)
+- [x] Deploy de tudo o que estava só no commit local (01/01, a pedido dele)
+- [ ] Jogo mais complicado que o de hoje: proposta no chat, esperando a
+      direção dele (01/01)
 - [x] 5 mocks da animação da troca de idioma em `?idioma=1` a `5` (30/12)
 - [x] Ele escolheu a animação terminal (5) da troca de idioma; os outros e
       o painel saíram (30/12)

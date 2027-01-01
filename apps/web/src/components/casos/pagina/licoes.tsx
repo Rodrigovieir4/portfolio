@@ -3,13 +3,13 @@
 import { useTrava } from "@/components/projetos/pagina/use-trava"
 import { cn } from "@/lib/utils"
 
-import { type PropsMock, ROTULO } from "../partes"
+import { type PropsCaso, ROTULO } from "./partes"
 
 /*
- * Lições 2, uma por vez: a lição da vez em letra bem grande à direita; à
- * esquerda, o rótulo e um traço por lição, como nos stories. Passa pela
- * rolagem (pedido, 01/01: antes passava sozinha a cada 6 s): a página
- * trava com a seção no meio da tela, como nos destaques do projeto
+ * As lições, uma por vez (escolhidas em 01/01): a lição da vez em letra bem
+ * grande à direita; à esquerda, o rótulo e um traço por lição, como nos
+ * stories. Passa pela rolagem (pedido, 01/01: antes passava sozinha a cada 6
+ * s): a página trava com a seção no meio da tela, como nos destaques do projeto
  * (`use-trava.ts`), e cada passo da roda acende o próximo traço e traz a
  * próxima lição; depois da última, a rolagem solta.
  */
@@ -36,7 +36,7 @@ function Tracos(props: { ativa: number; total: number }) {
   )
 }
 
-export function Licoes2({ caso, rotulos }: PropsMock) {
+export function Licoes({ caso, rotulos }: PropsCaso) {
   const total = caso.licoes.length
   const { ativo, secao } = useTrava(total)
   if (total === 0) return null

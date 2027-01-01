@@ -8,21 +8,21 @@ import { type CasoCartao } from "@/components/casos/cartao-caso"
 import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
-import { type PropsMock } from "../partes"
-import { linkCaso, SetaMacica, useCalmo } from "./comum"
+import { useCalmo } from "./calmo"
+import { type PropsCaso } from "./partes"
+import { linkCaso, SetaMacica } from "./proximo-partes"
 
 /*
- * Próximo, variante 5: "vitrine", com o caso anterior à esquerda e o
- * próximo à direita (pedido, 01/01; o "Todos os casos" e a posição do pé
- * saíram). Cada metade tem a tela do caso numa moldura, que se abre do
- * meio para as bordas quando entra na tela, e embaixo o projeto e a data
- * e o título com a seta maciça (apontando para trás no anterior). O rótulo
- * ("Caso anterior", "Próximo caso") aparece dentro da tela no hover.
- * No hover, a tela aproxima devagar (ou o vídeo do caso roda, se houver),
- * a seta deita e a moldura acende com o laser. No primeiro e no último
- * caso, o vizinho que existe ocupa a largura toda, com o texto ao lado da
- * tela. Sem movimento, a moldura já vem aberta; em máquina fraca, sem
- * vídeo.
+ * O fim da página, "vitrine" (escolhida em 01/01), com o caso anterior à
+ * esquerda e o próximo à direita (pedido, 01/01; o "Todos os casos" e a posição
+ * do pé saíram). Cada metade tem a tela do caso numa moldura, que se abre do
+ * meio para as bordas quando entra na tela, e embaixo o projeto e a data e o
+ * título com a seta maciça (apontando para trás no anterior). O rótulo ("Caso
+ * anterior", "Próximo caso") aparece dentro da tela no hover. No hover, a tela
+ * aproxima devagar (ou o vídeo do caso roda, se houver), a seta deita e a
+ * moldura acende com o laser. No primeiro e no último caso, o vizinho que
+ * existe ocupa a largura toda, com o texto ao lado da tela. Sem movimento, a
+ * moldura já vem aberta; em máquina fraca, sem vídeo.
  */
 
 /** Toca o vídeo no hover (ou no foco); ao sair, volta ao começo. */
@@ -184,7 +184,7 @@ function Vitrine(props: {
   )
 }
 
-export function Proximo5({ caso, rotulos }: PropsMock) {
+export function Proximo({ caso, rotulos }: PropsCaso) {
   const { anterior, proximo } = caso.vizinhos
   if (!anterior && !proximo) return null
   return (

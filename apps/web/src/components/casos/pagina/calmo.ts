@@ -3,7 +3,7 @@ import { useSyncExternalStore } from "react"
 import { maquinaLeve } from "@/components/inicio/capacidade"
 
 /*
- * O modo calmo da história: sem movimento ou em máquina fraca.
+ * O modo calmo da página de caso: sem movimento ou em máquina fraca.
  */
 
 const PARADO = "(prefers-reduced-motion: reduce)"

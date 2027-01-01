@@ -6,15 +6,21 @@ import { Fragment } from "react"
 import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
-import { type PropsMock } from "../partes"
-import { comprimento, Data, LinkDoProjeto, LinkPost, posicao } from "./comum"
+import { type PropsCaso } from "./partes"
+import {
+  comprimento,
+  Data,
+  LinkDoProjeto,
+  LinkPost,
+  posicao,
+} from "./topo-partes"
 
 /*
- * Topo 3, "centrado": tudo no eixo do meio. Em cima, `❯ cd ..` é o
- * caminho de volta (o ❯ vira no hover). O título entra palavra a palavra,
- * subindo e entrando em foco, e termina no cursor de bloco do terminal,
- * que pisca quatro vezes. Embaixo, o resumo e uma linha só em mono com
- * projeto, stack, data e posição.
+ * O topo, "centrado" (escolhido em 01/01): tudo no eixo do meio. Em cima, `❯ cd
+ * ..` é o caminho de volta (o ❯ vira no hover). O título entra palavra a
+ * palavra, subindo e entrando em foco, e termina no cursor de bloco do
+ * terminal, que pisca quatro vezes. Embaixo, o resumo e uma linha só em mono
+ * com projeto, stack, data e posição.
  */
 
 const SAIDA = [0.16, 1, 0.3, 1] as const
@@ -25,7 +31,7 @@ const TITULO = {
   medio: "md:text-6xl",
 }
 
-function CdVolta({ rotulos }: Pick<PropsMock, "rotulos">) {
+function CdVolta({ rotulos }: Pick<PropsCaso, "rotulos">) {
   return (
     <Link
       href="/casos"
@@ -85,7 +91,7 @@ function Titulo({ titulo }: { titulo: string }) {
 }
 
 /** Projeto · stack · data · posição, numa linha só, centrada. */
-function Linha(props: PropsMock) {
+function Linha(props: PropsCaso) {
   const { caso } = props
   const ponto = <span className="text-vinho-claro">·</span>
   return (
@@ -102,7 +108,7 @@ function Linha(props: PropsMock) {
   )
 }
 
-export function Topo3(props: PropsMock) {
+export function Topo(props: PropsCaso) {
   const reduzido = useReducedMotion()
   const depois = (atraso: number) => ({
     animate: { opacity: 1, y: 0 },

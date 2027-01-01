@@ -5,10 +5,10 @@ import { useEffect, useRef } from "react"
 import { maquinaLeve } from "@/components/inicio/capacidade"
 import { cn } from "@/lib/utils"
 
-import type { CasoMock } from "../partes"
+import type { CasoDaPagina } from "./partes"
 
 /*
- * Peças que as mídias dos mocks dividem: a lista de telas, a altura que
+ * Peças da mídia: a lista de telas, a altura que
  * sobra na primeira tela, o vídeo do caso e o laser da borda.
  */
 
@@ -25,7 +25,7 @@ export const ALTURA = "lg:h-[var(--livre,calc(100svh-28rem))]"
 const PARADO = "(prefers-reduced-motion: reduce)"
 
 /** As telas do caso: a dele primeiro, depois as do projeto, sem repetir. */
-export function telasDoCaso(caso: CasoMock): string[] {
+export function telasDoCaso(caso: CasoDaPagina): string[] {
   const todas = [caso.foto, ...caso.projeto.fotos]
   return [...new Set(todas.filter((foto): foto is string => Boolean(foto)))]
 }
@@ -44,9 +44,9 @@ function distanciaDoTopo(elemento: HTMLElement) {
 
 /**
  * Escreve em `--livre` (px) quanto da primeira tela sobra do começo do
- * elemento até a dobra: com qualquer um dos topos, topo e mídia cabem
- * juntos sem rolar. Mede de novo quando o topo muda de altura (fonte que
- * chega, troca de variante) e quando a janela muda.
+ * elemento até a dobra: topo e mídia cabem juntos sem rolar. Mede de
+ * novo quando o topo muda de altura (fonte que chega) e quando a janela
+ * muda.
  */
 export function useLivre<T extends HTMLElement>() {
   const ref = useRef<T>(null)

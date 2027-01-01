@@ -9,9 +9,8 @@ import {
 import { setRequestLocale } from "next-intl/server"
 import { notFound } from "next/navigation"
 
-import { CasoDetalhe } from "@/components/casos/caso-detalhe"
-import { CasoMocks } from "@/components/casos/mocks/caso-mocks"
-import { dadosDoMock } from "@/components/casos/mocks/dados"
+import { dadosDoCaso } from "@/components/casos/pagina/dados"
+import { PaginaCaso } from "@/components/casos/pagina/pagina-caso"
 import { alternativas } from "@/i18n/caminho"
 import { routing } from "@/i18n/routing"
 
@@ -56,11 +55,10 @@ export default async function CasoPage({
   const caso = caseBySlug(slug)
   if (!caso) notFound()
 
-  // Mocks da página (31/12): com `?mock` na URL, abre o painel por seção.
-  const dados = await dadosDoMock(locale as Locale, caso)
+  const dados = await dadosDoCaso(locale as Locale, caso)
   return (
-    <CasoMocks idioma={locale as Locale} {...dados}>
-      <CasoDetalhe caso={caso} locale={locale as Locale} />
-    </CasoMocks>
+    <article className="mx-auto max-w-7xl px-4 pt-24 pb-24 lg:px-8">
+      <PaginaCaso idioma={locale as Locale} {...dados} />
+    </article>
   )
 }

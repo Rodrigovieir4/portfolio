@@ -5,19 +5,19 @@ import { ArrowRight } from "lucide-react"
 import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
-import { type CasoMock, type PropsMock, linkProjeto } from "../partes"
+import { type CasoDaPagina, type PropsCaso, linkProjeto } from "./partes"
 
 /*
  * Peças do topo: o link do projeto, a data, a posição na lista e o post
  * do LinkedIn.
  */
 
-type Caso = Pick<PropsMock, "caso">
+type Caso = Pick<PropsCaso, "caso">
 
 const doisDigitos = (n: number) => String(n).padStart(2, "0")
 
 /** "03/23": a posição do caso na lista inteira. */
-export const posicao = (caso: CasoMock) =>
+export const posicao = (caso: CasoDaPagina) =>
   `${doisDigitos(caso.indice)}/${doisDigitos(caso.total)}`
 
 /**
@@ -66,7 +66,7 @@ export function LinkPost({
   caso,
   className,
   rotulos,
-}: PropsMock & { className?: string }) {
+}: PropsCaso & { className?: string }) {
   if (!caso.linkedin) return null
   return (
     <a

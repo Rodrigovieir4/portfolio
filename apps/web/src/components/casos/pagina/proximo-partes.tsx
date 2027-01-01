@@ -1,26 +1,11 @@
 "use client"
 
-import { useSyncExternalStore } from "react"
-
-import { maquinaLeve } from "@/components/inicio/capacidade"
 import { cn } from "@/lib/utils"
 
-/** Peças das variantes do próximo caso. */
+/** Peças do fim da página: o link de um caso e a seta maciça. */
 
 export const linkCaso = (slug: string) =>
   ({ params: { slug }, pathname: "/casos/[slug]" }) as const
-
-const PARADO = "(prefers-reduced-motion: reduce)"
-const nadaMuda = () => () => {}
-
-/** Sem movimento ou em máquina fraca: sem efeito que segue o mouse. */
-export function useCalmo() {
-  return useSyncExternalStore(
-    nadaMuda,
-    () => maquinaLeve() || matchMedia(PARADO).matches,
-    () => true,
-  )
-}
 
 /**
  * A seta maciça da página de projeto: aponta ↗ e, no hover (ou foco) do

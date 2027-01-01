@@ -6,19 +6,19 @@ import { maquinaLeve } from "@/components/inicio/capacidade"
 import CountUp from "@/components/reactbits/count-up"
 import { cn } from "@/lib/utils"
 
-import { type PropsMock, ROTULO } from "../partes"
+import { type PropsCaso, ROTULO } from "./partes"
 
 /*
- * Números, variante 3: "odômetro". Os números enormes giram como o contador
- * de um carro (o modo "roll" do CountUp, com desfoque de movimento) quando
- * entram na tela. Cada trecho de algarismos é um tambor, então até "3,5 ms"
- * e "28/30" giram (o CountUp sozinho não sabe a vírgula). Passar o mouse
- * num número gira de novo. A frase fica ao lado do número, embaixo; sem
- * espaço (e no celular), desce para baixo dele. Com um número só, a frase
- * cresce para fazer par com ele. Em máquina fraca, o número fica parado.
+ * Os números, "odômetro" (escolhido em 01/01). Os números enormes giram como o
+ * contador de um carro (o modo "roll" do CountUp, com desfoque de movimento)
+ * quando entram na tela. Cada trecho de algarismos é um tambor, então até "3,5
+ * ms" e "28/30" giram (o CountUp sozinho não sabe a vírgula). Passar o mouse
+ * num número gira de novo. A frase fica ao lado do número, embaixo; sem espaço
+ * (e no celular), desce para baixo dele. Com um número só, a frase cresce para
+ * fazer par com ele. Em máquina fraca, o número fica parado.
  */
 
-type Metrica = PropsMock["caso"]["metricas"][number]
+type Metrica = PropsCaso["caso"]["metricas"][number]
 
 /** Colunas por quantidade de números (literais, pelo Tailwind). */
 const COLUNAS = ["", "", "md:grid-cols-2", "md:grid-cols-3", "md:grid-cols-2"]
@@ -73,7 +73,7 @@ function Mostrador({ grande, metrica }: { grande: boolean; metrica: Metrica }) {
   )
 }
 
-export function Numeros3({ caso, rotulos }: PropsMock) {
+export function Numeros({ caso, rotulos }: PropsCaso) {
   const { metricas } = caso
   if (metricas.length === 0) return null
   return (

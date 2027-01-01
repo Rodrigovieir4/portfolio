@@ -5,15 +5,15 @@ import { useEffect, useRef, useState } from "react"
 import { areaDeRolagem } from "@/components/inicio/rolagem"
 import { cn } from "@/lib/utils"
 
-import { type PropsMock } from "../partes"
-import { useCalmo } from "./movimento"
+import { useCalmo } from "./calmo"
+import { type PropsCaso } from "./partes"
 import { type Parte, tresPartes } from "./tres-partes"
 
 /*
- * História 3, holofote: as três partes em letra grande, uma embaixo da
- * outra, com o rótulo embutido no começo da frase. Só a parte que está no
- * meio da tela fica acesa; as outras esperam apagadas e acendem quando
- * chegam lá. Sem `sticky` e sem prender a rolagem. Calmo, tudo aceso.
+ * A história, holofote (escolhida em 01/01): as três partes em letra grande,
+ * uma embaixo da outra, com o rótulo embutido no começo da frase. Só a parte
+ * que está no meio da tela fica acesa; as outras esperam apagadas e acendem
+ * quando chegam lá. Sem `sticky` e sem prender a rolagem. Calmo, tudo aceso.
  */
 
 /** A parte que cruza a faixa do meio da área que rola. */
@@ -61,7 +61,7 @@ function Trecho({ acesa, parte }: { acesa: boolean; parte: Parte }) {
   )
 }
 
-export function Historia3(props: PropsMock) {
+export function Historia(props: PropsCaso) {
   const { acesa, lista } = useAcesa()
   const calmo = useCalmo()
   return (

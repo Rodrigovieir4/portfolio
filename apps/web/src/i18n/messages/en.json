@@ -371,15 +371,12 @@
     }
   },
   "caso": {
-    "voltar": "All cases",
     "problema": "Problem",
     "decisao": "Decision",
     "resultado": "Outcome",
     "licoes": "What stuck",
     "numeros": "Numbers",
-    "projeto": "Project",
     "verPost": "See the LinkedIn post",
-    "emBreve": "video coming soon",
     "anterior": "Previous case",
     "proximo": "Next case"
   },

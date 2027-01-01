@@ -236,7 +236,9 @@ test.describe("casos parados", () => {
     ).toBeVisible()
     await detalhe.getByRole("link", { name: /Ler o caso/ }).click()
     await expect(page).toHaveURL(/\/pt\/casos\/trocar-de-round-em-0-1-s$/)
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    // O título anima palavra a palavra (escondido do leitor de tela) e tem
+    // uma cópia inteira só para ele: confere o nome que o leitor ouve.
+    await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(
       "Trocar de round em 0,1 s",
     )
     for (const parte of ["Problema", "Decisão", "Resultado"]) {
