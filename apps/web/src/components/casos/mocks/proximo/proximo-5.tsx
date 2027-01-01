@@ -8,15 +8,16 @@ import { type CasoCartao } from "@/components/casos/cartao-caso"
 import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
-import { type PropsMock, ROTULO } from "../partes"
+import { type PropsMock } from "../partes"
 import { linkCaso, SetaMacica, useCalmo } from "./comum"
 
 /*
  * Próximo, variante 5: "vitrine", com o caso anterior à esquerda e o
  * próximo à direita (pedido, 01/01; o "Todos os casos" e a posição do pé
  * saíram). Cada metade tem a tela do caso numa moldura, que se abre do
- * meio para as bordas quando entra na tela, e embaixo o rótulo, o projeto
- * e a data e o título com a seta maciça (apontando para trás no anterior).
+ * meio para as bordas quando entra na tela, e embaixo o projeto e a data
+ * e o título com a seta maciça (apontando para trás no anterior). O rótulo
+ * ("Caso anterior", "Próximo caso") aparece dentro da tela no hover.
  * No hover, a tela aproxima devagar (ou o vídeo do caso roda, se houver),
  * a seta deita e a moldura acende com o laser. No primeiro e no último
  * caso, o vizinho que existe ocupa a largura toda, com o texto ao lado da
@@ -40,13 +41,38 @@ function useVideo() {
   return { filme, parar, tocar }
 }
 
+type Lado = "anterior" | "proximo"
+
+/**
+ * "Caso anterior" ou "Próximo caso" dentro da tela (pedido, 01/01): no
+ * computador, sobe e aparece no hover ou no foco, sobre um degradê escuro
+ * no pé da tela, no canto do lado do caso; no celular, sem hover, fica à
+ * vista.
+ */
+function RotuloNaTela({ lado, rotulo }: { lado: Lado; rotulo: string }) {
+  return (
+    <span
+      className={cn(
+        "absolute inset-x-0 bottom-0 flex bg-linear-to-t from-void/85 via-void/40 to-transparent p-5 pt-16 transition-[opacity,translate] duration-500 ease-out-expo group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 motion-reduce:transition-none md:translate-y-2 md:opacity-0",
+        lado === "proximo" && "justify-end",
+      )}
+    >
+      <span className="font-mono text-xs tracking-widest text-foreground uppercase">
+        {rotulo}
+      </span>
+    </span>
+  )
+}
+
 /** A moldura com a tela do caso (e o vídeo por cima, no hover). */
 function Moldura(props: {
   alvo: CasoCartao
   comVideo: boolean
   filme: RefObject<HTMLVideoElement | null>
+  lado: Lado
+  rotulo: string
 }) {
-  const { alvo, comVideo, filme } = props
+  const { alvo, comVideo, filme, lado, rotulo } = props
   const parado = useReducedMotion()
   return (
     <motion.span
@@ -80,15 +106,17 @@ function Moldura(props: {
             className="absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
           />
         ) : null}
+        <RotuloNaTela lado={lado} rotulo={rotulo} />
       </span>
       <span className="pointer-events-none absolute inset-0 borda-laser rounded-3xl opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100" />
     </motion.span>
   )
 }
 
-type Lado = "anterior" | "proximo"
-
-/** Rótulo, projeto e data e o título, com a seta do lado para onde vai. */
+/**
+ * Projeto e data e o título, com a seta do lado para onde vai. O rótulo
+ * mora dentro da tela; aqui fica só para o leitor de tela.
+ */
 function Texto(props: { alvo: CasoCartao; lado: Lado; rotulo: string }) {
   const { alvo, lado, rotulo } = props
   const seta = (
@@ -100,7 +128,7 @@ function Texto(props: { alvo: CasoCartao; lado: Lado; rotulo: string }) {
   )
   return (
     <span className="flex flex-col gap-3">
-      <span className={ROTULO}>{rotulo}</span>
+      <span className="sr-only">{rotulo}</span>
       <span className="font-mono text-xs text-vinho-claro">
         ❯ {alvo.projeto} · {alvo.data}
       </span>
@@ -142,7 +170,13 @@ function Vitrine(props: {
           : lado === "proximo" && "md:items-end md:text-right",
       )}
     >
-      <Moldura alvo={alvo} comVideo={comVideo} filme={filme} />
+      <Moldura
+        alvo={alvo}
+        comVideo={comVideo}
+        filme={filme}
+        lado={lado}
+        rotulo={rotulo}
+      />
       <span className={cn(sozinha && "md:order-first md:pb-2")}>
         <Texto alvo={alvo} lado={lado} rotulo={rotulo} />
       </span>

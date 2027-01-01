@@ -751,7 +751,10 @@ telas`). Os quadros ficam no campo novo `frames` do projeto; a
     metades: o caso anterior à esquerda (seta maciça apontando para trás)
     e o próximo à direita; no primeiro e no último caso, o vizinho que
     existe ocupa a largura toda, com o texto ao lado da tela. Saíram o
-    "Todos os casos" e a posição do pé do próximo. O painel `?mock` ficou
+    "Todos os casos" e a posição do pé do próximo. Depois, o rótulo "Caso
+    anterior"/"Próximo caso" foi para dentro da tela: no computador aparece
+    no hover (sobre um degradê escuro no pé, no canto do lado do caso); no
+    celular fica sempre à vista. O painel `?mock` ficou
     só com "–" (página de hoje) e "✦" (montagem); as outras variantes
     saíram.
 - **Fatos do Sobre corrigidos** (29/12, lista dele com 14 incoerências; vale
