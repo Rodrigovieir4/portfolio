@@ -128,6 +128,8 @@ Trabalho do agente:
       os casos, sem `?mock`; a página antiga, o painel e os mocks saíram
       (01/01)
 - [x] Deploy de tudo o que estava só no commit local (01/01, a pedido dele)
+- [x] Fila dos casos dá a volta: o primeiro tem o último como anterior e o
+      último tem o primeiro como próximo; sempre as duas metades (01/01)
 - [ ] Jogo mais complicado que o de hoje: proposta no chat, esperando a
       direção dele (01/01)
 - [x] 5 mocks da animação da troca de idioma em `?idioma=1` a `5` (30/12)

@@ -768,6 +768,12 @@ telas`). Os quadros ficam no campo novo `frames` do projeto; a
     computador e no celular: sem erro e sem rolagem de lado. Subiu no
     deploy de 01/01, junto com o "No ar" como link para o site de cada
     projeto no ar.
+  - Fila que dá a volta (01/01, depois do deploy). No primeiro e no último
+    caso, o fim da página mostrava um vizinho só. Pedido dele: "se fosse o
+    primeiro, mostrasse o último da fila, pra sempre ter um próximo e
+    sempre ter um anterior". O anterior do primeiro é o último e o próximo
+    do último é o primeiro; o fim tem sempre as duas metades, e o desenho
+    do vizinho sozinho saiu.
 - **Fatos do Sobre corrigidos** (29/12, lista dele com 14 incoerências; vale
   para o site inteiro):
   - Irlanda era só plano: o Esplêndido roda só em Portugal. Saiu da bio, da

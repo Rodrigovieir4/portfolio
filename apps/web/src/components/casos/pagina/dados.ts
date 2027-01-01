@@ -65,7 +65,15 @@ async function casoDaPagina(locale: Locale, caso: Case): Promise<CasoDaPagina> {
     titulo: traduzir(caso.title, locale),
     total: todos.length,
     video: caso.video,
-    vizinhos: { anterior: todos[indice - 1], proximo: todos[indice + 1] },
+    // A fila dá a volta (pedido, 01/01): o anterior do primeiro é o último,
+    // e o próximo do último é o primeiro.
+    vizinhos:
+      indice < 0 || todos.length < 2
+        ? {}
+        : {
+            anterior: todos.at(indice - 1),
+            proximo: todos[(indice + 1) % todos.length],
+          },
   }
 }
 

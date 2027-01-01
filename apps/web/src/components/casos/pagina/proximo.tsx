@@ -20,8 +20,8 @@ import { linkCaso, SetaMacica } from "./proximo-partes"
  * título com a seta maciça (apontando para trás no anterior). O rótulo ("Caso
  * anterior", "Próximo caso") aparece dentro da tela no hover. No hover, a tela
  * aproxima devagar (ou o vídeo do caso roda, se houver), a seta deita e a
- * moldura acende com o laser. No primeiro e no último caso, o vizinho que
- * existe ocupa a largura toda, com o texto ao lado da tela. Sem movimento, a
+ * moldura acende com o laser. A fila dá a volta: o primeiro caso tem o último
+ * como anterior, e o último tem o primeiro como próximo. Sem movimento, a
  * moldura já vem aberta; em máquina fraca, sem vídeo.
  */
 
@@ -141,18 +141,9 @@ function Texto(props: { alvo: CasoCartao; lado: Lado; rotulo: string }) {
   )
 }
 
-/**
- * Uma metade: a tela na moldura e o texto embaixo; o próximo alinha à
- * direita. Sozinha (primeiro ou último caso), ocupa a largura toda, com o
- * texto à esquerda da tela.
- */
-function Vitrine(props: {
-  alvo: CasoCartao
-  lado: Lado
-  rotulo: string
-  sozinha: boolean
-}) {
-  const { alvo, lado, rotulo, sozinha } = props
+/** Uma metade: a tela na moldura e o texto embaixo; o próximo à direita. */
+function Vitrine(props: { alvo: CasoCartao; lado: Lado; rotulo: string }) {
+  const { alvo, lado, rotulo } = props
   const { filme, parar, tocar } = useVideo()
   const calmo = useCalmo()
   const comVideo = Boolean(alvo.video) && !calmo
@@ -165,9 +156,7 @@ function Vitrine(props: {
       onBlur={comVideo ? parar : undefined}
       className={cn(
         "group flex flex-col gap-6",
-        sozinha
-          ? "md:col-span-2 md:grid md:grid-cols-2 md:items-end md:gap-12"
-          : lado === "proximo" && "md:items-end md:text-right",
+        lado === "proximo" && "md:items-end md:text-right",
       )}
     >
       <Moldura
@@ -177,34 +166,18 @@ function Vitrine(props: {
         lado={lado}
         rotulo={rotulo}
       />
-      <span className={cn(sozinha && "md:order-first md:pb-2")}>
-        <Texto alvo={alvo} lado={lado} rotulo={rotulo} />
-      </span>
+      <Texto alvo={alvo} lado={lado} rotulo={rotulo} />
     </Link>
   )
 }
 
 export function Proximo({ caso, rotulos }: PropsCaso) {
   const { anterior, proximo } = caso.vizinhos
-  if (!anterior && !proximo) return null
+  if (!anterior || !proximo) return null
   return (
     <section className="grid gap-16 border-t border-border pt-10 md:grid-cols-2 md:gap-12">
-      {anterior ? (
-        <Vitrine
-          alvo={anterior}
-          lado="anterior"
-          rotulo={rotulos.anterior}
-          sozinha={!proximo}
-        />
-      ) : null}
-      {proximo ? (
-        <Vitrine
-          alvo={proximo}
-          lado="proximo"
-          rotulo={rotulos.proximo}
-          sozinha={!anterior}
-        />
-      ) : null}
+      <Vitrine alvo={anterior} lado="anterior" rotulo={rotulos.anterior} />
+      <Vitrine alvo={proximo} lado="proximo" rotulo={rotulos.proximo} />
     </section>
   )
 }
