@@ -7,13 +7,13 @@ import { cn } from "@/lib/utils"
 
 import type { PropsMock } from "./partes"
 
-import { type Chave, type Escolha, Montagem, SECOES } from "./montagem"
+import { Montagem } from "./montagem"
 
 /*
  * Mocks da página de cada caso (31/12). Com `?mock` na URL aparece um
  * painel embaixo; sem o parâmetro, fica a página atual. "–" é a página de
- * hoje; "✦" é a montagem, com uma linha por seção para trocar a variante
- * (`?topo=2&midia=3…`). Sai quando ele escolher.
+ * hoje; "✦" é a montagem com as partes escolhidas (01/01). Sai quando ele
+ * fechar a página.
  */
 
 const TROCA = "caso:mock"
@@ -32,12 +32,6 @@ function trocar(chave: string, valor: string) {
   url.searchParams.set(chave, valor)
   history.replaceState(history.state, "", url)
   dispatchEvent(new Event(TROCA))
-}
-
-/** Um número de 1 ao total de variantes vindo da busca; 1 se não servir. */
-function numero(busca: URLSearchParams, [chave, total]: [Chave, number]) {
-  const valor = Number(busca.get(chave))
-  return Number.isInteger(valor) && valor >= 1 && valor <= total ? valor : 1
 }
 
 function Botao(props: {
@@ -60,7 +54,7 @@ function Botao(props: {
   )
 }
 
-function Painel({ escolha, nova }: { escolha: Escolha; nova: boolean }) {
+function Painel({ nova }: { nova: boolean }) {
   return createPortal(
     <div
       role="group"
@@ -76,22 +70,6 @@ function Painel({ escolha, nova }: { escolha: Escolha; nova: boolean }) {
           ✦
         </Botao>
       </div>
-      {nova
-        ? SECOES.map(([chave, nome, variantes]) => (
-            <div key={chave} className="flex items-center gap-1">
-              <span className="w-20 text-muted-foreground">{nome}</span>
-              {variantes.map((_, i) => (
-                <Botao
-                  key={i}
-                  ativo={escolha[chave] === i + 1}
-                  aoClicar={() => trocar(chave, String(i + 1))}
-                >
-                  {i + 1}
-                </Botao>
-              ))}
-            </div>
-          ))
-        : null}
     </div>,
     document.body,
   )
@@ -110,22 +88,16 @@ export function CasoMocks({
   const parametros = new URLSearchParams(busca)
   if (!parametros.has("mock")) return children
   const nova = parametros.get("mock") !== "0"
-  const escolha = Object.fromEntries(
-    SECOES.map(([chave, , variantes]) => [
-      chave,
-      numero(parametros, [chave, variantes.length]),
-    ]),
-  ) as Escolha
   return (
     <>
       {nova ? (
         <article className="mx-auto max-w-7xl px-4 pt-24 pb-24 lg:px-8">
-          <Montagem escolha={escolha} {...props} />
+          <Montagem {...props} />
         </article>
       ) : (
         children
       )}
-      <Painel escolha={escolha} nova={nova} />
+      <Painel nova={nova} />
     </>
   )
 }

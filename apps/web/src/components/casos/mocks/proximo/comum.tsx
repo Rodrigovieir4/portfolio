@@ -3,17 +3,12 @@
 import { useSyncExternalStore } from "react"
 
 import { maquinaLeve } from "@/components/inicio/capacidade"
-import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
-
-import type { PropsMock } from "../partes"
 
 /** Peças das variantes do próximo caso. */
 
 export const linkCaso = (slug: string) =>
   ({ params: { slug }, pathname: "/casos/[slug]" }) as const
-
-export const doisDigitos = (n: number) => String(n).padStart(2, "0")
 
 const PARADO = "(prefers-reduced-motion: reduce)"
 const nadaMuda = () => () => {}
@@ -44,32 +39,5 @@ export function SetaMacica({ className }: { className?: string }) {
     >
       <path d="M3 10.4h12.6l-4.5-4.5 2.3-2.3L21.8 12l-8.4 8.4-2.3-2.3 4.5-4.5H3z" />
     </svg>
-  )
-}
-
-/**
- * A linha fina do fim: "❯ Todos os casos" à esquerda e a posição do caso
- * na lista (05/23) à direita.
- */
-export function Rodape({ caso, rotulos }: Omit<PropsMock, "idioma">) {
-  return (
-    <div className="flex items-center justify-between gap-6 font-mono text-xs text-muted-foreground">
-      <Link
-        href="/casos"
-        className="group flex items-center gap-2 py-2 transition-colors hover:text-foreground"
-      >
-        <span
-          aria-hidden
-          className="text-vinho-claro transition-transform duration-300 ease-out-expo group-hover:-translate-x-0.5"
-        >
-          ❯
-        </span>
-        {rotulos.voltar}
-      </Link>
-      <span aria-hidden className="tabular-nums">
-        <span className="text-foreground">{doisDigitos(caso.indice)}</span>/
-        {doisDigitos(caso.total)}
-      </span>
-    </div>
   )
 }

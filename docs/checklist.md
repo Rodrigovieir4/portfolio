@@ -120,8 +120,11 @@ Trabalho do agente:
 - [x] Deploy de tudo o que estava só no commit local (31/12, a pedido dele)
 - [x] Mocks da página de cada caso por seção, em `?mock` (31/12): topo 5,
       mídia 5, história 5, números 4, lições 4 e próximo 5
-- [ ] Ele escolher uma variante de cada seção da página de caso; montar a
-      página final e tirar os mocks
+- [x] Ele escolheu as seções da página de caso (01/01): topo 3, mídia 5,
+      história 3, números 3, lições 2 passando pela rolagem e próximo 5
+      com anterior e próximo lado a lado, sem "Todos os casos"; as outras
+      variantes saíram
+- [ ] Fechar a versão final da página de caso (a montagem vira a página)
 - [x] 5 mocks da animação da troca de idioma em `?idioma=1` a `5` (30/12)
 - [x] Ele escolheu a animação terminal (5) da troca de idioma; os outros e
       o painel saíram (30/12)

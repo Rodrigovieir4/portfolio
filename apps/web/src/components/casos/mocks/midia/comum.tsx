@@ -1,7 +1,6 @@
 "use client"
 
-import Image from "next/image"
-import { type ReactNode, useEffect, useRef } from "react"
+import { useEffect, useRef } from "react"
 
 import { maquinaLeve } from "@/components/inicio/capacidade"
 import { cn } from "@/lib/utils"
@@ -10,7 +9,7 @@ import type { CasoMock } from "../partes"
 
 /*
  * Peças que as mídias dos mocks dividem: a lista de telas, a altura que
- * sobra na primeira tela, o vídeo do caso e a tela que amplia.
+ * sobra na primeira tela, o vídeo do caso e o laser da borda.
  */
 
 /** A mídia no desktop nunca fica menor nem maior que isso, em px. */
@@ -23,9 +22,7 @@ const FOLGA = 28
 /** A altura da mídia no desktop; antes de medir, uma estimativa pela tela. */
 export const ALTURA = "lg:h-[var(--livre,calc(100svh-28rem))]"
 
-export const PARADO = "(prefers-reduced-motion: reduce)"
-
-export const SAIDA = [0.16, 1, 0.3, 1] as const
+const PARADO = "(prefers-reduced-motion: reduce)"
 
 /** As telas do caso: a dele primeiro, depois as do projeto, sem repetir. */
 export function telasDoCaso(caso: CasoMock): string[] {
@@ -115,44 +112,5 @@ export function Laser({ className }: { className?: string }) {
         className,
       )}
     />
-  )
-}
-
-/** Uma tela que amplia no clique; aproxima de leve e acende no hover. */
-export function Tela({
-  aoAbrir,
-  children,
-  className,
-  foto,
-  rotulo,
-  sizes,
-}: {
-  aoAbrir: () => void
-  children?: ReactNode
-  className?: string
-  foto: string
-  rotulo: string
-  sizes: string
-}) {
-  return (
-    <button
-      type="button"
-      aria-label={rotulo}
-      onClick={aoAbrir}
-      className={cn(
-        "group/tela relative block overflow-hidden rounded-2xl bg-card",
-        className,
-      )}
-    >
-      <Image
-        src={foto}
-        alt=""
-        fill
-        sizes={sizes}
-        className="object-cover object-left-top transition-transform duration-700 ease-out-expo group-hover/tela:scale-105 motion-reduce:transition-none"
-      />
-      {children}
-      <Laser />
-    </button>
   )
 }

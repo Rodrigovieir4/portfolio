@@ -742,6 +742,18 @@ telas`). Os quadros ficam no campo novo `frames` do projeto; a
   `partes.tsx`). A mídia usa as telas reais do projeto (só um caso tem
   vídeo; nenhum tem post do LinkedIn ainda). A página deve rimar com a de
   projeto final. Sai tudo quando ele escolher.
+  - Escolhas de 01/01: topo 3 (centrado, `❯ cd ..`, título palavra a
+    palavra até o cursor), mídia 5 (carrossel em perspectiva), história 3
+    (holofote: só a parte do meio da tela acesa), números 3 (odômetro) e
+    lições 2 (uma por vez, com traços). As lições deixaram de passar
+    sozinhas a cada 6 s: passam pela rolagem, com a mesma trava dos
+    destaques do projeto (`use-trava.ts`). Próximo 5 (vitrine) virou duas
+    metades: o caso anterior à esquerda (seta maciça apontando para trás)
+    e o próximo à direita; no primeiro e no último caso, o vizinho que
+    existe ocupa a largura toda, com o texto ao lado da tela. Saíram o
+    "Todos os casos" e a posição do pé do próximo. O painel `?mock` ficou
+    só com "–" (página de hoje) e "✦" (montagem); as outras variantes
+    saíram.
 - **Fatos do Sobre corrigidos** (29/12, lista dele com 14 incoerências; vale
   para o site inteiro):
   - Irlanda era só plano: o Esplêndido roda só em Portugal. Saiu da bio, da

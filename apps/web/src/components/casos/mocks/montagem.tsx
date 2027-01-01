@@ -1,66 +1,31 @@
 "use client"
 
-import type { ComponentType } from "react"
-
 import type { PropsMock } from "./partes"
 
-import { HISTORIA } from "./historia"
-import { LICOES } from "./licoes"
-import { MIDIA } from "./midia"
-import { NUMEROS } from "./numeros"
-import { PROXIMO } from "./proximo"
-import { TOPO } from "./topo"
-
-/** As seções do painel, na ordem da página, com as variantes de cada uma. */
-export const SECOES = [
-  ["topo", "topo", TOPO],
-  ["midia", "mídia", MIDIA],
-  ["historia", "história", HISTORIA],
-  ["numeros", "números", NUMEROS],
-  ["licoes", "lições", LICOES],
-  ["proximo", "próximo", PROXIMO],
-] as const
-
-export type Chave = (typeof SECOES)[number][0]
-export type Escolha = Record<Chave, number>
-
-/** A variante escolhida de uma seção (contando de 1), ou nada se não há. */
-function Parte({
-  escolha,
-  props,
-  variantes,
-}: {
-  escolha: number
-  props: PropsMock
-  variantes: readonly ComponentType<PropsMock>[]
-}) {
-  const Variante = variantes[escolha - 1] ?? variantes[0]
-  return Variante ? <Variante {...props} /> : null
-}
+import { Historia3 } from "./historia/historia-3"
+import { Licoes2 } from "./licoes/licoes-2"
+import { Midia5 } from "./midia/midia-5"
+import { Numeros3 } from "./numeros/numeros-3"
+import { Proximo5 } from "./proximo/proximo-5"
+import { Topo3 } from "./topo/topo-3"
 
 /**
- * A página do caso montada com a variante escolhida de cada seção. O topo
- * e a mídia ficam mais perto, como na página de projeto.
+ * A página do caso montada com as partes que o Rodrigo escolheu (01/01):
+ * topo 3, mídia 5, história 3, números 3, lições 2 (passando pela
+ * rolagem) e próximo 5 (anterior à esquerda, próximo à direita). O topo e
+ * a mídia ficam mais perto, como na página de projeto.
  */
-export function Montagem({
-  escolha,
-  ...props
-}: PropsMock & { escolha: Escolha }) {
-  const [topo, midia, ...resto] = SECOES
+export function Montagem(props: PropsMock) {
   return (
     <div className="flex flex-col gap-24 md:gap-32">
       <div className="flex flex-col gap-10 lg:gap-12">
-        <Parte escolha={escolha.topo} props={props} variantes={topo[2]} />
-        <Parte escolha={escolha.midia} props={props} variantes={midia[2]} />
+        <Topo3 {...props} />
+        <Midia5 {...props} />
       </div>
-      {resto.map(([chave, , variantes]) => (
-        <Parte
-          key={chave}
-          escolha={escolha[chave]}
-          props={props}
-          variantes={variantes}
-        />
-      ))}
+      <Historia3 {...props} />
+      <Numeros3 {...props} />
+      <Licoes2 {...props} />
+      <Proximo5 {...props} />
     </div>
   )
 }
